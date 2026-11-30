@@ -17,15 +17,14 @@
 ## Completed phases
 
 - [x] Phase 1: foundation
+- [x] Phase 2: validity, state machine, features
 
 ## Current phase
 
-Phase 1 — Foundation
+Phase 2 complete; next is Phase 3
 
 ## Pending phases
 
-- [ ] Phase 1: foundation
-- [ ] Phase 2: validity, state machine, features
 - [ ] Phase 3: physics, baselines, rules, health
 - [ ] Phase 4: ingest, Dummy Feed, replay
 - [ ] Phase 5: WebSocket, APIs, alerts

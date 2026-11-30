@@ -33,3 +33,14 @@ No implementation issues have been observed yet.
 - Debugging attempts: Used the Python 3.11 Alembic executable directly and an isolated SQLite database.
 - Final solution: Upgrade/downgrade/upgrade round trip passed with the motor revision.
 - Regression testing: Motor and existing transformer tables were both present after re-upgrade.
+
+## KIssue-004
+
+- Status: Fixed
+- Date/session: 2026-12-01 / Session 003
+- Affected module: Phase 2 state-machine test
+- Error or unexpected behavior: Test expected SENSOR_ERROR at 500 mA while implementation correctly moved to RUNNING.
+- Root cause: 500 mA exceeds the 400 mA running threshold.
+- Debugging attempts: Changed the test current to 200 mA.
+- Final solution: Test now represents the between-thresholds case.
+- Regression testing: Phase 2 suite passed.
