@@ -18,10 +18,11 @@
 
 - [x] Phase 1: foundation
 - [x] Phase 2: validity, state machine, features
+- [x] Phase 3: physics, baselines, rules, health
 
 ## Current phase
 
-Phase 2 complete; next is Phase 3
+Phase 3 complete; next is Phase 4
 
 ## Pending phases
 

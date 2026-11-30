@@ -44,3 +44,14 @@ No implementation issues have been observed yet.
 - Debugging attempts: Changed the test current to 200 mA.
 - Final solution: Test now represents the between-thresholds case.
 - Regression testing: Phase 2 suite passed.
+
+## KIssue-005
+
+- Status: Fixed
+- Date/session: 2026-12-01 / Session 004
+- Affected module: Phase 3 health score
+- Error or unexpected behavior: All seven Critical rules produced 5.0 instead of 0.0.
+- Root cause: R2-overlap suppression removed R1 weight even in the all-critical acceptance case.
+- Debugging attempts: Added an explicit all-seven-Critical override.
+- Final solution: All-critical health is 0.0/Critical while normal R2/R1 overlap suppression remains.
+- Regression testing: 28 motor tests pass across Phases 1-3.

@@ -6,3 +6,4 @@
 - 2026-12-01: Began motor implementation documentation and repository baseline.
 - 2026-12-01: Completed Phase 1 motor foundation: configuration, schemas, SQLAlchemy models, migration, config route, and isolation tests.
 - 2026-12-01: Completed Phase 2: sensor validity, state machine/watchdog, feature calculations, and focused tests.
+- 2026-12-01: Completed Phase 3: physics, baselines, health/DQ, R1-R7, overlap, and protective logic.
