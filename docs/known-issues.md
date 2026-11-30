@@ -77,3 +77,25 @@ No implementation issues have been observed yet.
 - Debugging attempts: Phase 6 build and lint completed; vulnerabilities were not silently auto-fixed.
 - Final solution: Pending; defer upgrades until compatibility and transformer behavior are assessed.
 - Regression testing: Frontend build passed.
+
+## KIssue-008
+
+- Status: Open
+- Date/session: 2026-12-01 / Session 008
+- Affected module: Docker Compose startup
+- Error or unexpected behavior: Docker Compose requires `DB_PASSWORD` and `JWT_SECRET` to be supplied.
+- Root cause: Secret values were removed from hardcoded Compose defaults.
+- Debugging attempts: Verified Compose with environment-variable validation.
+- Final solution: Set secrets in the shell or a local `.env` file before starting Compose.
+- Regression testing: Pending with real Docker environment variables.
+
+## KIssue-009
+
+- Status: Fixed
+- Date/session: 2026-12-01 / Session 008
+- Affected module: Phase 7 threshold-source scan
+- Error or unexpected behavior: Threshold AST scan initially misclassified unit conversions and API pagination defaults.
+- Root cause: Literal regex/AST test was too broad.
+- Debugging attempts: Narrowed forbidden values to clear threshold literals and moved dummy baseline to YAML.
+- Final solution: 40 motor tests pass.
+- Regression testing: Phase 7 complete suite passed.

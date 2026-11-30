@@ -21,6 +21,10 @@ class Settings(BaseSettings):
     # ML & Simulation
     ML_MODE: str = os.getenv("ML_MODE", "mock") # "mock" or "production"
     SIMULATOR_ENABLED: bool = os.getenv("SIMULATOR_ENABLED", "true").lower() == "true"
+    CORS_ORIGINS: str = os.getenv(
+        "CORS_ORIGINS",
+        "http://localhost:5173,http://localhost:3002",
+    )
     
     # Model File Paths for future production mode
     MODEL_PATH: str = os.getenv("MODEL_PATH", "models/transformer_autoencoder.keras")

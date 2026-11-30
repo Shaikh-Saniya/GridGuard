@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
 
   postgres:
@@ -7,7 +5,7 @@ services:
     container_name: gridguard_db
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgrespassword
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?set DB_PASSWORD}
       POSTGRES_DB: gridguard
     ports:
       - "5435:5432"
@@ -25,8 +23,8 @@ services:
       dockerfile: Dockerfile
     container_name: gridguard_backend
     environment:
-      - DATABASE_URL=postgresql://postgres:postgrespassword@postgres:5432/gridguard
-      - JWT_SECRET=super-secret-gridguard-jwt-key-2025-power-grid
+      - DATABASE_URL=postgresql://postgres:${DB_PASSWORD:?set DB_PASSWORD}@postgres:5432/gridguard
+      - JWT_SECRET=${JWT_SECRET:?set JWT_SECRET}
       - ML_MODE=mock
       - SIMULATOR_ENABLED=true
     ports:

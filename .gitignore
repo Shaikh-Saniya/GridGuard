@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 *$py.class
 *.sqlite3
+*.db
 
 # Node.js / React
 node_modules/

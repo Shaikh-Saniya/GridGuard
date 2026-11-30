@@ -3,17 +3,19 @@ import uuid
 from datetime import datetime
 
 from app.motor.schemas.ingest import IngestPayload
+from app.motor.config import motor_config
 
 
 class DummyFeed:
     def __init__(self, motor_id: str = "motor-A", scenario: str = "normal", cfg=None, run_id: str | None = None):
         self.motor_id = motor_id
         self.scenario = scenario
-        self.cfg = cfg
+        self.cfg = cfg or motor_config
         self.run_id = run_id or str(uuid.uuid4())
         self.t_amb = 32.0
         self.t_motor = 32.0
-        self.current_mA = 1000.0
+        spike_cfg = self.cfg.dummy_feed["scenarios"]["spike"]
+        self.current_mA = float(spike_cfg["baseline_mA"])
         self.tick_count = 0
 
     def tick(self) -> IngestPayload:
