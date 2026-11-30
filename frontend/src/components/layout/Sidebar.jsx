@@ -12,7 +12,8 @@ import {
   BellRing,
   LogOut,
   Shield,
-  Zap
+  Zap,
+  Cog,
 } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 
@@ -26,6 +27,8 @@ const navItems = [
   { name: 'Predictive Maintenance', path: '/predictive-maintenance', icon: Wrench },
   { name: 'Data Simulation', path: '/simulation', icon: FlaskConical },
   { name: 'Alerts & Reports', path: '/alerts-reports', icon: BellRing },
+  { name: 'Motor Monitor', path: '/monitor', icon: Cog },
+  { name: 'Motor Rules', path: '/monitor/rules', icon: Zap },
 ];
 
 export default function Sidebar({ isOpen, onClose }) {

@@ -21,14 +21,14 @@
 - [x] Phase 3: physics, baselines, rules, health
 - [x] Phase 4: ingest, Dummy Feed, replay
 - [x] Phase 5: WebSockets, read APIs, alerts
+- [x] Phase 6: frontend
 
 ## Current phase
 
-Phase 5 complete; next is Phase 6
+Phase 6 complete; next is Phase 7
 
 ## Pending phases
 
-- [ ] Phase 6: frontend
 - [ ] Phase 7: CSV, isolation, cleanup
 - [ ] Phase 8: CI and acceptance
 
@@ -38,3 +38,4 @@ Phase 5 complete; next is Phase 6
 - Phase 1 migration round trip: passed.
 - Phase 1 OpenAPI route check: `/api/v1/motor/config` mounted.
 - Phase 1-5 motor suite: 35 passed.
+- Phase 6 frontend build: passed.

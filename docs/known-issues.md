@@ -66,3 +66,14 @@ No implementation issues have been observed yet.
 - Debugging attempts: Yielded the temporary SQLAlchemy session through `app.dependency_overrides`.
 - Final solution: API and WebSocket smoke tests pass.
 - Regression testing: 35 motor tests pass.
+
+## KIssue-007
+
+- Status: Open
+- Date/session: 2026-12-01 / Session 007
+- Affected module: Frontend dependencies
+- Error or unexpected behavior: `npm ci` reported 2 high-severity dependency vulnerabilities.
+- Root cause: Package-lock dependency versions require audit/fix analysis.
+- Debugging attempts: Phase 6 build and lint completed; vulnerabilities were not silently auto-fixed.
+- Final solution: Pending; defer upgrades until compatibility and transformer behavior are assessed.
+- Regression testing: Frontend build passed.

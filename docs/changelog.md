@@ -9,3 +9,4 @@
 - 2026-12-01: Completed Phase 3: physics, baselines, health/DQ, R1-R7, overlap, and protective logic.
 - 2026-12-01: Completed Phase 4: motor ingest, Dummy Feed, replay, and scenario routes.
 - 2026-12-01: Completed Phase 5: motor WebSockets, read APIs, dev token, alert lifecycle and hit-history models.
+- 2026-12-01: Completed Phase 6: motor Monitor and Rules pages, API/WS clients, navigation, and source-isolated UI.

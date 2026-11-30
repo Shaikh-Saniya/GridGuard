@@ -13,6 +13,8 @@ import AIAnomalyDetection from './pages/AIAnomalyDetection';
 import PredictiveMaintenance from './pages/PredictiveMaintenance';
 import DataSimulation from './pages/DataSimulation';
 import AlertsReports from './pages/AlertsReports';
+import MotorMonitor from './pages/motor/Monitor';
+import MotorRules from './pages/motor/Rules';
 
 export default function App() {
   return (
@@ -32,6 +34,8 @@ export default function App() {
             <Route path="/predictive-maintenance" element={<Layout><PredictiveMaintenance /></Layout>} />
             <Route path="/simulation" element={<Layout><DataSimulation /></Layout>} />
             <Route path="/alerts-reports" element={<Layout><AlertsReports /></Layout>} />
+            <Route path="/monitor" element={<Layout><MotorMonitor /></Layout>} />
+            <Route path="/monitor/rules" element={<Layout><MotorRules /></Layout>} />
           </Routes>
         </TransformerProvider>
       </AuthProvider>
