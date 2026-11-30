@@ -1,0 +1,181 @@
+motor:
+  default_motor_id: motor-A
+  rated_current_mA: 2000.0
+  rated_voltage_V: 230.0
+  rated_power_W: 460.0
+  rated_temp_C: 60.0
+  expected_vibration_count_per_min: 6
+  sampling:
+    dht22_s: 2
+    ds18b20_s: 2
+    ina219_s: 1
+    sw420_s: 1
+
+validity:
+  ranges:
+    t_amb: [-40.0, 80.0]
+    humidity: [0.0, 100.0]
+    t_motor: [-55.0, 125.0]
+    current_mA: [0.0, 3000.0]
+    voltage_V: [0.0, 260.0]
+    power_W: [0.0, 2600.0]
+    vibration_count: [0, 2147483647]
+  ds18b20_forbidden: [-127.0, 85.0]
+  flatline_n_1s: 5
+  flatline_n_2s: 3
+  spike_max_delta_per_s:
+    t_amb: 2.0
+    humidity: 5.0
+    t_motor: 1.0
+    current_mA: 1000.0
+    voltage_V: 5.0
+  timeout_factor: 2.0
+
+state_machine:
+  start_current_fraction: 0.05
+  running_current_fraction: 0.20
+  starting_min_s: 10
+  starting_watchdog_s: 20
+  stop_current_fraction: 0.10
+  stop_s: 10
+  off_current_fraction: 0.02
+  off_s: 60
+  sensor_error_min_bad_sensors: 2
+  sensor_error_hold_s: 30
+  sensor_error_clear_good_s: 10
+
+features:
+  t_amb_median_window: 5
+  humidity_median_window: 5
+  t_motor_ema_alpha: 0.3
+  current_mean_window: 3
+  voltage_mean_window: 3
+  rise_rate_window_s: 300
+  rise_rate_min_samples: 30
+  tau_fit_min_points: 8
+  tau_fit_min_delta_t: 0.5
+  tau_fit_min_r2: 0.80
+  abnormal_cycle_min_swing_C: 20.0
+  abnormal_cycle_min_gap_s: 60
+  degree_minutes_t_ref_C: 55.0
+  degree_minutes_window_s: 3600
+
+physics:
+  r_th_K_per_W: 0.35
+  r_w_ohm: 0.05
+  c_th_J_per_K: 500.0
+  tau_s: 175.0
+  residual_ewma_lambda: 0.10
+  residual_sigma_window: 30
+  cusum_k_sigma: 0.50
+
+baseline:
+  min_samples: 30
+  rolling_window: 500
+  metrics:
+    - t_amb
+    - t_motor
+    - current_mA
+    - voltage_V
+    - vibration_count_per_min
+    - residual_K
+    - rise_rate_c_per_min
+    - tau_s
+
+rules:
+  persistence_warn_n: 2
+  persistence_crit_n: 3
+  clear_n: 5
+  R1:
+    warn_abs_C: 40.0
+    crit_abs_C: 45.0
+    warn_delta_over_baseline_C: 8.0
+    crit_delta_over_baseline_C: 12.0
+  R2:
+    ambient_warn_C: 38.0
+    ambient_crit_C: 42.0
+    current_warn_fraction_of_rated: 0.90
+    current_crit_fraction_of_rated: 1.00
+  R3:
+    warn_C_per_min: 2.0
+    crit_C_per_min: 5.0
+  R4:
+    residual_warn_K: 5.0
+    residual_crit_K: 8.0
+    load_band_pct: 10.0
+    ambient_band_pct: 10.0
+  R5:
+    warn_tau_ratio: 1.5
+    crit_tau_ratio: 2.0
+  R6:
+    warn_count: 100
+    crit_count: 200
+  R7:
+    warn_degree_minutes: 1000.0
+    crit_degree_minutes: 2000.0
+
+health:
+  formula:
+    base: 100
+    clamp: [0, 100]
+  weights:
+    R1: 5
+    R2: 18
+    R3: 17
+    R4: 20
+    R5: 12
+    R6: 10
+    R7: 18
+  severity_factors:
+    Normal: 0.0
+    Warning: 0.35
+    Critical: 1.0
+  bands:
+    Healthy: [85, 100]
+    Good: [70, 85]
+    Degraded: [50, 70]
+    Poor: [25, 50]
+    Critical: [0, 25]
+  overlap:
+    R2_suppresses_R1_penalty: true
+
+protective:
+  casing_trip_C: 85.0
+  casing_trip_consecutive: 3
+  current_trip_fraction_of_rated: 1.50
+  current_trip_consecutive: 2
+  latch_until_reset: true
+  reset_requires_below_for_s: 30
+  voltage_warning:
+    nominal_V: 230.0
+    warn_pct: 10.0
+    crit_pct: 15.0
+
+alerting:
+  cooldown_s: 900
+  alarm_on_two_criticals_within_s: 60
+
+dummy_feed:
+  scenarios:
+    normal: {}
+    high_ambient:
+      t_amb_offset_C: 10.0
+    high_load:
+      current_fraction_of_rated: 1.30
+    restricted_airflow:
+      r_th_factor: 1.60
+    slow_cooling:
+      tau_factor: 2.20
+    repeated_cycling:
+      cycle_period_s: 120
+    sensor_unplugged:
+      disable: ds18b20
+    spike:
+      sensor: current_mA
+      baseline_mA: 1000.0
+      delta_mA: 1500.0
+      every_s: 30
+    flatline:
+      sensor: t_amb
+      value: 32.0
+      after_s: 60
