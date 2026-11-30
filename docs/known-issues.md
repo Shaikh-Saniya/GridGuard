@@ -99,3 +99,14 @@ No implementation issues have been observed yet.
 - Debugging attempts: Narrowed forbidden values to clear threshold literals and moved dummy baseline to YAML.
 - Final solution: 40 motor tests pass.
 - Regression testing: Phase 7 complete suite passed.
+
+## KIssue-010
+
+- Status: Fixed
+- Date/session: 2026-12-01 / Session 010
+- Affected module: Phase 8 coverage and Ruff gates
+- Error or unexpected behavior: Initial motor coverage was 80.87%; Ruff reported import/style findings.
+- Root cause: Route/alert branches lacked acceptance tests and motor lint configuration was incomplete.
+- Debugging attempts: Added Phase 8 route/alert acceptance tests and motor Ruff configuration.
+- Final solution: 46 motor tests pass; motor coverage is 86.70%; Ruff passes.
+- Regression testing: Phase 8 motor suite and lint gate passed.

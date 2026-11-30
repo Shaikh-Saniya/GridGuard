@@ -1,5 +1,5 @@
 import math
-from typing import Iterable
+from collections.abc import Iterable
 
 
 def expected_steady_temp(t_amb: float, r_th: float, power_W: float) -> float:

@@ -1,7 +1,5 @@
-from datetime import datetime, timedelta
 from collections import deque
-
-import pytest
+from datetime import datetime, timedelta
 
 from app.motor.config import load_motor_config
 from app.motor.validity import check_reading

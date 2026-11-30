@@ -1,5 +1,5 @@
-from app.motor.rules.types import RuleResult
 from app.motor.config import load_motor_config
+from app.motor.rules.types import RuleResult
 
 
 def evaluate_r7(degree_minutes, source, cfg=None):

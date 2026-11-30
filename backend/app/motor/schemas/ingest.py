@@ -1,8 +1,7 @@
 from datetime import datetime
-from typing import Any, Dict, Literal
+from typing import Any, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
-
 
 MotorSource = Literal["LIVE", "DUMMY", "RECORDED", "REPLAY"]
 
@@ -51,10 +50,10 @@ class IngestResponse(BaseModel):
     reading_id: str
     accepted: bool
     power_W_derived: float | None = None
-    validity: Dict[str, ValiditySensor]
+    validity: dict[str, ValiditySensor]
     state: str
-    features: Dict[str, Any]
-    rules: list[Dict[str, Any]]
+    features: dict[str, Any]
+    rules: list[dict[str, Any]]
     health: HealthBlock
     data_quality: DataQualityBlock
     alarm: bool

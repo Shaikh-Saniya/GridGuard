@@ -23,14 +23,14 @@
 - [x] Phase 5: WebSockets, read APIs, alerts
 - [x] Phase 6: frontend
 - [x] Phase 7: CSV, isolation, cleanup
+- [x] Phase 8: CI and acceptance
 
 ## Current phase
 
-Phase 7 complete; next is Phase 8
+ALL 8 PHASES COMPLETE
 
 ## Pending phases
 
-- [ ] Phase 8: CI and acceptance
 
 ## Testing status
 
@@ -40,3 +40,9 @@ Phase 7 complete; next is Phase 8
 - Phase 1-5 motor suite: 35 passed.
 - Phase 6 frontend build: passed.
 - Phase 7 motor suite: 40 passed.
+- Phase 8 motor suite: 46 passed.
+- Motor coverage: 86.70%.
+- Ruff motor lint: passed.
+- Frontend build: passed.
+- Frontend lint: completed with existing repository warnings.
+- Migration round trip: passed.

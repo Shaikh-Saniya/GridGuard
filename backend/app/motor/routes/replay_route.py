@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 from app.core.database import get_db
 from app.motor.models.motor_reading import MotorReading
 from app.motor.models.motor_run import MotorRun
-from app.motor.replay import create_replay_run_id, replay_payload
+from app.motor.replay import create_replay_run_id
 from app.motor.schemas.ingest import IngestPayload
 from app.motor.service import MotorService
 

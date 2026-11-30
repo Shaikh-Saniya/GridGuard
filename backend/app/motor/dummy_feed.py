@@ -2,8 +2,8 @@ import random
 import uuid
 from datetime import datetime
 
-from app.motor.schemas.ingest import IngestPayload
 from app.motor.config import motor_config
+from app.motor.schemas.ingest import IngestPayload
 
 
 class DummyFeed:

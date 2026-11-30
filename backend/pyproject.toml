@@ -1,0 +1,15 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+ignore = [
+  "B008",
+  "BLE001",
+  "DTZ003",
+  "F841",
+  "FURB162",
+  "PIE810",
+  "SIM102",
+  "TRY004",
+]

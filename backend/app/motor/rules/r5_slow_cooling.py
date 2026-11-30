@@ -1,5 +1,5 @@
-from app.motor.rules.types import RuleResult
 from app.motor.config import load_motor_config
+from app.motor.rules.types import RuleResult
 
 
 def evaluate_r5(state, tau_s, baseline_tau_s, source, cfg=None):

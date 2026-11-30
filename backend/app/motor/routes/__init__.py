@@ -1,18 +1,18 @@
 from fastapi import APIRouter
 
-from app.motor.routes.config_route import router as config_router
-from app.motor.routes.ingest import router as ingest_router
-from app.motor.routes.scenario import router as scenario_router
-from app.motor.routes.replay_route import router as replay_router
 from app.motor.routes.alerts import router as alerts_router
-from app.motor.routes.runs import router as runs_router
-from app.motor.routes.readings import router as readings_router
-from app.motor.routes.events import router as events_router
-from app.motor.routes.rules_status import router as rules_status_router
-from app.motor.routes.health_route import router as health_route_router
-from app.motor.routes.state import router as state_router
-from app.motor.routes.dq_route import router as dq_router
+from app.motor.routes.config_route import router as config_router
 from app.motor.routes.dev_token import router as dev_token_router
+from app.motor.routes.dq_route import router as dq_router
+from app.motor.routes.events import router as events_router
+from app.motor.routes.health_route import router as health_route_router
+from app.motor.routes.ingest import router as ingest_router
+from app.motor.routes.readings import router as readings_router
+from app.motor.routes.replay_route import router as replay_router
+from app.motor.routes.rules_status import router as rules_status_router
+from app.motor.routes.runs import router as runs_router
+from app.motor.routes.scenario import router as scenario_router
+from app.motor.routes.state import router as state_router
 
 motor_router = APIRouter()
 motor_router.include_router(config_router)

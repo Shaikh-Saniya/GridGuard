@@ -1,25 +1,25 @@
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Dict
+from typing import Any
 
 import yaml
 
 
 @dataclass(frozen=True)
 class MotorConfig:
-    motor: Dict[str, Any]
-    validity: Dict[str, Any]
-    state_machine: Dict[str, Any]
-    features: Dict[str, Any]
-    physics: Dict[str, Any]
-    baseline: Dict[str, Any]
-    rules: Dict[str, Any]
-    health: Dict[str, Any]
-    protective: Dict[str, Any]
-    alerting: Dict[str, Any]
-    dummy_feed: Dict[str, Any]
+    motor: dict[str, Any]
+    validity: dict[str, Any]
+    state_machine: dict[str, Any]
+    features: dict[str, Any]
+    physics: dict[str, Any]
+    baseline: dict[str, Any]
+    rules: dict[str, Any]
+    health: dict[str, Any]
+    protective: dict[str, Any]
+    alerting: dict[str, Any]
+    dummy_feed: dict[str, Any]
 
-    def redacted_dict(self) -> Dict[str, Any]:
+    def redacted_dict(self) -> dict[str, Any]:
         return {
             "motor": self.motor,
             "validity": self.validity,

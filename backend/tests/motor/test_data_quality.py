@@ -1,6 +1,6 @@
+from app.motor.config import load_motor_config
 from app.motor.data_quality import calculate_data_quality
 from app.motor.health import calculate_health
-from app.motor.config import load_motor_config
 
 
 def test_data_quality_separate_from_health():

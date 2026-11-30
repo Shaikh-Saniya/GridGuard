@@ -4,8 +4,8 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from app.core.database import Base, get_db
 import app.motor.models
+from app.core.database import Base, get_db
 from app.main import app
 from app.motor.models.motor_alert import MotorAlert
 from app.motor.models.motor_alert_hit_history import MotorAlertHitHistory

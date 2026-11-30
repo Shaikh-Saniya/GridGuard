@@ -4,12 +4,18 @@ from datetime import datetime
 from fastapi import HTTPException
 from sqlalchemy.orm import Session
 
+from app.motor.alerting import process_rule_alerts
 from app.motor.config import motor_config
-from app.motor.validity import check_reading, get_sensor_history
-from app.motor.state_machine import MotorState, evaluate_state
-from app.motor.features import compute_basic_features
 from app.motor.data_quality import calculate_data_quality
+from app.motor.features import compute_basic_features
 from app.motor.health import calculate_health
+from app.motor.models.motor_feature import MotorFeature
+from app.motor.models.motor_health_history import MotorHealthHistory
+from app.motor.models.motor_reading import MotorReading
+from app.motor.models.motor_rule_event import MotorRuleEvent
+from app.motor.models.motor_run import MotorRun
+from app.motor.models.motor_runtime_state import MotorRuntimeState
+from app.motor.models.motor_state_event import MotorStateEvent
 from app.motor.protective import evaluate_protective
 from app.motor.rules.r1_high_ambient import evaluate_r1
 from app.motor.rules.r2_high_load_high_ambient import evaluate_r2
@@ -18,15 +24,8 @@ from app.motor.rules.r4_excess_temp_normal_load import evaluate_r4
 from app.motor.rules.r5_slow_cooling import evaluate_r5
 from app.motor.rules.r6_abnormal_cycles import evaluate_r6
 from app.motor.rules.r7_cumulative_stress import evaluate_r7
-from app.motor.models.motor_reading import MotorReading
-from app.motor.models.motor_feature import MotorFeature
-from app.motor.models.motor_rule_event import MotorRuleEvent
-from app.motor.models.motor_run import MotorRun
-from app.motor.models.motor_runtime_state import MotorRuntimeState
-from app.motor.models.motor_health_history import MotorHealthHistory
-from app.motor.models.motor_state_event import MotorStateEvent
-from app.motor.alerting import process_rule_alerts
-
+from app.motor.state_machine import MotorState, evaluate_state
+from app.motor.validity import check_reading, get_sensor_history
 
 SENSOR_FIELDS = {
     "dht22_temperature": "t_amb",

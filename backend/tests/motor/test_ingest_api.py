@@ -11,7 +11,6 @@ from app.motor.service import MotorService
 
 def make_session(tmp_path):
     engine = create_engine(f"sqlite:///{tmp_path}/motor_phase4.db")
-    import app.motor.models
     Base.metadata.create_all(bind=engine)
     return sessionmaker(bind=engine)(), engine
 

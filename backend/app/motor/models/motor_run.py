@@ -1,7 +1,7 @@
 import uuid
 from datetime import datetime
 
-from sqlalchemy import CheckConstraint, Column, DateTime, Float, JSON, String
+from sqlalchemy import JSON, CheckConstraint, Column, DateTime, Float, String
 
 from app.core.database import Base
 

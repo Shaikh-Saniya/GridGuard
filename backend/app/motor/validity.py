@@ -21,7 +21,7 @@ def _history(key: tuple[str, str]) -> deque[tuple[datetime, float]]:
 
 def check_reading(
     sensor: str,
-    value: float | int | None,
+    value: float | None,
     ts: datetime,
     history: deque[tuple[datetime, float]],
     cfg,

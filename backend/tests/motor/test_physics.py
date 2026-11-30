@@ -1,5 +1,10 @@
 from app.motor.config import load_motor_config
-from app.motor.physics import expected_steady_temp, expected_transient_temp, update_ewma, update_cusum
+from app.motor.physics import (
+    expected_steady_temp,
+    expected_transient_temp,
+    update_cusum,
+    update_ewma,
+)
 
 
 def test_steady_and_transient_physics_use_milliamp_conversion():

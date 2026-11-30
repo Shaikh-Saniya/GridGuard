@@ -1,8 +1,8 @@
+from typing import Literal
 from uuid import uuid4
 
 from fastapi import APIRouter
 from pydantic import BaseModel
-from typing import Literal
 
 router = APIRouter(prefix="/motor/scenario", tags=["Motor"])
 

@@ -4,8 +4,8 @@ from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.core.database import get_db
-from app.motor.models.motor_reading import MotorReading
 from app.motor.models.motor_feature import MotorFeature
+from app.motor.models.motor_reading import MotorReading
 
 router = APIRouter(prefix="/motor/readings", tags=["Motor"])
 

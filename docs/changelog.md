@@ -11,3 +11,4 @@
 - 2026-12-01: Completed Phase 5: motor WebSockets, read APIs, dev token, alert lifecycle and hit-history models.
 - 2026-12-01: Completed Phase 6: motor Monitor and Rules pages, API/WS clients, navigation, and source-isolated UI.
 - 2026-12-01: Completed Phase 7: CSV import/export, motor isolation tests, threshold scan, cleanup, CORS environment support, and environment secret references.
+- 2026-12-01: Completed Phase 8: CI workflow, Ruff lint, 85% motor coverage gate, migration round trip, and frontend acceptance build/lint.
