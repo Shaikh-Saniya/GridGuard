@@ -10,6 +10,7 @@ from app.api.routes import (
 )
 from seed import seed_db
 from app.motor.routes import motor_router
+from app.motor.ws import router as motor_ws_router
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -64,6 +65,7 @@ app.include_router(simulator.router, prefix=api_prefix)
 app.include_router(simulation.router, prefix=api_prefix)
 app.include_router(ws.router)
 app.include_router(motor_router, prefix="/api/v1")
+app.include_router(motor_ws_router)
 
 @app.get("/")
 def root():

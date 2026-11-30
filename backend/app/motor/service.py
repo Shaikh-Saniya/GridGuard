@@ -25,6 +25,7 @@ from app.motor.models.motor_run import MotorRun
 from app.motor.models.motor_runtime_state import MotorRuntimeState
 from app.motor.models.motor_health_history import MotorHealthHistory
 from app.motor.models.motor_state_event import MotorStateEvent
+from app.motor.alerting import process_rule_alerts
 
 
 SENSOR_FIELDS = {
@@ -299,6 +300,20 @@ class MotorService:
 
         db.commit()
         db.refresh(reading)
+        process_rule_alerts(
+            db,
+            motor_id=payload.motor_id,
+            run_id=payload.run_id,
+            source=payload.source,
+            rule_results=rule_results,
+            evidence={
+                "t_amb": feature.t_amb,
+                "t_motor": feature.t_motor,
+                "current_mA": feature.current_mA,
+                "voltage_V": feature.voltage_V,
+                "residual_K": feature.residual_K,
+            },
+        )
 
         return {
             "reading_id": reading.id,

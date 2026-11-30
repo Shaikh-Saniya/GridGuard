@@ -20,15 +20,14 @@
 - [x] Phase 2: validity, state machine, features
 - [x] Phase 3: physics, baselines, rules, health
 - [x] Phase 4: ingest, Dummy Feed, replay
+- [x] Phase 5: WebSockets, read APIs, alerts
 
 ## Current phase
 
-Phase 4 complete; next is Phase 5
+Phase 5 complete; next is Phase 6
 
 ## Pending phases
 
-- [ ] Phase 3: physics, baselines, rules, health
-- [ ] Phase 5: WebSocket, APIs, alerts
 - [ ] Phase 6: frontend
 - [ ] Phase 7: CSV, isolation, cleanup
 - [ ] Phase 8: CI and acceptance
@@ -38,3 +37,4 @@ Phase 4 complete; next is Phase 5
 - Phase 1 pytest: 4 passed.
 - Phase 1 migration round trip: passed.
 - Phase 1 OpenAPI route check: `/api/v1/motor/config` mounted.
+- Phase 1-5 motor suite: 35 passed.

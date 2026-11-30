@@ -55,3 +55,14 @@ No implementation issues have been observed yet.
 - Debugging attempts: Added an explicit all-seven-Critical override.
 - Final solution: All-critical health is 0.0/Critical while normal R2/R1 overlap suppression remains.
 - Regression testing: 28 motor tests pass across Phases 1-3.
+
+## KIssue-006
+
+- Status: Fixed
+- Date/session: 2026-12-01 / Session 006
+- Affected module: Phase 5 API smoke test
+- Error or unexpected behavior: TestClient queried the app database instead of the temporary test database.
+- Root cause: The test did not override `get_db`.
+- Debugging attempts: Yielded the temporary SQLAlchemy session through `app.dependency_overrides`.
+- Final solution: API and WebSocket smoke tests pass.
+- Regression testing: 35 motor tests pass.
