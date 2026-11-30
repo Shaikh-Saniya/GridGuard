@@ -2,21 +2,21 @@
 
 ## Overall status
 
-- Motor implementation: NOT STARTED
-- Documentation baseline: IN PROGRESS
+- Motor implementation: IN PROGRESS
+- Documentation baseline: COMPLETED
 - Existing transformer implementation: PROTECTED / NOT MODIFIED
 
 ## Completed
 
 - [x] Implementation plan stored in `docs/implementation-plan.md`.
-- [ ] Project overview.
-- [ ] Architecture decisions.
-- [ ] Known issues baseline.
-- [ ] Session handoff baseline.
+- [x] Project overview.
+- [x] Architecture decisions.
+- [x] Known issues baseline.
+- [x] Session handoff baseline.
 
 ## Completed phases
 
-No implementation phase is complete yet.
+- [x] Phase 1: foundation
 
 ## Current phase
 
@@ -35,4 +35,6 @@ Phase 1 — Foundation
 
 ## Testing status
 
-No motor tests have been executed yet.
+- Phase 1 pytest: 4 passed.
+- Phase 1 migration round trip: passed.
+- Phase 1 OpenAPI route check: `/api/v1/motor/config` mounted.

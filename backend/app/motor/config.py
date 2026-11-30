@@ -77,9 +77,17 @@ def load_motor_config(path: str | Path | None = None) -> MotorConfig:
         raise ValueError("health.weights must sum to 100")
 
     bands = raw["health"]["bands"]
-    boundaries = [bands["Healthy"][0], bands["Good"][0], bands["Degraded"][0], bands["Poor"][0], bands["Critical"][0]]
-    if sorted(boundaries, reverse=True) != boundaries:
-        raise ValueError("health bands must be ordered")
+    ordered = ("Healthy", "Good", "Degraded", "Poor", "Critical")
+    if set(bands) != set(ordered):
+        raise ValueError("health.bands must contain Healthy, Good, Degraded, Poor, and Critical")
+    ranges = [bands[name] for name in ordered]
+    if ranges[0][1] != 100 or ranges[-1][0] != 0:
+        raise ValueError("health bands must cover 0 through 100")
+    for lower_name, upper_name in zip(("Critical", "Poor", "Degraded", "Good"), ("Poor", "Degraded", "Good", "Healthy")):
+        lower_upper = float(bands[lower_name][1])
+        upper_lower = float(bands[upper_name][0])
+        if lower_upper != upper_lower:
+            raise ValueError("health bands must be contiguous")
 
     return MotorConfig(**{key: raw[key] for key in required})
 

@@ -22,7 +22,7 @@ The motor module is an isolated predictive-maintenance implementation. It uses:
 - A separate motor frontend route at `/monitor`.
 - A motor-specific ingest contract at `/api/v1/motor/ingest`.
 - Dummy, live, recorded, and replay source isolation.
-- A final 96? No: motor sensing uses the motor-specific 1-second timebase and 7-rule plan.
+- Motor sensing uses the motor-specific 1-second timebase and 7-rule plan.
 
 ## Technology
 

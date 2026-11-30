@@ -9,6 +9,7 @@ from app.api.routes import (
     alerts, reports, simulator, simulation, ws
 )
 from seed import seed_db
+from app.motor.routes import motor_router
 
 app = FastAPI(
     title=settings.PROJECT_NAME,
@@ -62,6 +63,7 @@ app.include_router(reports.router, prefix=api_prefix)
 app.include_router(simulator.router, prefix=api_prefix)
 app.include_router(simulation.router, prefix=api_prefix)
 app.include_router(ws.router)
+app.include_router(motor_router, prefix="/api/v1")
 
 @app.get("/")
 def root():

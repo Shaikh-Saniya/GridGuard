@@ -11,6 +11,7 @@ from app.core.config import settings
 
 from app.core.database import Base
 import app.models  # load all models for metadata
+import app.motor.models  # load motor-only models for migration metadata
 
 config = context.config
 if config.config_file_name:
