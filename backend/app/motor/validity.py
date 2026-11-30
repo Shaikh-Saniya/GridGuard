@@ -35,7 +35,15 @@ def check_reading(
     if not math.isfinite(numeric):
         return False, "NAN", "value is NaN or infinite"
 
-    sensor_range = cfg.validity["ranges"].get(sensor)
+    range_key = {
+        "dht22_temperature": "t_amb",
+        "dht22_humidity": "humidity",
+        "ds18b20": "t_motor",
+        "ina219": "current_mA",
+        "voltage_V": "voltage_V",
+        "sw420": "vibration_count",
+    }.get(sensor, sensor)
+    sensor_range = cfg.validity["ranges"].get(range_key)
     if sensor_range is not None and not sensor_range[0] <= numeric <= sensor_range[1]:
         return False, "OUT_OF_RANGE", f"{sensor} outside inclusive range"
     if sensor == "ds18b20" and numeric in cfg.validity["ds18b20_forbidden"]:
