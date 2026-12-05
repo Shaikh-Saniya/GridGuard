@@ -42,6 +42,7 @@ Start here depending on what you need.
 - [Known issues](project/known-issues.md)
 - [Changelog](project/changelog.md)
 - [Implementation plan (motor module, historical)](project/implementation-plan.md)
+- [Refactor report](project/refactor-report.md) — what moved, merged and was removed
 - [Full project documentation](project/project-documentation.md)
 
 ## Historical material
