@@ -1,0 +1,59 @@
+{
+  "phase": 2,
+  "status": "not_run",
+  "purpose": "Predefined LSTM-VAE configuration comparison. Only these three configurations may be trained.",
+  "dataset": {
+    "source": "layer2/gridguard_layer2/backend/data/processed/model_ready",
+    "final_dataset_csv": "training_ready.csv",
+    "feature_order": [
+      "ATI",
+      "OTI",
+      "OTI_ATI_DIFF",
+      "CURRENT_AGG",
+      "VOLTAGE_AGG"
+    ],
+    "window_length": 96,
+    "sampling_interval_minutes": 15,
+    "splits": {
+      "train": 617,
+      "validation": 918,
+      "calibration": 378,
+      "test": 452
+    },
+    "train_stride": 4,
+    "inference_stride": 1
+  },
+  "fixed_hyperparameters": {
+    "beta": 0.001,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "optimizer": "Adam",
+    "max_epochs": 100,
+    "early_stopping_patience": 12,
+    "random_seed": 42,
+    "loss": "MSE reconstruction + beta * KL divergence",
+    "selection_metric": "validation_total_loss",
+    "checkpoint": "lowest validation total loss"
+  },
+  "configurations": {
+    "A": {
+      "hidden_size": 32,
+      "latent_dim": 8
+    },
+    "B": {
+      "hidden_size": 64,
+      "latent_dim": 16
+    },
+    "C": {
+      "hidden_size": 96,
+      "latent_dim": 16
+    }
+  },
+  "selection_rule": "Choose the configuration with the lowest validation total loss, subject to documented stability. Prefer the smaller architecture when validation losses are very close.",
+  "forbidden_in_selection": [
+    "calibration scores",
+    "test scores",
+    "synthetic injection results",
+    "alarm counts"
+  ]
+}

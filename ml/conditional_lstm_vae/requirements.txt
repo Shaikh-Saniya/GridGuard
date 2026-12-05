@@ -1,0 +1,7 @@
+# Runtime requirements for the isolated LSTM-VAE phases 2-4.
+# PyTorch is only needed from Phase 2 onward; Phase 1 verification uses
+# NumPy/Pandas only.
+numpy>=1.26
+pandas>=2.0
+matplotlib>=3.8
+torch>=2.4
