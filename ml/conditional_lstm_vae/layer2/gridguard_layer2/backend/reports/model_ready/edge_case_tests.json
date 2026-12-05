@@ -1,0 +1,88 @@
+{
+  "tests_run": 16,
+  "tests_passed": 16,
+  "tests_failed": 0,
+  "all_passed": true,
+  "tests": [
+    {
+      "test": "15-minute interval stays in the same segment",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "30-minute interval starts a new segment",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "45-minute interval starts a new segment",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "three-step missing run is filled",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "four-step missing run is not completely filled",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "fill never propagates beyond three steps",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "excluded middle observation breaks the segment",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "isolated zero-current candidate is audited",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "zero-current run is excluded according to policy",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "zero voltage with invalid neighbours is excluded",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "negative temperature difference is preserved",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "infinite feature value cannot enter training",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "no 96-step window crosses a gap",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "no 96-step window crosses a partition boundary",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "training and inference window counts are verified",
+      "status": "PASS",
+      "error": null
+    },
+    {
+      "test": "saved CSV schema is checked after reloading",
+      "status": "PASS",
+      "error": null
+    }
+  ]
+}

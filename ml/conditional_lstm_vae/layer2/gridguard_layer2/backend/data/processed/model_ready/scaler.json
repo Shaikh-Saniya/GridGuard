@@ -1,0 +1,32 @@
+{
+  "type": "standardization",
+  "formula": "(x - mean) / scale",
+  "feature_order": [
+    "ATI",
+    "OTI",
+    "OTI_ATI_DIFF",
+    "CURRENT_AGG",
+    "VOLTAGE_AGG"
+  ],
+  "mean": [
+    28.60362853631773,
+    31.262850391629446,
+    2.6592218553117113,
+    90.1822506045834,
+    235.90487958545347
+  ],
+  "scale": [
+    3.9862675218427395,
+    5.508647740846035,
+    2.406325021851521,
+    37.182655728869825,
+    8.085237411801309
+  ],
+  "std_ddof": 0,
+  "zero_std_scale_replaced_with": 1.0,
+  "fitted_on": "training partition only (train.csv)",
+  "training_rows": 10298,
+  "training_start": "2019-07-04T17:15:00",
+  "training_end": "2019-12-01T01:45:00",
+  "future_information_used": false
+}

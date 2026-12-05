@@ -1,0 +1,3595 @@
+{
+  "configuration": {
+    "sampling_interval_minutes": 15,
+    "window_length": 96,
+    "window_duration_hours": 24.0,
+    "feature_count": 5,
+    "input_shape": [
+      96,
+      5
+    ],
+    "training_stride": 4,
+    "inference_stride": 1
+  },
+  "partitions": {
+    "train": {
+      "rows": 10298,
+      "segments": 229,
+      "eligible_segments_ge_96": 30,
+      "segments_too_short_for_96": 199,
+      "stride": 4,
+      "windows": 617,
+      "segment_details": [
+        {
+          "partition": "train",
+          "segment_id": 1,
+          "final_segment_id": 21,
+          "start": "2019-07-04T17:15:00",
+          "end": "2019-07-04T17:15:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 2,
+          "final_segment_id": 22,
+          "start": "2019-07-04T18:00:00",
+          "end": "2019-07-05T09:45:00",
+          "observations": 64,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 3,
+          "final_segment_id": 23,
+          "start": "2019-07-05T10:15:00",
+          "end": "2019-07-05T10:45:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 4,
+          "final_segment_id": 24,
+          "start": "2019-07-05T11:15:00",
+          "end": "2019-07-05T13:00:00",
+          "observations": 8,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 5,
+          "final_segment_id": 30,
+          "start": "2019-07-06T12:45:00",
+          "end": "2019-07-06T13:00:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 6,
+          "final_segment_id": 31,
+          "start": "2019-07-06T14:30:00",
+          "end": "2019-07-06T15:00:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 7,
+          "final_segment_id": 32,
+          "start": "2019-07-06T15:30:00",
+          "end": "2019-07-06T17:15:00",
+          "observations": 8,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 8,
+          "final_segment_id": 33,
+          "start": "2019-07-08T10:45:00",
+          "end": "2019-07-08T11:30:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 9,
+          "final_segment_id": 34,
+          "start": "2019-07-08T14:15:00",
+          "end": "2019-07-08T14:30:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 10,
+          "final_segment_id": 35,
+          "start": "2019-07-08T15:15:00",
+          "end": "2019-07-08T15:15:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 11,
+          "final_segment_id": 36,
+          "start": "2019-07-13T12:15:00",
+          "end": "2019-07-13T15:15:00",
+          "observations": 13,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 12,
+          "final_segment_id": 37,
+          "start": "2019-07-13T16:00:00",
+          "end": "2019-07-13T16:45:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 13,
+          "final_segment_id": 38,
+          "start": "2019-07-13T17:15:00",
+          "end": "2019-07-13T18:15:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 14,
+          "final_segment_id": 39,
+          "start": "2019-07-13T18:45:00",
+          "end": "2019-07-13T19:15:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 15,
+          "final_segment_id": 40,
+          "start": "2019-07-13T20:00:00",
+          "end": "2019-07-13T23:30:00",
+          "observations": 15,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 16,
+          "final_segment_id": 41,
+          "start": "2019-07-14T00:00:00",
+          "end": "2019-07-14T02:30:00",
+          "observations": 11,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 17,
+          "final_segment_id": 42,
+          "start": "2019-07-14T11:00:00",
+          "end": "2019-07-14T12:00:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 18,
+          "final_segment_id": 43,
+          "start": "2019-07-14T12:45:00",
+          "end": "2019-07-14T18:45:00",
+          "observations": 25,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 19,
+          "final_segment_id": 44,
+          "start": "2019-07-14T19:15:00",
+          "end": "2019-07-15T12:00:00",
+          "observations": 68,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 20,
+          "final_segment_id": 45,
+          "start": "2019-07-15T12:30:00",
+          "end": "2019-07-15T13:30:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 21,
+          "final_segment_id": 46,
+          "start": "2019-07-15T14:00:00",
+          "end": "2019-07-15T19:15:00",
+          "observations": 22,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 22,
+          "final_segment_id": 47,
+          "start": "2019-07-15T19:45:00",
+          "end": "2019-07-15T21:30:00",
+          "observations": 8,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 23,
+          "final_segment_id": 48,
+          "start": "2019-07-15T22:00:00",
+          "end": "2019-07-15T22:45:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 24,
+          "final_segment_id": 49,
+          "start": "2019-07-16T00:00:00",
+          "end": "2019-07-16T03:30:00",
+          "observations": 15,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 25,
+          "final_segment_id": 50,
+          "start": "2019-07-16T04:15:00",
+          "end": "2019-07-16T05:30:00",
+          "observations": 6,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 26,
+          "final_segment_id": 51,
+          "start": "2019-07-16T06:30:00",
+          "end": "2019-07-16T07:15:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 27,
+          "final_segment_id": 52,
+          "start": "2019-07-16T08:00:00",
+          "end": "2019-07-16T13:30:00",
+          "observations": 23,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 28,
+          "final_segment_id": 53,
+          "start": "2019-07-16T14:15:00",
+          "end": "2019-07-16T18:15:00",
+          "observations": 17,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 29,
+          "final_segment_id": 54,
+          "start": "2019-07-16T19:45:00",
+          "end": "2019-07-17T00:30:00",
+          "observations": 20,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 30,
+          "final_segment_id": 55,
+          "start": "2019-07-17T01:00:00",
+          "end": "2019-07-17T08:45:00",
+          "observations": 32,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 31,
+          "final_segment_id": 56,
+          "start": "2019-07-17T10:00:00",
+          "end": "2019-07-17T14:15:00",
+          "observations": 18,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 32,
+          "final_segment_id": 57,
+          "start": "2019-07-17T14:45:00",
+          "end": "2019-07-18T14:15:00",
+          "observations": 95,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 33,
+          "final_segment_id": 58,
+          "start": "2019-07-18T16:15:00",
+          "end": "2019-07-19T14:00:00",
+          "observations": 88,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 34,
+          "final_segment_id": 59,
+          "start": "2019-07-19T15:00:00",
+          "end": "2019-07-22T13:00:00",
+          "observations": 281,
+          "windows": 47,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 35,
+          "final_segment_id": 60,
+          "start": "2019-07-22T13:30:00",
+          "end": "2019-07-22T15:45:00",
+          "observations": 10,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 36,
+          "final_segment_id": 61,
+          "start": "2019-07-22T18:30:00",
+          "end": "2019-07-22T19:30:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 37,
+          "final_segment_id": 62,
+          "start": "2019-07-23T02:45:00",
+          "end": "2019-07-23T02:45:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 38,
+          "final_segment_id": 63,
+          "start": "2019-07-23T03:15:00",
+          "end": "2019-07-23T13:15:00",
+          "observations": 41,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 39,
+          "final_segment_id": 64,
+          "start": "2019-07-23T14:00:00",
+          "end": "2019-07-23T18:30:00",
+          "observations": 19,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 40,
+          "final_segment_id": 65,
+          "start": "2019-07-23T20:00:00",
+          "end": "2019-07-24T11:00:00",
+          "observations": 61,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 41,
+          "final_segment_id": 66,
+          "start": "2019-07-24T12:00:00",
+          "end": "2019-07-24T12:45:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 42,
+          "final_segment_id": 67,
+          "start": "2019-07-24T13:45:00",
+          "end": "2019-07-24T14:00:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 43,
+          "final_segment_id": 68,
+          "start": "2019-07-24T14:30:00",
+          "end": "2019-07-24T16:00:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 44,
+          "final_segment_id": 69,
+          "start": "2019-07-24T16:30:00",
+          "end": "2019-07-24T18:45:00",
+          "observations": 10,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 45,
+          "final_segment_id": 70,
+          "start": "2019-07-24T19:15:00",
+          "end": "2019-07-24T21:30:00",
+          "observations": 10,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 46,
+          "final_segment_id": 71,
+          "start": "2019-07-24T22:00:00",
+          "end": "2019-07-24T22:00:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 47,
+          "final_segment_id": 72,
+          "start": "2019-07-24T22:30:00",
+          "end": "2019-07-25T07:15:00",
+          "observations": 36,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 48,
+          "final_segment_id": 73,
+          "start": "2019-07-25T07:45:00",
+          "end": "2019-07-25T08:15:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 49,
+          "final_segment_id": 74,
+          "start": "2019-07-25T08:45:00",
+          "end": "2019-07-25T10:30:00",
+          "observations": 8,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 50,
+          "final_segment_id": 75,
+          "start": "2019-07-25T11:00:00",
+          "end": "2019-07-25T11:15:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 51,
+          "final_segment_id": 76,
+          "start": "2019-07-30T16:00:00",
+          "end": "2019-07-31T23:45:00",
+          "observations": 128,
+          "windows": 9,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 52,
+          "final_segment_id": 77,
+          "start": "2019-08-01T00:15:00",
+          "end": "2019-08-02T03:30:00",
+          "observations": 110,
+          "windows": 4,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 53,
+          "final_segment_id": 78,
+          "start": "2019-08-02T04:00:00",
+          "end": "2019-08-02T04:15:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 54,
+          "final_segment_id": 79,
+          "start": "2019-08-02T04:45:00",
+          "end": "2019-08-02T13:30:00",
+          "observations": 36,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 55,
+          "final_segment_id": 80,
+          "start": "2019-08-02T14:15:00",
+          "end": "2019-08-02T14:45:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 56,
+          "final_segment_id": 81,
+          "start": "2019-08-02T15:30:00",
+          "end": "2019-08-03T13:45:00",
+          "observations": 90,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 57,
+          "final_segment_id": 82,
+          "start": "2019-08-03T14:15:00",
+          "end": "2019-08-04T19:30:00",
+          "observations": 118,
+          "windows": 6,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 58,
+          "final_segment_id": 83,
+          "start": "2019-08-04T20:00:00",
+          "end": "2019-08-05T04:15:00",
+          "observations": 34,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 59,
+          "final_segment_id": 84,
+          "start": "2019-08-05T04:45:00",
+          "end": "2019-08-05T16:30:00",
+          "observations": 48,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 60,
+          "final_segment_id": 85,
+          "start": "2019-08-05T17:00:00",
+          "end": "2019-08-05T17:00:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 61,
+          "final_segment_id": 86,
+          "start": "2019-08-05T17:30:00",
+          "end": "2019-08-05T19:30:00",
+          "observations": 9,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 62,
+          "final_segment_id": 87,
+          "start": "2019-08-05T20:45:00",
+          "end": "2019-08-06T14:30:00",
+          "observations": 72,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 63,
+          "final_segment_id": 88,
+          "start": "2019-08-06T15:15:00",
+          "end": "2019-08-06T15:30:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 64,
+          "final_segment_id": 89,
+          "start": "2019-08-07T16:00:00",
+          "end": "2019-08-07T19:45:00",
+          "observations": 16,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 65,
+          "final_segment_id": 90,
+          "start": "2019-08-07T20:15:00",
+          "end": "2019-08-07T22:30:00",
+          "observations": 10,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 66,
+          "final_segment_id": 91,
+          "start": "2019-08-07T23:00:00",
+          "end": "2019-08-08T10:45:00",
+          "observations": 48,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 67,
+          "final_segment_id": 92,
+          "start": "2019-08-08T11:15:00",
+          "end": "2019-08-09T09:30:00",
+          "observations": 90,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 68,
+          "final_segment_id": 93,
+          "start": "2019-08-09T10:00:00",
+          "end": "2019-08-09T14:15:00",
+          "observations": 18,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 69,
+          "final_segment_id": 94,
+          "start": "2019-08-09T14:45:00",
+          "end": "2019-08-09T15:45:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 70,
+          "final_segment_id": 95,
+          "start": "2019-08-09T16:15:00",
+          "end": "2019-08-09T16:45:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 71,
+          "final_segment_id": 96,
+          "start": "2019-08-09T17:30:00",
+          "end": "2019-08-10T03:45:00",
+          "observations": 42,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 72,
+          "final_segment_id": 97,
+          "start": "2019-08-10T04:15:00",
+          "end": "2019-08-10T04:30:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 73,
+          "final_segment_id": 98,
+          "start": "2019-08-10T05:30:00",
+          "end": "2019-08-10T05:45:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 74,
+          "final_segment_id": 99,
+          "start": "2019-08-10T06:15:00",
+          "end": "2019-08-10T09:00:00",
+          "observations": 12,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 75,
+          "final_segment_id": 100,
+          "start": "2019-08-10T09:30:00",
+          "end": "2019-08-11T14:45:00",
+          "observations": 118,
+          "windows": 6,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 76,
+          "final_segment_id": 101,
+          "start": "2019-08-11T15:15:00",
+          "end": "2019-08-11T19:15:00",
+          "observations": 17,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 77,
+          "final_segment_id": 102,
+          "start": "2019-08-11T20:15:00",
+          "end": "2019-08-11T21:45:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 78,
+          "final_segment_id": 103,
+          "start": "2019-08-12T00:45:00",
+          "end": "2019-08-12T04:30:00",
+          "observations": 16,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 79,
+          "final_segment_id": 104,
+          "start": "2019-08-12T05:00:00",
+          "end": "2019-08-12T05:00:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 80,
+          "final_segment_id": 105,
+          "start": "2019-08-12T05:30:00",
+          "end": "2019-08-12T05:30:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 81,
+          "final_segment_id": 106,
+          "start": "2019-08-12T06:00:00",
+          "end": "2019-08-12T15:30:00",
+          "observations": 39,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 82,
+          "final_segment_id": 107,
+          "start": "2019-08-12T16:00:00",
+          "end": "2019-08-12T21:15:00",
+          "observations": 22,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 83,
+          "final_segment_id": 108,
+          "start": "2019-08-12T21:45:00",
+          "end": "2019-08-15T11:45:00",
+          "observations": 249,
+          "windows": 39,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 84,
+          "final_segment_id": 109,
+          "start": "2019-08-15T12:30:00",
+          "end": "2019-08-16T09:00:00",
+          "observations": 83,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 85,
+          "final_segment_id": 110,
+          "start": "2019-08-16T09:30:00",
+          "end": "2019-08-16T09:30:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 86,
+          "final_segment_id": 111,
+          "start": "2019-08-16T10:30:00",
+          "end": "2019-08-16T12:30:00",
+          "observations": 9,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 87,
+          "final_segment_id": 112,
+          "start": "2019-08-16T15:00:00",
+          "end": "2019-08-17T10:15:00",
+          "observations": 78,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 88,
+          "final_segment_id": 114,
+          "start": "2019-08-17T12:45:00",
+          "end": "2019-08-17T13:00:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 89,
+          "final_segment_id": 115,
+          "start": "2019-08-17T14:15:00",
+          "end": "2019-08-18T13:00:00",
+          "observations": 92,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 90,
+          "final_segment_id": 116,
+          "start": "2019-08-18T13:45:00",
+          "end": "2019-08-19T11:00:00",
+          "observations": 86,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 91,
+          "final_segment_id": 117,
+          "start": "2019-08-19T11:30:00",
+          "end": "2019-08-19T12:15:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 92,
+          "final_segment_id": 118,
+          "start": "2019-08-19T13:00:00",
+          "end": "2019-08-19T15:15:00",
+          "observations": 10,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 93,
+          "final_segment_id": 119,
+          "start": "2019-08-19T16:15:00",
+          "end": "2019-08-20T20:15:00",
+          "observations": 113,
+          "windows": 5,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 94,
+          "final_segment_id": 120,
+          "start": "2019-08-20T21:00:00",
+          "end": "2019-08-21T17:30:00",
+          "observations": 83,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 95,
+          "final_segment_id": 121,
+          "start": "2019-08-21T21:45:00",
+          "end": "2019-08-22T13:30:00",
+          "observations": 64,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 96,
+          "final_segment_id": 122,
+          "start": "2019-08-22T15:15:00",
+          "end": "2019-08-22T15:15:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 97,
+          "final_segment_id": 123,
+          "start": "2019-08-22T16:00:00",
+          "end": "2019-08-23T00:00:00",
+          "observations": 33,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 98,
+          "final_segment_id": 124,
+          "start": "2019-08-26T15:45:00",
+          "end": "2019-08-27T03:30:00",
+          "observations": 48,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 99,
+          "final_segment_id": 125,
+          "start": "2019-08-27T05:15:00",
+          "end": "2019-08-30T12:30:00",
+          "observations": 318,
+          "windows": 56,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 100,
+          "final_segment_id": 126,
+          "start": "2019-08-30T13:00:00",
+          "end": "2019-08-31T13:30:00",
+          "observations": 99,
+          "windows": 1,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 101,
+          "final_segment_id": 127,
+          "start": "2019-08-31T14:00:00",
+          "end": "2019-08-31T23:45:00",
+          "observations": 40,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 102,
+          "final_segment_id": 128,
+          "start": "2019-09-01T00:15:00",
+          "end": "2019-09-01T10:30:00",
+          "observations": 42,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 103,
+          "final_segment_id": 129,
+          "start": "2019-09-01T11:00:00",
+          "end": "2019-09-01T13:00:00",
+          "observations": 9,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 104,
+          "final_segment_id": 130,
+          "start": "2019-09-01T14:30:00",
+          "end": "2019-09-03T14:30:00",
+          "observations": 193,
+          "windows": 25,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 105,
+          "final_segment_id": 131,
+          "start": "2019-09-03T15:15:00",
+          "end": "2019-09-04T13:45:00",
+          "observations": 91,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 106,
+          "final_segment_id": 132,
+          "start": "2019-09-04T14:15:00",
+          "end": "2019-09-04T19:15:00",
+          "observations": 21,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 107,
+          "final_segment_id": 133,
+          "start": "2019-09-04T19:45:00",
+          "end": "2019-09-05T11:00:00",
+          "observations": 62,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 108,
+          "final_segment_id": 134,
+          "start": "2019-09-05T11:30:00",
+          "end": "2019-09-05T11:45:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 109,
+          "final_segment_id": 135,
+          "start": "2019-09-05T12:15:00",
+          "end": "2019-09-05T18:45:00",
+          "observations": 27,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 110,
+          "final_segment_id": 136,
+          "start": "2019-09-05T19:15:00",
+          "end": "2019-09-05T23:45:00",
+          "observations": 19,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 111,
+          "final_segment_id": 137,
+          "start": "2019-09-06T00:15:00",
+          "end": "2019-09-06T15:45:00",
+          "observations": 63,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 112,
+          "final_segment_id": 138,
+          "start": "2019-09-06T16:15:00",
+          "end": "2019-09-06T17:00:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 113,
+          "final_segment_id": 139,
+          "start": "2019-09-06T17:45:00",
+          "end": "2019-09-06T18:00:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 114,
+          "final_segment_id": 140,
+          "start": "2019-09-06T18:30:00",
+          "end": "2019-09-08T00:00:00",
+          "observations": 119,
+          "windows": 6,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 115,
+          "final_segment_id": 141,
+          "start": "2019-09-08T00:30:00",
+          "end": "2019-09-08T09:00:00",
+          "observations": 35,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 116,
+          "final_segment_id": 142,
+          "start": "2019-09-08T09:30:00",
+          "end": "2019-09-08T13:15:00",
+          "observations": 16,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 117,
+          "final_segment_id": 143,
+          "start": "2019-09-08T13:45:00",
+          "end": "2019-09-08T13:45:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 118,
+          "final_segment_id": 144,
+          "start": "2019-09-08T14:15:00",
+          "end": "2019-09-08T14:45:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 119,
+          "final_segment_id": 145,
+          "start": "2019-09-08T15:15:00",
+          "end": "2019-09-08T16:15:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 120,
+          "final_segment_id": 146,
+          "start": "2019-09-08T16:45:00",
+          "end": "2019-09-08T16:45:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 121,
+          "final_segment_id": 147,
+          "start": "2019-09-08T17:30:00",
+          "end": "2019-09-09T09:15:00",
+          "observations": 64,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 122,
+          "final_segment_id": 148,
+          "start": "2019-09-09T10:00:00",
+          "end": "2019-09-09T12:45:00",
+          "observations": 12,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 123,
+          "final_segment_id": 149,
+          "start": "2019-09-09T13:30:00",
+          "end": "2019-09-12T14:45:00",
+          "observations": 294,
+          "windows": 50,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 124,
+          "final_segment_id": 150,
+          "start": "2019-09-12T16:00:00",
+          "end": "2019-09-13T05:00:00",
+          "observations": 53,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 125,
+          "final_segment_id": 151,
+          "start": "2019-09-13T06:15:00",
+          "end": "2019-09-13T07:15:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 126,
+          "final_segment_id": 152,
+          "start": "2019-09-13T14:00:00",
+          "end": "2019-09-13T23:45:00",
+          "observations": 40,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 127,
+          "final_segment_id": 153,
+          "start": "2019-09-14T00:15:00",
+          "end": "2019-09-14T17:30:00",
+          "observations": 70,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 128,
+          "final_segment_id": 154,
+          "start": "2019-09-14T18:00:00",
+          "end": "2019-09-17T05:00:00",
+          "observations": 237,
+          "windows": 36,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 129,
+          "final_segment_id": 155,
+          "start": "2019-09-17T05:30:00",
+          "end": "2019-09-17T13:30:00",
+          "observations": 33,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 130,
+          "final_segment_id": 156,
+          "start": "2019-09-17T14:00:00",
+          "end": "2019-09-17T21:15:00",
+          "observations": 30,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 131,
+          "final_segment_id": 157,
+          "start": "2019-09-17T21:45:00",
+          "end": "2019-09-17T21:45:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 132,
+          "final_segment_id": 158,
+          "start": "2019-09-17T22:15:00",
+          "end": "2019-09-18T05:30:00",
+          "observations": 30,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 133,
+          "final_segment_id": 159,
+          "start": "2019-09-18T06:15:00",
+          "end": "2019-09-18T11:15:00",
+          "observations": 21,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 134,
+          "final_segment_id": 160,
+          "start": "2019-09-18T11:45:00",
+          "end": "2019-09-18T14:00:00",
+          "observations": 10,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 135,
+          "final_segment_id": 161,
+          "start": "2019-09-18T14:30:00",
+          "end": "2019-09-18T18:00:00",
+          "observations": 15,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 136,
+          "final_segment_id": 162,
+          "start": "2019-09-18T18:30:00",
+          "end": "2019-09-19T00:00:00",
+          "observations": 23,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 137,
+          "final_segment_id": 163,
+          "start": "2019-09-26T14:00:00",
+          "end": "2019-09-26T16:15:00",
+          "observations": 10,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 138,
+          "final_segment_id": 164,
+          "start": "2019-09-26T16:45:00",
+          "end": "2019-09-26T17:30:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 139,
+          "final_segment_id": 165,
+          "start": "2019-09-26T18:00:00",
+          "end": "2019-09-27T11:30:00",
+          "observations": 71,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 140,
+          "final_segment_id": 166,
+          "start": "2019-09-27T13:30:00",
+          "end": "2019-09-27T15:15:00",
+          "observations": 8,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 141,
+          "final_segment_id": 167,
+          "start": "2019-09-27T15:45:00",
+          "end": "2019-09-28T13:15:00",
+          "observations": 87,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 142,
+          "final_segment_id": 168,
+          "start": "2019-09-28T13:45:00",
+          "end": "2019-09-28T17:00:00",
+          "observations": 14,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 143,
+          "final_segment_id": 169,
+          "start": "2019-09-28T17:30:00",
+          "end": "2019-09-29T11:30:00",
+          "observations": 73,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 144,
+          "final_segment_id": 170,
+          "start": "2019-09-29T15:45:00",
+          "end": "2019-09-29T22:15:00",
+          "observations": 27,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 145,
+          "final_segment_id": 171,
+          "start": "2019-09-29T22:45:00",
+          "end": "2019-09-30T11:00:00",
+          "observations": 50,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 146,
+          "final_segment_id": 172,
+          "start": "2019-09-30T11:30:00",
+          "end": "2019-09-30T13:45:00",
+          "observations": 10,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 147,
+          "final_segment_id": 173,
+          "start": "2019-09-30T14:15:00",
+          "end": "2019-10-01T07:15:00",
+          "observations": 69,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 148,
+          "final_segment_id": 174,
+          "start": "2019-10-01T08:15:00",
+          "end": "2019-10-01T10:00:00",
+          "observations": 8,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 149,
+          "final_segment_id": 175,
+          "start": "2019-10-01T10:30:00",
+          "end": "2019-10-01T17:00:00",
+          "observations": 27,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 150,
+          "final_segment_id": 176,
+          "start": "2019-10-01T17:30:00",
+          "end": "2019-10-02T03:45:00",
+          "observations": 42,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 151,
+          "final_segment_id": 177,
+          "start": "2019-10-02T04:15:00",
+          "end": "2019-10-02T05:15:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 152,
+          "final_segment_id": 178,
+          "start": "2019-10-02T06:00:00",
+          "end": "2019-10-02T06:15:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 153,
+          "final_segment_id": 179,
+          "start": "2019-10-02T06:45:00",
+          "end": "2019-10-02T08:45:00",
+          "observations": 9,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 154,
+          "final_segment_id": 180,
+          "start": "2019-10-02T09:30:00",
+          "end": "2019-10-02T10:15:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 155,
+          "final_segment_id": 181,
+          "start": "2019-10-02T10:45:00",
+          "end": "2019-10-02T15:15:00",
+          "observations": 19,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 156,
+          "final_segment_id": 182,
+          "start": "2019-10-02T15:45:00",
+          "end": "2019-10-02T20:00:00",
+          "observations": 18,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 157,
+          "final_segment_id": 183,
+          "start": "2019-10-02T20:45:00",
+          "end": "2019-10-03T02:45:00",
+          "observations": 25,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 158,
+          "final_segment_id": 184,
+          "start": "2019-10-03T03:15:00",
+          "end": "2019-10-07T16:00:00",
+          "observations": 436,
+          "windows": 86,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 159,
+          "final_segment_id": 185,
+          "start": "2019-10-07T16:45:00",
+          "end": "2019-10-07T16:45:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 160,
+          "final_segment_id": 186,
+          "start": "2019-10-07T17:15:00",
+          "end": "2019-10-08T09:00:00",
+          "observations": 64,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 161,
+          "final_segment_id": 187,
+          "start": "2019-10-08T09:30:00",
+          "end": "2019-10-10T04:00:00",
+          "observations": 171,
+          "windows": 19,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 162,
+          "final_segment_id": 188,
+          "start": "2019-10-10T04:30:00",
+          "end": "2019-10-10T06:00:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 163,
+          "final_segment_id": 189,
+          "start": "2019-10-10T06:45:00",
+          "end": "2019-10-10T13:15:00",
+          "observations": 27,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 164,
+          "final_segment_id": 190,
+          "start": "2019-10-10T14:30:00",
+          "end": "2019-10-10T15:45:00",
+          "observations": 6,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 165,
+          "final_segment_id": 192,
+          "start": "2019-10-10T16:30:00",
+          "end": "2019-10-11T05:15:00",
+          "observations": 52,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 166,
+          "final_segment_id": 193,
+          "start": "2019-10-11T05:45:00",
+          "end": "2019-10-12T02:30:00",
+          "observations": 84,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 167,
+          "final_segment_id": 194,
+          "start": "2019-10-12T03:00:00",
+          "end": "2019-10-12T03:00:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 168,
+          "final_segment_id": 195,
+          "start": "2019-10-12T03:45:00",
+          "end": "2019-10-12T05:15:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 169,
+          "final_segment_id": 196,
+          "start": "2019-10-12T05:45:00",
+          "end": "2019-10-12T06:45:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 170,
+          "final_segment_id": 197,
+          "start": "2019-10-12T07:15:00",
+          "end": "2019-10-12T10:45:00",
+          "observations": 15,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 171,
+          "final_segment_id": 198,
+          "start": "2019-10-12T11:15:00",
+          "end": "2019-10-14T06:30:00",
+          "observations": 174,
+          "windows": 20,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 172,
+          "final_segment_id": 199,
+          "start": "2019-10-14T07:00:00",
+          "end": "2019-10-14T19:45:00",
+          "observations": 52,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 173,
+          "final_segment_id": 200,
+          "start": "2019-10-14T20:15:00",
+          "end": "2019-10-19T13:15:00",
+          "observations": 453,
+          "windows": 90,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 174,
+          "final_segment_id": 201,
+          "start": "2019-10-19T13:45:00",
+          "end": "2019-10-20T00:00:00",
+          "observations": 42,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 175,
+          "final_segment_id": 202,
+          "start": "2019-10-24T16:30:00",
+          "end": "2019-10-24T17:00:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 176,
+          "final_segment_id": 203,
+          "start": "2019-10-24T17:30:00",
+          "end": "2019-10-25T15:15:00",
+          "observations": 88,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 177,
+          "final_segment_id": 204,
+          "start": "2019-10-25T15:45:00",
+          "end": "2019-10-25T23:00:00",
+          "observations": 30,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 178,
+          "final_segment_id": 205,
+          "start": "2019-10-25T23:45:00",
+          "end": "2019-10-26T07:00:00",
+          "observations": 30,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 179,
+          "final_segment_id": 206,
+          "start": "2019-10-26T07:30:00",
+          "end": "2019-10-27T03:30:00",
+          "observations": 81,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 180,
+          "final_segment_id": 207,
+          "start": "2019-10-27T04:00:00",
+          "end": "2019-10-27T06:45:00",
+          "observations": 12,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 181,
+          "final_segment_id": 208,
+          "start": "2019-10-27T07:15:00",
+          "end": "2019-10-28T10:15:00",
+          "observations": 109,
+          "windows": 4,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 182,
+          "final_segment_id": 209,
+          "start": "2019-10-28T10:45:00",
+          "end": "2019-10-28T15:45:00",
+          "observations": 21,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 183,
+          "final_segment_id": 210,
+          "start": "2019-10-28T16:15:00",
+          "end": "2019-10-29T00:30:00",
+          "observations": 34,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 184,
+          "final_segment_id": 211,
+          "start": "2019-10-29T01:00:00",
+          "end": "2019-10-30T04:15:00",
+          "observations": 110,
+          "windows": 4,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 185,
+          "final_segment_id": 212,
+          "start": "2019-10-30T04:45:00",
+          "end": "2019-10-30T06:15:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 186,
+          "final_segment_id": 213,
+          "start": "2019-10-30T06:45:00",
+          "end": "2019-10-31T02:45:00",
+          "observations": 81,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 187,
+          "final_segment_id": 214,
+          "start": "2019-10-31T06:15:00",
+          "end": "2019-10-31T13:30:00",
+          "observations": 30,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 188,
+          "final_segment_id": 215,
+          "start": "2019-10-31T14:30:00",
+          "end": "2019-10-31T23:45:00",
+          "observations": 38,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 189,
+          "final_segment_id": 216,
+          "start": "2019-11-01T00:15:00",
+          "end": "2019-11-02T17:45:00",
+          "observations": 167,
+          "windows": 18,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 190,
+          "final_segment_id": 217,
+          "start": "2019-11-02T18:15:00",
+          "end": "2019-11-03T19:00:00",
+          "observations": 100,
+          "windows": 2,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 191,
+          "final_segment_id": 218,
+          "start": "2019-11-03T19:30:00",
+          "end": "2019-11-05T09:00:00",
+          "observations": 151,
+          "windows": 14,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 192,
+          "final_segment_id": 219,
+          "start": "2019-11-05T09:30:00",
+          "end": "2019-11-05T13:30:00",
+          "observations": 17,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 193,
+          "final_segment_id": 220,
+          "start": "2019-11-05T15:00:00",
+          "end": "2019-11-05T15:30:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 194,
+          "final_segment_id": 221,
+          "start": "2019-11-06T11:15:00",
+          "end": "2019-11-06T23:15:00",
+          "observations": 49,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 195,
+          "final_segment_id": 222,
+          "start": "2019-11-06T23:45:00",
+          "end": "2019-11-08T03:15:00",
+          "observations": 111,
+          "windows": 4,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 196,
+          "final_segment_id": 223,
+          "start": "2019-11-08T03:45:00",
+          "end": "2019-11-08T04:00:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 197,
+          "final_segment_id": 224,
+          "start": "2019-11-08T04:30:00",
+          "end": "2019-11-08T13:45:00",
+          "observations": 38,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 198,
+          "final_segment_id": 225,
+          "start": "2019-11-08T14:45:00",
+          "end": "2019-11-08T19:30:00",
+          "observations": 20,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 199,
+          "final_segment_id": 226,
+          "start": "2019-11-08T20:00:00",
+          "end": "2019-11-08T20:00:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 200,
+          "final_segment_id": 227,
+          "start": "2019-11-08T20:30:00",
+          "end": "2019-11-08T20:30:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 201,
+          "final_segment_id": 228,
+          "start": "2019-11-08T21:15:00",
+          "end": "2019-11-09T07:15:00",
+          "observations": 41,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 202,
+          "final_segment_id": 229,
+          "start": "2019-11-09T07:45:00",
+          "end": "2019-11-09T14:30:00",
+          "observations": 28,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 203,
+          "final_segment_id": 230,
+          "start": "2019-11-09T15:00:00",
+          "end": "2019-11-09T18:45:00",
+          "observations": 16,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 204,
+          "final_segment_id": 231,
+          "start": "2019-11-09T19:30:00",
+          "end": "2019-11-10T06:45:00",
+          "observations": 46,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 205,
+          "final_segment_id": 232,
+          "start": "2019-11-10T07:15:00",
+          "end": "2019-11-10T09:00:00",
+          "observations": 8,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 206,
+          "final_segment_id": 233,
+          "start": "2019-11-10T09:30:00",
+          "end": "2019-11-10T17:15:00",
+          "observations": 32,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 207,
+          "final_segment_id": 234,
+          "start": "2019-11-10T17:45:00",
+          "end": "2019-11-11T20:45:00",
+          "observations": 109,
+          "windows": 4,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 208,
+          "final_segment_id": 235,
+          "start": "2019-11-11T21:15:00",
+          "end": "2019-11-12T13:30:00",
+          "observations": 66,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 209,
+          "final_segment_id": 236,
+          "start": "2019-11-12T14:00:00",
+          "end": "2019-11-12T14:15:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 210,
+          "final_segment_id": 237,
+          "start": "2019-11-12T14:45:00",
+          "end": "2019-11-13T21:30:00",
+          "observations": 124,
+          "windows": 8,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 211,
+          "final_segment_id": 238,
+          "start": "2019-11-13T22:00:00",
+          "end": "2019-11-14T04:15:00",
+          "observations": 26,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 212,
+          "final_segment_id": 239,
+          "start": "2019-11-14T04:45:00",
+          "end": "2019-11-15T12:30:00",
+          "observations": 128,
+          "windows": 9,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 213,
+          "final_segment_id": 240,
+          "start": "2019-11-15T13:30:00",
+          "end": "2019-11-15T21:45:00",
+          "observations": 34,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 214,
+          "final_segment_id": 241,
+          "start": "2019-11-15T22:15:00",
+          "end": "2019-11-16T19:30:00",
+          "observations": 86,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 215,
+          "final_segment_id": 242,
+          "start": "2019-11-16T20:15:00",
+          "end": "2019-11-17T00:15:00",
+          "observations": 17,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 216,
+          "final_segment_id": 243,
+          "start": "2019-11-21T13:15:00",
+          "end": "2019-11-21T18:30:00",
+          "observations": 22,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 217,
+          "final_segment_id": 244,
+          "start": "2019-11-21T19:45:00",
+          "end": "2019-11-22T22:00:00",
+          "observations": 106,
+          "windows": 3,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 218,
+          "final_segment_id": 245,
+          "start": "2019-11-22T22:30:00",
+          "end": "2019-11-23T02:00:00",
+          "observations": 15,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 219,
+          "final_segment_id": 246,
+          "start": "2019-11-23T08:15:00",
+          "end": "2019-11-24T08:45:00",
+          "observations": 99,
+          "windows": 1,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 220,
+          "final_segment_id": 247,
+          "start": "2019-11-24T09:15:00",
+          "end": "2019-11-25T11:15:00",
+          "observations": 105,
+          "windows": 3,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 221,
+          "final_segment_id": 248,
+          "start": "2019-11-25T12:30:00",
+          "end": "2019-11-25T19:00:00",
+          "observations": 27,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 222,
+          "final_segment_id": 249,
+          "start": "2019-11-25T19:30:00",
+          "end": "2019-11-28T08:30:00",
+          "observations": 245,
+          "windows": 38,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "train",
+          "segment_id": 223,
+          "final_segment_id": 250,
+          "start": "2019-11-28T09:00:00",
+          "end": "2019-11-28T17:00:00",
+          "observations": 33,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 224,
+          "final_segment_id": 251,
+          "start": "2019-11-28T18:30:00",
+          "end": "2019-11-28T20:00:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 225,
+          "final_segment_id": 252,
+          "start": "2019-11-28T20:30:00",
+          "end": "2019-11-29T01:15:00",
+          "observations": 20,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 226,
+          "final_segment_id": 253,
+          "start": "2019-11-30T11:45:00",
+          "end": "2019-11-30T16:45:00",
+          "observations": 21,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 227,
+          "final_segment_id": 254,
+          "start": "2019-11-30T17:45:00",
+          "end": "2019-11-30T17:45:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 228,
+          "final_segment_id": 255,
+          "start": "2019-11-30T18:15:00",
+          "end": "2019-11-30T23:45:00",
+          "observations": 23,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "train",
+          "segment_id": 229,
+          "final_segment_id": 256,
+          "start": "2019-12-01T00:15:00",
+          "end": "2019-12-01T01:45:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        }
+      ]
+    },
+    "validation": {
+      "rows": 2574,
+      "segments": 29,
+      "eligible_segments_ge_96": 11,
+      "segments_too_short_for_96": 18,
+      "stride": 1,
+      "windows": 918,
+      "segment_details": [
+        {
+          "partition": "validation",
+          "segment_id": 1,
+          "final_segment_id": 256,
+          "start": "2019-12-01T02:00:00",
+          "end": "2019-12-05T09:00:00",
+          "observations": 413,
+          "windows": 318,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 2,
+          "final_segment_id": 257,
+          "start": "2019-12-05T09:30:00",
+          "end": "2019-12-06T09:30:00",
+          "observations": 97,
+          "windows": 2,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 3,
+          "final_segment_id": 258,
+          "start": "2019-12-06T10:00:00",
+          "end": "2019-12-06T17:30:00",
+          "observations": 31,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 4,
+          "final_segment_id": 259,
+          "start": "2019-12-06T18:00:00",
+          "end": "2019-12-08T17:00:00",
+          "observations": 189,
+          "windows": 94,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 5,
+          "final_segment_id": 260,
+          "start": "2019-12-08T17:30:00",
+          "end": "2019-12-09T20:15:00",
+          "observations": 108,
+          "windows": 13,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 6,
+          "final_segment_id": 261,
+          "start": "2019-12-09T20:45:00",
+          "end": "2019-12-09T23:45:00",
+          "observations": 13,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 7,
+          "final_segment_id": 262,
+          "start": "2019-12-10T00:15:00",
+          "end": "2019-12-10T10:00:00",
+          "observations": 40,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 8,
+          "final_segment_id": 263,
+          "start": "2019-12-10T10:30:00",
+          "end": "2019-12-10T15:45:00",
+          "observations": 22,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 9,
+          "final_segment_id": 264,
+          "start": "2019-12-13T14:45:00",
+          "end": "2019-12-14T10:00:00",
+          "observations": 78,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 10,
+          "final_segment_id": 265,
+          "start": "2019-12-14T10:30:00",
+          "end": "2019-12-15T00:00:00",
+          "observations": 55,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 11,
+          "final_segment_id": 266,
+          "start": "2020-01-17T14:45:00",
+          "end": "2020-01-17T14:45:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 12,
+          "final_segment_id": 267,
+          "start": "2020-01-17T15:45:00",
+          "end": "2020-01-18T09:45:00",
+          "observations": 73,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 13,
+          "final_segment_id": 268,
+          "start": "2020-01-18T10:15:00",
+          "end": "2020-01-18T10:45:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 14,
+          "final_segment_id": 269,
+          "start": "2020-01-18T14:30:00",
+          "end": "2020-01-18T17:00:00",
+          "observations": 11,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 15,
+          "final_segment_id": 270,
+          "start": "2020-01-18T17:30:00",
+          "end": "2020-01-18T18:15:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 16,
+          "final_segment_id": 271,
+          "start": "2020-01-18T18:45:00",
+          "end": "2020-01-19T00:00:00",
+          "observations": 22,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 17,
+          "final_segment_id": 272,
+          "start": "2020-01-19T00:30:00",
+          "end": "2020-01-19T17:15:00",
+          "observations": 68,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 18,
+          "final_segment_id": 273,
+          "start": "2020-01-19T17:45:00",
+          "end": "2020-01-23T12:00:00",
+          "observations": 362,
+          "windows": 267,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 19,
+          "final_segment_id": 274,
+          "start": "2020-01-23T12:45:00",
+          "end": "2020-01-25T11:30:00",
+          "observations": 188,
+          "windows": 93,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 20,
+          "final_segment_id": 275,
+          "start": "2020-01-25T12:15:00",
+          "end": "2020-01-26T12:00:00",
+          "observations": 96,
+          "windows": 1,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 21,
+          "final_segment_id": 276,
+          "start": "2020-01-26T12:30:00",
+          "end": "2020-01-26T15:15:00",
+          "observations": 12,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 22,
+          "final_segment_id": 277,
+          "start": "2020-01-26T15:45:00",
+          "end": "2020-01-28T12:00:00",
+          "observations": 178,
+          "windows": 83,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 23,
+          "final_segment_id": 278,
+          "start": "2020-01-28T12:30:00",
+          "end": "2020-01-29T13:15:00",
+          "observations": 100,
+          "windows": 5,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 24,
+          "final_segment_id": 279,
+          "start": "2020-01-29T13:45:00",
+          "end": "2020-01-29T15:00:00",
+          "observations": 6,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 25,
+          "final_segment_id": 280,
+          "start": "2020-01-29T15:30:00",
+          "end": "2020-01-30T10:45:00",
+          "observations": 78,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 26,
+          "final_segment_id": 281,
+          "start": "2020-01-30T11:15:00",
+          "end": "2020-01-31T11:45:00",
+          "observations": 99,
+          "windows": 4,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 27,
+          "final_segment_id": 282,
+          "start": "2020-01-31T12:15:00",
+          "end": "2020-02-01T21:15:00",
+          "observations": 133,
+          "windows": 38,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "validation",
+          "segment_id": 28,
+          "final_segment_id": 283,
+          "start": "2020-02-01T21:45:00",
+          "end": "2020-02-02T13:45:00",
+          "observations": 65,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "validation",
+          "segment_id": 29,
+          "final_segment_id": 284,
+          "start": "2020-02-03T17:30:00",
+          "end": "2020-02-04T00:30:00",
+          "observations": 29,
+          "windows": 0,
+          "too_short_for_96": true
+        }
+      ]
+    },
+    "calibration": {
+      "rows": 1716,
+      "segments": 30,
+      "eligible_segments_ge_96": 5,
+      "segments_too_short_for_96": 25,
+      "stride": 1,
+      "windows": 378,
+      "segment_details": [
+        {
+          "partition": "calibration",
+          "segment_id": 1,
+          "final_segment_id": 284,
+          "start": "2020-02-04T00:45:00",
+          "end": "2020-02-04T15:45:00",
+          "observations": 61,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 2,
+          "final_segment_id": 285,
+          "start": "2020-02-04T16:15:00",
+          "end": "2020-02-08T10:00:00",
+          "observations": 360,
+          "windows": 265,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 3,
+          "final_segment_id": 286,
+          "start": "2020-02-08T10:30:00",
+          "end": "2020-02-08T10:45:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 4,
+          "final_segment_id": 287,
+          "start": "2020-02-08T11:15:00",
+          "end": "2020-02-08T11:15:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 5,
+          "final_segment_id": 288,
+          "start": "2020-02-08T12:00:00",
+          "end": "2020-02-08T13:00:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 6,
+          "final_segment_id": 289,
+          "start": "2020-02-08T13:30:00",
+          "end": "2020-02-09T17:00:00",
+          "observations": 111,
+          "windows": 16,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 7,
+          "final_segment_id": 290,
+          "start": "2020-02-09T17:30:00",
+          "end": "2020-02-09T23:45:00",
+          "observations": 26,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 8,
+          "final_segment_id": 291,
+          "start": "2020-02-10T00:15:00",
+          "end": "2020-02-10T00:15:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 9,
+          "final_segment_id": 292,
+          "start": "2020-02-12T18:00:00",
+          "end": "2020-02-13T11:30:00",
+          "observations": 71,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 10,
+          "final_segment_id": 293,
+          "start": "2020-02-13T12:00:00",
+          "end": "2020-02-13T12:15:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 11,
+          "final_segment_id": 294,
+          "start": "2020-02-13T12:45:00",
+          "end": "2020-02-15T10:45:00",
+          "observations": 185,
+          "windows": 90,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 12,
+          "final_segment_id": 295,
+          "start": "2020-02-15T11:30:00",
+          "end": "2020-02-15T17:45:00",
+          "observations": 26,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 13,
+          "final_segment_id": 296,
+          "start": "2020-02-15T19:00:00",
+          "end": "2020-02-16T10:15:00",
+          "observations": 62,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 14,
+          "final_segment_id": 297,
+          "start": "2020-02-16T10:45:00",
+          "end": "2020-02-16T17:30:00",
+          "observations": 28,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 15,
+          "final_segment_id": 298,
+          "start": "2020-02-16T18:00:00",
+          "end": "2020-02-17T10:45:00",
+          "observations": 68,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 16,
+          "final_segment_id": 299,
+          "start": "2020-02-17T11:15:00",
+          "end": "2020-02-17T17:30:00",
+          "observations": 26,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 17,
+          "final_segment_id": 300,
+          "start": "2020-02-17T18:15:00",
+          "end": "2020-02-18T09:15:00",
+          "observations": 61,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 18,
+          "final_segment_id": 301,
+          "start": "2020-02-18T10:00:00",
+          "end": "2020-02-18T18:30:00",
+          "observations": 35,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 19,
+          "final_segment_id": 302,
+          "start": "2020-02-18T19:00:00",
+          "end": "2020-02-19T09:30:00",
+          "observations": 59,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 20,
+          "final_segment_id": 303,
+          "start": "2020-02-19T10:00:00",
+          "end": "2020-02-19T16:45:00",
+          "observations": 28,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 21,
+          "final_segment_id": 304,
+          "start": "2020-02-19T17:15:00",
+          "end": "2020-02-19T18:15:00",
+          "observations": 5,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 22,
+          "final_segment_id": 305,
+          "start": "2020-02-19T18:45:00",
+          "end": "2020-02-20T09:00:00",
+          "observations": 58,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 23,
+          "final_segment_id": 306,
+          "start": "2020-02-20T09:45:00",
+          "end": "2020-02-20T18:45:00",
+          "observations": 37,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 24,
+          "final_segment_id": 307,
+          "start": "2020-02-20T19:45:00",
+          "end": "2020-02-20T22:00:00",
+          "observations": 10,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 25,
+          "final_segment_id": 308,
+          "start": "2020-02-20T22:30:00",
+          "end": "2020-02-21T19:30:00",
+          "observations": 85,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 26,
+          "final_segment_id": 309,
+          "start": "2020-02-21T20:15:00",
+          "end": "2020-02-22T20:00:00",
+          "observations": 96,
+          "windows": 1,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 27,
+          "final_segment_id": 310,
+          "start": "2020-02-22T20:30:00",
+          "end": "2020-02-23T06:30:00",
+          "observations": 41,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 28,
+          "final_segment_id": 311,
+          "start": "2020-02-27T11:30:00",
+          "end": "2020-02-28T12:30:00",
+          "observations": 101,
+          "windows": 6,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 29,
+          "final_segment_id": 312,
+          "start": "2020-02-28T13:00:00",
+          "end": "2020-02-28T19:00:00",
+          "observations": 25,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "calibration",
+          "segment_id": 30,
+          "final_segment_id": 313,
+          "start": "2020-02-28T19:30:00",
+          "end": "2020-02-29T05:15:00",
+          "observations": 40,
+          "windows": 0,
+          "too_short_for_96": true
+        }
+      ]
+    },
+    "test": {
+      "rows": 2576,
+      "segments": 65,
+      "eligible_segments_ge_96": 6,
+      "segments_too_short_for_96": 59,
+      "stride": 1,
+      "windows": 452,
+      "segment_details": [
+        {
+          "partition": "test",
+          "segment_id": 1,
+          "final_segment_id": 313,
+          "start": "2020-02-29T05:30:00",
+          "end": "2020-02-29T09:00:00",
+          "observations": 15,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 2,
+          "final_segment_id": 314,
+          "start": "2020-02-29T09:30:00",
+          "end": "2020-02-29T19:45:00",
+          "observations": 42,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 3,
+          "final_segment_id": 315,
+          "start": "2020-02-29T20:15:00",
+          "end": "2020-02-29T23:45:00",
+          "observations": 15,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 4,
+          "final_segment_id": 316,
+          "start": "2020-03-01T00:15:00",
+          "end": "2020-03-01T17:00:00",
+          "observations": 68,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 5,
+          "final_segment_id": 317,
+          "start": "2020-03-01T18:15:00",
+          "end": "2020-03-01T21:15:00",
+          "observations": 13,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 6,
+          "final_segment_id": 318,
+          "start": "2020-03-01T21:45:00",
+          "end": "2020-03-02T03:15:00",
+          "observations": 23,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 7,
+          "final_segment_id": 319,
+          "start": "2020-03-02T03:45:00",
+          "end": "2020-03-02T11:30:00",
+          "observations": 32,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 8,
+          "final_segment_id": 320,
+          "start": "2020-03-02T12:15:00",
+          "end": "2020-03-02T19:15:00",
+          "observations": 29,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 9,
+          "final_segment_id": 321,
+          "start": "2020-03-02T19:45:00",
+          "end": "2020-03-02T21:15:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 10,
+          "final_segment_id": 322,
+          "start": "2020-03-02T21:45:00",
+          "end": "2020-03-02T23:15:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 11,
+          "final_segment_id": 323,
+          "start": "2020-03-02T23:45:00",
+          "end": "2020-03-03T08:00:00",
+          "observations": 34,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 12,
+          "final_segment_id": 324,
+          "start": "2020-03-03T08:30:00",
+          "end": "2020-03-03T12:45:00",
+          "observations": 18,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 13,
+          "final_segment_id": 325,
+          "start": "2020-03-03T13:15:00",
+          "end": "2020-03-03T21:45:00",
+          "observations": 35,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 14,
+          "final_segment_id": 326,
+          "start": "2020-03-03T23:00:00",
+          "end": "2020-03-03T23:00:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 15,
+          "final_segment_id": 327,
+          "start": "2020-03-03T23:45:00",
+          "end": "2020-03-04T23:30:00",
+          "observations": 96,
+          "windows": 1,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "test",
+          "segment_id": 16,
+          "final_segment_id": 328,
+          "start": "2020-03-05T00:15:00",
+          "end": "2020-03-05T08:30:00",
+          "observations": 34,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 17,
+          "final_segment_id": 329,
+          "start": "2020-03-05T09:00:00",
+          "end": "2020-03-05T23:45:00",
+          "observations": 60,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 18,
+          "final_segment_id": 330,
+          "start": "2020-03-06T00:30:00",
+          "end": "2020-03-06T15:45:00",
+          "observations": 62,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 19,
+          "final_segment_id": 331,
+          "start": "2020-03-06T16:15:00",
+          "end": "2020-03-06T21:00:00",
+          "observations": 20,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 20,
+          "final_segment_id": 332,
+          "start": "2020-03-06T21:30:00",
+          "end": "2020-03-07T00:15:00",
+          "observations": 12,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 21,
+          "final_segment_id": 333,
+          "start": "2020-03-21T14:45:00",
+          "end": "2020-03-21T18:15:00",
+          "observations": 15,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 22,
+          "final_segment_id": 334,
+          "start": "2020-03-23T17:00:00",
+          "end": "2020-03-23T20:00:00",
+          "observations": 13,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 23,
+          "final_segment_id": 335,
+          "start": "2020-03-23T20:30:00",
+          "end": "2020-03-23T23:00:00",
+          "observations": 11,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 24,
+          "final_segment_id": 336,
+          "start": "2020-03-23T23:45:00",
+          "end": "2020-03-24T07:30:00",
+          "observations": 32,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 25,
+          "final_segment_id": 337,
+          "start": "2020-03-24T08:00:00",
+          "end": "2020-03-25T07:15:00",
+          "observations": 94,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 26,
+          "final_segment_id": 338,
+          "start": "2020-03-25T07:45:00",
+          "end": "2020-03-26T00:30:00",
+          "observations": 68,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 27,
+          "final_segment_id": 339,
+          "start": "2020-03-26T01:00:00",
+          "end": "2020-03-26T01:15:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 28,
+          "final_segment_id": 340,
+          "start": "2020-03-26T02:00:00",
+          "end": "2020-03-27T03:30:00",
+          "observations": 103,
+          "windows": 8,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "test",
+          "segment_id": 29,
+          "final_segment_id": 341,
+          "start": "2020-03-27T05:00:00",
+          "end": "2020-03-27T06:30:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 30,
+          "final_segment_id": 342,
+          "start": "2020-03-27T07:00:00",
+          "end": "2020-03-28T04:15:00",
+          "observations": 86,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 31,
+          "final_segment_id": 343,
+          "start": "2020-03-28T04:45:00",
+          "end": "2020-03-28T06:45:00",
+          "observations": 9,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 32,
+          "final_segment_id": 344,
+          "start": "2020-03-28T07:15:00",
+          "end": "2020-03-30T02:15:00",
+          "observations": 173,
+          "windows": 78,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "test",
+          "segment_id": 33,
+          "final_segment_id": 345,
+          "start": "2020-03-30T03:00:00",
+          "end": "2020-03-31T01:15:00",
+          "observations": 90,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 34,
+          "final_segment_id": 346,
+          "start": "2020-03-31T01:45:00",
+          "end": "2020-03-31T07:00:00",
+          "observations": 22,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 35,
+          "final_segment_id": 347,
+          "start": "2020-03-31T07:30:00",
+          "end": "2020-03-31T23:45:00",
+          "observations": 66,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 36,
+          "final_segment_id": 348,
+          "start": "2020-04-01T00:15:00",
+          "end": "2020-04-01T02:00:00",
+          "observations": 8,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 37,
+          "final_segment_id": 349,
+          "start": "2020-04-01T02:30:00",
+          "end": "2020-04-02T21:30:00",
+          "observations": 173,
+          "windows": 78,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "test",
+          "segment_id": 38,
+          "final_segment_id": 350,
+          "start": "2020-04-02T22:00:00",
+          "end": "2020-04-03T01:00:00",
+          "observations": 13,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 39,
+          "final_segment_id": 351,
+          "start": "2020-04-03T01:30:00",
+          "end": "2020-04-03T02:00:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 40,
+          "final_segment_id": 352,
+          "start": "2020-04-03T02:30:00",
+          "end": "2020-04-03T03:00:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 41,
+          "final_segment_id": 353,
+          "start": "2020-04-03T04:00:00",
+          "end": "2020-04-03T05:30:00",
+          "observations": 7,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 42,
+          "final_segment_id": 354,
+          "start": "2020-04-03T06:15:00",
+          "end": "2020-04-03T16:30:00",
+          "observations": 42,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 43,
+          "final_segment_id": 355,
+          "start": "2020-04-03T20:30:00",
+          "end": "2020-04-03T20:30:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 44,
+          "final_segment_id": 356,
+          "start": "2020-04-03T22:15:00",
+          "end": "2020-04-03T22:15:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 45,
+          "final_segment_id": 357,
+          "start": "2020-04-03T22:45:00",
+          "end": "2020-04-03T22:45:00",
+          "observations": 1,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 46,
+          "final_segment_id": 358,
+          "start": "2020-04-04T01:30:00",
+          "end": "2020-04-04T05:45:00",
+          "observations": 18,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 47,
+          "final_segment_id": 359,
+          "start": "2020-04-04T06:15:00",
+          "end": "2020-04-04T06:45:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 48,
+          "final_segment_id": 360,
+          "start": "2020-04-04T07:15:00",
+          "end": "2020-04-04T08:00:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 49,
+          "final_segment_id": 361,
+          "start": "2020-04-04T08:30:00",
+          "end": "2020-04-05T06:00:00",
+          "observations": 87,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 50,
+          "final_segment_id": 362,
+          "start": "2020-04-05T06:30:00",
+          "end": "2020-04-05T13:30:00",
+          "observations": 29,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 51,
+          "final_segment_id": 363,
+          "start": "2020-04-05T14:00:00",
+          "end": "2020-04-06T00:15:00",
+          "observations": 42,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 52,
+          "final_segment_id": 364,
+          "start": "2020-04-06T01:00:00",
+          "end": "2020-04-06T01:45:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 53,
+          "final_segment_id": 365,
+          "start": "2020-04-06T04:15:00",
+          "end": "2020-04-06T04:30:00",
+          "observations": 2,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 54,
+          "final_segment_id": 366,
+          "start": "2020-04-06T05:00:00",
+          "end": "2020-04-06T12:45:00",
+          "observations": 32,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 55,
+          "final_segment_id": 367,
+          "start": "2020-04-06T13:15:00",
+          "end": "2020-04-08T09:00:00",
+          "observations": 176,
+          "windows": 81,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "test",
+          "segment_id": 56,
+          "final_segment_id": 368,
+          "start": "2020-04-08T09:30:00",
+          "end": "2020-04-08T13:30:00",
+          "observations": 17,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 57,
+          "final_segment_id": 369,
+          "start": "2020-04-08T17:45:00",
+          "end": "2020-04-11T20:45:00",
+          "observations": 301,
+          "windows": 206,
+          "too_short_for_96": false
+        },
+        {
+          "partition": "test",
+          "segment_id": 58,
+          "final_segment_id": 370,
+          "start": "2020-04-11T21:45:00",
+          "end": "2020-04-11T22:15:00",
+          "observations": 3,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 59,
+          "final_segment_id": 371,
+          "start": "2020-04-11T22:45:00",
+          "end": "2020-04-12T07:15:00",
+          "observations": 35,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 60,
+          "final_segment_id": 372,
+          "start": "2020-04-12T07:45:00",
+          "end": "2020-04-12T08:30:00",
+          "observations": 4,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 61,
+          "final_segment_id": 373,
+          "start": "2020-04-12T09:00:00",
+          "end": "2020-04-12T10:15:00",
+          "observations": 6,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 62,
+          "final_segment_id": 374,
+          "start": "2020-04-12T10:45:00",
+          "end": "2020-04-12T19:30:00",
+          "observations": 36,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 63,
+          "final_segment_id": 375,
+          "start": "2020-04-12T20:00:00",
+          "end": "2020-04-13T00:00:00",
+          "observations": 17,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 64,
+          "final_segment_id": 376,
+          "start": "2020-04-13T01:00:00",
+          "end": "2020-04-13T16:45:00",
+          "observations": 64,
+          "windows": 0,
+          "too_short_for_96": true
+        },
+        {
+          "partition": "test",
+          "segment_id": 65,
+          "final_segment_id": 377,
+          "start": "2020-04-13T17:15:00",
+          "end": "2020-04-14T00:30:00",
+          "observations": 30,
+          "windows": 0,
+          "too_short_for_96": true
+        }
+      ]
+    }
+  },
+  "totals": {
+    "training_windows_stride_4": 617,
+    "validation_windows_stride_1": 918,
+    "calibration_windows_stride_1": 378,
+    "test_windows_stride_1": 452,
+    "inference_windows_stride_1": 1748
+  },
+  "minimum_training_windows": 200,
+  "minimum_training_windows_passed": true
+}

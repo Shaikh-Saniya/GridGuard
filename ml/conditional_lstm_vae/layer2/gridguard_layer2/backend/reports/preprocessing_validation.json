@@ -1,0 +1,1117 @@
+{
+  "project": "GridGuard AI - Layer 2 preprocessing validation",
+  "generated_at": "2026-12-05T01:51:01",
+  "overall_pass": true,
+  "checks_passed": 32,
+  "checks_total": 32,
+  "checks": [
+    {
+      "name": "source_five_files_downloaded",
+      "passed": true,
+      "details": [
+        "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\data\\raw\\CurrentVoltage.csv",
+        "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\data\\raw\\PowerFactor.csv",
+        "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\data\\raw\\Overview.csv",
+        "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\data\\raw\\TotalPower.csv",
+        "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\data\\raw\\Power.csv"
+      ]
+    },
+    {
+      "name": "required_columns_exist_and_schemas_match",
+      "passed": true,
+      "details": {
+        "CurrentVoltage.csv": true,
+        "PowerFactor.csv": true,
+        "Overview.csv": true,
+        "TotalPower.csv": true,
+        "Power.csv": true
+      }
+    },
+    {
+      "name": "timestamps_parse_without_invalid_values",
+      "passed": true,
+      "details": {
+        "CurrentVoltage.csv": 0,
+        "PowerFactor.csv": 0,
+        "Overview.csv": 0,
+        "TotalPower.csv": 0,
+        "Power.csv": 0
+      }
+    },
+    {
+      "name": "duplicate_timestamps_investigated_with_documented_aggregation",
+      "passed": true,
+      "details": {
+        "CurrentVoltage.csv": 437,
+        "PowerFactor.csv": 431,
+        "Overview.csv": 931,
+        "TotalPower.csv": 406,
+        "Power.csv": 438
+      }
+    },
+    {
+      "name": "final_dataset_has_no_duplicate_timestamps",
+      "passed": true,
+      "details": 0
+    },
+    {
+      "name": "full_outer_merge_completed_without_many_to_many_corruption",
+      "passed": true,
+      "details": "passed (validate='one_to_one' on every merge)"
+    },
+    {
+      "name": "zeros_investigated_not_globally_removed",
+      "passed": true,
+      "details": {
+        "global_zero_replacement_performed": false,
+        "zero_audit_records": 308
+      }
+    },
+    {
+      "name": "outliers_classified_with_audit",
+      "passed": true,
+      "details": {
+        "audit_records": 412,
+        "classifications": [
+          "confirmed invalid",
+          "plausible unusual reading",
+          "suspected error"
+        ]
+      }
+    },
+    {
+      "name": "corrections_and_exclusions_auditable",
+      "passed": true,
+      "details": {
+        "excluded_records": 2671,
+        "audit_records": 412
+      }
+    },
+    {
+      "name": "missing_value_decisions_documented",
+      "passed": true,
+      "details": "Interpolate only a complete missing run of one observation (15 minutes) when both bounding observations exist, are 15 minutes away, are not confirmed invalid, and the signal is continuous. Partial filling of a longer run is explicitly prohibited."
+    },
+    {
+      "name": "long_outages_not_interpolated",
+      "passed": true,
+      "details": {
+        "max_interpolation_gap_minutes": 15
+      }
+    },
+    {
+      "name": "exactly_five_numerical_features",
+      "passed": true,
+      "details": [
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ]
+    },
+    {
+      "name": "feature_names_and_order_correct",
+      "passed": true,
+      "details": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ]
+    },
+    {
+      "name": "oti_ati_diff_equals_oti_minus_ati",
+      "passed": true,
+      "details": 0.0
+    },
+    {
+      "name": "current_agg_uses_il1_il2_il3_only",
+      "passed": true,
+      "details": 0.0
+    },
+    {
+      "name": "voltage_agg_uses_vl1_vl2_vl3_only",
+      "passed": true,
+      "details": 0.0
+    },
+    {
+      "name": "required_phases_valid_before_aggregation",
+      "passed": true,
+      "details": {
+        "currents": true,
+        "voltages": true,
+        "invalid_rows_in_final": 0
+      }
+    },
+    {
+      "name": "timestamps_unique_and_sorted",
+      "passed": true,
+      "details": {
+        "rows": 17353,
+        "unique_timestamps": 17353,
+        "duplicate_timestamps": 0,
+        "chronologically_sorted": true,
+        "all_adjacent_differences_are_multiples_of_15_minutes": true,
+        "exact_15_minute_intervals": 16981,
+        "gaps_greater_than_15_minutes": 371,
+        "max_gap_minutes": 48405.0,
+        "long_gaps_over_threshold": 27,
+        "long_gap_threshold_minutes": 360
+      }
+    },
+    {
+      "name": "15_minute_interval_checked_and_gaps_documented",
+      "passed": true,
+      "details": {
+        "rows": 17353,
+        "unique_timestamps": 17353,
+        "duplicate_timestamps": 0,
+        "chronologically_sorted": true,
+        "all_adjacent_differences_are_multiples_of_15_minutes": true,
+        "exact_15_minute_intervals": 16981,
+        "gaps_greater_than_15_minutes": 371,
+        "max_gap_minutes": 48405.0,
+        "long_gaps_over_threshold": 27,
+        "long_gap_threshold_minutes": 360
+      }
+    },
+    {
+      "name": "exactly_six_output_columns",
+      "passed": true,
+      "details": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ]
+    },
+    {
+      "name": "no_nan_or_infinite_values_in_final_features",
+      "passed": true,
+      "details": {
+        "nan": 0,
+        "inf": 0
+      }
+    },
+    {
+      "name": "final_dataset_unscaled",
+      "passed": true,
+      "details": {
+        "scaling_applied": false,
+        "scaler_fitted": false,
+        "train_validation_test_split_created": false,
+        "feature_ranges": {
+          "ATI": {
+            "min": 12.0,
+            "max": 44.0,
+            "mean": 27.073570372077835,
+            "std": 5.519437108692933
+          },
+          "OTI": {
+            "min": 11.0,
+            "max": 54.0,
+            "mean": 29.36087900267005,
+            "std": 6.525453400880154
+          },
+          "OTI_ATI_DIFF": {
+            "min": -7.0,
+            "max": 16.0,
+            "mean": 2.287308630592213,
+            "std": 2.195520613791759
+          },
+          "CURRENT_AGG": {
+            "min": 0.0,
+            "max": 222.9666666666667,
+            "mean": 77.53634049828078,
+            "std": 36.34093882420652
+          },
+          "VOLTAGE_AGG": {
+            "min": 0.0,
+            "max": 261.26666666666665,
+            "mean": 240.599341132177,
+            "std": 9.014649576741316
+          }
+        }
+      }
+    },
+    {
+      "name": "lstm_vae_input_shape_compatible",
+      "passed": true,
+      "details": [
+        96,
+        5
+      ]
+    },
+    {
+      "name": "every_eligible_window_has_96_consecutive_valid_observations",
+      "passed": true,
+      "details": {
+        "sequence_length": 96,
+        "sampling_interval_minutes": 15,
+        "sequence_duration_hours": 24.0,
+        "feature_count": 5,
+        "expected_input_shape": [
+          96,
+          5
+        ],
+        "eligible_contiguous_segments": 52,
+        "observations_in_eligible_segments": 9120,
+        "windows_stride_4": 1067,
+        "windows_stride_1": 4180,
+        "windows_with_interpolated_points_stride_4": 265,
+        "windows_with_interpolated_points_stride_1": 1050,
+        "all_eligible_windows_contain_96_observations": true,
+        "all_adjacent_window_observations_are_15_minutes_apart": true,
+        "no_window_crosses_prohibited_gap": true,
+        "sequence_tensors_generated_or_saved": false
+      }
+    },
+    {
+      "name": "every_window_observation_is_15_minutes_apart",
+      "passed": true,
+      "details": {
+        "sequence_length": 96,
+        "sampling_interval_minutes": 15,
+        "sequence_duration_hours": 24.0,
+        "feature_count": 5,
+        "expected_input_shape": [
+          96,
+          5
+        ],
+        "eligible_contiguous_segments": 52,
+        "observations_in_eligible_segments": 9120,
+        "windows_stride_4": 1067,
+        "windows_stride_1": 4180,
+        "windows_with_interpolated_points_stride_4": 265,
+        "windows_with_interpolated_points_stride_1": 1050,
+        "all_eligible_windows_contain_96_observations": true,
+        "all_adjacent_window_observations_are_15_minutes_apart": true,
+        "no_window_crosses_prohibited_gap": true,
+        "sequence_tensors_generated_or_saved": false
+      }
+    },
+    {
+      "name": "no_window_crosses_a_prohibited_gap",
+      "passed": true,
+      "details": {
+        "sequence_length": 96,
+        "sampling_interval_minutes": 15,
+        "sequence_duration_hours": 24.0,
+        "feature_count": 5,
+        "expected_input_shape": [
+          96,
+          5
+        ],
+        "eligible_contiguous_segments": 52,
+        "observations_in_eligible_segments": 9120,
+        "windows_stride_4": 1067,
+        "windows_stride_1": 4180,
+        "windows_with_interpolated_points_stride_4": 265,
+        "windows_with_interpolated_points_stride_1": 1050,
+        "all_eligible_windows_contain_96_observations": true,
+        "all_adjacent_window_observations_are_15_minutes_apart": true,
+        "no_window_crosses_prohibited_gap": true,
+        "sequence_tensors_generated_or_saved": false
+      }
+    },
+    {
+      "name": "window_counts_reported_for_stride_4_and_stride_1",
+      "passed": true,
+      "details": {
+        "sequence_length": 96,
+        "sampling_interval_minutes": 15,
+        "sequence_duration_hours": 24.0,
+        "feature_count": 5,
+        "expected_input_shape": [
+          96,
+          5
+        ],
+        "eligible_contiguous_segments": 52,
+        "observations_in_eligible_segments": 9120,
+        "windows_stride_4": 1067,
+        "windows_stride_1": 4180,
+        "windows_with_interpolated_points_stride_4": 265,
+        "windows_with_interpolated_points_stride_1": 1050,
+        "all_eligible_windows_contain_96_observations": true,
+        "all_adjacent_window_observations_are_15_minutes_apart": true,
+        "no_window_crosses_prohibited_gap": true,
+        "sequence_tensors_generated_or_saved": false
+      }
+    },
+    {
+      "name": "timestamp_is_metadata_not_model_input",
+      "passed": true,
+      "details": "DeviceTimeStamp is excluded from the five-feature tensor."
+    },
+    {
+      "name": "exactly_one_cleaned_csv",
+      "passed": true,
+      "details": 1
+    },
+    {
+      "name": "cleaned_csv_row_count_matches_final_dataset",
+      "passed": true,
+      "details": {
+        "cleaned_csv_rows": 17353,
+        "final_rows": 17353
+      }
+    },
+    {
+      "name": "all_five_required_reports_generated",
+      "passed": true,
+      "details": {
+        "quality": true,
+        "summary": true,
+        "anomaly": true,
+        "excluded": true,
+        "validation": true
+      }
+    },
+    {
+      "name": "no_model_training_or_anomaly_scoring_implemented",
+      "passed": true,
+      "details": "Layer 2 preprocessing only; no model, scaler, split, reconstruction error, KL divergence, anomaly score, or Layer 3 logic."
+    }
+  ],
+  "feature_validation": {
+    "features": [
+      "ATI",
+      "OTI",
+      "OTI_ATI_DIFF",
+      "CURRENT_AGG",
+      "VOLTAGE_AGG"
+    ],
+    "source_mapping": {
+      "ATI": "Overview.csv:ATI",
+      "OTI": "Overview.csv:OTI",
+      "OTI_ATI_DIFF": "OTI - ATI (signed, never absolute)",
+      "CURRENT_AGG": "(IL1 + IL2 + IL3) / 3 only when all three phases are valid",
+      "VOLTAGE_AGG": "(VL1 + VL2 + VL3) / 3 only when all three phases are valid"
+    },
+    "rows_checked": 17353,
+    "oti_ati_diff_max_abs_error": 0.0,
+    "current_agg_max_abs_error": 0.0,
+    "voltage_agg_max_abs_error": 0.0,
+    "all_phase_currents_valid_before_aggregation": true,
+    "all_phase_voltages_valid_before_aggregation": true,
+    "invalid_rows_in_final": 0,
+    "phase_voltage_columns_used": [
+      "VL1",
+      "VL2",
+      "VL3"
+    ],
+    "line_to_line_voltage_columns_used": false,
+    "phase_current_columns_used": [
+      "IL1",
+      "IL2",
+      "IL3"
+    ],
+    "timestamp_is_metadata_not_model_feature": true,
+    "diagnostic_columns_in_final": false
+  },
+  "timestamp_validation": {
+    "rows": 17353,
+    "unique_timestamps": 17353,
+    "duplicate_timestamps": 0,
+    "chronologically_sorted": true,
+    "all_adjacent_differences_are_multiples_of_15_minutes": true,
+    "exact_15_minute_intervals": 16981,
+    "gaps_greater_than_15_minutes": 371,
+    "max_gap_minutes": 48405.0,
+    "long_gaps_over_threshold": 27,
+    "long_gap_threshold_minutes": 360
+  },
+  "nan_inf_validation": {
+    "nan_count": 0,
+    "inf_count": 0,
+    "passed": true
+  },
+  "sequence_compatibility": {
+    "sequence_length": 96,
+    "sampling_interval_minutes": 15,
+    "sequence_duration_hours": 24.0,
+    "feature_count": 5,
+    "expected_input_shape": [
+      96,
+      5
+    ],
+    "eligible_contiguous_segments": 52,
+    "observations_in_eligible_segments": 9120,
+    "windows_stride_4": 1067,
+    "windows_stride_1": 4180,
+    "windows_with_interpolated_points_stride_4": 265,
+    "windows_with_interpolated_points_stride_1": 1050,
+    "all_eligible_windows_contain_96_observations": true,
+    "all_adjacent_window_observations_are_15_minutes_apart": true,
+    "no_window_crosses_prohibited_gap": true,
+    "sequence_tensors_generated_or_saved": false
+  },
+  "final_feature_ranges": {
+    "ATI": {
+      "min": 12.0,
+      "max": 44.0,
+      "mean": 27.073570372077835,
+      "std": 5.519437108692933
+    },
+    "OTI": {
+      "min": 11.0,
+      "max": 54.0,
+      "mean": 29.36087900267005,
+      "std": 6.525453400880154
+    },
+    "OTI_ATI_DIFF": {
+      "min": -7.0,
+      "max": 16.0,
+      "mean": 2.287308630592213,
+      "std": 2.195520613791759
+    },
+    "CURRENT_AGG": {
+      "min": 0.0,
+      "max": 222.9666666666667,
+      "mean": 77.53634049828078,
+      "std": 36.34093882420652
+    },
+    "VOLTAGE_AGG": {
+      "min": 0.0,
+      "max": 261.26666666666665,
+      "mean": 240.599341132177,
+      "std": 9.014649576741316
+    }
+  },
+  "window_counts": {
+    "sequence_length": 96,
+    "sampling_interval_minutes": 15,
+    "sequence_duration_hours": 24.0,
+    "input_feature_count": 5,
+    "expected_input_shape": [
+      96,
+      5
+    ],
+    "total_segments": 372,
+    "eligible_contiguous_segments": 52,
+    "observations_in_eligible_segments": 9120,
+    "observations_excluded_from_window_generation": 8233,
+    "excluded_from_window_generation_reason": "Observations belong to contiguous segments shorter than 96 observations; no partial, duplicated, or cross-gap window is created.",
+    "windows_stride_4": 1067,
+    "windows_stride_1": 4180,
+    "windows_with_interpolated_points_stride_4": 265,
+    "windows_with_interpolated_points_stride_1": 1050,
+    "eligible_segment_details": [
+      {
+        "segment_id": 57,
+        "start": "2019-07-19T15:00:00",
+        "end": "2019-07-22T13:00:00",
+        "observations": 281,
+        "windows_stride_4": 47,
+        "windows_stride_1": 186
+      },
+      {
+        "segment_id": 74,
+        "start": "2019-07-30T16:00:00",
+        "end": "2019-07-31T23:45:00",
+        "observations": 128,
+        "windows_stride_4": 9,
+        "windows_stride_1": 33
+      },
+      {
+        "segment_id": 75,
+        "start": "2019-08-01T00:15:00",
+        "end": "2019-08-02T03:30:00",
+        "observations": 110,
+        "windows_stride_4": 4,
+        "windows_stride_1": 15
+      },
+      {
+        "segment_id": 80,
+        "start": "2019-08-03T14:15:00",
+        "end": "2019-08-04T19:30:00",
+        "observations": 118,
+        "windows_stride_4": 6,
+        "windows_stride_1": 23
+      },
+      {
+        "segment_id": 98,
+        "start": "2019-08-10T09:30:00",
+        "end": "2019-08-11T14:45:00",
+        "observations": 118,
+        "windows_stride_4": 6,
+        "windows_stride_1": 23
+      },
+      {
+        "segment_id": 106,
+        "start": "2019-08-12T21:45:00",
+        "end": "2019-08-15T11:45:00",
+        "observations": 249,
+        "windows_stride_4": 39,
+        "windows_stride_1": 154
+      },
+      {
+        "segment_id": 116,
+        "start": "2019-08-19T16:15:00",
+        "end": "2019-08-20T20:15:00",
+        "observations": 113,
+        "windows_stride_4": 5,
+        "windows_stride_1": 18
+      },
+      {
+        "segment_id": 122,
+        "start": "2019-08-27T05:15:00",
+        "end": "2019-08-30T12:30:00",
+        "observations": 318,
+        "windows_stride_4": 56,
+        "windows_stride_1": 223
+      },
+      {
+        "segment_id": 123,
+        "start": "2019-08-30T13:00:00",
+        "end": "2019-08-31T13:30:00",
+        "observations": 99,
+        "windows_stride_4": 1,
+        "windows_stride_1": 4
+      },
+      {
+        "segment_id": 127,
+        "start": "2019-09-01T14:30:00",
+        "end": "2019-09-03T14:30:00",
+        "observations": 193,
+        "windows_stride_4": 25,
+        "windows_stride_1": 98
+      },
+      {
+        "segment_id": 137,
+        "start": "2019-09-06T18:30:00",
+        "end": "2019-09-08T00:00:00",
+        "observations": 119,
+        "windows_stride_4": 6,
+        "windows_stride_1": 24
+      },
+      {
+        "segment_id": 146,
+        "start": "2019-09-09T13:30:00",
+        "end": "2019-09-12T14:45:00",
+        "observations": 294,
+        "windows_stride_4": 50,
+        "windows_stride_1": 199
+      },
+      {
+        "segment_id": 151,
+        "start": "2019-09-14T18:00:00",
+        "end": "2019-09-17T05:00:00",
+        "observations": 237,
+        "windows_stride_4": 36,
+        "windows_stride_1": 142
+      },
+      {
+        "segment_id": 181,
+        "start": "2019-10-03T03:15:00",
+        "end": "2019-10-07T16:00:00",
+        "observations": 436,
+        "windows_stride_4": 86,
+        "windows_stride_1": 341
+      },
+      {
+        "segment_id": 184,
+        "start": "2019-10-08T09:30:00",
+        "end": "2019-10-10T04:00:00",
+        "observations": 171,
+        "windows_stride_4": 19,
+        "windows_stride_1": 76
+      },
+      {
+        "segment_id": 193,
+        "start": "2019-10-12T11:15:00",
+        "end": "2019-10-14T06:30:00",
+        "observations": 174,
+        "windows_stride_4": 20,
+        "windows_stride_1": 79
+      },
+      {
+        "segment_id": 195,
+        "start": "2019-10-14T20:15:00",
+        "end": "2019-10-19T13:15:00",
+        "observations": 453,
+        "windows_stride_4": 90,
+        "windows_stride_1": 358
+      },
+      {
+        "segment_id": 203,
+        "start": "2019-10-27T07:15:00",
+        "end": "2019-10-28T10:15:00",
+        "observations": 109,
+        "windows_stride_4": 4,
+        "windows_stride_1": 14
+      },
+      {
+        "segment_id": 206,
+        "start": "2019-10-29T01:00:00",
+        "end": "2019-10-30T04:15:00",
+        "observations": 110,
+        "windows_stride_4": 4,
+        "windows_stride_1": 15
+      },
+      {
+        "segment_id": 211,
+        "start": "2019-11-01T00:15:00",
+        "end": "2019-11-02T17:45:00",
+        "observations": 167,
+        "windows_stride_4": 18,
+        "windows_stride_1": 72
+      },
+      {
+        "segment_id": 212,
+        "start": "2019-11-02T18:15:00",
+        "end": "2019-11-03T19:00:00",
+        "observations": 100,
+        "windows_stride_4": 2,
+        "windows_stride_1": 5
+      },
+      {
+        "segment_id": 213,
+        "start": "2019-11-03T19:30:00",
+        "end": "2019-11-05T09:00:00",
+        "observations": 151,
+        "windows_stride_4": 14,
+        "windows_stride_1": 56
+      },
+      {
+        "segment_id": 217,
+        "start": "2019-11-06T23:45:00",
+        "end": "2019-11-08T03:15:00",
+        "observations": 111,
+        "windows_stride_4": 4,
+        "windows_stride_1": 16
+      },
+      {
+        "segment_id": 229,
+        "start": "2019-11-10T17:45:00",
+        "end": "2019-11-11T20:45:00",
+        "observations": 109,
+        "windows_stride_4": 4,
+        "windows_stride_1": 14
+      },
+      {
+        "segment_id": 232,
+        "start": "2019-11-12T14:45:00",
+        "end": "2019-11-13T21:30:00",
+        "observations": 124,
+        "windows_stride_4": 8,
+        "windows_stride_1": 29
+      },
+      {
+        "segment_id": 234,
+        "start": "2019-11-14T04:45:00",
+        "end": "2019-11-15T12:30:00",
+        "observations": 128,
+        "windows_stride_4": 9,
+        "windows_stride_1": 33
+      },
+      {
+        "segment_id": 239,
+        "start": "2019-11-21T19:45:00",
+        "end": "2019-11-22T22:00:00",
+        "observations": 106,
+        "windows_stride_4": 3,
+        "windows_stride_1": 11
+      },
+      {
+        "segment_id": 241,
+        "start": "2019-11-23T08:15:00",
+        "end": "2019-11-24T08:45:00",
+        "observations": 99,
+        "windows_stride_4": 1,
+        "windows_stride_1": 4
+      },
+      {
+        "segment_id": 242,
+        "start": "2019-11-24T09:15:00",
+        "end": "2019-11-25T11:15:00",
+        "observations": 105,
+        "windows_stride_4": 3,
+        "windows_stride_1": 10
+      },
+      {
+        "segment_id": 244,
+        "start": "2019-11-25T19:30:00",
+        "end": "2019-11-28T08:30:00",
+        "observations": 245,
+        "windows_stride_4": 38,
+        "windows_stride_1": 150
+      },
+      {
+        "segment_id": 251,
+        "start": "2019-12-01T00:15:00",
+        "end": "2019-12-05T09:00:00",
+        "observations": 420,
+        "windows_stride_4": 82,
+        "windows_stride_1": 325
+      },
+      {
+        "segment_id": 252,
+        "start": "2019-12-05T09:30:00",
+        "end": "2019-12-06T09:30:00",
+        "observations": 97,
+        "windows_stride_4": 1,
+        "windows_stride_1": 2
+      },
+      {
+        "segment_id": 254,
+        "start": "2019-12-06T18:00:00",
+        "end": "2019-12-08T17:00:00",
+        "observations": 189,
+        "windows_stride_4": 24,
+        "windows_stride_1": 94
+      },
+      {
+        "segment_id": 255,
+        "start": "2019-12-08T17:30:00",
+        "end": "2019-12-09T20:15:00",
+        "observations": 108,
+        "windows_stride_4": 4,
+        "windows_stride_1": 13
+      },
+      {
+        "segment_id": 268,
+        "start": "2020-01-19T17:45:00",
+        "end": "2020-01-23T12:00:00",
+        "observations": 362,
+        "windows_stride_4": 67,
+        "windows_stride_1": 267
+      },
+      {
+        "segment_id": 269,
+        "start": "2020-01-23T12:45:00",
+        "end": "2020-01-25T11:30:00",
+        "observations": 188,
+        "windows_stride_4": 24,
+        "windows_stride_1": 93
+      },
+      {
+        "segment_id": 270,
+        "start": "2020-01-25T12:15:00",
+        "end": "2020-01-26T12:00:00",
+        "observations": 96,
+        "windows_stride_4": 1,
+        "windows_stride_1": 1
+      },
+      {
+        "segment_id": 272,
+        "start": "2020-01-26T15:45:00",
+        "end": "2020-01-28T12:00:00",
+        "observations": 178,
+        "windows_stride_4": 21,
+        "windows_stride_1": 83
+      },
+      {
+        "segment_id": 273,
+        "start": "2020-01-28T12:30:00",
+        "end": "2020-01-29T13:15:00",
+        "observations": 100,
+        "windows_stride_4": 2,
+        "windows_stride_1": 5
+      },
+      {
+        "segment_id": 276,
+        "start": "2020-01-30T11:15:00",
+        "end": "2020-01-31T11:45:00",
+        "observations": 99,
+        "windows_stride_4": 1,
+        "windows_stride_1": 4
+      },
+      {
+        "segment_id": 277,
+        "start": "2020-01-31T12:15:00",
+        "end": "2020-02-01T21:15:00",
+        "observations": 133,
+        "windows_stride_4": 10,
+        "windows_stride_1": 38
+      },
+      {
+        "segment_id": 280,
+        "start": "2020-02-04T16:15:00",
+        "end": "2020-02-08T10:00:00",
+        "observations": 360,
+        "windows_stride_4": 67,
+        "windows_stride_1": 265
+      },
+      {
+        "segment_id": 284,
+        "start": "2020-02-08T13:30:00",
+        "end": "2020-02-09T17:00:00",
+        "observations": 111,
+        "windows_stride_4": 4,
+        "windows_stride_1": 16
+      },
+      {
+        "segment_id": 289,
+        "start": "2020-02-13T12:45:00",
+        "end": "2020-02-15T10:45:00",
+        "observations": 185,
+        "windows_stride_4": 23,
+        "windows_stride_1": 90
+      },
+      {
+        "segment_id": 304,
+        "start": "2020-02-21T20:15:00",
+        "end": "2020-02-22T20:00:00",
+        "observations": 96,
+        "windows_stride_4": 1,
+        "windows_stride_1": 1
+      },
+      {
+        "segment_id": 306,
+        "start": "2020-02-27T11:30:00",
+        "end": "2020-02-28T12:30:00",
+        "observations": 101,
+        "windows_stride_4": 2,
+        "windows_stride_1": 6
+      },
+      {
+        "segment_id": 322,
+        "start": "2020-03-03T23:45:00",
+        "end": "2020-03-04T23:30:00",
+        "observations": 96,
+        "windows_stride_4": 1,
+        "windows_stride_1": 1
+      },
+      {
+        "segment_id": 335,
+        "start": "2020-03-26T02:00:00",
+        "end": "2020-03-27T03:30:00",
+        "observations": 103,
+        "windows_stride_4": 2,
+        "windows_stride_1": 8
+      },
+      {
+        "segment_id": 339,
+        "start": "2020-03-28T07:15:00",
+        "end": "2020-03-30T02:15:00",
+        "observations": 173,
+        "windows_stride_4": 20,
+        "windows_stride_1": 78
+      },
+      {
+        "segment_id": 344,
+        "start": "2020-04-01T02:30:00",
+        "end": "2020-04-02T21:30:00",
+        "observations": 173,
+        "windows_stride_4": 20,
+        "windows_stride_1": 78
+      },
+      {
+        "segment_id": 362,
+        "start": "2020-04-06T13:15:00",
+        "end": "2020-04-08T09:00:00",
+        "observations": 176,
+        "windows_stride_4": 21,
+        "windows_stride_1": 81
+      },
+      {
+        "segment_id": 364,
+        "start": "2020-04-08T17:45:00",
+        "end": "2020-04-11T20:45:00",
+        "observations": 301,
+        "windows_stride_4": 52,
+        "windows_stride_1": 206
+      }
+    ],
+    "segment_definition": "Maximal run of consecutive final-CSV rows whose adjacent timestamps differ by exactly 15 minutes.",
+    "sequence_tensors_generated_or_saved": false
+  },
+  "long_gap_report": {
+    "long_gap_threshold_minutes": 360,
+    "long_gap_threshold_justification": "6 hours equals 24 missed 15-minute samples. The observed 99th percentile interval is about 22 minutes; 6 hours is far outside normal jitter and is reported as an outage boundary. No long gap is interpolated.",
+    "total_gaps_over_15min": 371,
+    "long_gaps_over_threshold": 27,
+    "max_gap_minutes": 48405.0,
+    "long_gaps": [
+      {
+        "previous_timestamp": "2019-12-15T00:00:00",
+        "next_timestamp": "2020-01-17T14:45:00",
+        "gap_minutes": 48405.0,
+        "gap_hours": 806.75
+      },
+      {
+        "previous_timestamp": "2020-03-07T00:15:00",
+        "next_timestamp": "2020-03-21T14:45:00",
+        "gap_minutes": 21030.0,
+        "gap_hours": 350.5
+      },
+      {
+        "previous_timestamp": "2019-09-19T00:00:00",
+        "next_timestamp": "2019-09-26T14:00:00",
+        "gap_minutes": 10920.0,
+        "gap_hours": 182.0
+      },
+      {
+        "previous_timestamp": "2019-07-25T11:15:00",
+        "next_timestamp": "2019-07-30T16:00:00",
+        "gap_minutes": 7485.0,
+        "gap_hours": 124.75
+      },
+      {
+        "previous_timestamp": "2019-07-08T15:15:00",
+        "next_timestamp": "2019-07-13T12:15:00",
+        "gap_minutes": 7020.0,
+        "gap_hours": 117.0
+      },
+      {
+        "previous_timestamp": "2019-10-20T00:00:00",
+        "next_timestamp": "2019-10-24T16:30:00",
+        "gap_minutes": 6750.0,
+        "gap_hours": 112.5
+      },
+      {
+        "previous_timestamp": "2019-11-17T00:15:00",
+        "next_timestamp": "2019-11-21T13:15:00",
+        "gap_minutes": 6540.0,
+        "gap_hours": 109.0
+      },
+      {
+        "previous_timestamp": "2020-02-23T06:30:00",
+        "next_timestamp": "2020-02-27T11:30:00",
+        "gap_minutes": 6060.0,
+        "gap_hours": 101.0
+      },
+      {
+        "previous_timestamp": "2019-08-23T00:00:00",
+        "next_timestamp": "2019-08-26T15:45:00",
+        "gap_minutes": 5265.0,
+        "gap_hours": 87.75
+      },
+      {
+        "previous_timestamp": "2019-12-10T15:45:00",
+        "next_timestamp": "2019-12-13T14:45:00",
+        "gap_minutes": 4260.0,
+        "gap_hours": 71.0
+      },
+      {
+        "previous_timestamp": "2020-02-10T00:15:00",
+        "next_timestamp": "2020-02-12T18:00:00",
+        "gap_minutes": 3945.0,
+        "gap_hours": 65.75
+      },
+      {
+        "previous_timestamp": "2020-03-21T18:15:00",
+        "next_timestamp": "2020-03-23T17:00:00",
+        "gap_minutes": 2805.0,
+        "gap_hours": 46.75
+      },
+      {
+        "previous_timestamp": "2019-06-29T17:15:00",
+        "next_timestamp": "2019-07-01T11:45:00",
+        "gap_minutes": 2550.0,
+        "gap_hours": 42.5
+      },
+      {
+        "previous_timestamp": "2019-07-06T17:15:00",
+        "next_timestamp": "2019-07-08T10:45:00",
+        "gap_minutes": 2490.0,
+        "gap_hours": 41.5
+      },
+      {
+        "previous_timestamp": "2019-11-29T01:15:00",
+        "next_timestamp": "2019-11-30T11:45:00",
+        "gap_minutes": 2070.0,
+        "gap_hours": 34.5
+      },
+      {
+        "previous_timestamp": "2020-02-02T13:45:00",
+        "next_timestamp": "2020-02-03T17:30:00",
+        "gap_minutes": 1665.0,
+        "gap_hours": 27.75
+      },
+      {
+        "previous_timestamp": "2019-08-06T15:30:00",
+        "next_timestamp": "2019-08-07T16:00:00",
+        "gap_minutes": 1470.0,
+        "gap_hours": 24.5
+      },
+      {
+        "previous_timestamp": "2019-07-02T16:00:00",
+        "next_timestamp": "2019-07-03T13:00:00",
+        "gap_minutes": 1260.0,
+        "gap_hours": 21.0
+      },
+      {
+        "previous_timestamp": "2019-07-01T17:30:00",
+        "next_timestamp": "2019-07-02T14:15:00",
+        "gap_minutes": 1245.0,
+        "gap_hours": 20.75
+      },
+      {
+        "previous_timestamp": "2019-11-05T15:30:00",
+        "next_timestamp": "2019-11-06T11:15:00",
+        "gap_minutes": 1185.0,
+        "gap_hours": 19.75
+      },
+      {
+        "previous_timestamp": "2019-06-27T15:30:00",
+        "next_timestamp": "2019-06-28T10:45:00",
+        "gap_minutes": 1155.0,
+        "gap_hours": 19.25
+      },
+      {
+        "previous_timestamp": "2019-07-03T17:15:00",
+        "next_timestamp": "2019-07-04T11:45:00",
+        "gap_minutes": 1110.0,
+        "gap_hours": 18.5
+      },
+      {
+        "previous_timestamp": "2019-06-28T17:45:00",
+        "next_timestamp": "2019-06-29T11:15:00",
+        "gap_minutes": 1050.0,
+        "gap_hours": 17.5
+      },
+      {
+        "previous_timestamp": "2019-07-14T02:30:00",
+        "next_timestamp": "2019-07-14T11:00:00",
+        "gap_minutes": 510.0,
+        "gap_hours": 8.5
+      },
+      {
+        "previous_timestamp": "2019-07-22T19:30:00",
+        "next_timestamp": "2019-07-23T02:45:00",
+        "gap_minutes": 435.0,
+        "gap_hours": 7.25
+      },
+      {
+        "previous_timestamp": "2019-09-13T07:15:00",
+        "next_timestamp": "2019-09-13T14:00:00",
+        "gap_minutes": 405.0,
+        "gap_hours": 6.75
+      },
+      {
+        "previous_timestamp": "2019-11-23T02:00:00",
+        "next_timestamp": "2019-11-23T08:15:00",
+        "gap_minutes": 375.0,
+        "gap_hours": 6.25
+      }
+    ],
+    "long_gaps_interpolated": false
+  },
+  "output_files": {
+    "cleaned_csv": "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\data\\processed\\transformer_layer2_cleaned.csv",
+    "quality_report": "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\reports\\preprocessing_quality_report.json",
+    "summary_report": "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\reports\\preprocessing_summary.txt",
+    "anomaly_audit": "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\reports\\preprocessing_anomaly_audit.csv",
+    "excluded_records": "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\reports\\preprocessing_excluded_records.csv",
+    "validation_report": "C:\\Users\\SHAIKH SANIYA\\Downloads\\layer2\\gridguard_layer2\\backend\\reports\\preprocessing_validation.json"
+  },
+  "limitations": [
+    "Source timestamps are timezone-naive; no timezone conversion was applied.",
+    "Exact-grid selection excluded 2587 off-grid merged timestamps instead of rounding them; some valid but irregularly timed measurements are therefore not in the final CSV.",
+    "41 rows were excluded as confirmed invalid (OTI sensor spikes, temperature zeros, and zero phase voltage with non-zero current).",
+    "43 rows remain unresolved because feature values are missing after the conservative 15-minute interpolation policy.",
+    "444 cells across 75 rows are interpolated estimates, not original measurements; this is flagged in the quality report.",
+    "27 long gaps exceed 360 minutes and break contiguous segments; no window crosses them.",
+    "Alarm/trip indicators (OTI_A, OTI_T, MOG_A), WTI, OLI, power factor, THD, frequency, energy, and power columns are diagnostic only and are not model features.",
+    "No supervised labels, scaler, train/validation/test split, sequence tensor, model, reconstruction error, KL divergence, anomaly score, or Layer 3 logic was created.",
+    "Window counts are pre-split upper bounds; a future chronological split will reduce the number of usable training/validation/test windows.",
+    "Voltage imbalance events, no-load intervals, and the de-energized interval were preserved as potentially meaningful operating conditions rather than automatically removed."
+  ]
+}

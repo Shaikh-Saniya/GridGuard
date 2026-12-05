@@ -1,0 +1,166 @@
+      ================================================================================
+      GRIDGUARD AI - LAYER 2 DATA CLEANING AND PREPROCESSING SUMMARY
+      ================================================================================
+      Generated: 2026-12-05T01:51:02
+
+      1. Kaggle dataset title
+         Distributed Transformer Monitoring (version 1, last updated 2020-05-25T10:08:46, metadata_retrieved=True)
+      2. Kaggle dataset owner
+         Sreshta Putchala (owner ref: sreshta140; license: Data files © Original Authors)
+      3. Kaggle source URL
+         https://www.kaggle.com/datasets/sreshta140/ai-transformer-monitoring
+      4. Downloaded files
+         CurrentVoltage.csv, PowerFactor.csv, Overview.csv, TotalPower.csv, Power.csv
+      5. Original dimensions
+        - CurrentVoltage.csv: 19352 rows x 11 columns; 2019-06-25T13:06:00 to 2020-04-14T00:30:00; median interval 15.0 min, mode 15.0 min.
+- PowerFactor.csv: 19308 rows x 16 columns; 2019-06-25T12:39:00 to 2020-04-14T00:30:00; median interval 15.0 min, mode 15.0 min.
+- Overview.csv: 20316 rows x 8 columns; 2019-06-25T13:06:00 to 2020-04-14T00:30:00; median interval 15.0 min, mode 15.0 min.
+- TotalPower.csv: 19248 rows x 9 columns; 2019-06-27T10:51:00 to 2020-04-14T00:30:00; median interval 15.0 min, mode 15.0 min.
+- Power.csv: 19309 rows x 10 columns; 2019-06-25T13:06:00 to 2020-04-14T00:30:00; median interval 15.0 min, mode 15.0 min.
+      6. Actual date ranges
+         See per-file ranges above. Reported source period: 2019-06-25 to 2020-04-14.
+      7. Actual sampling-interval statistics
+         Source files contain a mix of exact 15-minute records, irregular off-grid
+         records, and a small number of 1-2 minute early records. Per-file medians
+         and modes are listed above. Exact-grid rows were retained; off-grid rows
+         were excluded without rounding.
+      8. Duplicate timestamp counts
+        - CurrentVoltage.csv: 437 duplicate rows removed; 437 timestamps affected; 405 conflicting timestamps; 437 records consolidated.
+- PowerFactor.csv: 431 duplicate rows removed; 431 timestamps affected; 430 conflicting timestamps; 431 records consolidated.
+- Overview.csv: 940 duplicate rows removed; 931 timestamps affected; 363 conflicting timestamps; 940 records consolidated.
+- TotalPower.csv: 406 duplicate rows removed; 406 timestamps affected; 13 conflicting timestamps; 406 records consolidated.
+- Power.csv: 438 duplicate rows removed; 438 timestamps affected; 9 conflicting timestamps; 438 records consolidated.
+      9. Missing-value counts
+        - CurrentVoltage.csv: 0 missing cells in raw source.
+- PowerFactor.csv: 0 missing cells in raw source.
+- Overview.csv: 0 missing cells in raw source.
+- TotalPower.csv: 0 missing cells in raw source.
+- Power.csv: 0 missing cells in raw source.
+         Rows with any feature-source missing value on the exact grid before
+         interpolation: 121. Remaining unresolved
+         feature rows excluded after interpolation: 43.
+      10. Zero-value investigation results
+        - All phase currents zero: 190 grid rows (preserved as no-load/shutdown).
+- Partial phase-current zero: 76 grid rows (preserved as possible phase no-load/imbalance).
+- Any phase voltage zero: 3 grid rows; all-voltage-zero: 1 (preserved outage).
+- Zero voltage with non-zero current: 2 grid rows (confirmed invalid, excluded).
+- ATI/OTI zero: 4 grid rows (confirmed invalid, excluded).
+- OTI above 100 C: 35 grid rows (confirmed invalid, excluded).
+- No global zero-to-NaN replacement was performed.
+      11. Outlier classification counts
+         {'plausible unusual reading': 362, 'confirmed invalid': 41, 'suspected error': 9}
+         Statistical screening used modified z-score > 8 for
+         levels and 15-minute changes, plus phase-spread and engineering screening.
+         No record was removed solely by a statistical rule.
+      12. Number of corrected observations
+         0 value corrections. 444 missing
+         cells across 75 rows were filled by
+         the documented isolated-gap interpolation policy; all are recorded in the
+         quality report.
+      13. Number of excluded observations
+         2671 total excluded records: {'grid_alignment': 2587, 'unresolved_missing': 43, 'confirmed_invalid': 41}
+         This includes 2587 off-grid timestamps,
+         41 confirmed-invalid rows, and
+         43 unresolved-missing rows.
+      14. Missing-value handling decisions
+         Missing values were inspected before and after duplicate handling, merge,
+         alignment, and feature engineering. Only complete isolated one-observation
+         (15-minute) runs were interpolated when both neighbours were valid and
+         exactly 15 minutes away. Longer runs were left unresolved. Binary and
+         cumulative diagnostic columns were not interpolated.
+      15. Interpolation decisions and maximum permitted gap
+         Maximum permitted gap: 1
+         observation (15 minutes).
+         Justification: Inspection found 92 single-observation, 9 two-observation, and 1 five-observation missing runs across the phase-voltage/current source columns. Single 15-minute gaps are the shortest possible telemetry gaps and are bounded on both sides; longer gaps are not filled because current and voltage can change materially over 30 minutes or more.
+      16. Resampling/alignment results
+         Exact 15-minute grid selection: retain only timestamps whose minute is 00, 15, 30, or 45 with zero seconds and microseconds. No rounding, binning, or timestamp fabrication is performed.
+         Input rows: 20024; exact-grid rows: 17437;
+         off-grid rows excluded: 2587;
+         collisions: 0.
+      17. Long-gap statistics
+        - Gaps > 15 minutes in final data: 371.
+- Long gaps > 360 minutes: 27.
+- Maximum gap: 48405.0 minutes.
+- Long gaps were not interpolated; they break contiguous segments.
+      18. Final cleaned CSV row count
+         17353
+      19. Final column names and order
+         DeviceTimeStamp, ATI, OTI, OTI_ATI_DIFF, CURRENT_AGG, VOLTAGE_AGG
+      20. Feature calculation validation
+         OTI_ATI_DIFF max abs error: 0
+         CURRENT_AGG max abs error: 0
+         VOLTAGE_AGG max abs error: 0
+         All phase currents valid before aggregation: True
+         All phase voltages valid before aggregation: True
+         Line-to-line voltage used: False
+      21. Number of eligible contiguous segments
+         52
+      22. Valid windows at stride 4
+         1067
+      23. Valid windows at stride 1
+         4180
+        - Eligible contiguous segments (N >= 96): 52.
+- Observations in eligible segments: 9120.
+- Valid windows at training stride 4: 1067.
+- Valid windows at inference stride 1: 4180.
+- Windows containing at least one interpolated point: stride 4 = 265, stride 1 = 1050.
+- Observations excluded from window generation: 8233 (segments shorter than 96; no partial or cross-gap windows).
+      24. Final NaN and infinite-value checks
+         NaN count: 0;
+         infinite count: 0.
+      25. Validation pass/fail results
+         Overall: PASS
+        - [PASS] source_five_files_downloaded
+- [PASS] required_columns_exist_and_schemas_match
+- [PASS] timestamps_parse_without_invalid_values
+- [PASS] duplicate_timestamps_investigated_with_documented_aggregation
+- [PASS] final_dataset_has_no_duplicate_timestamps
+- [PASS] full_outer_merge_completed_without_many_to_many_corruption
+- [PASS] zeros_investigated_not_globally_removed
+- [PASS] outliers_classified_with_audit
+- [PASS] corrections_and_exclusions_auditable
+- [PASS] missing_value_decisions_documented
+- [PASS] long_outages_not_interpolated
+- [PASS] exactly_five_numerical_features
+- [PASS] feature_names_and_order_correct
+- [PASS] oti_ati_diff_equals_oti_minus_ati
+- [PASS] current_agg_uses_il1_il2_il3_only
+- [PASS] voltage_agg_uses_vl1_vl2_vl3_only
+- [PASS] required_phases_valid_before_aggregation
+- [PASS] timestamps_unique_and_sorted
+- [PASS] 15_minute_interval_checked_and_gaps_documented
+- [PASS] exactly_six_output_columns
+- [PASS] no_nan_or_infinite_values_in_final_features
+- [PASS] final_dataset_unscaled
+- [PASS] lstm_vae_input_shape_compatible
+- [PASS] every_eligible_window_has_96_consecutive_valid_observations
+- [PASS] every_window_observation_is_15_minutes_apart
+- [PASS] no_window_crosses_a_prohibited_gap
+- [PASS] window_counts_reported_for_stride_4_and_stride_1
+- [PASS] timestamp_is_metadata_not_model_input
+- [PASS] exactly_one_cleaned_csv
+- [PASS] cleaned_csv_row_count_matches_final_dataset
+- [PASS] all_five_required_reports_generated
+- [PASS] no_model_training_or_anomaly_scoring_implemented
+      26. Paths of all generated files
+        - cleaned: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\transformer_layer2_cleaned.csv
+- quality: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\preprocessing_quality_report.json
+- summary: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\preprocessing_summary.txt
+- anomaly: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\preprocessing_anomaly_audit.csv
+- excluded: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\preprocessing_excluded_records.csv
+- validation: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\preprocessing_validation.json
+      27. Remaining limitations and warnings
+        - Source timestamps are timezone-naive; no timezone conversion was applied.
+- Exact-grid selection excluded 2587 off-grid merged timestamps instead of rounding them; some valid but irregularly timed measurements are therefore not in the final CSV.
+- 41 rows were excluded as confirmed invalid (OTI sensor spikes, temperature zeros, and zero phase voltage with non-zero current).
+- 43 rows remain unresolved because feature values are missing after the conservative 15-minute interpolation policy.
+- 444 cells across 75 rows are interpolated estimates, not original measurements; this is flagged in the quality report.
+- 27 long gaps exceed 360 minutes and break contiguous segments; no window crosses them.
+- Alarm/trip indicators (OTI_A, OTI_T, MOG_A), WTI, OLI, power factor, THD, frequency, energy, and power columns are diagnostic only and are not model features.
+- No supervised labels, scaler, train/validation/test split, sequence tensor, model, reconstruction error, KL divergence, anomaly score, or Layer 3 logic was created.
+- Window counts are pre-split upper bounds; a future chronological split will reduce the number of usable training/validation/test windows.
+- Voltage imbalance events, no-load intervals, and the de-energized interval were preserved as potentially meaningful operating conditions rather than automatically removed.
+
+      ================================================================================
+      END OF SUMMARY
+      ================================================================================

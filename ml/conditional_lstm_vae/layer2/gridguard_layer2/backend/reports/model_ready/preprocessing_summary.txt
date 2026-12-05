@@ -1,0 +1,52 @@
+================================================================================
+GRIDGUARD AI - LAYER 2 FINAL PREPROCESSING SUMMARY
+================================================================================
+Generated: 2026-12-05T20:13:42
+Input: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\transformer_layer2_cleaned.csv
+Status: PASS
+
+1. Original input row count: 17353
+2. Final eligible row count: 17164
+3. Excluded row count: 189
+4. Original zero-current count: 190
+5. Zero-current observations by classification: {"candidate_isolated_dropout": 1, "pre_load_candidate": 97, "shutdown_or_unknown": 92}
+6. Zero-current observations interpolated: 1
+7. Zero-current observations excluded: 189
+8. Original zero-voltage count: 1
+9. Zero-voltage observations interpolated: 0
+10. Zero-voltage observations excluded: 1
+11. Missing values filled: 0 cells across 0 rows
+12. Missing values excluded: 0 rows
+13. Negative temperature differences retained: 1043 (minimum -7.0)
+14. Number of continuous segments: 377 unique final segments (350 eligible, 27 excluded); partition-aware manifest has 353 eligible rows because 3 segments cross partition boundaries
+15. Segments too short for 96-step windows: 301
+16. Chronological split boundaries:
+    - train: rows 0..10297, 2019-07-04T17:15:00 to 2019-12-01T01:45:00 (10298 rows, 60.00%)
+    - validation: rows 10298..12871, 2019-12-01T02:00:00 to 2020-02-04T00:30:00 (2574 rows, 15.00%)
+    - calibration: rows 12872..14587, 2020-02-04T00:45:00 to 2020-02-29T05:15:00 (1716 rows, 10.00%)
+    - test: rows 14588..17163, 2020-02-29T05:30:00 to 2020-04-14T00:30:00 (2576 rows, 15.01%)
+17. Rows in each partition: {"calibration": 1716, "test": 2576, "train": 10298, "validation": 2574}
+18. Training windows using stride 4: 617
+19. Inference windows using stride 1: 1748 (validation 918, calibration 378, test 452)
+20. Scaler: standardization fitted on 10298 training rows only; feature order ['ATI', 'OTI', 'OTI_ATI_DIFF', 'CURRENT_AGG', 'VOLTAGE_AGG']; future information used: False
+21. Saved-file validation: 34/34 checks passed; overall PASS
+22. Final preprocessing status: PASS - dataset is training-ready
+
+Output files:
+  - training_ready: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\model_ready\training_ready.csv
+  - evaluation_pool: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\model_ready\evaluation_pool.csv
+  - train: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\model_ready\train.csv
+  - validation: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\model_ready\validation.csv
+  - calibration: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\model_ready\calibration.csv
+  - test: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\model_ready\test.csv
+  - segment_manifest: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\model_ready\segment_manifest.csv
+  - window_counts: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\model_ready\window_counts.json
+  - scaler: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\data\processed\model_ready\scaler.json
+  - excluded_audit: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\model_ready\preprocessing_excluded_records.csv
+  - quality: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\model_ready\preprocessing_quality_report.json
+  - summary: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\model_ready\preprocessing_summary.txt
+  - validation_report: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\model_ready\preprocessing_validation.csv
+  - tests_report: C:\Users\SHAIKH SANIYA\Downloads\layer2\gridguard_layer2\backend\reports\model_ready\edge_case_tests.json
+
+Note: excluded observations are not anomaly labels. They are preserved in the evaluation pool for review.
+================================================================================
