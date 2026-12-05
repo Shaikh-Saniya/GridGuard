@@ -1,5 +1,5 @@
-from app.motor.config import load_motor_config
-from app.motor.physics import (
+from app.modules.motor.config import load_motor_config
+from app.modules.motor.physics import (
     expected_steady_temp,
     expected_transient_temp,
     update_cusum,

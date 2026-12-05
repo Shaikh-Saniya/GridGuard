@@ -5,12 +5,12 @@ from datetime import datetime
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from app.core.database import Base
-from app.motor.alerting import process_rule_alerts, qualifying_trigger
-from app.motor.models.motor_alert import MotorAlert
-from app.motor.models.motor_reading import MotorReading
-from app.motor.models.motor_runtime_state import MotorRuntimeState
-from app.motor.routes import (
+from app.database.base import Base
+from app.modules.motor.alerting import process_rule_alerts, qualifying_trigger
+from app.modules.motor.models.motor_alert import MotorAlert
+from app.modules.motor.models.motor_reading import MotorReading
+from app.modules.motor.models.motor_runtime_state import MotorRuntimeState
+from app.modules.motor.routes import (
     alerts,
     dev_token,
     dq_route,
@@ -23,7 +23,7 @@ from app.motor.routes import (
     scenario,
     state,
 )
-from app.motor.ws import broadcast_motor, motor_connections
+from app.modules.motor.ws import broadcast_motor, motor_connections
 
 
 def motor_session(tmp_path):

@@ -1,9 +1,12 @@
-import jwt
 import hashlib
 import os
 from datetime import datetime, timedelta
-from typing import Optional, Any
+from typing import Any
+
+import jwt
+
 from app.core.config import settings
+
 
 def get_password_hash(password: str) -> str:
     # PBKDF2 HMAC SHA256 secure hash
@@ -23,7 +26,7 @@ def verify_password(plain_password: str, hashed_password: str) -> bool:
     except Exception:
         return False
 
-def create_access_token(subject: str | Any, expires_delta: Optional[timedelta] = None) -> str:
+def create_access_token(subject: str | Any, expires_delta: timedelta | None = None) -> str:
     if expires_delta:
         expire = datetime.utcnow() + expires_delta
     else:
@@ -33,7 +36,7 @@ def create_access_token(subject: str | Any, expires_delta: Optional[timedelta] =
     encoded_jwt = jwt.encode(to_encode, settings.JWT_SECRET, algorithm=settings.ALGORITHM)
     return encoded_jwt
 
-def decode_access_token(token: str) -> Optional[str]:
+def decode_access_token(token: str) -> str | None:
     try:
         payload = jwt.decode(token, settings.JWT_SECRET, algorithms=[settings.ALGORITHM])
         return payload.get("sub")

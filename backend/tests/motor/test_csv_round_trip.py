@@ -1,6 +1,6 @@
 from datetime import datetime
 
-from app.motor.routes.runs import CSV_COLUMNS
+from app.modules.motor.routes.runs import CSV_COLUMNS
 
 
 def test_csv_export_column_contract():

@@ -61,3 +61,83 @@
 ::-webkit-scrollbar-thumb:hover {
   background: #334155;
 }
+
+/* ------------------------------------------------------------------
+   Surfaces used by the ported Devices & Sensors and Settings views.
+   These are additive; the rest of the platform keeps its own styling.
+   ------------------------------------------------------------------ */
+.gg-card {
+  background: #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.gg-card:hover {
+  border-color: rgba(200, 166, 220, 0.18);
+}
+
+.gg-card-glow-plum {
+  background:
+    radial-gradient(120% 85% at 50% -15%, rgba(186, 140, 212, 0.24) 0%, rgba(18, 15, 22, 0) 65%),
+    #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+}
+
+.gg-card-glow-green {
+  background:
+    radial-gradient(120% 85% at 65% -15%, rgba(111, 207, 151, 0.18) 0%, rgba(18, 15, 22, 0) 65%),
+    #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+}
+
+.gg-card-inner {
+  background: rgba(255, 255, 255, 0.025);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 12px;
+}
+
+.gg-pill-active-soft {
+  background: linear-gradient(135deg, rgba(200, 166, 220, 0.38) 0%, rgba(145, 110, 168, 0.28) 100%);
+  border: 1px solid rgba(200, 166, 220, 0.35);
+  color: #f5effa;
+}
+
+.gg-pill-outline {
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: #e4dfeb;
+  transition: all 0.18s ease;
+}
+
+.gg-pill-outline:hover {
+  background: rgba(255, 255, 255, 0.06);
+  border-color: rgba(200, 166, 220, 0.35);
+  color: #ffffff;
+}
+
+.gg-badge-critical {
+  background: rgba(229, 128, 138, 0.14);
+  border: 1px solid rgba(229, 128, 138, 0.32);
+  color: #f0959e;
+}
+
+.gg-badge-normal {
+  background: rgba(111, 207, 151, 0.12);
+  border: 1px solid rgba(111, 207, 151, 0.28);
+  color: #7ee0a6;
+}
+
+.gg-badge-warning {
+  background: rgba(217, 167, 90, 0.14);
+  border: 1px solid rgba(217, 167, 90, 0.3);
+  color: #e6ba73;
+}
+
+.gg-badge-neutral {
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #b7b2c2;
+}

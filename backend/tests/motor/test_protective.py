@@ -1,5 +1,5 @@
-from app.motor.config import load_motor_config
-from app.motor.protective import evaluate_protective
+from app.modules.motor.config import load_motor_config
+from app.modules.motor.protective import evaluate_protective
 
 
 def test_casing_trip_after_three_samples():

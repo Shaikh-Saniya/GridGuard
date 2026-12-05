@@ -9,9 +9,12 @@ from alembic import context
 
 from app.core.config import settings
 
-from app.core.database import Base
-import app.models  # load all models for metadata
-import app.motor.models  # load motor-only models for migration metadata
+from app.database.base import Base, load_models
+
+# Import every relocated ORM model exactly once so it registers on the single
+# declarative ``Base.metadata``. Autogeneration therefore discovers both the
+# transformer and the isolated motor tables.
+load_models()
 
 config = context.config
 if config.config_file_name:

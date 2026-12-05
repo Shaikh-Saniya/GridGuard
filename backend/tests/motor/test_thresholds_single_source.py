@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 def test_motor_py_files_do_not_redeclare_known_threshold_literals():
-    motor_dir = Path(__file__).resolve().parents[2] / "app" / "motor"
+    motor_dir = Path(__file__).resolve().parents[2] / "app" / "modules" / "motor"
     forbidden_values = {
         "40.0", "45.0", "85.0", "1000.0", "2000.0", "1.5",
     }

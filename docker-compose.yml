@@ -1,5 +1,4 @@
 services:
-
   postgres:
     image: timescale/timescaledb:latest-pg15
     container_name: gridguard_db
@@ -23,15 +22,36 @@ services:
       dockerfile: Dockerfile
     container_name: gridguard_backend
     environment:
+      - ENV=${ENV:-development}
       - DATABASE_URL=postgresql://postgres:${DB_PASSWORD:?set DB_PASSWORD}@postgres:5432/gridguard
       - JWT_SECRET=${JWT_SECRET:?set JWT_SECRET}
-      - ML_MODE=mock
-      - SIMULATOR_ENABLED=true
+      - AUTH_REQUIRED=${AUTH_REQUIRED:-false}
+      - SEED_DEMO_DATA=${SEED_DEMO_DATA:-true}
+      - SIMULATOR_ENABLED=${SIMULATOR_ENABLED:-true}
+      - ML_MODE=${ML_MODE:-mock}
+      - ML_ARTIFACT_DIR=/app/ml/artifacts/transformer/lstm_vae
+      - REPORTS_OUTPUT_DIR=/app/reports/generated
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:3000,http://localhost:3002,http://localhost:5173}
+    volumes:
+      - ./ml/artifacts:/app/ml/artifacts:ro
+      - ./reports/generated:/app/reports/generated
     ports:
       - "8003:8000"
     depends_on:
       postgres:
         condition: service_healthy
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import urllib.request; urllib.request.urlopen('http://localhost:8000/health')",
+        ]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 20s
 
   frontend:
     build:
@@ -41,7 +61,8 @@ services:
     ports:
       - "3002:80"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
 
 volumes:
   postgres_data:

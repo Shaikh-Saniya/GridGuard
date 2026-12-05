@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 def test_motor_module_never_imports_transformer_models():
-    motor_dir = Path(__file__).resolve().parents[2] / "app" / "motor"
+    motor_dir = Path(__file__).resolve().parents[2] / "app" / "modules" / "motor"
     for path in motor_dir.rglob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
         for node in ast.walk(tree):
@@ -17,7 +17,7 @@ def test_motor_module_never_imports_transformer_models():
 
 
 def test_motor_files_do_not_reference_transformer_sensor_table():
-    motor_dir = Path(__file__).resolve().parents[2] / "app" / "motor"
+    motor_dir = Path(__file__).resolve().parents[2] / "app" / "modules" / "motor"
     for path in motor_dir.rglob("*.py"):
         text = path.read_text(encoding="utf-8")
         assert "SensorReading" not in text

@@ -7,7 +7,7 @@ predictive-maintenance module. Existing transformer code must not be changed or 
 
 ## Current development state
 
-- Implementation plan was stored in `docs/implementation-plan.md`.
+- Implementation plan was stored in `docs/project/implementation-plan.md`.
 - Documentation baseline is in progress.
 - No motor implementation has started.
 
@@ -18,12 +18,12 @@ predictive-maintenance module. Existing transformer code must not be changed or 
 
 ## Files changed
 
-- `docs/implementation-plan.md`
-- `docs/project-overview.md`
-- `docs/implementation-status.md`
-- `docs/changelog.md`
-- `docs/known-issues.md`
-- `docs/architecture-decisions.md`
+- `docs/project/implementation-plan.md`
+- `docs/project/overview.md`
+- `docs/project/implementation-status.md`
+- `docs/project/changelog.md`
+- `docs/project/known-issues.md`
+- `docs/architecture/decisions.md`
 - `docs/phases/phase-01.md`
 
 ## Exact next step

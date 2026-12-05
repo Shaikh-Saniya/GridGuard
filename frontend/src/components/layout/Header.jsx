@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Bell, User, Menu, Zap, CheckCircle2 } from 'lucide-react';
-import { useTransformer } from '../../context/TransformerContext';
-import { api } from '../../services/api';
+import { useTransformer } from '../../contexts/TransformerContext';
+import { api } from '../../services/apiClient';
 
 export default function Header({ title, subtitle, onMenuClick }) {
   const { selectedTransformer, setSelectedTransformer, transformers } = useTransformer();

@@ -13,3 +13,22 @@ ignore = [
   "SIM102",
   "TRY004",
 ]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-ra"
+filterwarnings = [
+  "ignore::DeprecationWarning:pydantic.*",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = [
+  "app/modules/motor/*",
+  "alembic/*",
+  "scripts/*",
+]
+
+[tool.coverage.report]
+show_missing = true

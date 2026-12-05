@@ -1,10 +1,10 @@
-from app.motor.rules.r1_high_ambient import evaluate_r1
-from app.motor.rules.r2_high_load_high_ambient import evaluate_r2
-from app.motor.rules.r3_rise_rate import evaluate_r3
-from app.motor.rules.r4_excess_temp_normal_load import evaluate_r4
-from app.motor.rules.r5_slow_cooling import evaluate_r5
-from app.motor.rules.r6_abnormal_cycles import evaluate_r6
-from app.motor.rules.r7_cumulative_stress import evaluate_r7
+from app.modules.motor.rules.r1_high_ambient import evaluate_r1
+from app.modules.motor.rules.r2_high_load_high_ambient import evaluate_r2
+from app.modules.motor.rules.r3_rise_rate import evaluate_r3
+from app.modules.motor.rules.r4_excess_temp_normal_load import evaluate_r4
+from app.modules.motor.rules.r5_slow_cooling import evaluate_r5
+from app.modules.motor.rules.r6_abnormal_cycles import evaluate_r6
+from app.modules.motor.rules.r7_cumulative_stress import evaluate_r7
 
 
 def test_r1_critical_during_starting():

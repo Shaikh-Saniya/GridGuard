@@ -39,7 +39,7 @@ def upgrade() -> None:
         sa.Column("label", sa.String(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=True),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_reading_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_reading_source"),
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index("ix_motor_readings_motor_source_ts", "motor_readings", ["motor_id", "source", "ts"])
@@ -61,7 +61,7 @@ def upgrade() -> None:
         sa.Column("runtime_state_snapshot", sa.JSON(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=True),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_run_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_run_source"),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("run_id"),
     )
@@ -95,7 +95,7 @@ def upgrade() -> None:
         sa.Column("cold_start", sa.Boolean(), nullable=False),
         sa.Column("created_at", sa.DateTime(), nullable=True),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_feature_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_feature_source"),
         sa.PrimaryKeyConstraint("id"),
     )
     op.create_index("ix_motor_features_motor_source_ts", "motor_features", ["motor_id", "source", "ts"])
@@ -117,7 +117,7 @@ def upgrade() -> None:
         sa.Column("requires", sa.JSON(), nullable=False),
         sa.Column("created_at", sa.DateTime(), nullable=True),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_rule_event_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_rule_event_source"),
         sa.CheckConstraint("rule_id IN ('R1','R2','R3','R4','R5','R6','R7')", name="ck_motor_rule_id"),
         sa.CheckConstraint("level IS NULL OR level IN ('Normal','Warning','Critical')", name="ck_motor_rule_level"),
         sa.PrimaryKeyConstraint("id"),
@@ -140,7 +140,7 @@ def upgrade() -> None:
         sa.Column("seeded", sa.Boolean(), nullable=False),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=True),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_baseline_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_baseline_source"),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("motor_id", "source", "metric", name="uq_motor_baseline_source_metric"),
     )
@@ -156,7 +156,7 @@ def upgrade() -> None:
         sa.Column("reason", sa.String(), nullable=False),
         sa.Column("created_at", sa.DateTime(), nullable=True),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_state_event_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_state_event_source"),
         sa.PrimaryKeyConstraint("id"),
     )
 
@@ -174,7 +174,7 @@ def upgrade() -> None:
         sa.Column("breakdown_json", sa.JSON(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=True),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_health_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_health_source"),
         sa.CheckConstraint("band IN ('Healthy','Good','Degraded','Poor','Critical')", name="ck_motor_health_band"),
         sa.CheckConstraint("status IN ('OK','PROVISIONAL','PROTECTIVE_TRIP')", name="ck_motor_health_status"),
         sa.PrimaryKeyConstraint("id"),
@@ -204,7 +204,7 @@ def upgrade() -> None:
         sa.Column("reset_by", sa.String(length=64), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=True),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_alert_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_alert_source"),
         sa.CheckConstraint("status IN ('ACTIVE','CLEARED')", name="ck_motor_alert_status"),
         sa.CheckConstraint("severity IN ('WARNING','CRITICAL')", name="ck_motor_alert_severity"),
         sa.CheckConstraint("alert_kind IN ('RULE_WARNING','RULE_CRITICAL','ESCALATION','PROTECTIVE_TRIP')", name="ck_motor_alert_kind"),
@@ -226,7 +226,7 @@ def upgrade() -> None:
         sa.Column("created_at", sa.DateTime(), nullable=True),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
         sa.CheckConstraint("severity IN ('WARNING','CRITICAL')", name="ck_motor_alert_hit_severity"),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_alert_hit_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_alert_hit_source"),
         sa.ForeignKeyConstraint(["alert_id"], ["motor_alerts.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("id"),
     )
@@ -259,7 +259,7 @@ def upgrade() -> None:
         sa.Column("starting_entered_at", sa.DateTime(), nullable=True),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
         sa.Column("created_at", sa.DateTime(), nullable=True),
-        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY')", name="ck_motor_runtime_source"),
+        sa.CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_runtime_source"),
         sa.CheckConstraint("calibration_status IN ('default','calibrated')", name="ck_motor_runtime_calibration"),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("motor_id", "source", name="uq_motor_runtime_motor_source"),

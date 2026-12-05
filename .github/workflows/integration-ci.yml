@@ -1,0 +1,51 @@
+name: Integration CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  compose:
+    runs-on: ubuntu-latest
+    env:
+      DB_PASSWORD: ci-postgres-password
+      JWT_SECRET: ci-jwt-secret-not-for-production
+      AUTH_REQUIRED: "false"
+      SEED_DEMO_DATA: "true"
+      ML_MODE: mock
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build images
+        run: docker compose build
+
+      - name: Start stack
+        run: docker compose up -d
+
+      - name: Wait for backend health
+        run: |
+          for i in $(seq 1 60); do
+            if curl -fsS http://localhost:8003/health; then
+              exit 0
+            fi
+            sleep 5
+          done
+          echo "Backend did not become healthy"
+          docker compose logs backend
+          exit 1
+
+      - name: Verify migrations applied
+        run: docker compose exec -T backend alembic current
+
+      - name: Verify frontend
+        run: curl -fsS http://localhost:3002/ > /dev/null
+
+      - name: Dump logs on failure
+        if: failure()
+        run: docker compose logs
+
+      - name: Stop stack
+        if: always()
+        run: docker compose down -v

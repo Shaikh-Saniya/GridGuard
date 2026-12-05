@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
-from app.motor.config import load_motor_config
-from app.motor.features import compute_basic_features, ols_slope
+from app.modules.motor.config import load_motor_config
+from app.modules.motor.features import compute_basic_features, ols_slope
 
 
 def test_basic_feature_medians_ema_and_power():

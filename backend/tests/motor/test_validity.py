@@ -1,8 +1,8 @@
 from collections import deque
 from datetime import datetime, timedelta
 
-from app.motor.config import load_motor_config
-from app.motor.validity import check_reading
+from app.modules.motor.config import load_motor_config
+from app.modules.motor.validity import check_reading
 
 
 def test_nan_and_infinite_are_rejected():

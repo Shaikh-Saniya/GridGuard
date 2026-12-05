@@ -1,6 +1,6 @@
-from app.motor.config import load_motor_config
-from app.motor.dummy_feed import DummyFeed
-from app.motor.replay import create_replay_run_id, replay_payload
+from app.modules.motor.config import load_motor_config
+from app.modules.motor.dummy_feed import DummyFeed
+from app.modules.motor.replay import create_replay_run_id, replay_payload
 
 
 def test_dummy_spike_stays_in_range_and_triggers_payload():

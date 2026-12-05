@@ -1,5 +1,5 @@
-from app.motor.baseline import BaselineStore
-from app.motor.config import load_motor_config
+from app.modules.motor.baseline import BaselineStore
+from app.modules.motor.config import load_motor_config
 
 
 def test_live_cold_and_dummy_seeded_are_isolated():

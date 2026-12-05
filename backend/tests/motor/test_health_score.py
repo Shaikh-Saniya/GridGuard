@@ -1,5 +1,5 @@
-from app.motor.config import load_motor_config
-from app.motor.health import calculate_health
+from app.modules.motor.config import load_motor_config
+from app.modules.motor.health import calculate_health
 
 
 def result(rule_id, level=None, status="OK"):

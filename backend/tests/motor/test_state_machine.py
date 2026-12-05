@@ -1,7 +1,7 @@
 from datetime import datetime, timedelta
 
-from app.motor.config import load_motor_config
-from app.motor.state_machine import MotorState, evaluate_state
+from app.modules.motor.config import load_motor_config
+from app.modules.motor.state_machine import MotorState, evaluate_state
 
 
 def test_starting_watchdog_moves_to_sensor_error_once():

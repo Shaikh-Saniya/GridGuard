@@ -3,10 +3,10 @@ from datetime import datetime, timedelta
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from app.core.database import Base
-from app.motor.models import MotorReading, MotorRuntimeState
-from app.motor.schemas.ingest import IngestPayload
-from app.motor.service import MotorService
+from app.database.base import Base
+from app.modules.motor.models import MotorReading, MotorRuntimeState
+from app.modules.motor.schemas.ingest import IngestPayload
+from app.modules.motor.service import MotorService
 
 
 def make_session(tmp_path):

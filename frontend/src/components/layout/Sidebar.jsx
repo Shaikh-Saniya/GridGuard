@@ -14,8 +14,10 @@ import {
   Shield,
   Zap,
   Cog,
+  Monitor,
+  SlidersHorizontal,
 } from 'lucide-react';
-import { useAuth } from '../../context/AuthContext';
+import { useAuth } from '../../contexts/AuthContext';
 
 const navItems = [
   { name: 'Home', path: '/', icon: Home },
@@ -29,6 +31,8 @@ const navItems = [
   { name: 'Alerts & Reports', path: '/alerts-reports', icon: BellRing },
   { name: 'Motor Monitor', path: '/monitor', icon: Cog },
   { name: 'Motor Rules', path: '/monitor/rules', icon: Zap },
+  { name: 'Devices & Sensors', path: '/devices-sensors', icon: Monitor },
+  { name: 'Settings', path: '/settings', icon: SlidersHorizontal },
 ];
 
 export default function Sidebar({ isOpen, onClose }) {

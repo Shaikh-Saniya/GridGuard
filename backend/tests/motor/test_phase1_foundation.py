@@ -1,7 +1,7 @@
 import ast
 from pathlib import Path
 
-from app.motor.config import load_motor_config
+from app.modules.motor.config import load_motor_config
 
 
 def test_motor_config_loads_and_validates():
@@ -17,10 +17,10 @@ def test_motor_starting_watchdog_config_is_valid():
 
 
 def test_motor_source_isolation_ast():
-    motor_dir = Path(__file__).resolve().parents[2] / "app" / "motor"
+    motor_dir = Path(__file__).resolve().parents[2] / "app" / "modules" / "motor"
     forbidden = {
-        "app.models.sensor_reading",
-        "backend.app.models.sensor_reading",
+        "app.modules.telemetry.models",
+        "backend.app.modules.telemetry.models",
     }
     for path in motor_dir.rglob("*.py"):
         tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
