@@ -1,0 +1,668 @@
+{
+  "phase": 2,
+  "report_type": "phase2_training_report",
+  "status": "completed",
+  "generated_at_utc": "2026-12-05T20:10:13+00:00",
+  "objective": "Train and select a normal-behaviour LSTM-VAE using training windows and validation total loss only.",
+  "phase1_verification": {
+    "status": "passed",
+    "report": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase1\\dataset_verification.json"
+  },
+  "dataset": {
+    "splits_used": [
+      "train",
+      "validation"
+    ],
+    "splits_not_used": [
+      "calibration",
+      "test"
+    ],
+    "final_dataset_csv": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\training_ready.csv",
+      "sha256": "86a2bf12127150e58126259b25f863583ffbdcdf5bc24e55a8c389b6e9a10c01",
+      "size_bytes": 1224375
+    },
+    "scaler_json": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+      "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+      "size_bytes": 727
+    },
+    "window_counts_json": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\window_counts.json",
+      "sha256": "ff278759b738d7c9c6d3205ebeafbf28216eb4cc426da2b3d5de280379e4ddae",
+      "size_bytes": 106636
+    },
+    "segment_manifest_csv": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\segment_manifest.csv",
+      "sha256": "e8866aee6441adcdf1d6612d9a7e1c3fcb0d9330497fdbf477990777778b04ab",
+      "size_bytes": 38975
+    },
+    "train_csv": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\train.csv",
+      "sha256": "78e710b53e9f951e795bdbccf7d839f1adcb8f25f71e1f1b750331a11f004323",
+      "size_bytes": 735812
+    },
+    "validation_csv": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\validation.csv",
+      "sha256": "945f6d7848d3fcc05ff5a509b27747396e63b5cb656fe942fd4c95c3b867863e",
+      "size_bytes": 183305
+    },
+    "train_windows_npz": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\train_windows.npz",
+      "sha256": "5726a8ba231b907e0dcbe6e88258ff802705281243d247e63e14fd611cb7ee5e",
+      "size_bytes": 123068
+    },
+    "validation_windows_npz": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\validation_windows.npz",
+      "sha256": "9725200279f8efafeda75cb6f2d2429889d9cdc7786b3648ecedd6e6c0338c53",
+      "size_bytes": 117845
+    },
+    "expected_window_counts": {
+      "train": 617,
+      "validation": 918,
+      "calibration": 378,
+      "test": 452
+    },
+    "feature_order": [
+      "ATI",
+      "OTI",
+      "OTI_ATI_DIFF",
+      "CURRENT_AGG",
+      "VOLTAGE_AGG"
+    ],
+    "window_length": 96,
+    "sampling_interval_minutes": 15,
+    "train_stride": 4,
+    "inference_stride": 1
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "torch_available": true,
+    "torch_version": "2.15.0+cpu",
+    "device": "cpu",
+    "torch_num_threads": 10,
+    "torch_deterministic_algorithms": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false
+  },
+  "training_time_seconds": {
+    "total": 612.700159400003,
+    "per_configuration": {
+      "A": 178.02298119995976,
+      "B": 148.83321860001888,
+      "C": 272.4008821999887
+    }
+  },
+  "configurations": {
+    "A": {
+      "status": "completed",
+      "architecture": {
+        "input_dim": 5,
+        "hidden_size": 32,
+        "latent_dim": 8,
+        "window_length": 96
+      },
+      "epochs_run": 76,
+      "stopped_early": true,
+      "best_epoch": 64,
+      "best_validation_metrics": {
+        "reconstruction_loss": 1.1370541361162605,
+        "kl_loss": 3.3227402992497863,
+        "total_loss": 1.1403768764155102,
+        "windows": 918
+      },
+      "best_train_metrics": {
+        "reconstruction_loss": 0.6594216216904997,
+        "kl_loss": 2.4956227809528864,
+        "total_loss": 0.6619172439196508
+      },
+      "total_seconds": 178.02298119995976,
+      "failure_reason": null,
+      "history_rows": 76
+    },
+    "B": {
+      "status": "completed",
+      "architecture": {
+        "input_dim": 5,
+        "hidden_size": 64,
+        "latent_dim": 16,
+        "window_length": 96
+      },
+      "epochs_run": 42,
+      "stopped_early": true,
+      "best_epoch": 30,
+      "best_validation_metrics": {
+        "reconstruction_loss": 1.050132047766434,
+        "kl_loss": 2.716650879720717,
+        "total_loss": 1.0528486986461547,
+        "windows": 918
+      },
+      "best_train_metrics": {
+        "reconstruction_loss": 0.6697109870045073,
+        "kl_loss": 1.2113842830858894,
+        "total_loss": 0.6709223766381003
+      },
+      "total_seconds": 148.83321860001888,
+      "failure_reason": null,
+      "history_rows": 42
+    },
+    "C": {
+      "status": "completed",
+      "architecture": {
+        "input_dim": 5,
+        "hidden_size": 96,
+        "latent_dim": 16,
+        "window_length": 96
+      },
+      "epochs_run": 53,
+      "stopped_early": true,
+      "best_epoch": 41,
+      "best_validation_metrics": {
+        "reconstruction_loss": 0.9285763093069488,
+        "kl_loss": 5.217011232521539,
+        "total_loss": 0.9337933205394703,
+        "windows": 918
+      },
+      "best_train_metrics": {
+        "reconstruction_loss": 0.6307655581585592,
+        "kl_loss": 2.1056982477828017,
+        "total_loss": 0.632871261292184
+      },
+      "total_seconds": 272.4008821999887,
+      "failure_reason": null,
+      "history_rows": 53
+    }
+  },
+  "selection": {
+    "metric": "validation_total_loss",
+    "best_validation_total_loss": 0.9337933205394703,
+    "tie_relative_tolerance": 0.01,
+    "tie_rule": "prefer the smaller hidden size, then smaller latent dimension",
+    "candidates_within_tolerance": [
+      "C"
+    ],
+    "selected_configuration": "C",
+    "rationale": "Configuration C had the lowest validation total loss (0.93379332); no other configuration was within 1%.",
+    "used_data": [
+      "train",
+      "validation"
+    ],
+    "calibration_or_test_used": false
+  },
+  "selected_model": {
+    "configuration": "C",
+    "architecture": {
+      "input_dim": 5,
+      "hidden_size": 96,
+      "latent_dim": 16,
+      "window_length": 96
+    },
+    "best_epoch": 41,
+    "best_validation_metrics": {
+      "reconstruction_loss": 0.9285763093069488,
+      "kl_loss": 5.217011232521539,
+      "total_loss": 0.9337933205394703,
+      "windows": 918
+    },
+    "best_train_metrics": {
+      "reconstruction_loss": 0.6307655581585592,
+      "kl_loss": 2.1056982477828017,
+      "total_loss": 0.632871261292184
+    },
+    "checkpoint": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+    "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+    "model_config": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_config.json",
+    "model_metadata": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_metadata.json"
+  },
+  "stability_analysis": {
+    "A": {
+      "available": true,
+      "all_recorded_losses_finite": true,
+      "best_epoch": 64,
+      "best_validation_total_loss": 1.1403768764155102,
+      "train_total_loss_at_best": 0.6619172439196508,
+      "train_validation_gap": 0.47845963249585943,
+      "train_validation_gap_relative": 0.7228390510913159,
+      "validation_kl_loss_at_best": 3.3227402992497863,
+      "beta_times_kl_at_best": 0.0033227402992497862,
+      "kl_share_of_total_loss_at_best": 0.0029137212161772256,
+      "posterior_collapse_indicator": false,
+      "overfitting_gap_indicator_heuristic": false,
+      "validation_worsened_after_best": true,
+      "train_improved_after_best": true,
+      "last_epoch": 76,
+      "last_validation_total_loss": 1.1851093363548935,
+      "last_train_total_loss": 0.6331315711019878,
+      "early_stopped": true,
+      "notes": [
+        "Posterior-collapse and overfitting indicators are descriptive heuristics, not selection criteria.",
+        "Configuration selection uses validation total loss only."
+      ]
+    },
+    "B": {
+      "available": true,
+      "all_recorded_losses_finite": true,
+      "best_epoch": 30,
+      "best_validation_total_loss": 1.0528486986461547,
+      "train_total_loss_at_best": 0.6709223766381003,
+      "train_validation_gap": 0.38192632200805443,
+      "train_validation_gap_relative": 0.5692556028937873,
+      "validation_kl_loss_at_best": 2.716650879720717,
+      "beta_times_kl_at_best": 0.0027166508797207174,
+      "kl_share_of_total_loss_at_best": 0.002580286116337538,
+      "posterior_collapse_indicator": false,
+      "overfitting_gap_indicator_heuristic": false,
+      "validation_worsened_after_best": true,
+      "train_improved_after_best": true,
+      "last_epoch": 42,
+      "last_validation_total_loss": 1.1711792126351193,
+      "last_train_total_loss": 0.6527020002879819,
+      "early_stopped": true,
+      "notes": [
+        "Posterior-collapse and overfitting indicators are descriptive heuristics, not selection criteria.",
+        "Configuration selection uses validation total loss only."
+      ]
+    },
+    "C": {
+      "available": true,
+      "all_recorded_losses_finite": true,
+      "best_epoch": 41,
+      "best_validation_total_loss": 0.9337933205394703,
+      "train_total_loss_at_best": 0.632871261292184,
+      "train_validation_gap": 0.3009220592472863,
+      "train_validation_gap_relative": 0.4754870028903977,
+      "validation_kl_loss_at_best": 5.217011232521539,
+      "beta_times_kl_at_best": 0.005217011232521539,
+      "kl_share_of_total_loss_at_best": 0.005586901424297587,
+      "posterior_collapse_indicator": false,
+      "overfitting_gap_indicator_heuristic": false,
+      "validation_worsened_after_best": true,
+      "train_improved_after_best": true,
+      "last_epoch": 53,
+      "last_validation_total_loss": 1.1094946375932049,
+      "last_train_total_loss": 0.628927217986634,
+      "early_stopped": true,
+      "notes": [
+        "Posterior-collapse and overfitting indicators are descriptive heuristics, not selection criteria.",
+        "Configuration selection uses validation total loss only."
+      ]
+    }
+  },
+  "validation_analysis": {
+    "windows": 918,
+    "score_summary": {
+      "count": 918,
+      "min": 0.35218730855370467,
+      "max": 1.6835652497421563,
+      "mean": 0.9285762838601074,
+      "median": 0.8511778455558336,
+      "std": 0.30698060069936645,
+      "p90": 1.3625806491184398,
+      "p95": 1.4579816479798613,
+      "p97_5": 1.5494154788231795,
+      "p99": 1.6569939869760815,
+      "mad": 0.23079019043020638,
+      "scaled_mad": 0.34216953633182395
+    },
+    "feature_analysis": {
+      "per_feature": {
+        "ATI": {
+          "mean": 2.1694397213851437,
+          "median": 1.8677669692527692,
+          "std": 0.913016481972806,
+          "min": 0.6807605490974349,
+          "max": 4.3556957390226945,
+          "mean_share_of_total_score": 0.4540838988314668
+        },
+        "OTI": {
+          "mean": 1.106142322774125,
+          "median": 0.9769256521357763,
+          "std": 0.4636839037904104,
+          "min": 0.3349897507166831,
+          "max": 2.1947059354838907,
+          "mean_share_of_total_score": 0.23186088489836357
+        },
+        "OTI_ATI_DIFF": {
+          "mean": 0.5286390565133743,
+          "median": 0.5078054725431813,
+          "std": 0.207278255124287,
+          "min": 0.19825051653674666,
+          "max": 1.1364320630796165,
+          "mean_share_of_total_score": 0.11929779950439266
+        },
+        "CURRENT_AGG": {
+          "mean": 0.5231976649397009,
+          "median": 0.5403221354972483,
+          "std": 0.10047990625787817,
+          "min": 0.1326074322469335,
+          "max": 0.6758300574001116,
+          "mean_share_of_total_score": 0.12214438584168766
+        },
+        "VOLTAGE_AGG": {
+          "mean": 0.3154626536881903,
+          "median": 0.32020770829104406,
+          "std": 0.0882322312535017,
+          "min": 0.14752572903783198,
+          "max": 0.5407555247675903,
+          "mean_share_of_total_score": 0.0726130309240893
+        }
+      },
+      "worst_reconstructed_feature": "ATI",
+      "dominant_feature_counts": {
+        "ATI": 918,
+        "OTI": 0,
+        "OTI_ATI_DIFF": 0,
+        "CURRENT_AGG": 0,
+        "VOLTAGE_AGG": 0
+      },
+      "dominant_feature_shares": {
+        "ATI": 1.0,
+        "OTI": 0.0,
+        "OTI_ATI_DIFF": 0.0,
+        "CURRENT_AGG": 0.0,
+        "VOLTAGE_AGG": 0.0
+      },
+      "interpretation_note": "Feature errors are in scaled units. A large value identifies a reconstruction contribution, not a confirmed physical fault."
+    },
+    "scores_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\validation_scores.csv",
+    "feature_errors_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\feature_error_scores.csv",
+    "used_for_model_selection": false,
+    "note": "These validation scores are descriptive Phase 2 diagnostics. Threshold selection must wait until Phase 3 and use calibration windows only."
+  },
+  "plots": [
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\feature_error_comparison.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\kl_loss_by_epoch.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\reconstruction_loss_by_epoch.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\total_loss_curves.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\validation_score_distribution.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\validation_score_over_time.png"
+  ],
+  "plot_errors": [],
+  "reload_verification": {
+    "report": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\model_reload_verification.json",
+    "status": "passed",
+    "returncode": 0,
+    "stdout": "PASSED - reloaded lstm_vae_best.pt on cpu, shape=(918, 96, 5), max repeat difference=0.000e+00\nReport: C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\model_reload_verification.json\n",
+    "stderr": ""
+  },
+  "artifacts": {
+    "checkpoint": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+    "model_config": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_config.json",
+    "model_metadata": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_metadata.json",
+    "training_history": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\training_history.csv",
+    "validation_scores": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\validation_scores.csv",
+    "feature_error_scores": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\feature_error_scores.csv",
+    "reload_verification": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\model_reload_verification.json"
+  },
+  "acceptance_checks": [
+    {
+      "name": "phase1_verification_passed",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "status": "passed"
+      }
+    },
+    {
+      "name": "all_three_configurations_completed",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "completed": [
+          "A",
+          "B",
+          "C"
+        ],
+        "failed": []
+      }
+    },
+    {
+      "name": "selection_used_validation_total_loss_only",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "metric": "validation_total_loss",
+        "best_validation_total_loss": 0.9337933205394703,
+        "tie_relative_tolerance": 0.01,
+        "tie_rule": "prefer the smaller hidden size, then smaller latent dimension",
+        "candidates_within_tolerance": [
+          "C"
+        ],
+        "selected_configuration": "C",
+        "rationale": "Configuration C had the lowest validation total loss (0.93379332); no other configuration was within 1%.",
+        "used_data": [
+          "train",
+          "validation"
+        ],
+        "calibration_or_test_used": false
+      }
+    },
+    {
+      "name": "per_configuration_checkpoints_saved",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "A": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_A_best.pt",
+        "B": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_B_best.pt",
+        "C": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_C_best.pt"
+      }
+    },
+    {
+      "name": "selected_checkpoint_saved",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+        "size_bytes": 353585,
+        "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d"
+      }
+    },
+    {
+      "name": "training_history_saved",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "rows": 171
+      }
+    },
+    {
+      "name": "training_history_has_required_columns",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "training_history_finite",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "columns_checked": [
+          "train_reconstruction_loss",
+          "train_kl_loss",
+          "train_total_loss",
+          "validation_reconstruction_loss",
+          "validation_kl_loss",
+          "validation_total_loss",
+          "epoch_seconds"
+        ]
+      }
+    },
+    {
+      "name": "validation_scores_saved",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\validation_scores.csv",
+        "rows": 918,
+        "expected": 918
+      }
+    },
+    {
+      "name": "feature_wise_errors_saved",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\feature_error_scores.csv",
+        "rows": 4590,
+        "features": [
+          "ATI",
+          "CURRENT_AGG",
+          "OTI",
+          "OTI_ATI_DIFF",
+          "VOLTAGE_AGG"
+        ]
+      }
+    },
+    {
+      "name": "reconstruction_errors_finite",
+      "passed": true,
+      "critical": true,
+      "details": null
+    },
+    {
+      "name": "checkpoint_reloadable_in_separate_process",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "report": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\model_reload_verification.json",
+        "returncode": 0,
+        "summary": {
+          "critical_checks": 13,
+          "critical_failed": 0,
+          "failed_check_names": []
+        },
+        "stderr": ""
+      }
+    },
+    {
+      "name": "output_shape_exact",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "shape": [
+          918,
+          96,
+          5
+        ],
+        "expected": [
+          918,
+          96,
+          5
+        ]
+      }
+    },
+    {
+      "name": "deterministic_inference",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "max_abs_difference": 0.0,
+        "bitwise_equal": true,
+        "tolerance": 1e-06,
+        "mode": "latent mean (mu), no sampling, model.eval(), no grad"
+      }
+    },
+    {
+      "name": "metadata_complete",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "feature_order_unchanged",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "feature_order": [
+          "ATI",
+          "OTI",
+          "OTI_ATI_DIFF",
+          "CURRENT_AGG",
+          "VOLTAGE_AGG"
+        ]
+      }
+    },
+    {
+      "name": "scaler_reference_recorded",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+        "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+        "fitted_on": "training partition only (train.csv)"
+      }
+    },
+    {
+      "name": "calibration_and_test_data_untouched",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "before": {
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\calibration_windows.npz": "897124a2926c7b3eceebe9e97821080cef8b547ba853687a30f83e93fadb0d21",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\test_windows.npz": "1853eb7be0235604b1f7ced6ab7d7303979985037f00cf76a161f07cd28fcdd0",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\calibration.csv": "fc4fbcaa5df3c74b6640404119ed0d6d68ae6705b0f824fae46732e3a3746e02",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\test.csv": "79dbfb0cf4f3620c4a4537195f7d30857f0d8e87452cd8fe72bbc7322668e076",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaled\\calibration_scaled.csv": "8ced9b30b54f299f5819e20703518c626f5f34e04ec954279c78cb8535a09a35",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaled\\test_scaled.csv": "bf356407e85f9b00bf7bf520543d0e7f3b3835008aed708e07d0e888dde0d3ac"
+        },
+        "after": {
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\calibration_windows.npz": "897124a2926c7b3eceebe9e97821080cef8b547ba853687a30f83e93fadb0d21",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\test_windows.npz": "1853eb7be0235604b1f7ced6ab7d7303979985037f00cf76a161f07cd28fcdd0",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\calibration.csv": "fc4fbcaa5df3c74b6640404119ed0d6d68ae6705b0f824fae46732e3a3746e02",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\test.csv": "79dbfb0cf4f3620c4a4537195f7d30857f0d8e87452cd8fe72bbc7322668e076",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaled\\calibration_scaled.csv": "8ced9b30b54f299f5819e20703518c626f5f34e04ec954279c78cb8535a09a35",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaled\\test_scaled.csv": "bf356407e85f9b00bf7bf520543d0e7f3b3835008aed708e07d0e888dde0d3ac"
+        }
+      }
+    },
+    {
+      "name": "calibration_and_test_not_used",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "splits_used": [
+          "train",
+          "validation"
+        ],
+        "splits_not_used": [
+          "calibration",
+          "test"
+        ]
+      }
+    },
+    {
+      "name": "reproducibility_controls_recorded",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "mode": "latent mean (mu)",
+        "sampling_during_training": true,
+        "sampling_during_validation_or_inference": false,
+        "reproducibility_controls": {
+          "python_random_seed": 42,
+          "numpy_seed": 42,
+          "torch_seed": 42,
+          "dataloader_generator_seed": 42,
+          "cudnn_deterministic": true,
+          "cudnn_benchmark": false
+        }
+      }
+    }
+  ],
+  "limitations": [
+    "Reconstruction errors are in scaled units, not degrees Celsius, amperes or volts.",
+    "The dataset has no verified transformer-fault labels; no supervised accuracy is claimed.",
+    "A low reconstruction loss does not automatically imply the best anomaly detector; Phase 4 must evaluate detection behaviour.",
+    "Calibration and test windows were not used for training, early stopping or model selection.",
+    "Stride-1 validation windows overlap and are not independent observations.",
+    "The selected model is a research prototype, not a live deployment validation."
+  ],
+  "plot_fix_note": "Two plotting bugs were found during review and fixed without touching the frozen model: (1) Matplotlib 3.11 removed the boxplot 'labels' kwarg (renamed 'tick_labels') - feature_error_comparison.png regenerated; (2) the loss-curve 'best epoch' marker selected the first flagged epoch instead of the final one, so it always showed epoch 1 - all three loss curves regenerated from the saved training history CSVs with the correct best epochs (A=64, B=30, C=41)."
+}

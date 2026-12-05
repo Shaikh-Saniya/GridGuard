@@ -1,0 +1,445 @@
+{
+  "model_type": "LSTMVAE",
+  "phase": 2,
+  "status": "completed",
+  "created_at_utc": "2026-12-05T20:10:06+00:00",
+  "selected_configuration": "C",
+  "architecture": {
+    "input_dim": 5,
+    "hidden_size": 96,
+    "latent_dim": 16,
+    "window_length": 96
+  },
+  "hidden_size": 96,
+  "latent_dim": 16,
+  "beta": 0.001,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "max_epochs": 100,
+  "early_stopping_patience": 12,
+  "best_epoch": 41,
+  "epochs_run": 53,
+  "stopped_early": true,
+  "random_seed": 42,
+  "feature_order": [
+    "ATI",
+    "OTI",
+    "OTI_ATI_DIFF",
+    "CURRENT_AGG",
+    "VOLTAGE_AGG"
+  ],
+  "window_size": 96,
+  "sampling_interval_minutes": 15,
+  "selection_metric": "validation_total_loss",
+  "selection": {
+    "metric": "validation_total_loss",
+    "best_validation_total_loss": 0.9337933205394703,
+    "tie_relative_tolerance": 0.01,
+    "tie_rule": "prefer the smaller hidden size, then smaller latent dimension",
+    "candidates_within_tolerance": [
+      "C"
+    ],
+    "selected_configuration": "C",
+    "rationale": "Configuration C had the lowest validation total loss (0.93379332); no other configuration was within 1%.",
+    "used_data": [
+      "train",
+      "validation"
+    ],
+    "calibration_or_test_used": false
+  },
+  "best_validation_metrics": {
+    "reconstruction_loss": 0.9285763093069488,
+    "kl_loss": 5.217011232521539,
+    "total_loss": 0.9337933205394703,
+    "windows": 918
+  },
+  "best_train_metrics": {
+    "reconstruction_loss": 0.6307655581585592,
+    "kl_loss": 2.1056982477828017,
+    "total_loss": 0.632871261292184
+  },
+  "scaler": {
+    "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+    "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+    "type": "standardization",
+    "formula": "(x - mean) / scale",
+    "feature_order": [
+      "ATI",
+      "OTI",
+      "OTI_ATI_DIFF",
+      "CURRENT_AGG",
+      "VOLTAGE_AGG"
+    ],
+    "mean": [
+      28.60362853631773,
+      31.262850391629446,
+      2.6592218553117113,
+      90.1822506045834,
+      235.90487958545347
+    ],
+    "scale": [
+      3.9862675218427395,
+      5.508647740846035,
+      2.406325021851521,
+      37.182655728869825,
+      8.085237411801309
+    ],
+    "std_ddof": 0,
+    "fitted_on": "training partition only (train.csv)",
+    "training_rows": 10298,
+    "future_information_used": false
+  },
+  "datasets": {
+    "splits_used": [
+      "train",
+      "validation"
+    ],
+    "splits_not_used": [
+      "calibration",
+      "test"
+    ],
+    "final_dataset_csv": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\training_ready.csv",
+      "sha256": "86a2bf12127150e58126259b25f863583ffbdcdf5bc24e55a8c389b6e9a10c01",
+      "size_bytes": 1224375
+    },
+    "scaler_json": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+      "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+      "size_bytes": 727
+    },
+    "window_counts_json": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\window_counts.json",
+      "sha256": "ff278759b738d7c9c6d3205ebeafbf28216eb4cc426da2b3d5de280379e4ddae",
+      "size_bytes": 106636
+    },
+    "segment_manifest_csv": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\segment_manifest.csv",
+      "sha256": "e8866aee6441adcdf1d6612d9a7e1c3fcb0d9330497fdbf477990777778b04ab",
+      "size_bytes": 38975
+    },
+    "train_csv": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\train.csv",
+      "sha256": "78e710b53e9f951e795bdbccf7d839f1adcb8f25f71e1f1b750331a11f004323",
+      "size_bytes": 735812
+    },
+    "validation_csv": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\validation.csv",
+      "sha256": "945f6d7848d3fcc05ff5a509b27747396e63b5cb656fe942fd4c95c3b867863e",
+      "size_bytes": 183305
+    },
+    "train_windows_npz": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\train_windows.npz",
+      "sha256": "5726a8ba231b907e0dcbe6e88258ff802705281243d247e63e14fd611cb7ee5e",
+      "size_bytes": 123068
+    },
+    "validation_windows_npz": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\validation_windows.npz",
+      "sha256": "9725200279f8efafeda75cb6f2d2429889d9cdc7786b3648ecedd6e6c0338c53",
+      "size_bytes": 117845
+    },
+    "expected_window_counts": {
+      "train": 617,
+      "validation": 918,
+      "calibration": 378,
+      "test": 452
+    },
+    "feature_order": [
+      "ATI",
+      "OTI",
+      "OTI_ATI_DIFF",
+      "CURRENT_AGG",
+      "VOLTAGE_AGG"
+    ],
+    "window_length": 96,
+    "sampling_interval_minutes": 15,
+    "train_stride": 4,
+    "inference_stride": 1
+  },
+  "configurations": {
+    "A": {
+      "status": "completed",
+      "architecture": {
+        "input_dim": 5,
+        "hidden_size": 32,
+        "latent_dim": 8,
+        "window_length": 96
+      },
+      "epochs_run": 76,
+      "stopped_early": true,
+      "best_epoch": 64,
+      "best_validation_metrics": {
+        "reconstruction_loss": 1.1370541361162605,
+        "kl_loss": 3.3227402992497863,
+        "total_loss": 1.1403768764155102,
+        "windows": 918
+      },
+      "best_train_metrics": {
+        "reconstruction_loss": 0.6594216216904997,
+        "kl_loss": 2.4956227809528864,
+        "total_loss": 0.6619172439196508
+      },
+      "total_seconds": 178.02298119995976,
+      "failure_reason": null,
+      "history_rows": 76
+    },
+    "B": {
+      "status": "completed",
+      "architecture": {
+        "input_dim": 5,
+        "hidden_size": 64,
+        "latent_dim": 16,
+        "window_length": 96
+      },
+      "epochs_run": 42,
+      "stopped_early": true,
+      "best_epoch": 30,
+      "best_validation_metrics": {
+        "reconstruction_loss": 1.050132047766434,
+        "kl_loss": 2.716650879720717,
+        "total_loss": 1.0528486986461547,
+        "windows": 918
+      },
+      "best_train_metrics": {
+        "reconstruction_loss": 0.6697109870045073,
+        "kl_loss": 1.2113842830858894,
+        "total_loss": 0.6709223766381003
+      },
+      "total_seconds": 148.83321860001888,
+      "failure_reason": null,
+      "history_rows": 42
+    },
+    "C": {
+      "status": "completed",
+      "architecture": {
+        "input_dim": 5,
+        "hidden_size": 96,
+        "latent_dim": 16,
+        "window_length": 96
+      },
+      "epochs_run": 53,
+      "stopped_early": true,
+      "best_epoch": 41,
+      "best_validation_metrics": {
+        "reconstruction_loss": 0.9285763093069488,
+        "kl_loss": 5.217011232521539,
+        "total_loss": 0.9337933205394703,
+        "windows": 918
+      },
+      "best_train_metrics": {
+        "reconstruction_loss": 0.6307655581585592,
+        "kl_loss": 2.1056982477828017,
+        "total_loss": 0.632871261292184
+      },
+      "total_seconds": 272.4008821999887,
+      "failure_reason": null,
+      "history_rows": 53
+    }
+  },
+  "stability_analysis": {
+    "A": {
+      "available": true,
+      "all_recorded_losses_finite": true,
+      "best_epoch": 64,
+      "best_validation_total_loss": 1.1403768764155102,
+      "train_total_loss_at_best": 0.6619172439196508,
+      "train_validation_gap": 0.47845963249585943,
+      "train_validation_gap_relative": 0.7228390510913159,
+      "validation_kl_loss_at_best": 3.3227402992497863,
+      "beta_times_kl_at_best": 0.0033227402992497862,
+      "kl_share_of_total_loss_at_best": 0.0029137212161772256,
+      "posterior_collapse_indicator": false,
+      "overfitting_gap_indicator_heuristic": false,
+      "validation_worsened_after_best": true,
+      "train_improved_after_best": true,
+      "last_epoch": 76,
+      "last_validation_total_loss": 1.1851093363548935,
+      "last_train_total_loss": 0.6331315711019878,
+      "early_stopped": true,
+      "notes": [
+        "Posterior-collapse and overfitting indicators are descriptive heuristics, not selection criteria.",
+        "Configuration selection uses validation total loss only."
+      ]
+    },
+    "B": {
+      "available": true,
+      "all_recorded_losses_finite": true,
+      "best_epoch": 30,
+      "best_validation_total_loss": 1.0528486986461547,
+      "train_total_loss_at_best": 0.6709223766381003,
+      "train_validation_gap": 0.38192632200805443,
+      "train_validation_gap_relative": 0.5692556028937873,
+      "validation_kl_loss_at_best": 2.716650879720717,
+      "beta_times_kl_at_best": 0.0027166508797207174,
+      "kl_share_of_total_loss_at_best": 0.002580286116337538,
+      "posterior_collapse_indicator": false,
+      "overfitting_gap_indicator_heuristic": false,
+      "validation_worsened_after_best": true,
+      "train_improved_after_best": true,
+      "last_epoch": 42,
+      "last_validation_total_loss": 1.1711792126351193,
+      "last_train_total_loss": 0.6527020002879819,
+      "early_stopped": true,
+      "notes": [
+        "Posterior-collapse and overfitting indicators are descriptive heuristics, not selection criteria.",
+        "Configuration selection uses validation total loss only."
+      ]
+    },
+    "C": {
+      "available": true,
+      "all_recorded_losses_finite": true,
+      "best_epoch": 41,
+      "best_validation_total_loss": 0.9337933205394703,
+      "train_total_loss_at_best": 0.632871261292184,
+      "train_validation_gap": 0.3009220592472863,
+      "train_validation_gap_relative": 0.4754870028903977,
+      "validation_kl_loss_at_best": 5.217011232521539,
+      "beta_times_kl_at_best": 0.005217011232521539,
+      "kl_share_of_total_loss_at_best": 0.005586901424297587,
+      "posterior_collapse_indicator": false,
+      "overfitting_gap_indicator_heuristic": false,
+      "validation_worsened_after_best": true,
+      "train_improved_after_best": true,
+      "last_epoch": 53,
+      "last_validation_total_loss": 1.1094946375932049,
+      "last_train_total_loss": 0.628927217986634,
+      "early_stopped": true,
+      "notes": [
+        "Posterior-collapse and overfitting indicators are descriptive heuristics, not selection criteria.",
+        "Configuration selection uses validation total loss only."
+      ]
+    }
+  },
+  "validation_score_summary": {
+    "count": 918,
+    "min": 0.35218730855370467,
+    "max": 1.6835652497421563,
+    "mean": 0.9285762838601074,
+    "median": 0.8511778455558336,
+    "std": 0.30698060069936645,
+    "p90": 1.3625806491184398,
+    "p95": 1.4579816479798613,
+    "p97_5": 1.5494154788231795,
+    "p99": 1.6569939869760815,
+    "mad": 0.23079019043020638,
+    "scaled_mad": 0.34216953633182395
+  },
+  "feature_analysis": {
+    "per_feature": {
+      "ATI": {
+        "mean": 2.1694397213851437,
+        "median": 1.8677669692527692,
+        "std": 0.913016481972806,
+        "min": 0.6807605490974349,
+        "max": 4.3556957390226945,
+        "mean_share_of_total_score": 0.4540838988314668
+      },
+      "OTI": {
+        "mean": 1.106142322774125,
+        "median": 0.9769256521357763,
+        "std": 0.4636839037904104,
+        "min": 0.3349897507166831,
+        "max": 2.1947059354838907,
+        "mean_share_of_total_score": 0.23186088489836357
+      },
+      "OTI_ATI_DIFF": {
+        "mean": 0.5286390565133743,
+        "median": 0.5078054725431813,
+        "std": 0.207278255124287,
+        "min": 0.19825051653674666,
+        "max": 1.1364320630796165,
+        "mean_share_of_total_score": 0.11929779950439266
+      },
+      "CURRENT_AGG": {
+        "mean": 0.5231976649397009,
+        "median": 0.5403221354972483,
+        "std": 0.10047990625787817,
+        "min": 0.1326074322469335,
+        "max": 0.6758300574001116,
+        "mean_share_of_total_score": 0.12214438584168766
+      },
+      "VOLTAGE_AGG": {
+        "mean": 0.3154626536881903,
+        "median": 0.32020770829104406,
+        "std": 0.0882322312535017,
+        "min": 0.14752572903783198,
+        "max": 0.5407555247675903,
+        "mean_share_of_total_score": 0.0726130309240893
+      }
+    },
+    "worst_reconstructed_feature": "ATI",
+    "dominant_feature_counts": {
+      "ATI": 918,
+      "OTI": 0,
+      "OTI_ATI_DIFF": 0,
+      "CURRENT_AGG": 0,
+      "VOLTAGE_AGG": 0
+    },
+    "dominant_feature_shares": {
+      "ATI": 1.0,
+      "OTI": 0.0,
+      "OTI_ATI_DIFF": 0.0,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 0.0
+    },
+    "interpretation_note": "Feature errors are in scaled units. A large value identifies a reconstruction contribution, not a confirmed physical fault."
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "torch_available": true,
+    "torch_version": "2.15.0+cpu",
+    "device": "cpu",
+    "torch_num_threads": 10,
+    "torch_deterministic_algorithms": false,
+    "cudnn_deterministic": false,
+    "cudnn_benchmark": false
+  },
+  "deterministic_inference": {
+    "mode": "latent mean (mu)",
+    "sampling_during_training": true,
+    "sampling_during_validation_or_inference": false,
+    "reproducibility_controls": {
+      "python_random_seed": 42,
+      "numpy_seed": 42,
+      "torch_seed": 42,
+      "dataloader_generator_seed": 42,
+      "cudnn_deterministic": true,
+      "cudnn_benchmark": false
+    }
+  },
+  "checkpoint": {
+    "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+    "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+    "size_bytes": 353585
+  },
+  "training_history": {
+    "combined_path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\training_history.csv",
+    "per_configuration_paths": {
+      "A": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\training_history_A.csv",
+      "B": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\training_history_B.csv",
+      "C": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\training_history_C.csv"
+    },
+    "rows": 171
+  },
+  "artifacts": {
+    "model_config_json": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_config.json",
+    "model_metadata_json": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_metadata.json",
+    "validation_scores_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\validation_scores.csv",
+    "feature_error_scores_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\feature_error_scores.csv",
+    "phase2_report_json": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\phase2_training_report.json",
+    "phase2_report_markdown": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\phase2_training_report.md",
+    "plots": [
+      "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\feature_error_comparison.png",
+      "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\kl_loss_by_epoch.png",
+      "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\reconstruction_loss_by_epoch.png",
+      "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\total_loss_curves.png",
+      "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\validation_score_distribution.png",
+      "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase2\\plots\\validation_score_over_time.png"
+    ],
+    "plot_fix_note": "Two plotting bugs were found during review and fixed without touching the frozen model: (1) Matplotlib 3.11 removed the boxplot 'labels' kwarg (renamed 'tick_labels') - feature_error_comparison.png regenerated; (2) the loss-curve 'best epoch' marker selected the first flagged epoch instead of the final one, so it always showed epoch 1 - all three loss curves regenerated from the saved training history CSVs with the correct best epochs (A=64, B=30, C=41)."
+  }
+}

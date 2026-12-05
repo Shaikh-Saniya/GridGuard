@@ -1,0 +1,37 @@
+{
+  "model_type": "LSTMVAE",
+  "selected_configuration": "C",
+  "architecture": {
+    "input_dim": 5,
+    "hidden_size": 96,
+    "latent_dim": 16,
+    "window_length": 96
+  },
+  "feature_order": [
+    "ATI",
+    "OTI",
+    "OTI_ATI_DIFF",
+    "CURRENT_AGG",
+    "VOLTAGE_AGG"
+  ],
+  "window_length": 96,
+  "sampling_interval_minutes": 15,
+  "beta": 0.001,
+  "optimizer": "Adam",
+  "learning_rate": 0.001,
+  "batch_size": 32,
+  "max_epochs": 100,
+  "early_stopping_patience": 12,
+  "random_seed": 42,
+  "selection_metric": "validation_total_loss",
+  "best_epoch": 41,
+  "best_validation_metrics": {
+    "reconstruction_loss": 0.9285763093069488,
+    "kl_loss": 5.217011232521539,
+    "total_loss": 0.9337933205394703,
+    "windows": 918
+  },
+  "checkpoint_path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+  "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+  "created_at_utc": "2026-12-05T20:10:06+00:00"
+}

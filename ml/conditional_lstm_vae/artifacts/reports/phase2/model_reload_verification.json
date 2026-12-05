@@ -1,0 +1,196 @@
+{
+  "report_type": "phase2_model_reload_verification",
+  "generated_at_utc": "2026-12-05T20:10:11+00:00",
+  "checkpoint": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+  "split": "validation",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "torch_available": true,
+    "torch_version": "2.15.0+cpu"
+  },
+  "device": "cpu",
+  "checkpoint_metadata": {
+    "configuration": "C",
+    "architecture": {
+      "input_dim": 5,
+      "hidden_size": 96,
+      "latent_dim": 16,
+      "window_length": 96
+    },
+    "feature_columns": [
+      "ATI",
+      "OTI",
+      "OTI_ATI_DIFF",
+      "CURRENT_AGG",
+      "VOLTAGE_AGG"
+    ],
+    "beta": 0.001,
+    "best_epoch": 41,
+    "selection_metric": "validation_total_loss",
+    "created_at_utc": "2026-12-05T20:10:00+00:00"
+  },
+  "windows": 918,
+  "score_summary": {
+    "min": 0.35218730855370467,
+    "max": 1.6835652497421563,
+    "mean": 0.9285762838601074,
+    "median": 0.8511778455558336
+  },
+  "checks": [
+    {
+      "name": "checkpoint_exists",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+        "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d"
+      }
+    },
+    {
+      "name": "checkpoint_reloadable",
+      "passed": true,
+      "critical": true,
+      "details": null
+    },
+    {
+      "name": "checkpoint_metadata_complete",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "missing": []
+      }
+    },
+    {
+      "name": "feature_order_matches",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "checkpoint": [
+          "ATI",
+          "OTI",
+          "OTI_ATI_DIFF",
+          "CURRENT_AGG",
+          "VOLTAGE_AGG"
+        ],
+        "expected": [
+          "ATI",
+          "OTI",
+          "OTI_ATI_DIFF",
+          "CURRENT_AGG",
+          "VOLTAGE_AGG"
+        ]
+      }
+    },
+    {
+      "name": "model_config_matches_checkpoint",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "checkpoint_architecture": {
+          "input_dim": 5,
+          "hidden_size": 96,
+          "latent_dim": 16,
+          "window_length": 96
+        },
+        "model_config_architecture": {
+          "input_dim": 5,
+          "hidden_size": 96,
+          "latent_dim": 16,
+          "window_length": 96
+        }
+      }
+    },
+    {
+      "name": "input_loaded",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "shape": [
+          918,
+          96,
+          5
+        ]
+      }
+    },
+    {
+      "name": "input_matches_specification",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "shape": [
+          918,
+          96,
+          5
+        ]
+      }
+    },
+    {
+      "name": "output_shape_exact",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "shape": [
+          918,
+          96,
+          5
+        ],
+        "expected": [
+          918,
+          96,
+          5
+        ]
+      }
+    },
+    {
+      "name": "reconstruction_finite",
+      "passed": true,
+      "critical": true,
+      "details": null
+    },
+    {
+      "name": "scores_finite",
+      "passed": true,
+      "critical": true,
+      "details": null
+    },
+    {
+      "name": "feature_errors_have_five_columns",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "shape": [
+          918,
+          5
+        ]
+      }
+    },
+    {
+      "name": "deterministic_inference",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "max_abs_difference": 0.0,
+        "bitwise_equal": true,
+        "tolerance": 1e-06,
+        "mode": "latent mean (mu), no sampling, model.eval(), no grad"
+      }
+    },
+    {
+      "name": "scores_reproducible",
+      "passed": true,
+      "critical": true,
+      "details": {
+        "max_score_difference": 0.0
+      }
+    }
+  ],
+  "summary": {
+    "critical_checks": 13,
+    "critical_failed": 0,
+    "failed_check_names": []
+  },
+  "status": "passed"
+}
