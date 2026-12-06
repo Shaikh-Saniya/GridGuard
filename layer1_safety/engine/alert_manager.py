@@ -68,6 +68,11 @@ class AlertManager:
                 "detail": {"started_at": started_at.isoformat()},
             }
         )
+        # Severity history: the creation transition is the first append-only
+        # entry; direct CRITICAL creation counts as the first critical episode.
+        alert.record_severity(severity, confirmed_at, "created")
+        if severity == "critical":
+            alert.critical_episode_count = 1
         runtime.alerts[alert_id] = alert
         self._emit(
             runtime,
@@ -104,7 +109,11 @@ class AlertManager:
     # ------------------------------------------------------------------
     def escalate_alert(self, *, runtime: DeviceRuntime, alert_id: str, ts_utc: datetime) -> Alert:
         alert = runtime.alerts[alert_id]
-        alert.current_severity = "critical"
+        if alert.current_severity != "critical":
+            # Idempotent transition: exactly one critical episode per entry into
+            # CRITICAL (W→C increments; a repeated call while already CRITICAL
+            # must not increment again).
+            alert.enter_critical(ts_utc, "escalated_from_warning")
         alert.last_updated_at = ts_utc
         alert.add_history(
             {"event": "escalated", "timestamp_utc": ts_utc.isoformat(), "severity": "critical"}
@@ -126,7 +135,9 @@ class AlertManager:
 
     def downgrade_alert(self, *, runtime: DeviceRuntime, alert_id: str, ts_utc: datetime) -> Alert:
         alert = runtime.alerts[alert_id]
-        alert.current_severity = "warning"
+        # Downgrade is a severity transition (recorded) but never a new
+        # critical episode; the severity history stays append-only.
+        alert.record_severity("warning", ts_utc, "downgraded_from_critical")
         alert.last_updated_at = ts_utc
         alert.add_history(
             {"event": "downgraded", "timestamp_utc": ts_utc.isoformat(), "severity": "warning"}

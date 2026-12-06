@@ -65,7 +65,11 @@ CREATE TABLE IF NOT EXISTS alerts (
     closure_reason       TEXT,
     configuration_version TEXT NOT NULL,
     source               TEXT NOT NULL,
-    history_json         TEXT NOT NULL
+    history_json         TEXT NOT NULL,
+    severity_history_json TEXT NOT NULL DEFAULT '[]',
+    severity_changed_at  TEXT,
+    max_severity         TEXT NOT NULL DEFAULT 'warning',
+    critical_episode_count INTEGER NOT NULL DEFAULT 0
 );
 CREATE INDEX IF NOT EXISTS idx_alerts_device ON alerts(device_id);
 
@@ -117,8 +121,24 @@ class Database:
             self._connection.execute("PRAGMA journal_mode = WAL;")
             self._connection.execute("PRAGMA synchronous = NORMAL;")
             self._connection.executescript(SCHEMA)
+            self._migrate(self._connection)
             self._connection.commit()
         return self._connection
+
+    @staticmethod
+    def _migrate(connection: sqlite3.Connection) -> None:
+        """Add severity-history columns to alerts tables created by older versions."""
+
+        existing = {row["name"] for row in connection.execute("PRAGMA table_info(alerts)")}
+        migrations = {
+            "severity_history_json": "ALTER TABLE alerts ADD COLUMN severity_history_json TEXT NOT NULL DEFAULT '[]'",
+            "severity_changed_at": "ALTER TABLE alerts ADD COLUMN severity_changed_at TEXT",
+            "max_severity": "ALTER TABLE alerts ADD COLUMN max_severity TEXT NOT NULL DEFAULT 'warning'",
+            "critical_episode_count": "ALTER TABLE alerts ADD COLUMN critical_episode_count INTEGER NOT NULL DEFAULT 0",
+        }
+        for column, statement in migrations.items():
+            if column not in existing:
+                connection.execute(statement)
 
     def close(self) -> None:
         if self._connection is not None:

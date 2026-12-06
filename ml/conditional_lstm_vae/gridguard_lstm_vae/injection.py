@@ -102,6 +102,17 @@ def _apply_pattern(
         modified[start:end, diff] += level * diff_scale_ratio
         modified[start:end, current] += level
         modified[start:end, voltage] -= level
+    elif pattern == "ati_sudden":
+        # Context-novelty channel: ambient step (protocol v2; never a fault alert).
+        modified[start:end, ati] += level
+    elif pattern == "oti_high_low_load":
+        # Deliberately unusual joint combination: hot oil under very low load.
+        # CURRENT is forced to the scaled value of the historical minimum (22 A
+        # -> (22 - 90.18) / 37.18 = -1.83 sigma); OTI raised by `level` with the
+        # derived difference recalculated consistently.
+        modified[start:end, oti] += level
+        modified[start:end, diff] += level * diff_scale_ratio
+        modified[start:end, current] = -1.83
     else:
         raise ValueError(f"unknown injection pattern: {pattern}")
     return modified

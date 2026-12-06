@@ -1,0 +1,151 @@
+{
+  "fold": "2019-10",
+  "derived_from": "inner_oof_scores_only",
+  "thresholds": {
+    "A": {
+      "definition": "mean of five raw reconstruction errors",
+      "threshold": {
+        "method": "percentile_97.5",
+        "threshold_value": 2.516769110587,
+        "median": 1.0522234104400001,
+        "mad": 0.3297082670800001,
+        "mad_robust_scale": 0.48882547677280813,
+        "candidates": {
+          "median_plus_3x_robust_scale": 2.5186998407584245,
+          "p95": 2.476861492444,
+          "p97_5": 2.516769110587,
+          "p99": 3.268490361336002
+        },
+        "n": 3259,
+        "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+      },
+      "inner_block_rates": {
+        "2019-07": 0.0,
+        "2019-08": 17.82608695652174,
+        "2019-09": 0.0,
+        "2019-11": 0.0,
+        "2019-12": 0.0,
+        "2020-01": 0.0,
+        "2020-02": 0.0,
+        "2020-03": 0.0,
+        "2020-04": 0.0
+      }
+    },
+    "B_max": {
+      "definition": "max of five normalised scores (normalised five-feature)",
+      "threshold": {
+        "method": "percentile_97.5",
+        "threshold_value": 10.607741734714088,
+        "median": 1.55592121713112,
+        "mad": 1.4391920482559362,
+        "mad_robust_scale": 2.133746130744251,
+        "candidates": {
+          "median_plus_3x_robust_scale": 7.957159609363872,
+          "p95": 10.137793255301668,
+          "p97_5": 10.607741734714088,
+          "p99": 13.572410874039964
+        },
+        "n": 3259,
+        "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+      },
+      "inner_block_rates": {
+        "2019-07": 0.0,
+        "2019-08": 17.82608695652174,
+        "2019-09": 0.0,
+        "2019-11": 0.0,
+        "2019-12": 0.0,
+        "2020-01": 0.0,
+        "2020-02": 0.0,
+        "2020-03": 0.0,
+        "2020-04": 0.0
+      }
+    },
+    "B_mean": {
+      "definition": "mean of five normalised scores",
+      "threshold": {
+        "method": "percentile_97.5",
+        "threshold_value": 4.3809720079210575,
+        "median": 0.42399154213598234,
+        "mad": 0.4176144406914387,
+        "mad_robust_scale": 0.619155169769127,
+        "candidates": {
+          "median_plus_3x_robust_scale": 2.281457051443363,
+          "p95": 4.036005326773192,
+          "p97_5": 4.3809720079210575,
+          "p99": 6.064180266950155
+        },
+        "n": 3259,
+        "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+      },
+      "inner_block_rates": {
+        "2019-07": 0.0,
+        "2019-08": 17.82608695652174,
+        "2019-09": 0.0,
+        "2019-11": 0.0,
+        "2019-12": 0.0,
+        "2020-01": 0.0,
+        "2020-02": 0.0,
+        "2020-03": 0.0,
+        "2020-04": 0.0
+      }
+    },
+    "C_max": {
+      "definition": "max of four transformer-variable normalised scores; ATI excluded",
+      "threshold": {
+        "method": "percentile_97.5",
+        "threshold_value": 10.607741734714088,
+        "median": 0.8515524291949117,
+        "mad": 0.7874063521990248,
+        "mad_robust_scale": 1.167408657770274,
+        "candidates": {
+          "median_plus_3x_robust_scale": 4.353778402505734,
+          "p95": 10.137793255301668,
+          "p97_5": 10.607741734714088,
+          "p99": 13.572410874039964
+        },
+        "n": 3259,
+        "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+      },
+      "inner_block_rates": {
+        "2019-07": 0.0,
+        "2019-08": 17.82608695652174,
+        "2019-09": 0.0,
+        "2019-11": 0.0,
+        "2019-12": 0.0,
+        "2020-01": 0.0,
+        "2020-02": 0.0,
+        "2020-03": 0.0,
+        "2020-04": 0.0
+      }
+    },
+    "C_mean": {
+      "definition": "mean of four transformer-variable normalised scores; ATI excluded",
+      "threshold": {
+        "method": "percentile_97.5",
+        "threshold_value": 5.476215009901321,
+        "median": 0.25950387442973866,
+        "mad": 0.25457651344731924,
+        "mad_robust_scale": 0.3774351388369955,
+        "candidates": {
+          "median_plus_3x_robust_scale": 1.3918092909407251,
+          "p95": 5.032724387208091,
+          "p97_5": 5.476215009901321,
+          "p99": 7.553536781105929
+        },
+        "n": 3259,
+        "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+      },
+      "inner_block_rates": {
+        "2019-07": 0.0,
+        "2019-08": 17.82608695652174,
+        "2019-09": 0.0,
+        "2019-11": 0.0,
+        "2019-12": 0.0,
+        "2020-01": 0.0,
+        "2020-02": 0.0,
+        "2020-03": 0.0,
+        "2020-04": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,115 @@
+{
+  "heldout_month": "2020-02",
+  "train_months": [
+    "2019-07",
+    "2019-08",
+    "2019-09",
+    "2019-10",
+    "2019-11",
+    "2019-12",
+    "2020-01",
+    "2020-03",
+    "2020-04"
+  ],
+  "block_start_index": 12692,
+  "block_end_index": 14660,
+  "purged_rows": 2160,
+  "train_row_count": 15004,
+  "train_windows": 816,
+  "val_windows": 143,
+  "heldout_windows": 378,
+  "purge_readings": 96,
+  "train_stride": 4,
+  "eval_stride": 1,
+  "status": "OK",
+  "scaler_sha256": "cc9df3d3fee8e68dcbd6b4673d5c0804f9472b1bb750b6668e9ff2ba1badae21",
+  "seeds": {
+    "42": {
+      "status": "completed",
+      "best_epoch": 3,
+      "epochs_run": 9,
+      "best_val_total_loss": 1.106033229788075,
+      "checkpoint_sha256": "1980a2e8d0a73a36800edc7f228d7ea2aba2a28b298626c5edf8b450765d7950"
+    },
+    "43": {
+      "status": "completed",
+      "best_epoch": 24,
+      "epochs_run": 25,
+      "best_val_total_loss": 0.8207498472911546,
+      "checkpoint_sha256": "bb2a3653e25b52e4bc82dd9160858db212bbaf709231a2e7b45bc0acb11dd288"
+    },
+    "44": {
+      "status": "completed",
+      "best_epoch": 7,
+      "epochs_run": 13,
+      "best_val_total_loss": 1.0569668986845266,
+      "checkpoint_sha256": "ca540e95f9e8c479e49c008a79096a3a016ea2640864aabad005c7f45423936c"
+    }
+  },
+  "inner": {
+    "2019-07": {
+      "status": "completed",
+      "best_epoch": 7,
+      "train_windows": 765,
+      "inner_windows": 219,
+      "checkpoint_sha256": "11beb957d776b80bb3d1f7f847650a8c578014ac1bfc1f31c8579b502e7a6b2e"
+    },
+    "2019-08": {
+      "status": "completed",
+      "best_epoch": 1,
+      "train_windows": 699,
+      "inner_windows": 460,
+      "checkpoint_sha256": "104388817961a19e66833e7a6a60d69df28b89cb7d53775d933495d881340fa5"
+    },
+    "2019-09": {
+      "status": "completed",
+      "best_epoch": 1,
+      "train_windows": 716,
+      "inner_windows": 463,
+      "checkpoint_sha256": "9608264db18220b2a2310088d0409f5cf1ef755e44953ee2ecbf9fcdbb4387a1"
+    },
+    "2019-10": {
+      "status": "completed",
+      "best_epoch": 1,
+      "train_windows": 612,
+      "inner_windows": 883,
+      "checkpoint_sha256": "caa432b1054a37f4160cc129cb4fab77d9b439ce5d9579fb4ef4ed1032ebddd2"
+    },
+    "2019-11": {
+      "status": "completed",
+      "best_epoch": 1,
+      "train_windows": 708,
+      "inner_windows": 400,
+      "checkpoint_sha256": "e1903db26bba15a38afcb5d8d6a3cbc5fdd158854f103a4d1fc2e8e6c1d165bf"
+    },
+    "2019-12": {
+      "status": "completed",
+      "best_epoch": 1,
+      "train_windows": 722,
+      "inner_windows": 434,
+      "checkpoint_sha256": "38a38e6c0b95779a2e6904391472de4eac258440415dcad23808d691d9934666"
+    },
+    "2020-01": {
+      "status": "completed",
+      "best_epoch": 1,
+      "train_windows": 718,
+      "inner_windows": 453,
+      "checkpoint_sha256": "fc14bba6c1cefcb1d4cdcd05c25e4203a540cd75fe5abc4dd761acf13f413495"
+    },
+    "2020-03": {
+      "status": "completed",
+      "best_epoch": 19,
+      "train_windows": 780,
+      "inner_windows": 87,
+      "checkpoint_sha256": "5cd60e8088a868c0936ab8f0250ff135b0569eb60cc1fa0fc8feefa3f5eb142b"
+    },
+    "2020-04": {
+      "status": "completed",
+      "best_epoch": 23,
+      "train_windows": 737,
+      "inner_windows": 365,
+      "checkpoint_sha256": "e81e5785742d157aceeb1c6a175656b12bfb6facee4b24a5a8c6a53f26453d58"
+    }
+  },
+  "wall_seconds": 345.0
+}

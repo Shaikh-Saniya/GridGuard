@@ -64,8 +64,9 @@ INSERT INTO alerts (
     alert_id, device_id, rule_id, parameter, status, initial_severity,
     current_severity, started_at, confirmed_at, last_updated_at, closed_at,
     peak_value, peak_at, trough_value, trough_at, stale_since, stale_reason,
-    closure_reason, configuration_version, source, history_json
-) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+    closure_reason, configuration_version, source, history_json,
+    severity_history_json, severity_changed_at, max_severity, critical_episode_count
+) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
 ON CONFLICT(alert_id) DO UPDATE SET
     status=excluded.status,
     current_severity=excluded.current_severity,
@@ -78,7 +79,11 @@ ON CONFLICT(alert_id) DO UPDATE SET
     stale_since=excluded.stale_since,
     stale_reason=excluded.stale_reason,
     closure_reason=excluded.closure_reason,
-    history_json=excluded.history_json
+    history_json=excluded.history_json,
+    severity_history_json=excluded.severity_history_json,
+    severity_changed_at=excluded.severity_changed_at,
+    max_severity=excluded.max_severity,
+    critical_episode_count=excluded.critical_episode_count
 """
 
 
@@ -174,6 +179,10 @@ class SQLitePersistence:
                 alert.configuration_version,
                 alert.source,
                 json.dumps(alert.history, default=str),
+                json.dumps(alert.severity_history, default=str),
+                _iso(alert.severity_changed_at),
+                alert.max_severity,
+                int(alert.critical_episode_count),
             ),
         )
 
@@ -333,6 +342,15 @@ def build_runtime_from_snapshot(rule_set: RuleSet, snapshot: dict[str, Any]) -> 
                 source=row["source"],
                 history=json.loads(row["history_json"]),
             )
+            # Severity history (Work 1): restored intact after restarts; older
+            # databases without the columns keep their defaults.
+            try:
+                alert.severity_history = json.loads(row["severity_history_json"] or "[]")
+                alert.severity_changed_at = _from_iso(row["severity_changed_at"])
+                alert.max_severity = row["max_severity"] or "warning"
+                alert.critical_episode_count = int(row["critical_episode_count"] or 0)
+            except (KeyError, TypeError, ValueError):
+                pass
             runtime.alerts[alert.alert_id] = alert
         for row in data.get("identities", []):
             runtime.duplicate_cache[(row["device_id"], row["ts_utc"])] = row["payload_hash"]

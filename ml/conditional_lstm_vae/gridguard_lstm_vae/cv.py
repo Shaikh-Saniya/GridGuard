@@ -144,8 +144,8 @@ def build_fold(
     purge[max(0, block_start - PURGE):min(len(timeline), block_end + PURGE)] = True
 
     train_months = sorted({m for m in pd.unique(months) if m != heldout_month})
-    train_positions_all: list[int] = []
-    heldout_positions_all: list[int] = []
+    train_index_lists: list[np.ndarray] = []
+    heldout_index_lists: list[np.ndarray] = []
 
     for segment in pd.unique(timeline["segment_index"]):
         positions = np.flatnonzero(timeline["segment_index"].to_numpy() == segment)
@@ -156,8 +156,7 @@ def build_fold(
             window_idx = positions[offset : offset + WINDOW]
             if in_block[window_idx].any():
                 continue  # window touching the held-out month is excluded entirely
-            train_positions_all.extend(window_idx.tolist())
-            train_positions_all.append(-1)  # sentinel separator
+            train_index_lists.append(window_idx)
         # Held-out windows: entirely within the held-out month.
         heldout_starts = _window_starts_for_segment(
             positions, ~in_block, window=WINDOW, stride=eval_stride, require_all_free=True
@@ -165,24 +164,20 @@ def build_fold(
         for offset in heldout_starts:
             window_idx = positions[offset : offset + WINDOW]
             if in_block[window_idx].all():
-                heldout_positions_all.extend(window_idx.tolist())
-                heldout_positions_all.append(-1)
+                heldout_index_lists.append(window_idx)
 
-    def _split_windows(flat: list[int]) -> tuple[np.ndarray, list[str], np.ndarray]:
-        if not flat:
-            return np.empty((0, WINDOW, C.N_FEATURES), dtype=np.float32), [], np.empty(0, dtype=int)
-        flat_array = np.asarray(flat, dtype=int)
-        boundaries = np.flatnonzero(flat_array == -1)
-        splits = np.split(np.delete(flat_array, boundaries), boundaries)
-        arrays = [values[group] for group in splits if len(group) == WINDOW]
-        endpoint_lists = [timestamps[group[-1]] for group in splits if len(group) == WINDOW]
-        starts = np.asarray([group[0] for group in splits if len(group) == WINDOW], dtype=int)
-        if not arrays:
-            return np.empty((0, WINDOW, C.N_FEATURES), dtype=np.float32), [], np.empty(0, dtype=int)
-        return np.stack(arrays), list(endpoint_lists), starts
+    def _stack(index_lists: list[np.ndarray]) -> tuple[np.ndarray, list[str], np.ndarray]:
+        valid = [idx for idx in index_lists if len(idx) == WINDOW]
+        if not valid:
+            empty_w = np.empty((0, WINDOW, C.N_FEATURES), dtype=np.float32)
+            return empty_w, [], np.empty(0, dtype=int)
+        windows = np.stack([values[idx] for idx in valid])
+        endpoints = [str(timestamps[idx[-1]]) for idx in valid]
+        starts = np.asarray([int(idx[0]) for idx in valid], dtype=int)
+        return windows, endpoints, starts
 
-    train_windows, _, train_starts = _split_windows(train_positions_all)
-    heldout_windows, heldout_endpoints, _ = _split_windows(heldout_positions_all)
+    train_windows, _, train_starts = _stack(train_index_lists)
+    heldout_windows, heldout_endpoints, _ = _stack(heldout_index_lists)
 
     if len(heldout_windows) < min_windows or len(train_windows) < 100:
         return None  # caller records INSUFFICIENT_EVIDENCE
@@ -244,8 +239,8 @@ def build_inner_fold(
     purge[max(0, block_start - PURGE):min(len(timeline), block_end + PURGE)] = True
 
     train_months = sorted({m for m in pd.unique(months) if m not in (outer_month, inner_month)})
-    train_positions_all: list[int] = []
-    heldout_positions_all: list[int] = []
+    train_index_lists: list[np.ndarray] = []
+    heldout_index_lists: list[np.ndarray] = []
 
     for segment in pd.unique(timeline["segment_index"]):
         positions = np.flatnonzero(timeline["segment_index"].to_numpy() == segment)
@@ -255,31 +250,27 @@ def build_inner_fold(
             window_months = set(months[window_idx])
             if inner_month in window_months or outer_month in window_months:
                 continue
-            train_positions_all.extend(window_idx.tolist())
-            train_positions_all.append(-1)
+            train_index_lists.append(window_idx)
         heldout_starts = _window_starts_for_segment(
             positions, ~in_block, window=WINDOW, stride=eval_stride, require_all_free=True
         )
         for offset in heldout_starts:
             window_idx = positions[offset : offset + WINDOW]
             if in_block[window_idx].all():
-                heldout_positions_all.extend(window_idx.tolist())
-                heldout_positions_all.append(-1)
+                heldout_index_lists.append(window_idx)
 
-    def _split_windows(flat: list[int]) -> tuple[np.ndarray, np.ndarray]:
-        if not flat:
-            return np.empty((0, WINDOW, C.N_FEATURES), dtype=np.float32), np.empty(0, dtype=int)
-        flat_array = np.asarray(flat, dtype=int)
-        boundaries = np.flatnonzero(flat_array == -1)
-        splits = np.split(np.delete(flat_array, boundaries), boundaries)
-        arrays = [values[group] for group in splits if len(group) == WINDOW]
-        starts = np.asarray([group[0] for group in splits if len(group) == WINDOW], dtype=int)
-        if not arrays:
-            return np.empty((0, WINDOW, C.N_FEATURES), dtype=np.float32), np.empty(0, dtype=int)
-        return np.stack(arrays), starts
+    def _stack(index_lists: list[np.ndarray]) -> tuple[np.ndarray, np.ndarray, list[str]]:
+        valid = [idx for idx in index_lists if len(idx) == WINDOW]
+        if not valid:
+            empty_w = np.empty((0, WINDOW, C.N_FEATURES), dtype=np.float32)
+            return empty_w, np.empty(0, dtype=int), []
+        windows = np.stack([values[idx] for idx in valid])
+        starts = np.asarray([int(idx[0]) for idx in valid], dtype=int)
+        endpoints = [str(timestamps[idx[-1]]) for idx in valid]
+        return windows, starts, endpoints
 
-    train_windows, train_starts = _split_windows(train_positions_all)
-    heldout_windows, _ = _split_windows(heldout_positions_all)
+    train_windows, train_starts, _ = _stack(train_index_lists)
+    heldout_windows, _, heldout_endpoints = _stack(heldout_index_lists)
     if len(heldout_windows) < 30 or len(train_windows) < 100:
         return None
 
@@ -306,6 +297,6 @@ def build_inner_fold(
         train_window_starts=train_starts,
         val_windows=val_windows,
         heldout_windows=heldout_windows,
-        heldout_endpoints=[],
+        heldout_endpoints=heldout_endpoints,
         scaler=scaler,
     )

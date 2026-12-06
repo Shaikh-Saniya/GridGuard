@@ -16,10 +16,19 @@ class AlertStatus(str, Enum):
 
 CLOSURE_REASONS = ("recovered", "stale_timeout", "administrative_reset")
 
+SEVERITY_ORDER = {"warning": 1, "critical": 2}
+
 
 @dataclass
 class Alert:
-    """One Layer 1 alert with full traceability."""
+    """One Layer 1 alert with full traceability.
+
+    ``severity_history`` is append-only: every severity transition is recorded
+    and never removed. ``critical_episode_count`` increments exactly once per
+    entry into CRITICAL (direct creation or WARNING→CRITICAL transition);
+    CRITICAL→WARNING→CRITICAL therefore counts as two episodes, while a STALE
+    alert resuming at the same severity does not create a new episode.
+    """
 
     alert_id: str
     device_id: str
@@ -43,6 +52,10 @@ class Alert:
     configuration_version: str = "unknown"
     source: str = "layer1"
     history: list[dict[str, Any]] = field(default_factory=list)
+    severity_history: list[dict[str, Any]] = field(default_factory=list)
+    severity_changed_at: datetime | None = None
+    max_severity: str = "warning"
+    critical_episode_count: int = 0
 
     @property
     def is_open(self) -> bool:
@@ -50,6 +63,27 @@ class Alert:
 
     def add_history(self, entry: dict[str, Any]) -> None:
         self.history.append(entry)
+
+    def record_severity(self, severity: str, ts_utc: datetime, reason: str) -> None:
+        """Append-only severity transition record (never deleted or rewritten)."""
+
+        self.severity_history.append(
+            {
+                "severity": severity,
+                "timestamp_utc": ts_utc.isoformat(),
+                "reason": reason,
+            }
+        )
+        self.severity_changed_at = ts_utc
+        if SEVERITY_ORDER.get(severity, 0) > SEVERITY_ORDER.get(self.max_severity, 0):
+            self.max_severity = severity
+        self.current_severity = severity
+
+    def enter_critical(self, ts_utc: datetime, reason: str) -> None:
+        """Record a transition into CRITICAL and count one critical episode."""
+
+        self.record_severity("critical", ts_utc, reason)
+        self.critical_episode_count += 1
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -61,6 +95,12 @@ class Alert:
             "status": self.status.value,
             "initial_severity": self.initial_severity,
             "current_severity": self.current_severity,
+            "max_severity": self.max_severity,
+            "critical_episode_count": self.critical_episode_count,
+            "severity_history": self.severity_history,
+            "severity_changed_at": self.severity_changed_at.isoformat()
+            if self.severity_changed_at
+            else None,
             "started_at": self.started_at.isoformat() if self.started_at else None,
             "confirmed_at": self.confirmed_at.isoformat() if self.confirmed_at else None,
             "last_updated_at": self.last_updated_at.isoformat() if self.last_updated_at else None,

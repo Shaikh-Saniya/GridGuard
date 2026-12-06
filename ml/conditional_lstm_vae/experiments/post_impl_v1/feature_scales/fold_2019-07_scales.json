@@ -1,0 +1,42 @@
+{
+  "fold": "2019-07",
+  "derived_from": "inner_oof_errors",
+  "inner_windows": 3923,
+  "scales": {
+    "ATI": {
+      "median": 0.9645839465,
+      "mad": 0.3560475835,
+      "robust_scale": 0.5278761472971,
+      "method": "mad",
+      "n": 3923
+    },
+    "OTI": {
+      "median": 0.8476185509,
+      "mad": 0.41199071750000005,
+      "robust_scale": 0.6108174377655,
+      "method": "mad",
+      "n": 3923
+    },
+    "OTI_ATI_DIFF": {
+      "median": 0.7080056129,
+      "mad": 0.22108824179999997,
+      "robust_scale": 0.32778542729267995,
+      "method": "mad",
+      "n": 3923
+    },
+    "CURRENT_AGG": {
+      "median": 0.8976369663,
+      "mad": 0.2750284691,
+      "robust_scale": 0.40775720828766,
+      "method": "mad",
+      "n": 3923
+    },
+    "VOLTAGE_AGG": {
+      "median": 0.825393329,
+      "mad": 0.5326213498999999,
+      "robust_scale": 0.7896644133617398,
+      "method": "mad",
+      "n": 3923
+    }
+  }
+}

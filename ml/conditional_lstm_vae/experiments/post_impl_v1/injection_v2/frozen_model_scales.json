@@ -1,0 +1,40 @@
+{
+  "derived_from": "frozen model calibration errors (held-out for the frozen model)",
+  "scales": {
+    "ATI": {
+      "median": 2.0994563525,
+      "mad": 0.5033881734999999,
+      "robust_scale": 0.7463233060310998,
+      "method": "mad",
+      "n": 378
+    },
+    "OTI": {
+      "median": 1.0902514,
+      "mad": 0.22061850869999994,
+      "robust_scale": 0.32708900099861987,
+      "method": "mad",
+      "n": 378
+    },
+    "OTI_ATI_DIFF": {
+      "median": 0.43872444899999996,
+      "mad": 0.09003216649999995,
+      "robust_scale": 0.13348169005289992,
+      "method": "mad",
+      "n": 378
+    },
+    "CURRENT_AGG": {
+      "median": 0.5918328701,
+      "mad": 0.03140944029999998,
+      "robust_scale": 0.046567636188779966,
+      "method": "mad",
+      "n": 378
+    },
+    "VOLTAGE_AGG": {
+      "median": 0.2184873585,
+      "mad": 0.0549005717,
+      "robust_scale": 0.08139558760242,
+      "method": "mad",
+      "n": 378
+    }
+  }
+}

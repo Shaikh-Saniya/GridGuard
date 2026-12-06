@@ -121,6 +121,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[insufficient] {heldout}", flush=True)
             continue
 
+        fold_dir.mkdir(parents=True, exist_ok=True)
+
         scaler_path = fold_dir / "scaler.json"
         scaler_path.write_text(json.dumps(fold.scaler, indent=2), encoding="utf-8")
 
@@ -205,7 +207,7 @@ def main(argv: list[str] | None = None) -> int:
                     "protocol": "post_impl_v1_cv_inner",
                 })
                 score_and_save(
-                    model, inner_held, inner.scaler, [],
+                    model, inner_held, inner.scaler, inner.heldout_endpoints,
                     inner_dir / "inner_oof_scores.csv",
                     {"outer_fold": heldout, "inner_holdout": inner_month, "seed": args.inner_seed,
                      "device": device},

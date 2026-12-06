@@ -1,0 +1,28 @@
+{
+  "type": "standardization",
+  "formula": "(x - mean) / scale",
+  "feature_order": [
+    "ATI",
+    "OTI",
+    "OTI_ATI_DIFF",
+    "CURRENT_AGG",
+    "VOLTAGE_AGG"
+  ],
+  "mean": [
+    26.639610225284738,
+    29.129524171070617,
+    2.489913945785877,
+    78.01614148443431,
+    240.425169577145
+  ],
+  "scale": [
+    5.7114487219211565,
+    6.9071301609952265,
+    2.3092863493033446,
+    36.48848948061492,
+    9.291555639195677
+  ],
+  "std_ddof": 0,
+  "fitted_on": "post-purge training-partition rows only (month-held-out CV)",
+  "zero_std_scale_replaced_with": 1.0
+}

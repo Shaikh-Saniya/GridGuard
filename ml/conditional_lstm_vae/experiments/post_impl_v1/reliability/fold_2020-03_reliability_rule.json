@@ -1,0 +1,34 @@
+{
+  "fold": "2020-03",
+  "primary_score_version": "C_max",
+  "status": "INSUFFICIENT_EVIDENCE",
+  "cut_offs": null,
+  "evidence": {
+    "contributing_blocks": 9,
+    "block_rates": {
+      "2019-07": 0.0,
+      "2019-08": 17.608695652173914,
+      "2019-09": 0.0,
+      "2019-10": 2.378255945639864,
+      "2019-11": 0.0,
+      "2019-12": 0.0,
+      "2020-01": 0.0,
+      "2020-02": 0.0,
+      "2020-04": 0.0
+    },
+    "median": 0.0,
+    "p90": 5.4243438869466765,
+    "max": 17.608695652173914,
+    "mean": 2.2207723997570863,
+    "std": 5.490757825151423,
+    "candidates": {
+      "p90": 5.4243438869466765,
+      "max": 17.608695652173914,
+      "twice_max": 35.21739130434783,
+      "single_month_dominance": true,
+      "second_highest": 2.378255945639864
+    },
+    "verdict": "INSUFFICIENT_EVIDENCE",
+    "reason": "a single unusual month dominates the block-rate distribution"
+  }
+}

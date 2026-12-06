@@ -1,0 +1,30 @@
+{
+  "architecture": {
+    "input_dim": 5,
+    "hidden_size": 96,
+    "latent_dim": 16,
+    "window_length": 96
+  },
+  "selected_configuration": "C",
+  "batch_size": 128,
+  "max_epochs": 25,
+  "patience": 6,
+  "learning_rate": 0.001,
+  "outer_seeds": [
+    42,
+    43,
+    44
+  ],
+  "inner_seed": 42,
+  "purge_readings": 96,
+  "train_stride": 4,
+  "eval_stride": 1,
+  "val_fraction": 0.15,
+  "beta": 0.001,
+  "optimizer": "Adam",
+  "device": "cpu",
+  "protocol_deviations": [
+    "CV models use batch_size=128 / max_epochs=25 / patience=6 (production frozen model used batch_size=32 / max_epochs=100 / patience=12). The frozen production artifact is unchanged; all CV conclusions are labelled retrospective.",
+    "Inner calibration models use a single seed (outer evaluation uses three seeds) to bound compute; seed sensitivity is measured on the outer folds."
+  ]
+}

@@ -1,0 +1,2613 @@
+{
+  "label": "RETROSPECTIVE_MONTH_HELD_OUT_CROSS_VALIDATION",
+  "selection_conditioned": true,
+  "protocol": {
+    "architecture": {
+      "input_dim": 5,
+      "hidden_size": 96,
+      "latent_dim": 16,
+      "window_length": 96
+    },
+    "selected_configuration": "C",
+    "batch_size": 128,
+    "max_epochs": 25,
+    "patience": 6,
+    "learning_rate": 0.001,
+    "outer_seeds": [
+      42,
+      43,
+      44
+    ],
+    "inner_seed": 42,
+    "purge_readings": 96,
+    "train_stride": 4,
+    "eval_stride": 1,
+    "val_fraction": 0.15,
+    "beta": 0.001,
+    "optimizer": "Adam",
+    "device": "cpu",
+    "protocol_deviations": [
+      "CV models use batch_size=128 / max_epochs=25 / patience=6 (production frozen model used batch_size=32 / max_epochs=100 / patience=12). The frozen production artifact is unchanged; all CV conclusions are labelled retrospective.",
+      "Inner calibration models use a single seed (outer evaluation uses three seeds) to bound compute; seed sensitivity is measured on the outer folds."
+    ]
+  },
+  "folds": {
+    "2019-07": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2019-07",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 219,
+          "threshold": 2.8833653299199993,
+          "mean_score": 1.0757430207889498,
+          "median_score": 1.10828596004,
+          "p95": 1.3177763046039999,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.006138133889923145
+        },
+        {
+          "fold": "2019-07",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 219,
+          "threshold": 14.321387741281162,
+          "mean_score": 4.082178385487638,
+          "median_score": 4.1273199186247425,
+          "p95": 5.693513916753909,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.006138133889923145
+        },
+        {
+          "fold": "2019-07",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 219,
+          "threshold": 4.758741903668711,
+          "mean_score": 1.053469592418525,
+          "median_score": 0.9919050030835903,
+          "p95": 1.4816520568498746,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.006138133889923145
+        },
+        {
+          "fold": "2019-07",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 219,
+          "threshold": 14.321387741281162,
+          "mean_score": 4.082178385487638,
+          "median_score": 4.1273199186247425,
+          "p95": 5.693513916753909,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.006138133889923145
+        },
+        {
+          "fold": "2019-07",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 219,
+          "threshold": 5.908160381426696,
+          "mean_score": 1.3153024570506753,
+          "median_score": 1.2330981502168055,
+          "p95": 1.8520650710623432,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.006138133889923145
+        },
+        {
+          "fold": "2019-07",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 219,
+          "threshold": 2.8833653299199993,
+          "mean_score": 1.0340206284311415,
+          "median_score": 1.0695261739600002,
+          "p95": 1.314834574026,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-07",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 219,
+          "threshold": 14.321387741281162,
+          "mean_score": 3.905014198368946,
+          "median_score": 3.9605150626200243,
+          "p95": 5.550503279010872,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-07",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 219,
+          "threshold": 4.758741903668711,
+          "mean_score": 1.0187530883804432,
+          "median_score": 0.9646981509440937,
+          "p95": 1.5126107966389037,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-07",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 219,
+          "threshold": 14.321387741281162,
+          "mean_score": 3.905014198368946,
+          "median_score": 3.9605150626200243,
+          "p95": 5.550503279010872,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-07",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 219,
+          "threshold": 5.908160381426696,
+          "mean_score": 1.273441360475554,
+          "median_score": 1.2058726886801172,
+          "p95": 1.8907634957986297,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-07",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 219,
+          "threshold": 2.8833653299199993,
+          "mean_score": 1.5359140438875798,
+          "median_score": 1.61378516548,
+          "p95": 2.02502661476,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.639210339869594
+        },
+        {
+          "fold": "2019-07",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 219,
+          "threshold": 14.321387741281162,
+          "mean_score": 4.57672904049107,
+          "median_score": 4.721578072835095,
+          "p95": 6.544712081371738,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.639210339869594
+        },
+        {
+          "fold": "2019-07",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 219,
+          "threshold": 4.758741903668711,
+          "mean_score": 1.7181528340371446,
+          "median_score": 1.7956457552772789,
+          "p95": 2.6143312287416425,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.639210339869594
+        },
+        {
+          "fold": "2019-07",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 219,
+          "threshold": 14.321387741281162,
+          "mean_score": 4.57672904049107,
+          "median_score": 4.721578072835095,
+          "p95": 6.544712081371738,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.639210339869594
+        },
+        {
+          "fold": "2019-07",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 219,
+          "threshold": 5.908160381426696,
+          "mean_score": 1.987888457579032,
+          "median_score": 1.940837814538365,
+          "p95": 3.0911998447713422,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.639210339869594
+        }
+      ],
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 219
+        }
+      }
+    },
+    "2019-08": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2019-08",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 460,
+          "threshold": 2.833285191795,
+          "mean_score": 1.8796829008420304,
+          "median_score": 2.3619884775699997,
+          "p95": 3.4837459153,
+          "exceeding_endpoints": 38,
+          "exceedance_rate_pct": 8.26086956521739,
+          "mean_ati_novelty_z": 0.09204195278806368
+        },
+        {
+          "fold": "2019-08",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 460,
+          "threshold": 10.193556273233657,
+          "mean_score": 7.276297579071007,
+          "median_score": 8.591237664710107,
+          "p95": 18.16397564086534,
+          "exceeding_endpoints": 103,
+          "exceedance_rate_pct": 22.39130434782609,
+          "mean_ati_novelty_z": 0.09204195278806368
+        },
+        {
+          "fold": "2019-08",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 460,
+          "threshold": 4.22609852507409,
+          "mean_score": 2.511327773340745,
+          "median_score": 3.3120552788549795,
+          "p95": 6.0841285071533235,
+          "exceeding_endpoints": 40,
+          "exceedance_rate_pct": 8.695652173913043,
+          "mean_ati_novelty_z": 0.09204195278806368
+        },
+        {
+          "fold": "2019-08",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 460,
+          "threshold": 10.193556273233657,
+          "mean_score": 7.276297579071007,
+          "median_score": 8.591237664710107,
+          "p95": 18.16397564086534,
+          "exceeding_endpoints": 103,
+          "exceedance_rate_pct": 22.39130434782609,
+          "mean_ati_novelty_z": 0.09204195278806368
+        },
+        {
+          "fold": "2019-08",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 460,
+          "threshold": 5.139617515514475,
+          "mean_score": 3.116149228478915,
+          "median_score": 4.088996777044576,
+          "p95": 7.484335059720182,
+          "exceeding_endpoints": 42,
+          "exceedance_rate_pct": 9.130434782608695,
+          "mean_ati_novelty_z": 0.09204195278806368
+        },
+        {
+          "fold": "2019-08",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 460,
+          "threshold": 2.833285191795,
+          "mean_score": 1.886917965114652,
+          "median_score": 2.3674634686000005,
+          "p95": 3.49122569837,
+          "exceeding_endpoints": 38,
+          "exceedance_rate_pct": 8.26086956521739,
+          "mean_ati_novelty_z": 0.03613523044085117
+        },
+        {
+          "fold": "2019-08",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 460,
+          "threshold": 10.193556273233657,
+          "mean_score": 7.3594540236213195,
+          "median_score": 8.746996652496907,
+          "p95": 18.363480115003235,
+          "exceeding_endpoints": 109,
+          "exceedance_rate_pct": 23.695652173913043,
+          "mean_ati_novelty_z": 0.03613523044085117
+        },
+        {
+          "fold": "2019-08",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 460,
+          "threshold": 4.22609852507409,
+          "mean_score": 2.541584699057017,
+          "median_score": 3.3282560515087534,
+          "p95": 6.104876665249147,
+          "exceeding_endpoints": 42,
+          "exceedance_rate_pct": 9.130434782608695,
+          "mean_ati_novelty_z": 0.03613523044085117
+        },
+        {
+          "fold": "2019-08",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 460,
+          "threshold": 10.193556273233657,
+          "mean_score": 7.3594540236213195,
+          "median_score": 8.746996652496907,
+          "p95": 18.363480115003235,
+          "exceeding_endpoints": 109,
+          "exceedance_rate_pct": 23.695652173913043,
+          "mean_ati_novelty_z": 0.03613523044085117
+        },
+        {
+          "fold": "2019-08",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 460,
+          "threshold": 5.139617515514475,
+          "mean_score": 3.1679470662110587,
+          "median_score": 4.152920336709222,
+          "p95": 7.551233557476564,
+          "exceeding_endpoints": 43,
+          "exceedance_rate_pct": 9.347826086956522,
+          "mean_ati_novelty_z": 0.03613523044085117
+        },
+        {
+          "fold": "2019-08",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 460,
+          "threshold": 2.833285191795,
+          "mean_score": 1.817692301622013,
+          "median_score": 2.2774796886999997,
+          "p95": 3.38110730978,
+          "exceeding_endpoints": 37,
+          "exceedance_rate_pct": 8.043478260869565,
+          "mean_ati_novelty_z": 0.146642656992474
+        },
+        {
+          "fold": "2019-08",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 460,
+          "threshold": 10.193556273233657,
+          "mean_score": 6.802695595479481,
+          "median_score": 8.123453529243015,
+          "p95": 17.571962340945742,
+          "exceeding_endpoints": 85,
+          "exceedance_rate_pct": 18.478260869565215,
+          "mean_ati_novelty_z": 0.146642656992474
+        },
+        {
+          "fold": "2019-08",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 460,
+          "threshold": 4.22609852507409,
+          "mean_score": 2.303333284584602,
+          "median_score": 3.039900759218603,
+          "p95": 5.75343186643133,
+          "exceeding_endpoints": 39,
+          "exceedance_rate_pct": 8.478260869565217,
+          "mean_ati_novelty_z": 0.146642656992474
+        },
+        {
+          "fold": "2019-08",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 460,
+          "threshold": 10.193556273233657,
+          "mean_score": 6.802695595479481,
+          "median_score": 8.123453529243015,
+          "p95": 17.571962340945742,
+          "exceeding_endpoints": 85,
+          "exceedance_rate_pct": 18.478260869565215,
+          "mean_ati_novelty_z": 0.146642656992474
+        },
+        {
+          "fold": "2019-08",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 460,
+          "threshold": 5.139617515514475,
+          "mean_score": 2.842505941482634,
+          "median_score": 3.703575713119311,
+          "p95": 7.023162797080655,
+          "exceeding_endpoints": 39,
+          "exceedance_rate_pct": 8.478260869565217,
+          "mean_ati_novelty_z": 0.146642656992474
+        }
+      ],
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 460
+        }
+      }
+    },
+    "2019-09": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2019-09",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 463,
+          "threshold": 2.97344025879,
+          "mean_score": 1.0625761381567602,
+          "median_score": 1.0308143182,
+          "p95": 1.6934189754,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.05597046936709574
+        },
+        {
+          "fold": "2019-09",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 463,
+          "threshold": 13.40780326963853,
+          "mean_score": 2.846303032919556,
+          "median_score": 2.8138269656540156,
+          "p95": 5.1346709308707235,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.05597046936709574
+        },
+        {
+          "fold": "2019-09",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 463,
+          "threshold": 4.995951214008248,
+          "mean_score": 0.7532396513614572,
+          "median_score": 0.5969498717945133,
+          "p95": 1.6790661188136657,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.05597046936709574
+        },
+        {
+          "fold": "2019-09",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 463,
+          "threshold": 13.40780326963853,
+          "mean_score": 2.846303032919556,
+          "median_score": 2.8138269656540156,
+          "p95": 5.1346709308707235,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.05597046936709574
+        },
+        {
+          "fold": "2019-09",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 463,
+          "threshold": 6.242804448884086,
+          "mean_score": 0.9275569468600477,
+          "median_score": 0.7458626362173689,
+          "p95": 2.0870533424129127,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.05597046936709574
+        },
+        {
+          "fold": "2019-09",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 463,
+          "threshold": 2.97344025879,
+          "mean_score": 1.065875987230799,
+          "median_score": 1.03436487726,
+          "p95": 1.7140006986999998,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.01983415388293804
+        },
+        {
+          "fold": "2019-09",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 463,
+          "threshold": 13.40780326963853,
+          "mean_score": 2.8826891026591106,
+          "median_score": 2.8582282824658147,
+          "p95": 5.195029352562811,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.01983415388293804
+        },
+        {
+          "fold": "2019-09",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 463,
+          "threshold": 4.995951214008248,
+          "mean_score": 0.7677673517510974,
+          "median_score": 0.6006020437531666,
+          "p95": 1.7206656813691557,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.01983415388293804
+        },
+        {
+          "fold": "2019-09",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 463,
+          "threshold": 13.40780326963853,
+          "mean_score": 2.8826891026591106,
+          "median_score": 2.8582282824658147,
+          "p95": 5.195029352562811,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.01983415388293804
+        },
+        {
+          "fold": "2019-09",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 463,
+          "threshold": 6.242804448884086,
+          "mean_score": 0.9547506512181374,
+          "median_score": 0.7507525546914583,
+          "p95": 2.1508321017114445,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.01983415388293804
+        },
+        {
+          "fold": "2019-09",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 463,
+          "threshold": 2.97344025879,
+          "mean_score": 1.0192992954520086,
+          "median_score": 0.9929825193199999,
+          "p95": 1.6209154948600002,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.08909595775101745
+        },
+        {
+          "fold": "2019-09",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 463,
+          "threshold": 13.40780326963853,
+          "mean_score": 2.2830166202426248,
+          "median_score": 2.2091838417886787,
+          "p95": 4.350050997241775,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.08909595775101745
+        },
+        {
+          "fold": "2019-09",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 463,
+          "threshold": 4.995951214008248,
+          "mean_score": 0.6199706389874805,
+          "median_score": 0.464246240747422,
+          "p95": 1.4397514794242674,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.08909595775101745
+        },
+        {
+          "fold": "2019-09",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 463,
+          "threshold": 13.40780326963853,
+          "mean_score": 2.2823137947601135,
+          "median_score": 2.2091838417886787,
+          "p95": 4.350050997241775,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.08909595775101745
+        },
+        {
+          "fold": "2019-09",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 463,
+          "threshold": 6.242804448884086,
+          "mean_score": 0.7526893092965963,
+          "median_score": 0.5802044899710636,
+          "p95": 1.7692559740238403,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.08909595775101745
+        }
+      ],
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 463
+        }
+      }
+    },
+    "2019-10": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2019-10",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 883,
+          "threshold": 2.516769110587,
+          "mean_score": 0.768512353455769,
+          "median_score": 0.69112561342,
+          "p95": 1.5450210353379996,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 883,
+          "threshold": 10.607741734714088,
+          "mean_score": 3.0193267105122112,
+          "median_score": 2.6328347890260226,
+          "p95": 9.551669756875329,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 883,
+          "threshold": 4.3809720079210575,
+          "mean_score": 0.6908251207497861,
+          "median_score": 0.5631044438501345,
+          "p95": 2.3576391921158097,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 883,
+          "threshold": 10.607741734714088,
+          "mean_score": 3.0193267105122112,
+          "median_score": 2.6328347890260226,
+          "p95": 9.551669756875329,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 883,
+          "threshold": 5.476215009901321,
+          "mean_score": 0.8635314009372326,
+          "median_score": 0.7038805548126681,
+          "p95": 2.9470489901447623,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 883,
+          "threshold": 2.516769110587,
+          "mean_score": 0.7700955198998346,
+          "median_score": 0.68581428672,
+          "p95": 1.574391697024,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 883,
+          "threshold": 10.607741734714088,
+          "mean_score": 3.0276197129275824,
+          "median_score": 2.6514488031909234,
+          "p95": 9.588787368920553,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 883,
+          "threshold": 4.3809720079210575,
+          "mean_score": 0.7077247041863131,
+          "median_score": 0.5695041006365603,
+          "p95": 2.433389511102822,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 883,
+          "threshold": 10.607741734714088,
+          "mean_score": 3.0276197129275824,
+          "median_score": 2.6514488031909234,
+          "p95": 9.588787368920553,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 883,
+          "threshold": 5.476215009901321,
+          "mean_score": 0.8846558802328913,
+          "median_score": 0.7118801257957004,
+          "p95": 3.0417368888785274,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 883,
+          "threshold": 2.516769110587,
+          "mean_score": 0.754560898072487,
+          "median_score": 0.67669057992,
+          "p95": 1.5028804791559998,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 883,
+          "threshold": 10.607741734714088,
+          "mean_score": 2.398113960539784,
+          "median_score": 1.652837552151727,
+          "p95": 8.099376615914563,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 883,
+          "threshold": 4.3809720079210575,
+          "mean_score": 0.5719690321985552,
+          "median_score": 0.3966006405660575,
+          "p95": 2.1117952564159155,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 883,
+          "threshold": 10.607741734714088,
+          "mean_score": 2.398113960539784,
+          "median_score": 1.652837552151727,
+          "p95": 8.099376615914563,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-10",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 883,
+          "threshold": 5.476215009901321,
+          "mean_score": 0.7149612902481942,
+          "median_score": 0.4957508007075719,
+          "p95": 2.6397440705198947,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        }
+      ],
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 883
+        }
+      }
+    },
+    "2019-11": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2019-11",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 400,
+          "threshold": 2.2567448256819995,
+          "mean_score": 0.6818870815984,
+          "median_score": 0.6854997973999999,
+          "p95": 0.812609698682,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 400,
+          "threshold": 9.513576139139722,
+          "mean_score": 0.4632574362717423,
+          "median_score": 0.3951316971719027,
+          "p95": 1.1457083912040336,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 400,
+          "threshold": 3.010519708813172,
+          "mean_score": 0.09629937793718447,
+          "median_score": 0.08200457217990564,
+          "p95": 0.22914167824080672,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 400,
+          "threshold": 9.513576139139722,
+          "mean_score": 0.4632574362717423,
+          "median_score": 0.3951316971719027,
+          "p95": 1.1457083912040336,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 400,
+          "threshold": 3.75096220503056,
+          "mean_score": 0.1203742224214806,
+          "median_score": 0.10250571522488205,
+          "p95": 0.2864270978010084,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 400,
+          "threshold": 2.2567448256819995,
+          "mean_score": 0.6735264328113,
+          "median_score": 0.67626111398,
+          "p95": 0.803272526311,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 400,
+          "threshold": 9.513576139139722,
+          "mean_score": 0.4377732791211571,
+          "median_score": 0.3621070485004525,
+          "p95": 1.1000645251636672,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 400,
+          "threshold": 3.010519708813172,
+          "mean_score": 0.09078835459501683,
+          "median_score": 0.07450736488498912,
+          "p95": 0.2200129050327334,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 400,
+          "threshold": 9.513576139139722,
+          "mean_score": 0.4377732791211571,
+          "median_score": 0.3621070485004525,
+          "p95": 1.1000645251636672,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 400,
+          "threshold": 3.75096220503056,
+          "mean_score": 0.11348544324377104,
+          "median_score": 0.0931342061062364,
+          "p95": 0.2750161312909168,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 400,
+          "threshold": 2.2567448256819995,
+          "mean_score": 0.7061031600087,
+          "median_score": 0.71862266407,
+          "p95": 0.8411251105069999,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 400,
+          "threshold": 9.513576139139722,
+          "mean_score": 0.5801791781213999,
+          "median_score": 0.54437648348591,
+          "p95": 1.2672948545823728,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 400,
+          "threshold": 3.010519708813172,
+          "mean_score": 0.12206312357565849,
+          "median_score": 0.10945126853532733,
+          "p95": 0.2534589709164745,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 400,
+          "threshold": 9.513576139139722,
+          "mean_score": 0.5801791781213999,
+          "median_score": 0.54437648348591,
+          "p95": 1.2672948545823728,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        },
+        {
+          "fold": "2019-11",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 400,
+          "threshold": 3.75096220503056,
+          "mean_score": 0.15257890446957312,
+          "median_score": 0.13681408566915915,
+          "p95": 0.3168237136455932,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.0
+        }
+      ],
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 400
+        }
+      }
+    },
+    "2019-12": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2019-12",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 434,
+          "threshold": 2.3420492832304998,
+          "mean_score": 1.010310177611659,
+          "median_score": 1.0586713484499999,
+          "p95": 1.1777239637410002,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.8999079069707449
+        },
+        {
+          "fold": "2019-12",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 434,
+          "threshold": 11.091766028965964,
+          "mean_score": 0.9563806214781118,
+          "median_score": 1.040800691823444,
+          "p95": 1.5677237925140328,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.8999079069707449
+        },
+        {
+          "fold": "2019-12",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 434,
+          "threshold": 3.11686141807124,
+          "mean_score": 0.2795440943543964,
+          "median_score": 0.30748436227771936,
+          "p95": 0.5019806914355791,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.8999079069707449
+        },
+        {
+          "fold": "2019-12",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 434,
+          "threshold": 11.091766028965964,
+          "mean_score": 0.4643479204374942,
+          "median_score": 0.28678925033558245,
+          "p95": 1.1694348641470071,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.8999079069707449
+        },
+        {
+          "fold": "2019-12",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 434,
+          "threshold": 3.869950850966666,
+          "mean_score": 0.12445314120030931,
+          "median_score": 0.08306513904538837,
+          "p95": 0.3111838198372724,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.8999079069707449
+        },
+        {
+          "fold": "2019-12",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 434,
+          "threshold": 2.3420492832304998,
+          "mean_score": 0.9987280601806913,
+          "median_score": 1.0439093558299999,
+          "p95": 1.173691769499,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.9776335940655694
+        },
+        {
+          "fold": "2019-12",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 434,
+          "threshold": 11.091766028965964,
+          "mean_score": 1.0022355497193973,
+          "median_score": 0.974578197419943,
+          "p95": 1.6628714311461266,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.9776335940655694
+        },
+        {
+          "fold": "2019-12",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 434,
+          "threshold": 3.11686141807124,
+          "mean_score": 0.2822935281287753,
+          "median_score": 0.31110888814303383,
+          "p95": 0.5121210424863507,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.9776335940655694
+        },
+        {
+          "fold": "2019-12",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 434,
+          "threshold": 11.091766028965964,
+          "mean_score": 0.39653715736323475,
+          "median_score": 0.213403044320096,
+          "p95": 1.0523716697473577,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.9776335940655694
+        },
+        {
+          "fold": "2019-12",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 434,
+          "threshold": 3.869950850966666,
+          "mean_score": 0.10845851164457676,
+          "median_score": 0.06229377833640086,
+          "p95": 0.28317252029933865,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.9776335940655694
+        },
+        {
+          "fold": "2019-12",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 434,
+          "threshold": 2.3420492832304998,
+          "mean_score": 1.0579894854291245,
+          "median_score": 1.10042877013,
+          "p95": 1.232205134055,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.7489902401115536
+        },
+        {
+          "fold": "2019-12",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 434,
+          "threshold": 11.091766028965964,
+          "mean_score": 0.887750865509486,
+          "median_score": 1.103673855196496,
+          "p95": 1.3955317846491764,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.7489902401115536
+        },
+        {
+          "fold": "2019-12",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 434,
+          "threshold": 3.11686141807124,
+          "mean_score": 0.30644816878595676,
+          "median_score": 0.3315169981488555,
+          "p95": 0.5689882348816183,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.7489902401115536
+        },
+        {
+          "fold": "2019-12",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 434,
+          "threshold": 11.091766028965964,
+          "mean_score": 0.5945273226414485,
+          "median_score": 0.42805897858847675,
+          "p95": 1.2994651557128594,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.7489902401115536
+        },
+        {
+          "fold": "2019-12",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 434,
+          "threshold": 3.869950850966666,
+          "mean_score": 0.19581265095455755,
+          "median_score": 0.15893743528348286,
+          "p95": 0.4277939702828976,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.7489902401115536
+        }
+      ],
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 434
+        }
+      }
+    },
+    "2020-01": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2020-01",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 453,
+          "threshold": 2.2613308278799993,
+          "mean_score": 1.9170723608993818,
+          "median_score": 1.99112132076,
+          "p95": 2.1575861793760005,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.8605369570113455
+        },
+        {
+          "fold": "2020-01",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 453,
+          "threshold": 9.978586500806035,
+          "mean_score": 3.8605369570113455,
+          "median_score": 4.27591153793579,
+          "p95": 4.7985366451583955,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.8605369570113455
+        },
+        {
+          "fold": "2020-01",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 453,
+          "threshold": 2.9203725917171193,
+          "mean_score": 1.294493875529875,
+          "median_score": 1.378951781640471,
+          "p95": 1.6786750595396014,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.8605369570113455
+        },
+        {
+          "fold": "2020-01",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 453,
+          "threshold": 9.978586500806035,
+          "mean_score": 1.577609576763487,
+          "median_score": 1.6798691702656305,
+          "p95": 1.971200902151423,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.8605369570113455
+        },
+        {
+          "fold": "2020-01",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 453,
+          "threshold": 3.6400706115151777,
+          "mean_score": 0.652983105159507,
+          "median_score": 0.6168022671050593,
+          "p95": 0.9401107947229199,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.8605369570113455
+        },
+        {
+          "fold": "2020-01",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 453,
+          "threshold": 2.2613308278799993,
+          "mean_score": 1.8895725280853422,
+          "median_score": 1.96239399048,
+          "p95": 2.1275300132279997,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.893155879914926
+        },
+        {
+          "fold": "2020-01",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 453,
+          "threshold": 9.978586500806035,
+          "mean_score": 3.893155879914926,
+          "median_score": 4.296646230516432,
+          "p95": 4.840952202299669,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.893155879914926
+        },
+        {
+          "fold": "2020-01",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 453,
+          "threshold": 2.9203725917171193,
+          "mean_score": 1.269957605248973,
+          "median_score": 1.354997151936694,
+          "p95": 1.6433076404600053,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.893155879914926
+        },
+        {
+          "fold": "2020-01",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 453,
+          "threshold": 9.978586500806035,
+          "mean_score": 1.579028147077261,
+          "median_score": 1.6731907134957673,
+          "p95": 1.9778840160537827,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.893155879914926
+        },
+        {
+          "fold": "2020-01",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 453,
+          "threshold": 3.6400706115151777,
+          "mean_score": 0.6141580365824848,
+          "median_score": 0.5847100834011294,
+          "p95": 0.8955749115789141,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 3.893155879914926
+        },
+        {
+          "fold": "2020-01",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 453,
+          "threshold": 2.2613308278799993,
+          "mean_score": 1.3507746937270197,
+          "median_score": 1.3891507656799997,
+          "p95": 1.621415513276,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.3083962627394485
+        },
+        {
+          "fold": "2020-01",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 453,
+          "threshold": 9.978586500806035,
+          "mean_score": 2.3083962627394485,
+          "median_score": 2.5862451572652323,
+          "p95": 3.203082723984318,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.3083962627394485
+        },
+        {
+          "fold": "2020-01",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 453,
+          "threshold": 2.9203725917171193,
+          "mean_score": 0.683019792318365,
+          "median_score": 0.7280264273886361,
+          "p95": 1.0295602101937271,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.3083962627394485
+        },
+        {
+          "fold": "2020-01",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 453,
+          "threshold": 9.978586500806035,
+          "mean_score": 0.7755482289169852,
+          "median_score": 0.8411662340326231,
+          "p95": 1.2289346464207647,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.3083962627394485
+        },
+        {
+          "fold": "2020-01",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 453,
+          "threshold": 3.6400706115151777,
+          "mean_score": 0.276675674713094,
+          "median_score": 0.279108082719329,
+          "p95": 0.5456929442360693,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.3083962627394485
+        }
+      ],
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 453
+        }
+      }
+    },
+    "2020-02": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2020-02",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 378,
+          "threshold": 2.6379263652155003,
+          "mean_score": 1.1326427308950267,
+          "median_score": 1.1016979708,
+          "p95": 1.6344143065249996,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.013846391612724
+        },
+        {
+          "fold": "2020-02",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 378,
+          "threshold": 9.470177384006648,
+          "mean_score": 2.013846391612724,
+          "median_score": 2.0105014692388385,
+          "p95": 3.62236267917849,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.013846391612724
+        },
+        {
+          "fold": "2020-02",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 378,
+          "threshold": 2.9240356139548354,
+          "mean_score": 0.5258611908786551,
+          "median_score": 0.4511458826255179,
+          "p95": 1.1683828333612305,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.013846391612724
+        },
+        {
+          "fold": "2020-02",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 378,
+          "threshold": 9.246264490259344,
+          "mean_score": 0.3447208880122531,
+          "median_score": 0.18933513246356706,
+          "p95": 0.9746036440843446,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.013846391612724
+        },
+        {
+          "fold": "2020-02",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 378,
+          "threshold": 3.622249494716858,
+          "mean_score": 0.15386489069513792,
+          "median_score": 0.06035548641990558,
+          "p95": 0.6294070538042471,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.013846391612724
+        },
+        {
+          "fold": "2020-02",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 378,
+          "threshold": 2.6379263652155003,
+          "mean_score": 0.5758162204080317,
+          "median_score": 0.6031792085700001,
+          "p95": 0.7774800044400001,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.35947420457673335
+        },
+        {
+          "fold": "2020-02",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 378,
+          "threshold": 9.470177384006648,
+          "mean_score": 0.35956072320653143,
+          "median_score": 0.3267050732492158,
+          "p95": 0.9639645249869933,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.35947420457673335
+        },
+        {
+          "fold": "2020-02",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 378,
+          "threshold": 2.9240356139548354,
+          "mean_score": 0.10393763551472343,
+          "median_score": 0.06534101464984317,
+          "p95": 0.3280554272444958,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.35947420457673335
+        },
+        {
+          "fold": "2020-02",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 378,
+          "threshold": 9.246264490259344,
+          "mean_score": 0.16021397299688384,
+          "median_score": 0.0,
+          "p95": 0.6617226486195503,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.35947420457673335
+        },
+        {
+          "fold": "2020-02",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 378,
+          "threshold": 3.622249494716858,
+          "mean_score": 0.04005349324922096,
+          "median_score": 0.0,
+          "p95": 0.16543066215488758,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.35947420457673335
+        },
+        {
+          "fold": "2020-02",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 378,
+          "threshold": 2.6379263652155003,
+          "mean_score": 0.6204546879284127,
+          "median_score": 0.62947426054,
+          "p95": 0.8404661843019999,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.4208472377623454
+        },
+        {
+          "fold": "2020-02",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 378,
+          "threshold": 9.470177384006648,
+          "mean_score": 0.4214473055216152,
+          "median_score": 0.3495129595372374,
+          "p95": 1.1201597306358921,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.4208472377623454
+        },
+        {
+          "fold": "2020-02",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 378,
+          "threshold": 2.9240356139548354,
+          "mean_score": 0.11687890974117471,
+          "median_score": 0.06990259190744749,
+          "p95": 0.35947170363814546,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.4208472377623454
+        },
+        {
+          "fold": "2020-02",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 378,
+          "threshold": 9.246264490259344,
+          "mean_score": 0.16354731094352817,
+          "median_score": 0.0,
+          "p95": 0.6785265193058138,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.4208472377623454
+        },
+        {
+          "fold": "2020-02",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 378,
+          "threshold": 3.622249494716858,
+          "mean_score": 0.04088682773588204,
+          "median_score": 0.0,
+          "p95": 0.16963162982645344,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 0.4208472377623454
+        }
+      ],
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 378
+        }
+      }
+    },
+    "2020-03": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2020-03",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 87,
+          "threshold": 1.7119938584780001,
+          "mean_score": 0.8467233832374714,
+          "median_score": 0.85788752834,
+          "p95": 0.9065495416960001,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.2621645867680213
+        },
+        {
+          "fold": "2020-03",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 87,
+          "threshold": 13.557623418216325,
+          "mean_score": 1.4415701265164031,
+          "median_score": 1.3527884000101187,
+          "p95": 1.9784792665897843,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.2621645867680213
+        },
+        {
+          "fold": "2020-03",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 87,
+          "threshold": 4.2111839118637135,
+          "mean_score": 0.7175319281434805,
+          "median_score": 0.6972984316011184,
+          "p95": 0.9603854950449243,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.2621645867680213
+        },
+        {
+          "fold": "2020-03",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 87,
+          "threshold": 13.557623418216325,
+          "mean_score": 1.4184972557320554,
+          "median_score": 1.3148522168281853,
+          "p95": 1.9489319523354645,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.2621645867680213
+        },
+        {
+          "fold": "2020-03",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 87,
+          "threshold": 5.263979889829642,
+          "mean_score": 0.5813737634873455,
+          "median_score": 0.5390101214176548,
+          "p95": 0.9613627607836047,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.2621645867680213
+        },
+        {
+          "fold": "2020-03",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 87,
+          "threshold": 1.7119938584780001,
+          "mean_score": 1.129741495150069,
+          "median_score": 1.07013385186,
+          "p95": 1.4306063259819999,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.43107948131175
+        },
+        {
+          "fold": "2020-03",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 87,
+          "threshold": 13.557623418216325,
+          "mean_score": 5.541442199603362,
+          "median_score": 5.566840729316037,
+          "p95": 6.809129028030327,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.43107948131175
+        },
+        {
+          "fold": "2020-03",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 87,
+          "threshold": 4.2111839118637135,
+          "mean_score": 1.860516030951135,
+          "median_score": 1.774583496969067,
+          "p95": 2.568771614964138,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.43107948131175
+        },
+        {
+          "fold": "2020-03",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 87,
+          "threshold": 13.557623418216325,
+          "mean_score": 5.307055963177618,
+          "median_score": 5.548320475340213,
+          "p95": 6.590851746932437,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.43107948131175
+        },
+        {
+          "fold": "2020-03",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 87,
+          "threshold": 5.263979889829642,
+          "mean_score": 1.7178751683609812,
+          "median_score": 1.9143470777797182,
+          "p95": 2.185447221028982,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.43107948131175
+        },
+        {
+          "fold": "2020-03",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 87,
+          "threshold": 1.7119938584780001,
+          "mean_score": 1.0163414787303449,
+          "median_score": 0.94883992196,
+          "p95": 1.443094155422,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.1775563991508498
+        },
+        {
+          "fold": "2020-03",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 87,
+          "threshold": 13.557623418216325,
+          "mean_score": 3.4741946376019266,
+          "median_score": 2.9820837279458723,
+          "p95": 6.374753111430479,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.1775563991508498
+        },
+        {
+          "fold": "2020-03",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 87,
+          "threshold": 4.2111839118637135,
+          "mean_score": 1.3724670158916115,
+          "median_score": 1.2662906615641993,
+          "p95": 2.533020256852905,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.1775563991508498
+        },
+        {
+          "fold": "2020-03",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 87,
+          "threshold": 13.557623418216325,
+          "mean_score": 3.3822897723953123,
+          "median_score": 2.935356225687235,
+          "p95": 6.290348172834046,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.1775563991508498
+        },
+        {
+          "fold": "2020-03",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 87,
+          "threshold": 5.263979889829642,
+          "mean_score": 1.1711946700768021,
+          "median_score": 1.2446504749437506,
+          "p95": 1.7224274418666936,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.1775563991508498
+        }
+      ],
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 87
+        }
+      }
+    },
+    "2020-04": {
+      "status": "EVALUATED",
+      "heldout_windows": "completed",
+      "outer_evaluation": [
+        {
+          "fold": "2020-04",
+          "seed": 42,
+          "score_version": "A",
+          "windows": 365,
+          "threshold": 1.3248827116811999,
+          "mean_score": 0.8827843508636712,
+          "median_score": 0.8812283218400001,
+          "p95": 0.9511598173,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.0156706137825475
+        },
+        {
+          "fold": "2020-04",
+          "seed": 42,
+          "score_version": "B_max",
+          "windows": 365,
+          "threshold": 7.717856748162251,
+          "mean_score": 2.924296215128104,
+          "median_score": 2.8316791183398715,
+          "p95": 3.7777176627067157,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.0156706137825475
+        },
+        {
+          "fold": "2020-04",
+          "seed": 42,
+          "score_version": "B_mean",
+          "windows": 365,
+          "threshold": 2.3479544702512576,
+          "mean_score": 1.0286551639120662,
+          "median_score": 0.9806099866663235,
+          "p95": 1.2875936737868623,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.0156706137825475
+        },
+        {
+          "fold": "2020-04",
+          "seed": 42,
+          "score_version": "C_max",
+          "windows": 365,
+          "threshold": 7.717856748162251,
+          "mean_score": 2.924296215128104,
+          "median_score": 2.8316791183398715,
+          "p95": 3.7777176627067157,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.0156706137825475
+        },
+        {
+          "fold": "2020-04",
+          "seed": 42,
+          "score_version": "C_mean",
+          "windows": 365,
+          "threshold": 2.833962221179409,
+          "mean_score": 0.7819013014444458,
+          "median_score": 0.7668830076929617,
+          "p95": 0.9444294156766789,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 2.0156706137825475
+        },
+        {
+          "fold": "2020-04",
+          "seed": 43,
+          "score_version": "A",
+          "windows": 365,
+          "threshold": 1.3248827116811999,
+          "mean_score": 0.9072429866348495,
+          "median_score": 0.8865160858,
+          "p95": 1.077744193276,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.9662768617135136
+        },
+        {
+          "fold": "2020-04",
+          "seed": 43,
+          "score_version": "B_max",
+          "windows": 365,
+          "threshold": 7.717856748162251,
+          "mean_score": 2.815345906633224,
+          "median_score": 2.4720116365562905,
+          "p95": 4.8835349394696586,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.9662768617135136
+        },
+        {
+          "fold": "2020-04",
+          "seed": 43,
+          "score_version": "B_mean",
+          "windows": 365,
+          "threshold": 2.3479544702512576,
+          "mean_score": 1.0800546021295903,
+          "median_score": 0.9763446535506685,
+          "p95": 1.7130625023283346,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.9662768617135136
+        },
+        {
+          "fold": "2020-04",
+          "seed": 43,
+          "score_version": "C_max",
+          "windows": 365,
+          "threshold": 7.717856748162251,
+          "mean_score": 2.815345906633224,
+          "median_score": 2.4720116365562905,
+          "p95": 4.8835349394696586,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.9662768617135136
+        },
+        {
+          "fold": "2020-04",
+          "seed": 43,
+          "score_version": "C_mean",
+          "windows": 365,
+          "threshold": 2.833962221179409,
+          "mean_score": 0.8584990372336093,
+          "median_score": 0.820859561337528,
+          "p95": 1.3197351141880331,
+          "exceeding_endpoints": 0,
+          "exceedance_rate_pct": 0.0,
+          "mean_ati_novelty_z": 1.9662768617135136
+        },
+        {
+          "fold": "2020-04",
+          "seed": 44,
+          "score_version": "A",
+          "windows": 365,
+          "threshold": 1.3248827116811999,
+          "mean_score": 1.329068090522022,
+          "median_score": 1.22955132766,
+          "p95": 1.7718483903720004,
+          "exceeding_endpoints": 138,
+          "exceedance_rate_pct": 37.80821917808219,
+          "mean_ati_novelty_z": 3.659275489572201
+        },
+        {
+          "fold": "2020-04",
+          "seed": 44,
+          "score_version": "B_max",
+          "windows": 365,
+          "threshold": 7.717856748162251,
+          "mean_score": 7.402523720513164,
+          "median_score": 7.912929265283718,
+          "p95": 10.083752342105132,
+          "exceeding_endpoints": 197,
+          "exceedance_rate_pct": 53.97260273972603,
+          "mean_ati_novelty_z": 3.659275489572201
+        },
+        {
+          "fold": "2020-04",
+          "seed": 44,
+          "score_version": "B_mean",
+          "windows": 365,
+          "threshold": 2.3479544702512576,
+          "mean_score": 2.474567140445164,
+          "median_score": 2.368017709229098,
+          "p95": 3.5943127907256707,
+          "exceeding_endpoints": 187,
+          "exceedance_rate_pct": 51.23287671232877,
+          "mean_ati_novelty_z": 3.659275489572201
+        },
+        {
+          "fold": "2020-04",
+          "seed": 44,
+          "score_version": "C_max",
+          "windows": 365,
+          "threshold": 7.717856748162251,
+          "mean_score": 7.399355079506043,
+          "median_score": 7.912929265283718,
+          "p95": 10.083752342105132,
+          "exceeding_endpoints": 197,
+          "exceedance_rate_pct": 53.97260273972603,
+          "mean_ati_novelty_z": 3.659275489572201
+        },
+        {
+          "fold": "2020-04",
+          "seed": 44,
+          "score_version": "C_mean",
+          "windows": 365,
+          "threshold": 2.833962221179409,
+          "mean_score": 2.178390053163404,
+          "median_score": 2.3114282644717137,
+          "p95": 2.896086413081605,
+          "exceeding_endpoints": 28,
+          "exceedance_rate_pct": 7.671232876712329,
+          "mean_ati_novelty_z": 3.659275489572201
+        }
+      ],
+      "reliability": {
+        "rule_status": "DERIVED",
+        "final_state": "NORMAL",
+        "state_counts": {
+          "NORMAL": 365
+        }
+      }
+    }
+  },
+  "score_version_comparison": {
+    "note": "aggregation and version selection use inner OOF evidence only",
+    "per_fold": {
+      "2019-07": {
+        "A": {
+          "mean_score_mean": 1.215225897702557,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 4.187973874782552,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 1.263458504945371,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 4.187973874782552,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 1.5255440917017538,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "2019-08": {
+        "A": {
+          "mean_score_mean": 1.8614310558595653,
+          "exceedance_rate_mean_pct": 8.188405797101447,
+          "exceedance_rate_seed_range_pct": [
+            8.043478260869565,
+            8.26086956521739
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 7.146149066057269,
+          "exceedance_rate_mean_pct": 21.52173913043478,
+          "exceedance_rate_seed_range_pct": [
+            18.478260869565215,
+            23.695652173913043
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 2.4520819189941214,
+          "exceedance_rate_mean_pct": 8.768115942028984,
+          "exceedance_rate_seed_range_pct": [
+            8.478260869565217,
+            9.130434782608695
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 7.146149066057269,
+          "exceedance_rate_mean_pct": 21.52173913043478,
+          "exceedance_rate_seed_range_pct": [
+            18.478260869565215,
+            23.695652173913043
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 3.0422007453908697,
+          "exceedance_rate_mean_pct": 8.985507246376812,
+          "exceedance_rate_seed_range_pct": [
+            8.478260869565217,
+            9.347826086956522
+          ]
+        }
+      },
+      "2019-09": {
+        "A": {
+          "mean_score_mean": 1.0492504736131893,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 2.670669585273764,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 0.7136592140333451,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 2.670435310112927,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 0.8783323024582605,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "2019-10": {
+        "A": {
+          "mean_score_mean": 0.7643895904760303,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 2.815020127993192,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 0.6568396190448847,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 2.815020127993192,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 0.821049523806106,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "2019-11": {
+        "A": {
+          "mean_score_mean": 0.6871722248061333,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 0.49373663117143307,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 0.10305028536928658,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 0.49373663117143307,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 0.12881285671160825,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "2019-12": {
+        "A": {
+          "mean_score_mean": 1.0223425744071581,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 0.948789012235665,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 0.28942859708970947,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 0.4851374668140591,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 0.1429081012664812,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "2020-01": {
+        "A": {
+          "mean_score_mean": 1.7191398609039146,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 3.354029699888573,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 1.0824904243657376,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 1.3107286509192444,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 0.5146056054850286,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "2020-02": {
+        "A": {
+          "mean_score_mean": 0.7763045464104904,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 0.9316181401136236,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 0.2488925787115178,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 0.22282739065088833,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 0.07826840389341365,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "2020-03": {
+        "A": {
+          "mean_score_mean": 0.9976021190392951,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 3.4857356545738973,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 1.316838324995409,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 3.3692809971016615,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 1.1568145339750429,
+          "exceedance_rate_mean_pct": 0.0,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "2020-04": {
+        "A": {
+          "mean_score_mean": 1.0396984760068475,
+          "exceedance_rate_mean_pct": 12.602739726027396,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            37.80821917808219
+          ]
+        },
+        "B_max": {
+          "mean_score_mean": 4.3807219474248305,
+          "exceedance_rate_mean_pct": 17.990867579908677,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            53.97260273972603
+          ]
+        },
+        "B_mean": {
+          "mean_score_mean": 1.5277589688289401,
+          "exceedance_rate_mean_pct": 17.077625570776256,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            51.23287671232877
+          ]
+        },
+        "C_max": {
+          "mean_score_mean": 4.3796657337557905,
+          "exceedance_rate_mean_pct": 17.990867579908677,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            53.97260273972603
+          ]
+        },
+        "C_mean": {
+          "mean_score_mean": 1.2729301306138197,
+          "exceedance_rate_mean_pct": 2.5570776255707766,
+          "exceedance_rate_seed_range_pct": [
+            0.0,
+            7.671232876712329
+          ]
+        }
+      }
+    }
+  },
+  "reliability": {
+    "2019-07": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 219
+      }
+    },
+    "2019-08": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 460
+      }
+    },
+    "2019-09": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 463
+      }
+    },
+    "2019-10": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 883
+      }
+    },
+    "2019-11": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 400
+      }
+    },
+    "2019-12": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 434
+      }
+    },
+    "2020-01": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 453
+      }
+    },
+    "2020-02": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 378
+      }
+    },
+    "2020-03": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 87
+      }
+    },
+    "2020-04": {
+      "rule_status": "DERIVED",
+      "final_state": "NORMAL",
+      "state_counts": {
+        "NORMAL": 365
+      }
+    }
+  }
+}

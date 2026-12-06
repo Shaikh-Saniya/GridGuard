@@ -1,0 +1,38 @@
+{
+  "fold": "2020-04",
+  "primary_score_version": "C_max",
+  "status": "DERIVED",
+  "cut_offs": {
+    "watch": 10.262868565717143,
+    "degraded": 19.130434782608695,
+    "unreliable": 38.26086956521739
+  },
+  "evidence": {
+    "contributing_blocks": 9,
+    "block_rates": {
+      "2019-07": 0.0,
+      "2019-08": 19.130434782608695,
+      "2019-09": 0.0,
+      "2019-10": 0.0,
+      "2019-11": 0.0,
+      "2019-12": 0.0,
+      "2020-01": 0.0,
+      "2020-02": 0.0,
+      "2020-03": 8.045977011494253
+    },
+    "median": 0.0,
+    "p90": 10.262868565717143,
+    "max": 19.130434782608695,
+    "mean": 3.019601310455883,
+    "std": 6.224051488416855,
+    "candidates": {
+      "p90": 10.262868565717143,
+      "max": 19.130434782608695,
+      "twice_max": 38.26086956521739,
+      "single_month_dominance": false,
+      "second_highest": 8.045977011494253
+    },
+    "verdict": "DERIVED",
+    "reason": "9 inner month blocks; ladder WATCH>10.263%, DEGRADED>19.130%, UNRELIABLE>38.261% (exceedance % per month block)"
+  }
+}
