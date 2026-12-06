@@ -1,0 +1,522 @@
+{
+  "report_version": "baseline_precheck_v1",
+  "generated_at_utc": "2026-12-06T10:28:43+00:00",
+  "segment": {
+    "key": "A",
+    "label": "Baseline A - Dec 2019",
+    "partition": "validation",
+    "manifest_segment_id": 230,
+    "expected_readings": 413,
+    "expected_windows": 318,
+    "output_stem": "baseline_A_dec_2019",
+    "independence": "validation partition; used during model selection/development",
+    "device_id": "TX-BASELINE-A",
+    "final_segment_id": 256,
+    "start": "2019-12-01T02:00:00",
+    "end": "2019-12-05T09:00:00",
+    "readings": 413,
+    "manifest_row": {
+      "manifest_segment_id": 230,
+      "partition": "validation",
+      "segment_type": "eligible_normal_operation",
+      "final_segment_id": 256,
+      "start": "2019-12-01T02:00:00",
+      "end": "2019-12-05T09:00:00",
+      "observations": 413,
+      "eligible_observations": 413,
+      "excluded_observations": 0,
+      "windows_stride_4": 80,
+      "windows_stride_1": 318,
+      "windows_generated": 318,
+      "stride_used": 1,
+      "too_short_for_96": false
+    }
+  },
+  "data_quality": {
+    "checks": {
+      "manifest_row_found": true,
+      "manifest_partition_matches": true,
+      "manifest_observations_match_expected": true,
+      "manifest_eligible_observations": true,
+      "manifest_excluded_observations_zero": true,
+      "manifest_not_too_short": true,
+      "manifest_windows_match_expected": true,
+      "exact_row_count": true,
+      "first_timestamp_matches": true,
+      "last_timestamp_matches": true,
+      "chronological_order": true,
+      "no_duplicate_timestamps": true,
+      "no_gaps_or_irregular_intervals": true,
+      "all_five_features_present": true,
+      "all_feature_values_numeric": true,
+      "all_feature_values_finite": true,
+      "derived_difference_within_tolerance": true
+    },
+    "passed": true,
+    "failures": [],
+    "row_count": 413,
+    "expected_row_count": 413,
+    "first_timestamp": "2019-12-01T02:00:00",
+    "last_timestamp": "2019-12-05T09:00:00",
+    "observed_first_timestamp": "2019-12-01T02:00:00",
+    "observed_last_timestamp": "2019-12-05T09:00:00",
+    "interval_counts_seconds": {
+      "900": 412
+    },
+    "duplicate_timestamps": 0,
+    "gap_count": 0,
+    "feature_non_null_counts": {
+      "ATI": 413,
+      "OTI": 413,
+      "OTI_ATI_DIFF": 413,
+      "CURRENT_AGG": 413,
+      "VOLTAGE_AGG": 413
+    },
+    "feature_all_finite": {
+      "ATI": true,
+      "OTI": true,
+      "OTI_ATI_DIFF": true,
+      "CURRENT_AGG": true,
+      "VOLTAGE_AGG": true
+    },
+    "derived_difference_max_abs_error": 0.0,
+    "final_segment_id_reused_in_manifest": true,
+    "final_segment_id_manifest_occurrences": 2,
+    "manifest_row": {
+      "manifest_segment_id": 230,
+      "partition": "validation",
+      "segment_type": "eligible_normal_operation",
+      "final_segment_id": 256,
+      "start": "2019-12-01T02:00:00",
+      "end": "2019-12-05T09:00:00",
+      "observations": 413,
+      "eligible_observations": 413,
+      "excluded_observations": 0,
+      "windows_stride_4": 80,
+      "windows_stride_1": 318,
+      "windows_generated": 318,
+      "stride_used": 1,
+      "too_short_for_96": false
+    },
+    "feature_statistics": {
+      "ATI": {
+        "count": 413,
+        "min": 16.0,
+        "mean": 22.242130750605327,
+        "max": 34.0
+      },
+      "OTI": {
+        "count": 413,
+        "min": 16.0,
+        "mean": 23.688861985472155,
+        "max": 37.0
+      },
+      "OTI_ATI_DIFF": {
+        "count": 413,
+        "min": -6.0,
+        "mean": 1.4467312348668282,
+        "max": 7.0
+      },
+      "CURRENT_AGG": {
+        "count": 413,
+        "min": 24.666667,
+        "mean": 57.24870862953995,
+        "max": 117.3
+      },
+      "VOLTAGE_AGG": {
+        "count": 413,
+        "min": 238.7,
+        "mean": 246.97812754721548,
+        "max": 253.2
+      }
+    }
+  },
+  "frozen_artifacts": {
+    "before": {
+      "checkpoint": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+        "exists": true,
+        "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+        "size_bytes": 353585
+      },
+      "scaler": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+        "exists": true,
+        "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+        "size_bytes": 727
+      },
+      "threshold": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\selected_threshold.json",
+        "exists": true,
+        "sha256": "4ee455a82cd1cfe682deb4c17a583d1ddb9630dc202e5b936627abb5fc38fa14",
+        "size_bytes": 2344
+      },
+      "model_metadata": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_metadata.json",
+        "exists": true,
+        "sha256": "e1e348a81d40cb9bfdf8439c88e95c429a92c5c60965ff56a2fb39bffab21b8f",
+        "size_bytes": 17572
+      },
+      "segment_manifest": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\segment_manifest.csv",
+        "exists": true,
+        "sha256": "e8866aee6441adcdf1d6612d9a7e1c3fcb0d9330497fdbf477990777778b04ab",
+        "size_bytes": 38975
+      }
+    },
+    "after": {
+      "checkpoint": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+        "exists": true,
+        "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+        "size_bytes": 353585
+      },
+      "scaler": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+        "exists": true,
+        "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+        "size_bytes": 727
+      },
+      "threshold": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\selected_threshold.json",
+        "exists": true,
+        "sha256": "4ee455a82cd1cfe682deb4c17a583d1ddb9630dc202e5b936627abb5fc38fa14",
+        "size_bytes": 2344
+      },
+      "model_metadata": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_metadata.json",
+        "exists": true,
+        "sha256": "e1e348a81d40cb9bfdf8439c88e95c429a92c5c60965ff56a2fb39bffab21b8f",
+        "size_bytes": 17572
+      },
+      "segment_manifest": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\segment_manifest.csv",
+        "exists": true,
+        "sha256": "e8866aee6441adcdf1d6612d9a7e1c3fcb0d9330497fdbf477990777778b04ab",
+        "size_bytes": 38975
+      }
+    },
+    "unchanged": true
+  },
+  "layer1": {
+    "engine": {
+      "configuration_version": "layer1_settings_v1/layer1_rules_v1",
+      "configuration_hash": "5f6c7957364414295875a1f2d20b3467a180de122271dc6757632d1abf22ac37",
+      "source_timezone": "Asia/Kolkata",
+      "expected_interval_seconds": 900,
+      "stale_timeout_seconds": 21600,
+      "persistence": "isolated temporary SQLite; live Layer 1 database untouched",
+      "device_id": "TX-BASELINE-A"
+    },
+    "summary": {
+      "readings_fed": 413,
+      "accepted": 413,
+      "rejected": 0,
+      "duplicate_ignored": 0,
+      "gap_readings": 0,
+      "timezone_offset_mismatches": 0,
+      "alert_count": 0,
+      "alert_events_count": 0,
+      "alerts_by_status": {},
+      "alerts_by_severity": {},
+      "alerts_by_rule": {},
+      "critical_episode_total": 0,
+      "audit_event_counts": {
+        "configuration_loaded": 1,
+        "state_restored": 1,
+        "reading_accepted": 413
+      }
+    },
+    "alerts": [],
+    "alert_events": [],
+    "health": {
+      "status": "HEALTHY",
+      "configuration_version": "layer1_settings_v1/layer1_rules_v1",
+      "configuration_hash": "5f6c7957364414295875a1f2d20b3467a180de122271dc6757632d1abf22ac37",
+      "source_timezone": "Asia/Kolkata",
+      "devices": {
+        "TX-BASELINE-A": {
+          "monitoring_status": "HEALTHY",
+          "data_quality": "VALID",
+          "last_valid_reading_utc": "2019-12-05T03:30:00+00:00"
+        }
+      },
+      "open_alerts": 0
+    },
+    "device_health": {
+      "device_id": "TX-BASELINE-A",
+      "monitoring_status": "HEALTHY",
+      "data_quality": "VALID",
+      "last_valid_reading_utc": "2019-12-05T03:30:00+00:00",
+      "parameter_quality": {
+        "ATI": "VALID",
+        "OTI": "VALID",
+        "OTI_ATI_DIFF": "VALID",
+        "CURRENT_AGG": "VALID",
+        "VOLTAGE_AGG": "VALID"
+      },
+      "missing_counts": {
+        "OTI": 0,
+        "CURRENT_AGG": 0,
+        "VOLTAGE_AGG": 0,
+        "ATI": 0,
+        "OTI_ATI_DIFF": 0
+      },
+      "last_valid_parameter_ts": {
+        "OTI": "2019-12-05T03:30:00+00:00",
+        "CURRENT_AGG": "2019-12-05T03:30:00+00:00",
+        "VOLTAGE_AGG": "2019-12-05T03:30:00+00:00",
+        "ATI": "2019-12-05T03:30:00+00:00",
+        "OTI_ATI_DIFF": "2019-12-05T03:30:00+00:00"
+      },
+      "pending_write": false,
+      "rule_states": {
+        "L1_ATI_HIGH": {
+          "rule_id": "L1_ATI_HIGH",
+          "device_id": "TX-BASELINE-A",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2019-12-05T03:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_OTI_WARNING": {
+          "rule_id": "L1_OTI_WARNING",
+          "device_id": "TX-BASELINE-A",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2019-12-05T03:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_DIFF_HIGH": {
+          "rule_id": "L1_DIFF_HIGH",
+          "device_id": "TX-BASELINE-A",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2019-12-05T03:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_CURRENT_HIGH": {
+          "rule_id": "L1_CURRENT_HIGH",
+          "device_id": "TX-BASELINE-A",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2019-12-05T03:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_VOLTAGE_LOW": {
+          "rule_id": "L1_VOLTAGE_LOW",
+          "device_id": "TX-BASELINE-A",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2019-12-05T03:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_VOLTAGE_HIGH": {
+          "rule_id": "L1_VOLTAGE_HIGH",
+          "device_id": "TX-BASELINE-A",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2019-12-05T03:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        }
+      }
+    }
+  },
+  "layer2": {
+    "runtime": {
+      "device": "cpu",
+      "feature_scales_path": null,
+      "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+      "scaler_version": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+      "artifacts": {
+        "checkpoint": {
+          "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+          "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+          "architecture": {
+            "input_dim": 5,
+            "hidden_size": 96,
+            "latent_dim": 16,
+            "window_length": 96
+          },
+          "feature_columns": [
+            "ATI",
+            "OTI",
+            "OTI_ATI_DIFF",
+            "CURRENT_AGG",
+            "VOLTAGE_AGG"
+          ]
+        },
+        "scaler": {
+          "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+          "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+          "feature_order": [
+            "ATI",
+            "OTI",
+            "OTI_ATI_DIFF",
+            "CURRENT_AGG",
+            "VOLTAGE_AGG"
+          ],
+          "fitted_on": "training partition only (train.csv)"
+        },
+        "threshold": {
+          "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\selected_threshold.json",
+          "method": "percentile_97_5",
+          "value": 1.2131887987199024,
+          "status": "provisional",
+          "version": "phase3_threshold_v1"
+        },
+        "feature_scales": null,
+        "errors": []
+      },
+      "health_initial": {
+        "status": "READY",
+        "model_version": "phase2_selected/C",
+        "threshold_version": "phase3_threshold_v1",
+        "threshold_status": "provisional",
+        "score_version": "A_original_five_feature_mean",
+        "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+        "scaler_version": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+        "reliability_state": "INSUFFICIENT_EVIDENCE",
+        "reliability_reason": "no inner-derived reliability rule is attached to the frozen runtime",
+        "layer2_available": true,
+        "threshold_modified_by_reliability": false,
+        "window_size": 96,
+        "sampling_interval_minutes": 15,
+        "artifact_errors": [],
+        "devices": {}
+      },
+      "health_final": {
+        "status": "READY",
+        "model_version": "phase2_selected/C",
+        "threshold_version": "phase3_threshold_v1",
+        "threshold_status": "provisional",
+        "score_version": "A_original_five_feature_mean",
+        "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+        "scaler_version": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+        "reliability_state": "INSUFFICIENT_EVIDENCE",
+        "reliability_reason": "no inner-derived reliability rule is attached to the frozen runtime",
+        "layer2_available": true,
+        "threshold_modified_by_reliability": false,
+        "window_size": 96,
+        "sampling_interval_minutes": 15,
+        "artifact_errors": [],
+        "devices": {
+          "TX-BASELINE-A": {
+            "readiness": "READY",
+            "buffer_level": 413,
+            "windows_scored": 318,
+            "invalid_input_count": 0,
+            "gap_reset_count": 0,
+            "confirmed_events": 0
+          }
+        }
+      }
+    },
+    "summary": {
+      "readings_fed": 413,
+      "warmup_readings": 95,
+      "valid_scored_windows": 318,
+      "invalid_or_unavailable_readings": 0,
+      "first_scored_index_zero_based": 95,
+      "score_statistics": {
+        "count": 318,
+        "min": 0.4010233882693865,
+        "mean": 0.7233763176793392,
+        "median": 0.7669973949287775,
+        "max": 0.9557933430674268,
+        "std": 0.13204991100833727,
+        "p95": 0.9161090802755517
+      },
+      "threshold": 1.2131887987199024,
+      "threshold_status": "provisional",
+      "threshold_version": "phase3_threshold_v1",
+      "model_version": "phase2_selected/C",
+      "score_version": "A_original_five_feature_mean",
+      "score_formula": "mean squared reconstruction error over 96 time steps and 5 features (scaled units squared)",
+      "exceedances": 0,
+      "exceedance_pct_of_scored": 0.0,
+      "longest_above_threshold_streak": 0,
+      "confirmed_event_count": 0,
+      "confirmed_events": [],
+      "closed_event_count": 0,
+      "closed_events": [],
+      "active_event_at_end": null,
+      "source_status_counts": {
+        "WARMING_UP": 95,
+        "NORMAL": 318
+      },
+      "tracker_state_at_end": {
+        "pending_count": 0,
+        "pending_start_timestamp": null,
+        "exit_count": 0
+      }
+    }
+  },
+  "approval": {
+    "approved": true,
+    "criteria": {
+      "data_quality_passed": true,
+      "no_layer1_safety_alerts": true,
+      "no_layer2_confirmed_events": true,
+      "scores_and_threshold_recorded": true,
+      "warmup_and_event_state_correct": true,
+      "frozen_artifacts_unchanged": true,
+      "runtime_artifacts_verified": true
+    },
+    "failed_criteria": [],
+    "reasons": [],
+    "caveats": [
+      "validation partition; used during model selection/development",
+      "final_segment_id is reused in the manifest; the exact manifest id and timestamp range were used instead."
+    ],
+    "expected_windows": 318,
+    "expected_warmup_readings": 95,
+    "warmup_correct": true,
+    "event_states_valid": true,
+    "layer2_event_investigation": {
+      "confirmed_event_count": 0,
+      "events": [],
+      "interpretation": "No Layer 2 event was confirmed in this segment."
+    }
+  },
+  "detail_files": {
+    "layer1_readings_csv": "baseline_A_dec_2019_layer1_readings.csv",
+    "layer2_windows_csv": "baseline_A_dec_2019_layer2_windows.csv"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2"
+  }
+}

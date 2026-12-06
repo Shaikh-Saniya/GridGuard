@@ -1,0 +1,579 @@
+{
+  "report_version": "baseline_precheck_v1",
+  "generated_at_utc": "2026-12-06T10:28:47+00:00",
+  "segment": {
+    "key": "B",
+    "label": "Baseline B - Jan 2020",
+    "partition": "validation",
+    "manifest_segment_id": 247,
+    "expected_readings": 362,
+    "expected_windows": 267,
+    "output_stem": "baseline_B_jan_2020",
+    "independence": "validation partition; used during model selection/development",
+    "device_id": "TX-BASELINE-B",
+    "final_segment_id": 273,
+    "start": "2020-01-19T17:45:00",
+    "end": "2020-01-23T12:00:00",
+    "readings": 362,
+    "manifest_row": {
+      "manifest_segment_id": 247,
+      "partition": "validation",
+      "segment_type": "eligible_normal_operation",
+      "final_segment_id": 273,
+      "start": "2020-01-19T17:45:00",
+      "end": "2020-01-23T12:00:00",
+      "observations": 362,
+      "eligible_observations": 362,
+      "excluded_observations": 0,
+      "windows_stride_4": 67,
+      "windows_stride_1": 267,
+      "windows_generated": 267,
+      "stride_used": 1,
+      "too_short_for_96": false
+    }
+  },
+  "data_quality": {
+    "checks": {
+      "manifest_row_found": true,
+      "manifest_partition_matches": true,
+      "manifest_observations_match_expected": true,
+      "manifest_eligible_observations": true,
+      "manifest_excluded_observations_zero": true,
+      "manifest_not_too_short": true,
+      "manifest_windows_match_expected": true,
+      "exact_row_count": true,
+      "first_timestamp_matches": true,
+      "last_timestamp_matches": true,
+      "chronological_order": true,
+      "no_duplicate_timestamps": true,
+      "no_gaps_or_irregular_intervals": true,
+      "all_five_features_present": true,
+      "all_feature_values_numeric": true,
+      "all_feature_values_finite": true,
+      "derived_difference_within_tolerance": true
+    },
+    "passed": true,
+    "failures": [],
+    "row_count": 362,
+    "expected_row_count": 362,
+    "first_timestamp": "2020-01-19T17:45:00",
+    "last_timestamp": "2020-01-23T12:00:00",
+    "observed_first_timestamp": "2020-01-19T17:45:00",
+    "observed_last_timestamp": "2020-01-23T12:00:00",
+    "interval_counts_seconds": {
+      "900": 361
+    },
+    "duplicate_timestamps": 0,
+    "gap_count": 0,
+    "feature_non_null_counts": {
+      "ATI": 362,
+      "OTI": 362,
+      "OTI_ATI_DIFF": 362,
+      "CURRENT_AGG": 362,
+      "VOLTAGE_AGG": 362
+    },
+    "feature_all_finite": {
+      "ATI": true,
+      "OTI": true,
+      "OTI_ATI_DIFF": true,
+      "CURRENT_AGG": true,
+      "VOLTAGE_AGG": true
+    },
+    "derived_difference_max_abs_error": 0.0,
+    "final_segment_id_reused_in_manifest": false,
+    "final_segment_id_manifest_occurrences": 1,
+    "manifest_row": {
+      "manifest_segment_id": 247,
+      "partition": "validation",
+      "segment_type": "eligible_normal_operation",
+      "final_segment_id": 273,
+      "start": "2020-01-19T17:45:00",
+      "end": "2020-01-23T12:00:00",
+      "observations": 362,
+      "eligible_observations": 362,
+      "excluded_observations": 0,
+      "windows_stride_4": 67,
+      "windows_stride_1": 267,
+      "windows_generated": 267,
+      "stride_used": 1,
+      "too_short_for_96": false
+    },
+    "feature_statistics": {
+      "ATI": {
+        "count": 362,
+        "min": 12.0,
+        "mean": 19.505524861878452,
+        "max": 33.0
+      },
+      "OTI": {
+        "count": 362,
+        "min": 13.0,
+        "mean": 20.84806629834254,
+        "max": 34.0
+      },
+      "OTI_ATI_DIFF": {
+        "count": 362,
+        "min": -6.0,
+        "mean": 1.3425414364640884,
+        "max": 7.0
+      },
+      "CURRENT_AGG": {
+        "count": 362,
+        "min": 22.966667,
+        "mean": 57.86132596408841,
+        "max": 120.033333
+      },
+      "VOLTAGE_AGG": {
+        "count": 362,
+        "min": 242.5,
+        "mean": 249.33572746685078,
+        "max": 256.333333
+      }
+    }
+  },
+  "frozen_artifacts": {
+    "before": {
+      "checkpoint": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+        "exists": true,
+        "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+        "size_bytes": 353585
+      },
+      "scaler": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+        "exists": true,
+        "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+        "size_bytes": 727
+      },
+      "threshold": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\selected_threshold.json",
+        "exists": true,
+        "sha256": "4ee455a82cd1cfe682deb4c17a583d1ddb9630dc202e5b936627abb5fc38fa14",
+        "size_bytes": 2344
+      },
+      "model_metadata": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_metadata.json",
+        "exists": true,
+        "sha256": "e1e348a81d40cb9bfdf8439c88e95c429a92c5c60965ff56a2fb39bffab21b8f",
+        "size_bytes": 17572
+      },
+      "segment_manifest": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\segment_manifest.csv",
+        "exists": true,
+        "sha256": "e8866aee6441adcdf1d6612d9a7e1c3fcb0d9330497fdbf477990777778b04ab",
+        "size_bytes": 38975
+      }
+    },
+    "after": {
+      "checkpoint": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+        "exists": true,
+        "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+        "size_bytes": 353585
+      },
+      "scaler": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+        "exists": true,
+        "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+        "size_bytes": 727
+      },
+      "threshold": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\selected_threshold.json",
+        "exists": true,
+        "sha256": "4ee455a82cd1cfe682deb4c17a583d1ddb9630dc202e5b936627abb5fc38fa14",
+        "size_bytes": 2344
+      },
+      "model_metadata": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\model_metadata.json",
+        "exists": true,
+        "sha256": "e1e348a81d40cb9bfdf8439c88e95c429a92c5c60965ff56a2fb39bffab21b8f",
+        "size_bytes": 17572
+      },
+      "segment_manifest": {
+        "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\segment_manifest.csv",
+        "exists": true,
+        "sha256": "e8866aee6441adcdf1d6612d9a7e1c3fcb0d9330497fdbf477990777778b04ab",
+        "size_bytes": 38975
+      }
+    },
+    "unchanged": true
+  },
+  "layer1": {
+    "engine": {
+      "configuration_version": "layer1_settings_v1/layer1_rules_v1",
+      "configuration_hash": "5f6c7957364414295875a1f2d20b3467a180de122271dc6757632d1abf22ac37",
+      "source_timezone": "Asia/Kolkata",
+      "expected_interval_seconds": 900,
+      "stale_timeout_seconds": 21600,
+      "persistence": "isolated temporary SQLite; live Layer 1 database untouched",
+      "device_id": "TX-BASELINE-B"
+    },
+    "summary": {
+      "readings_fed": 362,
+      "accepted": 362,
+      "rejected": 0,
+      "duplicate_ignored": 0,
+      "gap_readings": 0,
+      "timezone_offset_mismatches": 0,
+      "alert_count": 0,
+      "alert_events_count": 0,
+      "alerts_by_status": {},
+      "alerts_by_severity": {},
+      "alerts_by_rule": {},
+      "critical_episode_total": 0,
+      "audit_event_counts": {
+        "configuration_loaded": 1,
+        "state_restored": 1,
+        "reading_accepted": 362
+      }
+    },
+    "alerts": [],
+    "alert_events": [],
+    "health": {
+      "status": "HEALTHY",
+      "configuration_version": "layer1_settings_v1/layer1_rules_v1",
+      "configuration_hash": "5f6c7957364414295875a1f2d20b3467a180de122271dc6757632d1abf22ac37",
+      "source_timezone": "Asia/Kolkata",
+      "devices": {
+        "TX-BASELINE-B": {
+          "monitoring_status": "HEALTHY",
+          "data_quality": "VALID",
+          "last_valid_reading_utc": "2020-01-23T06:30:00+00:00"
+        }
+      },
+      "open_alerts": 0
+    },
+    "device_health": {
+      "device_id": "TX-BASELINE-B",
+      "monitoring_status": "HEALTHY",
+      "data_quality": "VALID",
+      "last_valid_reading_utc": "2020-01-23T06:30:00+00:00",
+      "parameter_quality": {
+        "ATI": "VALID",
+        "OTI": "VALID",
+        "OTI_ATI_DIFF": "VALID",
+        "CURRENT_AGG": "VALID",
+        "VOLTAGE_AGG": "VALID"
+      },
+      "missing_counts": {
+        "OTI": 0,
+        "CURRENT_AGG": 0,
+        "VOLTAGE_AGG": 0,
+        "ATI": 0,
+        "OTI_ATI_DIFF": 0
+      },
+      "last_valid_parameter_ts": {
+        "OTI": "2020-01-23T06:30:00+00:00",
+        "CURRENT_AGG": "2020-01-23T06:30:00+00:00",
+        "VOLTAGE_AGG": "2020-01-23T06:30:00+00:00",
+        "ATI": "2020-01-23T06:30:00+00:00",
+        "OTI_ATI_DIFF": "2020-01-23T06:30:00+00:00"
+      },
+      "pending_write": false,
+      "rule_states": {
+        "L1_ATI_HIGH": {
+          "rule_id": "L1_ATI_HIGH",
+          "device_id": "TX-BASELINE-B",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2020-01-23T06:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_OTI_WARNING": {
+          "rule_id": "L1_OTI_WARNING",
+          "device_id": "TX-BASELINE-B",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2020-01-23T06:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_DIFF_HIGH": {
+          "rule_id": "L1_DIFF_HIGH",
+          "device_id": "TX-BASELINE-B",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2020-01-23T06:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_CURRENT_HIGH": {
+          "rule_id": "L1_CURRENT_HIGH",
+          "device_id": "TX-BASELINE-B",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2020-01-23T06:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_VOLTAGE_LOW": {
+          "rule_id": "L1_VOLTAGE_LOW",
+          "device_id": "TX-BASELINE-B",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2020-01-23T06:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        },
+        "L1_VOLTAGE_HIGH": {
+          "rule_id": "L1_VOLTAGE_HIGH",
+          "device_id": "TX-BASELINE-B",
+          "state": "NORMAL",
+          "candidate_count": 0,
+          "recovery_count": 0,
+          "escalation_count": 0,
+          "downgrade_count": 0,
+          "current_severity": null,
+          "last_valid_ts": "2020-01-23T06:30:00+00:00",
+          "consecutive_missing": 0,
+          "active_alert_id": null
+        }
+      }
+    }
+  },
+  "layer2": {
+    "runtime": {
+      "device": "cpu",
+      "feature_scales_path": null,
+      "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+      "scaler_version": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+      "artifacts": {
+        "checkpoint": {
+          "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+          "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+          "architecture": {
+            "input_dim": 5,
+            "hidden_size": 96,
+            "latent_dim": 16,
+            "window_length": 96
+          },
+          "feature_columns": [
+            "ATI",
+            "OTI",
+            "OTI_ATI_DIFF",
+            "CURRENT_AGG",
+            "VOLTAGE_AGG"
+          ]
+        },
+        "scaler": {
+          "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+          "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+          "feature_order": [
+            "ATI",
+            "OTI",
+            "OTI_ATI_DIFF",
+            "CURRENT_AGG",
+            "VOLTAGE_AGG"
+          ],
+          "fitted_on": "training partition only (train.csv)"
+        },
+        "threshold": {
+          "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\selected_threshold.json",
+          "method": "percentile_97_5",
+          "value": 1.2131887987199024,
+          "status": "provisional",
+          "version": "phase3_threshold_v1"
+        },
+        "feature_scales": null,
+        "errors": []
+      },
+      "health_initial": {
+        "status": "READY",
+        "model_version": "phase2_selected/C",
+        "threshold_version": "phase3_threshold_v1",
+        "threshold_status": "provisional",
+        "score_version": "A_original_five_feature_mean",
+        "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+        "scaler_version": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+        "reliability_state": "INSUFFICIENT_EVIDENCE",
+        "reliability_reason": "no inner-derived reliability rule is attached to the frozen runtime",
+        "layer2_available": true,
+        "threshold_modified_by_reliability": false,
+        "window_size": 96,
+        "sampling_interval_minutes": 15,
+        "artifact_errors": [],
+        "devices": {}
+      },
+      "health_final": {
+        "status": "READY",
+        "model_version": "phase2_selected/C",
+        "threshold_version": "phase3_threshold_v1",
+        "threshold_status": "provisional",
+        "score_version": "A_original_five_feature_mean",
+        "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+        "scaler_version": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+        "reliability_state": "INSUFFICIENT_EVIDENCE",
+        "reliability_reason": "no inner-derived reliability rule is attached to the frozen runtime",
+        "layer2_available": true,
+        "threshold_modified_by_reliability": false,
+        "window_size": 96,
+        "sampling_interval_minutes": 15,
+        "artifact_errors": [],
+        "devices": {
+          "TX-BASELINE-B": {
+            "readiness": "READY",
+            "buffer_level": 362,
+            "windows_scored": 267,
+            "invalid_input_count": 0,
+            "gap_reset_count": 0,
+            "confirmed_events": 1
+          }
+        }
+      }
+    },
+    "summary": {
+      "readings_fed": 362,
+      "warmup_readings": 95,
+      "valid_scored_windows": 267,
+      "invalid_or_unavailable_readings": 0,
+      "first_scored_index_zero_based": 95,
+      "score_statistics": {
+        "count": 267,
+        "min": 0.38982230128058554,
+        "mean": 1.1485713274748235,
+        "median": 1.1883725122618434,
+        "max": 1.6835649187594839,
+        "std": 0.3294148586993279,
+        "p95": 1.6295286260714956
+      },
+      "threshold": 1.2131887987199024,
+      "threshold_status": "provisional",
+      "threshold_version": "phase3_threshold_v1",
+      "model_version": "phase2_selected/C",
+      "score_version": "A_original_five_feature_mean",
+      "score_formula": "mean squared reconstruction error over 96 time steps and 5 features (scaled units squared)",
+      "exceedances": 124,
+      "exceedance_pct_of_scored": 46.441947565543074,
+      "longest_above_threshold_streak": 66,
+      "confirmed_event_count": 1,
+      "confirmed_events": [
+        {
+          "event_id": "L2-E001",
+          "event_start_timestamp": "2020-01-22T00:45:00",
+          "confirmation_timestamp": "2020-01-22T02:45:00",
+          "entry_threshold": 1.2131887987199024,
+          "exit_threshold": 0.970551038975922,
+          "n_enter": 9,
+          "n_exit": 3,
+          "model_version": "phase2_selected/C",
+          "threshold_config_version": "phase3_threshold_v1",
+          "confirmation_timestamp_utc": "2020-01-21T21:15:00+00:00",
+          "event_start_timestamp_utc": "2020-01-21T19:15:00+00:00",
+          "still_active_at_end": true
+        }
+      ],
+      "closed_event_count": 0,
+      "closed_events": [],
+      "active_event_at_end": {
+        "event_id": "L2-E001",
+        "event_start_timestamp": "2020-01-22T00:45:00",
+        "confirmation_timestamp": "2020-01-22T02:45:00",
+        "entry_threshold": 1.2131887987199024,
+        "exit_threshold": 0.970551038975922,
+        "n_enter": 9,
+        "n_exit": 3,
+        "model_version": "phase2_selected/C",
+        "threshold_config_version": "phase3_threshold_v1",
+        "last_active_ts": "2020-01-23T12:00:00"
+      },
+      "source_status_counts": {
+        "WARMING_UP": 95,
+        "NORMAL": 125,
+        "CANDIDATE": 8,
+        "ACTIVE": 134
+      },
+      "tracker_state_at_end": {
+        "pending_count": 9,
+        "pending_start_timestamp": "2020-01-22T00:45:00",
+        "exit_count": 0
+      }
+    }
+  },
+  "approval": {
+    "approved": false,
+    "criteria": {
+      "data_quality_passed": true,
+      "no_layer1_safety_alerts": true,
+      "no_layer2_confirmed_events": false,
+      "scores_and_threshold_recorded": true,
+      "warmup_and_event_state_correct": true,
+      "frozen_artifacts_unchanged": true,
+      "runtime_artifacts_verified": true
+    },
+    "failed_criteria": [
+      "no_layer2_confirmed_events"
+    ],
+    "reasons": [
+      "no_layer2_confirmed_events"
+    ],
+    "caveats": [
+      "validation partition; used during model selection/development",
+      "Layer 2 confirmed event L2-E001 from 2020-01-22T00:45:00 to segment end (still active at segment end). The segment is rejected as a normal baseline; the event was not suppressed or relabelled."
+    ],
+    "expected_windows": 267,
+    "expected_warmup_readings": 95,
+    "warmup_correct": true,
+    "event_states_valid": true,
+    "layer2_event_investigation": {
+      "confirmed_event_count": 1,
+      "events": [
+        {
+          "event_id": "L2-E001",
+          "event_start_timestamp": "2020-01-22T00:45:00",
+          "confirmation_timestamp": "2020-01-22T02:45:00",
+          "event_start_timestamp_utc": "2020-01-21T19:15:00+00:00",
+          "confirmation_timestamp_utc": "2020-01-21T21:15:00+00:00",
+          "event_end_timestamp": null,
+          "event_end_timestamp_utc": null,
+          "end_status": null,
+          "still_active_at_end": true,
+          "scored_windows_in_event": 142,
+          "score_max": 1.6835649187594839,
+          "score_mean": 1.3902637569531804,
+          "exceedance_windows": 124,
+          "longest_streak_in_event": 66,
+          "mean_feature_reconstruction_errors": {
+            "ATI": 3.473908753827021,
+            "CURRENT_AGG": 0.5638147257675683,
+            "OTI": 1.789511175175094,
+            "OTI_ATI_DIFF": 0.8514618888640909,
+            "VOLTAGE_AGG": 0.27262224113212746
+          },
+          "dominant_reconstruction_feature": "ATI"
+        }
+      ],
+      "interpretation": "These are actual confirmed Layer 2 events under the frozen 9 / 0.80 / 3 policy. The threshold was not changed. A confirmed event means the segment cannot be used as a no-unified-incident normal baseline."
+    }
+  },
+  "detail_files": {
+    "layer1_readings_csv": "baseline_B_jan_2020_layer1_readings.csv",
+    "layer2_windows_csv": "baseline_B_jan_2020_layer2_windows.csv"
+  },
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2"
+  }
+}

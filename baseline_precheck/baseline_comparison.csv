@@ -1,0 +1,4 @@
+segment,label,partition,manifest_segment_id,final_segment_id,start,end,readings,expected_windows,layer1_alerts,layer1_critical_episodes,layer2_valid_windows,layer2_warmup_readings,layer2_score_mean,layer2_score_max,threshold,exceedances,exceedance_pct_of_scored,longest_streak,layer2_confirmed_events,data_quality_passed,approved,failed_criteria
+A,Baseline A - Dec 2019,validation,230,256,2019-12-01T02:00:00,2019-12-05T09:00:00,413,318,0,0,318,95,0.7233763176793392,0.9557933430674268,1.2131887987199024,0,0.0,0,0,True,True,
+B,Baseline B - Jan 2020,validation,247,273,2020-01-19T17:45:00,2020-01-23T12:00:00,362,267,0,0,267,95,1.1485713274748235,1.6835649187594839,1.2131887987199024,124,46.441947565543074,66,1,True,False,no_layer2_confirmed_events
+C,Baseline C - Feb 2020,calibration,260,285,2020-02-04T16:15:00,2020-02-08T10:00:00,360,265,0,0,265,95,0.9044052710070523,1.2473068433466568,1.2131887987199024,10,3.7735849056603774,10,1,True,False,no_layer2_confirmed_events
