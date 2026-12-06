@@ -1,0 +1,23 @@
+{
+  "device": "cpu",
+  "torch_version": "2.15.0+cpu",
+  "torch_num_threads": 10,
+  "model_load_seconds": 0.0045337999472394586,
+  "single_window_inference": {
+    "repetitions": 200,
+    "mean_seconds": 0.0019126484985463321,
+    "median_seconds": 0.002077499986626208,
+    "p95_seconds": 0.002917669981252402,
+    "max_seconds": 0.0033087999327108264
+  },
+  "batch_inference": {
+    "windows": 452,
+    "seconds": 0.09082210005726665,
+    "windows_per_second": 4976.76226067221,
+    "peak_traced_memory_mib": 0.0018463134765625
+  },
+  "context": {
+    "sampling_interval_minutes": 15,
+    "note": "Offline benchmark on the development machine. The pipeline samples every 15 minutes; single-window latency is orders of magnitude below that interval, but this does not establish real-time deployment performance."
+  }
+}

@@ -1,0 +1,467 @@
+{
+  "seasonal": {
+    "investigation": "seasonal_distribution",
+    "raw_feature_stats_by_partition": {
+      "train": {
+        "ATI": {
+          "mean": 28.60362853631773,
+          "std": 3.9862675218427395,
+          "min": 19.0,
+          "max": 43.0,
+          "median": 28.0
+        },
+        "OTI": {
+          "mean": 31.262850391629446,
+          "std": 5.508647740846035,
+          "min": 19.0,
+          "max": 54.0,
+          "median": 30.0
+        },
+        "OTI_ATI_DIFF": {
+          "mean": 2.6592218553117113,
+          "std": 2.406325021851521,
+          "min": -7.0,
+          "max": 16.0,
+          "median": 2.0
+        },
+        "CURRENT_AGG": {
+          "mean": 90.1822506045834,
+          "std": 37.182655728869825,
+          "min": 0.066667,
+          "max": 222.966667,
+          "median": 84.8833335
+        },
+        "VOLTAGE_AGG": {
+          "mean": 235.90487958545347,
+          "std": 8.085237411801309,
+          "min": 150.2,
+          "max": 258.833333,
+          "median": 236.233333
+        }
+      },
+      "validation": {
+        "ATI": {
+          "mean": 21.0483682983683,
+          "std": 4.764632235206909,
+          "min": 12.0,
+          "max": 37.0,
+          "median": 20.0
+        },
+        "OTI": {
+          "mean": 22.771367521367523,
+          "std": 4.864109068117634,
+          "min": 12.0,
+          "max": 42.0,
+          "median": 22.0
+        },
+        "OTI_ATI_DIFF": {
+          "mean": 1.722999222999223,
+          "std": 1.6325765867415556,
+          "min": -6.0,
+          "max": 9.0,
+          "median": 2.0
+        },
+        "CURRENT_AGG": {
+          "mean": 59.4054649017094,
+          "std": 25.9134066917215,
+          "min": 22.033333,
+          "max": 129.1,
+          "median": 55.083332999999996
+        },
+        "VOLTAGE_AGG": {
+          "mean": 248.38350817443666,
+          "std": 4.16317748544685,
+          "min": 238.7,
+          "max": 257.133333,
+          "median": 247.533333
+        }
+      },
+      "calibration": {
+        "ATI": {
+          "mean": 22.524184149184148,
+          "std": 5.243363346447802,
+          "min": 12.0,
+          "max": 40.0,
+          "median": 21.0
+        },
+        "OTI": {
+          "mean": 24.268356643356643,
+          "std": 5.185356362816567,
+          "min": 11.0,
+          "max": 43.0,
+          "median": 23.0
+        },
+        "OTI_ATI_DIFF": {
+          "mean": 1.744172494172494,
+          "std": 1.6416582463325269,
+          "min": -6.0,
+          "max": 7.0,
+          "median": 2.0
+        },
+        "CURRENT_AGG": {
+          "mean": 59.816987177156186,
+          "std": 26.93271442729807,
+          "min": 22.733333,
+          "max": 124.8,
+          "median": 54.3666665
+        },
+        "VOLTAGE_AGG": {
+          "mean": 248.14704738694638,
+          "std": 3.8654819826480864,
+          "min": 238.033333,
+          "max": 256.633333,
+          "median": 247.1833335
+        }
+      }
+    },
+    "monthly_raw_feature_means": [
+      {
+        "month": "2019-07",
+        "partition": "train",
+        "ATI": 29.587327376116978,
+        "OTI": 32.77782290820471,
+        "OTI_ATI_DIFF": 3.1904955320877337,
+        "CURRENT_AGG": 90.75338479772542,
+        "VOLTAGE_AGG": 233.6025589049553
+      },
+      {
+        "month": "2019-08",
+        "partition": "train",
+        "ATI": 30.185292895720814,
+        "OTI": 34.62048192771084,
+        "OTI_ATI_DIFF": 4.435189031990029,
+        "CURRENT_AGG": 100.38845035646032,
+        "VOLTAGE_AGG": 230.76909707685914
+      },
+      {
+        "month": "2019-09",
+        "partition": "train",
+        "ATI": 29.769631802052785,
+        "OTI": 32.51678071016618,
+        "OTI_ATI_DIFF": 2.747148908113392,
+        "CURRENT_AGG": 97.95555555816226,
+        "VOLTAGE_AGG": 232.6671554188661
+      },
+      {
+        "month": "2019-10",
+        "partition": "train",
+        "ATI": 28.01971544715447,
+        "OTI": 29.63658536585366,
+        "OTI_ATI_DIFF": 1.616869918699187,
+        "CURRENT_AGG": 89.85941735650407,
+        "VOLTAGE_AGG": 237.70890243699188
+      },
+      {
+        "month": "2019-11",
+        "partition": "train",
+        "ATI": 25.85095482068002,
+        "OTI": 27.326734979040523,
+        "OTI_ATI_DIFF": 1.475780158360503,
+        "CURRENT_AGG": 71.52689023288309,
+        "VOLTAGE_AGG": 243.95394347741035
+      },
+      {
+        "month": "2019-12",
+        "partition": "train",
+        "ATI": 20.428571428571427,
+        "OTI": 22.571428571428573,
+        "OTI_ATI_DIFF": 2.142857142857143,
+        "CURRENT_AGG": 43.56190471428572,
+        "VOLTAGE_AGG": 250.35238099999998
+      },
+      {
+        "month": "2019-12",
+        "partition": "validation",
+        "ATI": 22.815009560229445,
+        "OTI": 24.438336520076483,
+        "OTI_ATI_DIFF": 1.6233269598470363,
+        "CURRENT_AGG": 59.90737729541109,
+        "VOLTAGE_AGG": 246.83876674091778
+      },
+      {
+        "month": "2020-01",
+        "partition": "validation",
+        "ATI": 19.859050445103858,
+        "OTI": 21.683234421364986,
+        "OTI_ATI_DIFF": 1.8241839762611276,
+        "CURRENT_AGG": 59.42781899035609,
+        "VOLTAGE_AGG": 249.39755194881306
+      },
+      {
+        "month": "2020-02",
+        "partition": "calibration",
+        "ATI": 22.524184149184148,
+        "OTI": 24.268356643356643,
+        "OTI_ATI_DIFF": 1.744172494172494,
+        "CURRENT_AGG": 59.81698717715617,
+        "VOLTAGE_AGG": 248.14704738694638
+      },
+      {
+        "month": "2020-02",
+        "partition": "validation",
+        "ATI": 19.68888888888889,
+        "OTI": 21.233333333333334,
+        "OTI_ATI_DIFF": 1.5444444444444445,
+        "CURRENT_AGG": 56.32138892777778,
+        "VOLTAGE_AGG": 249.7661111277778
+      }
+    ],
+    "partition_of_month": {
+      "2019-07": "train",
+      "2019-08": "train",
+      "2019-09": "train",
+      "2019-10": "train",
+      "2019-11": "train",
+      "2019-12": "validation",
+      "2020-01": "validation",
+      "2020-02": "validation"
+    },
+    "scaled_window_stats_by_partition": {
+      "train": {
+        "ATI": {
+          "mean": 0.174596905708313,
+          "std": 1.0040391683578491
+        },
+        "OTI": {
+          "mean": 0.1260460615158081,
+          "std": 0.9546856880187988
+        },
+        "OTI_ATI_DIFF": {
+          "mean": -0.0006842795992270112,
+          "std": 0.9279831051826477
+        },
+        "CURRENT_AGG": {
+          "mean": 0.12429527938365936,
+          "std": 0.9700686931610107
+        },
+        "VOLTAGE_AGG": {
+          "mean": -0.09067720174789429,
+          "std": 0.9093350768089294
+        }
+      },
+      "validation": {
+        "ATI": {
+          "mean": -1.9260578155517578,
+          "std": 1.23612380027771
+        },
+        "OTI": {
+          "mean": -1.5970383882522583,
+          "std": 0.8879415392875671
+        },
+        "OTI_ATI_DIFF": {
+          "mean": -0.4653317630290985,
+          "std": 0.7266291379928589
+        },
+        "CURRENT_AGG": {
+          "mean": -0.8052705526351929,
+          "std": 0.7159771919250488
+        },
+        "VOLTAGE_AGG": {
+          "mean": 1.5069862604141235,
+          "std": 0.5458265542984009
+        }
+      },
+      "calibration": {
+        "ATI": {
+          "mean": -1.8661051988601685,
+          "std": 1.255643367767334
+        },
+        "OTI": {
+          "mean": -1.5477899312973022,
+          "std": 0.8618539571762085
+        },
+        "OTI_ATI_DIFF": {
+          "mean": -0.4519069790840149,
+          "std": 0.7243288159370422
+        },
+        "CURRENT_AGG": {
+          "mean": -0.7861577868461609,
+          "std": 0.7559006810188293
+        },
+        "VOLTAGE_AGG": {
+          "mean": 1.633132815361023,
+          "std": 0.42824745178222656
+        }
+      }
+    },
+    "reconstruction_error_summary_by_partition": {
+      "train": {
+        "windows": 617,
+        "score_stats": {
+          "count": 617,
+          "mean": 0.6313914575239433,
+          "median": 0.6136689292173554,
+          "std": 0.18029878759472245,
+          "p90": 0.8701457266072533,
+          "p95": 0.9588830736199584,
+          "p99": 1.085819488718176,
+          "max": 1.2267391080521426
+        },
+        "mean_feature_mse": {
+          "ATI": 0.796713837895762,
+          "OTI": 0.618174290731939,
+          "OTI_ATI_DIFF": 0.5427658080989208,
+          "CURRENT_AGG": 0.8201703097472488,
+          "VOLTAGE_AGG": 0.3791330411458446
+        },
+        "feature_shares": {
+          "ATI": 0.2523676329167155,
+          "OTI": 0.1958133209961895,
+          "OTI_ATI_DIFF": 0.1719268772584997,
+          "CURRENT_AGG": 0.25979772135771956,
+          "VOLTAGE_AGG": 0.12009444747087586
+        },
+        "in_sample": true
+      },
+      "validation": {
+        "windows": 918,
+        "score_stats": {
+          "count": 918,
+          "mean": 0.9285762838601074,
+          "median": 0.8511778455558336,
+          "std": 0.30698060069936645,
+          "p90": 1.3625806491184398,
+          "p95": 1.4579816479798613,
+          "p99": 1.6569939869760815,
+          "max": 1.6835652497421563
+        },
+        "mean_feature_mse": {
+          "ATI": 2.1694397213851437,
+          "OTI": 1.106142322774125,
+          "OTI_ATI_DIFF": 0.5286390565133743,
+          "CURRENT_AGG": 0.5231976649397009,
+          "VOLTAGE_AGG": 0.3154626536881903
+        },
+        "feature_shares": {
+          "ATI": 0.4672614967866177,
+          "OTI": 0.23824479302354634,
+          "OTI_ATI_DIFF": 0.11386012451573994,
+          "CURRENT_AGG": 0.11268813861253478,
+          "VOLTAGE_AGG": 0.06794544706156114
+        },
+        "in_sample": false
+      },
+      "calibration": {
+        "windows": 378,
+        "score_stats": {
+          "count": 378,
+          "mean": 0.8877109971267324,
+          "median": 0.8869858190319813,
+          "std": 0.20178383233571306,
+          "p90": 1.1517101955161366,
+          "p95": 1.1953552395692424,
+          "p99": 1.2302408708385313,
+          "max": 1.247306860190735
+        },
+        "mean_feature_mse": {
+          "ATI": 2.098028591316985,
+          "OTI": 0.9951734370621196,
+          "OTI_ATI_DIFF": 0.5235306677212116,
+          "CURRENT_AGG": 0.5851117034715364,
+          "VOLTAGE_AGG": 0.2367105860618063
+        },
+        "feature_shares": {
+          "ATI": 0.4726827983674208,
+          "OTI": 0.22421113183980218,
+          "OTI_ATI_DIFF": 0.11795070003993002,
+          "CURRENT_AGG": 0.13182481806925378,
+          "VOLTAGE_AGG": 0.05333055168359325
+        },
+        "in_sample": false
+      }
+    },
+    "findings": [
+      "Mean validation reconstruction score is 1.47x the mean training score (0.9286 vs 0.6314); training scores are in-sample.",
+      "Mean calibration reconstruction score is 1.41x the mean training score (0.8877 vs 0.6314); training scores are in-sample.",
+      "Scaled ATI mean shifts by -2.101 sd from training windows (+0.175) to validation windows (-1.926).",
+      "Scaled OTI mean shifts by -1.723 sd from training windows (+0.126) to validation windows (-1.597).",
+      "Scaled OTI_ATI_DIFF mean shifts by -0.465 sd from training windows (-0.001) to validation windows (-0.465).",
+      "Scaled CURRENT_AGG mean shifts by -0.930 sd from training windows (+0.124) to validation windows (-0.805).",
+      "Scaled VOLTAGE_AGG mean shifts by +1.598 sd from training windows (-0.091) to validation windows (+1.507).",
+      "Raw mean ATI falls from 28.61 in 2019-07/2019-08/2019-09/2019-10/2019-11 to 21.64 in 2019-12/2020-01/2020-02, consistent with a seasonal ambient-temperature transition between the training and winter validation/calibration periods."
+    ],
+    "conclusion": "The frozen model was trained on Jul-Nov data; validation and calibration cover Dec-Feb. Raw feature means and scaled window distributions shift together with the reconstruction-error increase, so the elevated validation/calibration scores are consistent with seasonal or operating-condition change rather than with model failure. This distribution shift is a documented limitation for threshold portability and is one reason the Phase 3 threshold is provisional.",
+    "notes": [
+      "Training windows use stride 4 while validation/calibration use stride 1; training statistics therefore cover a subset of endpoints.",
+      "Training reconstruction errors are in-sample and expected to be lower.",
+      "No test data was read for this investigation."
+    ]
+  },
+  "ati_dominance": {
+    "investigation": "ati_feature_dominance",
+    "partitions": {
+      "validation": {
+        "windows": 918,
+        "mean_feature_mse": {
+          "ATI": 2.1694397213816994,
+          "OTI": 1.1061423227788674,
+          "OTI_ATI_DIFF": 0.5286390565123094,
+          "CURRENT_AGG": 0.5231976649397603,
+          "VOLTAGE_AGG": 0.3154626536882353
+        },
+        "feature_shares": {
+          "ATI": 0.4672614967858419,
+          "OTI": 0.23824479302455046,
+          "OTI_ATI_DIFF": 0.1138601245155023,
+          "CURRENT_AGG": 0.1126881386125394,
+          "VOLTAGE_AGG": 0.06794544706156588
+        },
+        "dominant_feature_counts": {
+          "ATI": 918,
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        },
+        "pearson_correlation_score_vs_ati_error": 0.9852419309842808,
+        "spearman_correlation_score_vs_score_excluding_ati": 0.9734598128402917,
+        "top20_overlap_full_vs_excluding_ati": 17,
+        "score_excluding_ati_note": "score_excluding_ati = (sum of feature errors - ATI error) / 4; computed for this investigation only. The saved anomaly score and all thresholds use the original mean-over-96x5 formula."
+      },
+      "calibration": {
+        "windows": 378,
+        "mean_feature_mse": {
+          "ATI": 2.098028591316985,
+          "OTI": 0.9951734370621196,
+          "OTI_ATI_DIFF": 0.5235306677212116,
+          "CURRENT_AGG": 0.5851117034715364,
+          "VOLTAGE_AGG": 0.2367105860618063
+        },
+        "feature_shares": {
+          "ATI": 0.4726827983674208,
+          "OTI": 0.22421113183980218,
+          "OTI_ATI_DIFF": 0.11795070003993002,
+          "CURRENT_AGG": 0.13182481806925378,
+          "VOLTAGE_AGG": 0.05333055168359325
+        },
+        "dominant_feature_counts": {
+          "ATI": 378,
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        },
+        "pearson_correlation_score_vs_ati_error": 0.9955123558448988,
+        "spearman_correlation_score_vs_score_excluding_ati": 0.9936904753572936,
+        "top20_overlap_full_vs_excluding_ati": 16,
+        "score_excluding_ati_note": "score_excluding_ati = (sum of feature errors - ATI error) / 4; computed for this investigation only. The saved anomaly score and all thresholds use the original mean-over-96x5 formula."
+      }
+    },
+    "findings": [
+      "ATI contributes 46.7% of total validation error and 47.3% of total calibration error.",
+      "ATI is the largest-error feature in 918/918 validation windows and 378/378 calibration windows.",
+      "Pearson correlation between the overall score and the ATI error is 0.996 on calibration data.",
+      "Spearman correlation between the full score and the score excluding ATI is 0.994; 16/20 top-ranked windows overlap."
+    ],
+    "conclusion": "ATI dominance continues on calibration data (ATI share 47.3%, dominant in 378/378 windows). The overall anomaly score is therefore strongly influenced by a single input feature. The score formula is kept unchanged per the project rules; this is documented as an interpretation limitation, and feature-wise errors are saved alongside every score so downstream consumers can see which feature drove an event.",
+    "notes": [
+      "All values use the frozen Phase 2 model and the unchanged score formula.",
+      "The alternative score excluding ATI is diagnostic only and is never used for thresholds or events."
+    ]
+  },
+  "generated_at_utc": "2026-12-05T20:45:52+00:00",
+  "restrictions": [
+    "Both investigations are diagnostics only; the score formula, scaler and frozen model are unchanged.",
+    "No test data was read."
+  ]
+}

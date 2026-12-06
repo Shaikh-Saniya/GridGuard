@@ -1,0 +1,624 @@
+{
+  "phase": 4,
+  "report_type": "phase4_evaluation_report",
+  "status": "completed",
+  "generated_at_utc": "2026-12-05T22:51:21+00:00",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "torch_available": true,
+    "torch_version": "2.15.0+cpu"
+  },
+  "freeze": {
+    "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+    "threshold_method": "percentile_97_5",
+    "threshold_value": 1.2131887987199024,
+    "threshold_version": "phase3_threshold_v1",
+    "event_policy": {
+      "entry_threshold": 1.2131887987199024,
+      "exit_ratio": 0.8,
+      "exit_threshold": 0.970551038975922,
+      "n_enter": 9,
+      "n_exit": 3,
+      "sampling_interval_minutes": 15
+    }
+  },
+  "historical_evaluation": {
+    "classification": "unsupervised historical evaluation - anomaly candidates, not confirmed faults",
+    "scored_endpoints": 452,
+    "endpoint_hours": 113.0,
+    "exceeding_endpoints": 221,
+    "confirmed_events": 4,
+    "events_per_endpoint_hour": 0.035398230088495575,
+    "mean_event_duration_minutes": 1627.5,
+    "max_event_duration_minutes": 3075.0,
+    "peak_anomaly_score": 1.355087527327484,
+    "events_by_segment": {
+      "32": 1,
+      "37": 1,
+      "55": 1,
+      "57": 1
+    },
+    "score_summary": {
+      "count": 452,
+      "min": 0.779186405551775,
+      "max": 1.355087527327484,
+      "mean": 1.2119661395309649,
+      "median": 1.2128660590243072,
+      "std": 0.04808785989501667,
+      "p90": 1.270910417512481,
+      "p95": 1.2811337872392263,
+      "p97_5": 1.3038199822705487,
+      "p99": 1.3186123955282336,
+      "mad": 0.026120251047105913,
+      "scaled_mad": 0.03872588420243923
+    },
+    "feature_error_summary": {
+      "ATI": {
+        "mean": 2.133297165501001,
+        "share_of_mean_total": 1.7601953519316922
+      },
+      "OTI": {
+        "mean": 1.5156040786553486,
+        "share_of_mean_total": 1.2505333517336488
+      },
+      "OTI_ATI_DIFF": {
+        "mean": 0.4612032107456158,
+        "share_of_mean_total": 0.38054133337760004
+      },
+      "CURRENT_AGG": {
+        "mean": 0.966151625932582,
+        "share_of_mean_total": 0.797177078153756
+      },
+      "VOLTAGE_AGG": {
+        "mean": 0.983574616820278,
+        "share_of_mean_total": 0.8115528848033039
+      }
+    }
+  },
+  "baseline_comparison": {
+    "baseline_threshold_method": "percentile_95",
+    "baseline_threshold_value": 2.2888196961620983,
+    "baseline_calibration_rationale": "No candidate produced a confirmed event under the temporal policy, so the standard rule could not discriminate. The candidate with the most exceedances was retained as a conservative placeholder that requires further validation before any operational use.",
+    "baseline_test_metrics": {
+      "scored_endpoints": 446,
+      "endpoint_hours": 111.5,
+      "exceedance_endpoints": 28,
+      "confirmed_events": 0,
+      "events_per_endpoint_hour": 0.0,
+      "mean_event_duration_minutes": 0.0,
+      "max_event_duration_minutes": 0.0,
+      "segments_with_events": 0,
+      "peak_baseline_score": 4.159677729456396
+    },
+    "lstm_vae_test_metrics": {
+      "scored_endpoints": 452,
+      "endpoint_hours": 113.0,
+      "exceeding_endpoints": 221,
+      "confirmed_events": 4,
+      "events_per_endpoint_hour": 0.035398230088495575,
+      "mean_event_duration_minutes": 1627.5,
+      "max_event_duration_minutes": 3075.0
+    },
+    "note": "The baseline scores every 15-minute reading (2,576 test readings) while the LSTM-VAE scores 24-hour window endpoints (452 windows = 113 endpoint-hours); counts are therefore compared alongside their endpoint bases, and no metric is forced in the LSTM-VAE's favour."
+  },
+  "synthetic_injection": {
+    "classification": "controlled synthetic experiments on copies of held-out test data",
+    "total_scenarios": 29,
+    "detected": 0,
+    "not_detected": 29,
+    "preexisting_event_active": 29,
+    "overall_detection_rate_pct": 0.0,
+    "by_family": {
+      "combined": {
+        "scenarios": 4,
+        "detection_rate_pct": 0.0
+      },
+      "current": {
+        "scenarios": 11,
+        "detection_rate_pct": 0.0
+      },
+      "temperature": {
+        "scenarios": 11,
+        "detection_rate_pct": 0.0
+      },
+      "voltage": {
+        "scenarios": 3,
+        "detection_rate_pct": 0.0
+      }
+    },
+    "by_level": {
+      "1.0": {
+        "scenarios": 6,
+        "detection_rate_pct": 0.0
+      },
+      "2.0": {
+        "scenarios": 6,
+        "detection_rate_pct": 0.0
+      },
+      "3.0": {
+        "scenarios": 17,
+        "detection_rate_pct": 0.0
+      }
+    },
+    "by_duration": {
+      "4": {
+        "scenarios": 6,
+        "detection_rate_pct": 0.0
+      },
+      "8": {
+        "scenarios": 17,
+        "detection_rate_pct": 0.0
+      },
+      "12": {
+        "scenarios": 6,
+        "detection_rate_pct": 0.0
+      }
+    },
+    "mean_detection_delay_minutes": null,
+    "score_level_sensitivity": {
+      "note": "Event-level attribution is impossible on this test partition because the frozen calibration threshold is exceeded by 48.9% of test endpoints (seasonal shift), so every injection point falls inside an already-open event. Score-level uplift is therefore the primary sensitivity evidence.",
+      "mean_uplift_by_family": {
+        "combined": 0.5685906176930848,
+        "current": -0.0036906827532462135,
+        "temperature": 0.33048394030315964,
+        "voltage": 0.0064635019899177415
+      },
+      "mean_uplift_by_level": {
+        "1.0": 0.009537736075243367,
+        "2.0": 0.17296717571903605,
+        "3.0": 0.2819676081779685
+      },
+      "max_uplift": 0.9444841063066325
+    },
+    "threshold_transfer_finding": {
+      "calibration_exceedance_rate_pct": 2.6455026455026456,
+      "test_exceedance_rate_pct": 48.89380530973451,
+      "finding": "The provisional P97.5 calibration threshold transfers poorly to the March-April test period: 48.9% of test endpoints exceed it versus 2.65% in calibration. The event layer saturates (no quiet region exists anywhere in the test partition), so injected abnormalities cannot be attributed to new confirmed events. The threshold is documented as provisional and was NOT retuned after observing test results; recalibration with more representative normal data is a prerequisite for operational use."
+    },
+    "label": "Synthetic scenario detection rate - NOT real-world fault detection accuracy",
+    "scenario_design": {
+      "patterns": [
+        "combined_all",
+        "combined_current_voltage",
+        "combined_oti_current",
+        "combined_oti_voltage",
+        "current_fluctuation",
+        "current_surge",
+        "current_sustained",
+        "diff_abnormal",
+        "oti_gradual",
+        "oti_sudden",
+        "voltage_fluctuation",
+        "voltage_sag",
+        "voltage_sustained"
+      ],
+      "levels": [
+        1.0,
+        2.0,
+        3.0
+      ],
+      "durations": [
+        4,
+        8,
+        12
+      ],
+      "seed": 42,
+      "route": "scaled-unit perturbations on copies; OTI_ATI_DIFF recalculated consistently"
+    }
+  },
+  "layer_comparison": {
+    "layer1_alerts_test_period": 29,
+    "layer1_alerts_by_rule": {
+      "L1_OTI_WARNING": 15,
+      "L1_ATI_HIGH": 13,
+      "L1_DIFF_HIGH": 1
+    },
+    "layer2_events_test_period": 4,
+    "layer1_only_endpoints": 0,
+    "layer2_only_endpoints": 383,
+    "both_endpoints": 55,
+    "neither_endpoints": 14,
+    "overlapping_endpoints": 55,
+    "layer1_alarms_preserved_with_layer2_active": true
+  },
+  "layer_injection": [
+    {
+      "scenario_id": "S001",
+      "pattern": "oti_gradual",
+      "family": "temperature",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 5,
+      "layer1_delta": 1
+    },
+    {
+      "scenario_id": "S002",
+      "pattern": "oti_sudden",
+      "family": "temperature",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 6,
+      "layer1_delta": 2
+    },
+    {
+      "scenario_id": "S003",
+      "pattern": "diff_abnormal",
+      "family": "temperature",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 4,
+      "layer1_delta": 0
+    },
+    {
+      "scenario_id": "S004",
+      "pattern": "current_surge",
+      "family": "current",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 4,
+      "layer1_delta": 0
+    },
+    {
+      "scenario_id": "S005",
+      "pattern": "current_sustained",
+      "family": "current",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 5,
+      "layer1_delta": 1
+    },
+    {
+      "scenario_id": "S006",
+      "pattern": "current_fluctuation",
+      "family": "current",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 4,
+      "layer1_delta": 0
+    },
+    {
+      "scenario_id": "S007",
+      "pattern": "voltage_sag",
+      "family": "voltage",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 4,
+      "layer1_delta": 0
+    },
+    {
+      "scenario_id": "S008",
+      "pattern": "voltage_sustained",
+      "family": "voltage",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 4,
+      "layer1_delta": 0
+    },
+    {
+      "scenario_id": "S009",
+      "pattern": "voltage_fluctuation",
+      "family": "voltage",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 4,
+      "layer1_delta": 0
+    },
+    {
+      "scenario_id": "S010",
+      "pattern": "combined_oti_current",
+      "family": "combined",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 7,
+      "layer1_delta": 3
+    },
+    {
+      "scenario_id": "S011",
+      "pattern": "combined_oti_voltage",
+      "family": "combined",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 6,
+      "layer1_delta": 2
+    },
+    {
+      "scenario_id": "S012",
+      "pattern": "combined_current_voltage",
+      "family": "combined",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 5,
+      "layer1_delta": 1
+    },
+    {
+      "scenario_id": "S013",
+      "pattern": "combined_all",
+      "family": "combined",
+      "layer1_alerts_clean": 4,
+      "layer1_alerts_injected": 7,
+      "layer1_delta": 3
+    }
+  ],
+  "robustness": [
+    {
+      "test": "A_missing_single_value",
+      "status": "PASS",
+      "details": {
+        "score_validation": {
+          "count": 30,
+          "finite_count": 29,
+          "nan_count": 1,
+          "positive_inf_count": 0,
+          "negative_inf_count": 0,
+          "valid": false
+        },
+        "nan_endpoint_state": "invalid_score",
+        "nan_endpoint_event_id": "",
+        "confirmed_events": 0,
+        "handling": "non-finite score detected; endpoint marked invalid_score; counters reset; no event generated from invalid input"
+      }
+    },
+    {
+      "test": "B_multiple_missing_readings",
+      "status": "PASS",
+      "details": {
+        "unusable_windows": 4,
+        "policy": "sequences containing missing readings are marked invalid; no anomaly score is produced for them"
+      }
+    },
+    {
+      "test": "C_timestamp_gap",
+      "status": "PASS",
+      "details": {
+        "gap_introduced_after": "2020-03-01T03:30:00",
+        "events": 1,
+        "events_spanning_gap": 0,
+        "handling": "gap breaks continuity; counters reset; no event grouping across the gap"
+      }
+    },
+    {
+      "test": "D_duplicate_timestamp",
+      "status": "PASS",
+      "details": {
+        "duplicates_detected": 1,
+        "duplicate_starts_new_segment": true,
+        "handling": "duplicate detected; segment continuity broken; no silent extra 15-minute step"
+      }
+    },
+    {
+      "test": "E_invalid_numerical_values",
+      "status": "PASS",
+      "details": {
+        "cases": {
+          "nan": {
+            "count": 1,
+            "finite_count": 0,
+            "nan_count": 1,
+            "positive_inf_count": 0,
+            "negative_inf_count": 0,
+            "valid": false
+          },
+          "positive_inf": {
+            "count": 1,
+            "finite_count": 0,
+            "nan_count": 0,
+            "positive_inf_count": 1,
+            "negative_inf_count": 0,
+            "valid": false
+          },
+          "negative_inf": {
+            "count": 1,
+            "finite_count": 0,
+            "nan_count": 0,
+            "positive_inf_count": 1,
+            "negative_inf_count": 0,
+            "valid": false
+          }
+        },
+        "handling": "invalid values rejected before event logic; error recorded"
+      }
+    },
+    {
+      "test": "F_segment_boundary",
+      "status": "PASS",
+      "details": {
+        "confirmed_events": 0,
+        "handling": "persistence counters are per segment; a pending run never confirms in another segment"
+      }
+    }
+  ],
+  "performance": {
+    "device": "cpu",
+    "torch_version": "2.15.0+cpu",
+    "torch_num_threads": 10,
+    "model_load_seconds": 0.0045337999472394586,
+    "single_window_inference": {
+      "repetitions": 200,
+      "mean_seconds": 0.0019126484985463321,
+      "median_seconds": 0.002077499986626208,
+      "p95_seconds": 0.002917669981252402,
+      "max_seconds": 0.0033087999327108264
+    },
+    "batch_inference": {
+      "windows": 452,
+      "seconds": 0.09082210005726665,
+      "windows_per_second": 4976.76226067221,
+      "peak_traced_memory_mib": 0.0018463134765625
+    },
+    "context": {
+      "sampling_interval_minutes": 15,
+      "note": "Offline benchmark on the development machine. The pipeline samples every 15 minutes; single-window latency is orders of magnitude below that interval, but this does not establish real-time deployment performance."
+    }
+  },
+  "plots": [
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\test_score_over_time.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\test_scores_with_threshold.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\test_feature_errors.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\test_events.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\baseline_vs_lstmvae.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\clean_vs_injected_scores.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\score_uplift_by_pattern.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\detection_rate_by_family_magnitude.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\detection_delay_by_scenario.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\clean_vs_injected_events.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\layer_comparison.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\layer_injection_comparison.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\robustness_results.png"
+  ],
+  "plot_errors": [],
+  "artifacts": {
+    "test_scores_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\test_scores.csv",
+    "test_feature_errors_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\test_feature_errors.csv",
+    "test_events_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\test_events.csv",
+    "baseline_scores_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\baseline_scores.csv",
+    "baseline_comparison_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\baseline_comparison.csv",
+    "fault_injection_results_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\fault_injection_results.csv",
+    "fault_injection_summary_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\fault_injection_summary.csv",
+    "clean_counterpart_results_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\clean_counterpart_results.csv",
+    "layer_comparison_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\layer_comparison.csv",
+    "layer_injection_comparison_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\layer_injection_comparison.csv",
+    "robustness_results_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\robustness_results.csv",
+    "inference_performance_json": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\inference_performance.json"
+  },
+  "acceptance_checks": [
+    {
+      "name": "phase2_checkpoint_frozen",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d"
+      }
+    },
+    {
+      "name": "phase3_threshold_frozen",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "threshold_method": "percentile_97_5",
+        "threshold_value": 1.2131887987199024,
+        "event_policy": {
+          "entry_threshold": 1.2131887987199024,
+          "exit_ratio": 0.8,
+          "exit_threshold": 0.970551038975922,
+          "n_enter": 9,
+          "n_exit": 3,
+          "sampling_interval_minutes": 15
+        }
+      }
+    },
+    {
+      "name": "all_452_test_windows_evaluated",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "rows": 452
+      }
+    },
+    {
+      "name": "rolling_z_score_baseline_evaluated",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "threshold": 2.2888196961620983,
+        "test_events": 0
+      }
+    },
+    {
+      "name": "synthetic_injection_reproducible_and_recorded",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "scenarios": 29,
+        "detected": 0,
+        "not_detected": 29,
+        "seed": 42
+      }
+    },
+    {
+      "name": "temperature_derived_features_recalculated",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "diff_scale_ratio": 2.2892367784163525
+      }
+    },
+    {
+      "name": "undetected_scenarios_explicitly_recorded",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "not_detected": 29
+      }
+    },
+    {
+      "name": "clean_counterpart_results_available",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "rows": 29
+      }
+    },
+    {
+      "name": "layer1_cannot_be_suppressed_by_layer2",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "layer1_alerts": 29,
+        "after_combining": 29
+      }
+    },
+    {
+      "name": "layer1_behaviour_during_synthetic_abnormalities_recorded",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "scenarios": 13
+      }
+    },
+    {
+      "name": "missing_values_gaps_and_invalid_inputs_handled",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "A_missing_single_value": "PASS",
+        "B_multiple_missing_readings": "PASS",
+        "C_timestamp_gap": "PASS",
+        "D_duplicate_timestamp": "PASS",
+        "E_invalid_numerical_values": "PASS",
+        "F_segment_boundary": "PASS"
+      }
+    },
+    {
+      "name": "runtime_measurements_recorded",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "model_load_seconds": 0.0045337999472394586,
+        "mean_single_window_seconds": 0.0019126484985463321,
+        "batch_seconds": 0.09082210005726665
+      }
+    },
+    {
+      "name": "evaluation_plots_generated",
+      "status": "PASS",
+      "critical": false,
+      "details": {
+        "plots": [
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\test_score_over_time.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\test_scores_with_threshold.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\test_feature_errors.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\test_events.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\baseline_vs_lstmvae.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\clean_vs_injected_scores.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\score_uplift_by_pattern.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\detection_rate_by_family_magnitude.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\detection_delay_by_scenario.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\clean_vs_injected_events.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\layer_comparison.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\layer_injection_comparison.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase4\\plots\\robustness_results.png"
+        ],
+        "errors": []
+      }
+    }
+  ],
+  "limitations": [
+    "No verified fault labels exist; historical events are anomaly candidates, not confirmed faults, and no accuracy/precision/recall is claimed.",
+    "Synthetic detection rates describe response to the tested perturbations only - they are not real-world fault recall.",
+    "Historical test alerts are not classified as false alarms (no ground truth).",
+    "452 windows = 113 endpoint-hours of endpoint exposure with overlapping windows; this is a short evaluation period from six contributing segments.",
+    "The baseline scores reading endpoints while the LSTM-VAE scores window endpoints; comparisons include both endpoint bases.",
+    "The offline performance benchmark does not establish real-time deployment performance."
+  ]
+}

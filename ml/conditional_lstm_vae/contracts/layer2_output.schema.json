@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gridguard/layer2_output/1.0.0",
+  "title": "GridGuard Layer 2 output contract (future Layer 3 consumption)",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "device_id",
+    "timestamp",
+    "inference_status",
+    "model_version",
+    "threshold_version"
+  ],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1.0.0"]},
+    "device_id": {"type": "string", "minLength": 1},
+    "timestamp": {"type": "string", "format": "date-time"},
+    "window_start": {"type": ["string", "null"], "format": "date-time"},
+    "window_end": {"type": ["string", "null"], "format": "date-time"},
+    "endpoint_timestamp": {"type": ["string", "null"], "format": "date-time"},
+    "segment_id": {"type": ["string", "null"]},
+    "overall_score": {"type": ["number", "null"], "minimum": 0},
+    "feature_errors": {
+      "type": ["object", "null"],
+      "properties": {
+        "ATI": {"type": "number"},
+        "OTI": {"type": "number"},
+        "OTI_ATI_DIFF": {"type": "number"},
+        "CURRENT_AGG": {"type": "number"},
+        "VOLTAGE_AGG": {"type": "number"}
+      }
+    },
+    "threshold": {"type": ["number", "null"]},
+    "threshold_status": {"type": "string", "enum": ["provisional", "frozen", "unknown", "unavailable"]},
+    "anomaly_status": {
+      "type": "string",
+      "enum": [
+        "normal",
+        "exceedance_pending_confirmation",
+        "event_active",
+        "unavailable"
+      ]
+    },
+    "inference_status": {
+      "type": "string",
+      "enum": ["ok", "warming_up", "invalid_input", "unavailable"]
+    },
+    "model_version": {"type": "string"},
+    "threshold_version": {"type": "string"},
+    "event": {
+      "type": ["object", "null"],
+      "properties": {
+        "event_id": {"type": "string"},
+        "event_start_timestamp": {"type": "string"},
+        "confirmation_timestamp": {"type": "string"},
+        "event_end_timestamp": {"type": ["string", "null"]},
+        "end_status": {"type": ["string", "null"]}
+      }
+    },
+    "detail": {"type": "object"}
+  },
+  "additionalProperties": true
+}

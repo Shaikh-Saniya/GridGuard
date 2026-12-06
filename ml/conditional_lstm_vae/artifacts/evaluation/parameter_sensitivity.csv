@@ -1,0 +1,12 @@
+sweep_parameter,sweep_value,confirmed_events,mean_confirmation_delay_minutes,mean_event_duration_minutes
+n_enter,3,1,30,405
+n_enter,5,1,60,405
+n_enter,7,1,90,405
+n_enter,9,1,120,405
+exit_ratio,0.7,1,120,450
+exit_ratio,0.8,1,120,405
+exit_ratio,0.9,1,120,240
+n_exit,1,1,120,405
+n_exit,2,1,120,405
+n_exit,3,1,120,405
+n_exit,5,1,120,405

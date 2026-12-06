@@ -1,6 +1,6 @@
 {
   "report_type": "phase1_dataset_verification",
-  "generated_at_utc": "2026-12-05T19:39:32+00:00",
+  "generated_at_utc": "2026-12-06T01:47:06+00:00",
   "status": "passed",
   "summary": {
     "total_checks": 150,
@@ -5522,8 +5522,8 @@
     "platform": "Windows-10-10.0.26300-SP0",
     "numpy": "2.4.4",
     "pandas": "3.0.2",
-    "torch_available": false,
-    "torch_version": null
+    "torch_available": true,
+    "torch_version": "2.15.0+cpu"
   },
   "resolved_config": {
     "paths": {

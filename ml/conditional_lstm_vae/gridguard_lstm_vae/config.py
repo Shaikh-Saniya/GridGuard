@@ -159,6 +159,19 @@ N_ENTER = 9
 N_EXIT = 3
 EXIT_THRESHOLD_RATIO = 0.80
 
+# Version tags written into Phase 3 artifacts.
+THRESHOLD_CONFIG_VERSION = "phase3_threshold_v1"
+EVENT_POLICY_VERSION = "phase3_event_policy_v1"
+
+# One-at-a-time parameter sensitivity sweep (calibration data only).
+# These are evaluation settings; they never change the frozen policy defaults.
+PARAM_SWEEP_N_ENTER: tuple[int, ...] = (3, 5, 7, 9)
+PARAM_SWEEP_EXIT_RATIOS: tuple[float, ...] = (0.7, 0.8, 0.9)
+PARAM_SWEEP_N_EXIT: tuple[int, ...] = (1, 2, 3, 5)
+
+# Splits used for the seasonal distribution investigation (test is excluded).
+SEASONAL_SPLITS: tuple[str, ...] = ("train", "validation", "calibration")
+
 # ---------------------------------------------------------------------------
 # Phase 4 - evaluation, baseline, injection and robustness
 # ---------------------------------------------------------------------------

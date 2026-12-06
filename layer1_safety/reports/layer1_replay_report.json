@@ -1,0 +1,147 @@
+{
+  "report_type": "layer1_replay_report",
+  "dataset_path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\training_ready.csv",
+  "row_count": 17164,
+  "device_id": "T1",
+  "configuration_version": "layer1_settings_v1/layer1_rules_v1",
+  "configuration_hash": "5f6c7957364414295875a1f2d20b3467a180de122271dc6757632d1abf22ac37",
+  "source_timezone": "Asia/Kolkata",
+  "sampling_interval_seconds": 900,
+  "accepted": 17164,
+  "rejected": 0,
+  "rejected_by_code": {},
+  "duplicate_ignored": 0,
+  "gap_count": 349,
+  "gap_durations_seconds": {
+    "count": 349,
+    "max": 2904300.0,
+    "total": 9431100.0
+  },
+  "missing_parameter_observations": 0,
+  "invalid_parameter_observations": 0,
+  "alert_counts_by_rule": {
+    "L1_VOLTAGE_LOW": 17,
+    "L1_DIFF_HIGH": 38,
+    "L1_OTI_WARNING": 43,
+    "L1_CURRENT_HIGH": 54,
+    "L1_ATI_HIGH": 14
+  },
+  "alert_counts_by_severity": {
+    "warning": 165,
+    "critical": 1
+  },
+  "alert_counts_by_status": {
+    "CLOSED": 166
+  },
+  "alert_counts_by_closure_reason": {
+    "recovered": 161,
+    "stale_timeout": 5
+  },
+  "stale_timeout_closures": 0,
+  "alert_count_by_month": {
+    "2019-07": 27,
+    "2019-08": 60,
+    "2019-09": 33,
+    "2019-10": 13,
+    "2019-11": 1,
+    "2019-12": 1,
+    "2020-03": 13,
+    "2020-04": 18
+  },
+  "alert_durations_minutes": {
+    "count": 166,
+    "mean": 267.37951807228916,
+    "max": 5475.0
+  },
+  "persistence_failures": 0,
+  "persistence_retry_attempts": 0,
+  "end_of_stream_policy": "unresolved_stale_events_left_stale",
+  "replay_wall_seconds": 0.68,
+  "diagnostics": {
+    "expectation_source": "Section 17 comparison values from the earlier simplified replay; not acceptance targets.",
+    "investigation_low_voltage_alert_months": {
+      "description": "Section 17 expects no low-voltage activation in December-April. These are the start months of the observed low-voltage alerts.",
+      "low_voltage_alert_start_months": {
+        "2019-07": 3,
+        "2019-08": 6,
+        "2019-09": 5,
+        "2019-10": 3
+      },
+      "all_alerts_started_before_december": true
+    },
+    "investigation_oti_critical_definition": {
+      "description": "The simplified replay counted OTI alerts by peak severity; this engine promotes to CRITICAL only after three consecutive readings at or above 50 degC (direct or escalated). Alerts whose peak reached 50 degC without three consecutive readings remain WARNING.",
+      "oti_alerts_with_peak_at_or_above_50": 21,
+      "oti_alerts_current_or_initial_critical": 2
+    },
+    "investigation_gap_affected_alerts": {
+      "description": "Simplified replay reported 15 current alerts affected by gaps. This engine resets counters at gaps and marks interrupted alerts STALE; the counts below show alerts whose lifecycle contains a stale episode.",
+      "alerts_with_stale_episode": 47
+    },
+    "voltage_low_activation_december_to_april": {
+      "expected": "absent (reported minimum 237.0 V in that period)",
+      "observed_min_voltage_dec_apr": 237.033333,
+      "observed_dec_apr_rows": 6873,
+      "low_voltage_alerts": 17,
+      "matches_expectation": false
+    },
+    "voltage_high_activation": {
+      "expected": "absent when dataset maximum stays below 260 V",
+      "observed_dataset_voltage_max": 258.833333,
+      "high_voltage_alerts": 0,
+      "matches_expectation": true
+    },
+    "current_150_135": {
+      "expected_from_simplified_replay": {
+        "alerts": 54,
+        "abnormal_row_pct": 3.8,
+        "gap_affected_alerts": 15
+      },
+      "observed_alerts": 54,
+      "observed_alert_months": {
+        "2019-07": 8,
+        "2019-08": 20,
+        "2019-09": 16,
+        "2019-10": 10
+      },
+      "monthly_current_p95": {
+        "2019-07": 158.833333,
+        "2019-08": 162.933333,
+        "2019-09": 159.866667,
+        "2019-10": 148.933333,
+        "2019-11": 126.7,
+        "2019-12": 108.666667,
+        "2020-01": 109.533333,
+        "2020-02": 110.733333,
+        "2020-03": 112.733333,
+        "2020-04": 80.933333
+      },
+      "monthly_current_max": {
+        "2019-07": 213.566667,
+        "2019-08": 222.966667,
+        "2019-09": 200.433333,
+        "2019-10": 193.833333,
+        "2019-11": 157.666667,
+        "2019-12": 119.733333,
+        "2020-01": 129.1,
+        "2020-02": 125.133333,
+        "2020-03": 137.6,
+        "2020-04": 94.4
+      }
+    },
+    "oti_severity": {
+      "expected_from_simplified_replay": {
+        "oti_alerts": "approximately 43",
+        "critical_alerts": "approximately 7"
+      },
+      "observed_oti_alerts": 43,
+      "observed_critical_involving_alerts": 2
+    },
+    "seasonality_note": "Historical current alerts concentrate in July-October. The monthly current distribution above documents this; a lack of alerts in November-April does not prove every abnormal condition is detected."
+  },
+  "gap_handling_note": "The gap-aware engine resets counters at gaps, marks interrupted alerts STALE and closes them after the six-hour timeout; counts therefore can differ from the earlier simplified replay. Differences are expected and documented rather than tuned away.",
+  "determinism": {
+    "mode": "source timestamps only; wall clock never used for timeout decisions",
+    "end_of_stream": "no explicit end timestamp supplied; unresolved stale alerts remain STALE"
+  }
+}

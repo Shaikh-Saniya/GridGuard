@@ -1,0 +1,136 @@
+{
+  "report_type": "phase5_layer2_standalone_verification",
+  "generated_at_utc": "2026-12-06T01:47:22+00:00",
+  "status": "passed",
+  "health": {
+    "status": "READY",
+    "model_version": "phase2_selected/C",
+    "threshold_version": "phase3_threshold_v1",
+    "threshold_status": "provisional",
+    "window_size": 96,
+    "sampling_interval_minutes": 15,
+    "artifact_errors": [],
+    "devices": {
+      "T1": {
+        "readiness": "READY",
+        "buffer_level": 96,
+        "windows_scored": 1,
+        "invalid_input_count": 1,
+        "gap_reset_count": 0,
+        "confirmed_events": 0
+      }
+    }
+  },
+  "checks": [
+    {
+      "name": "frozen_artifacts_loaded",
+      "passed": true,
+      "details": {
+        "checkpoint": {
+          "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+          "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+          "architecture": {
+            "input_dim": 5,
+            "hidden_size": 96,
+            "latent_dim": 16,
+            "window_length": 96
+          },
+          "feature_columns": [
+            "ATI",
+            "OTI",
+            "OTI_ATI_DIFF",
+            "CURRENT_AGG",
+            "VOLTAGE_AGG"
+          ]
+        },
+        "threshold": {
+          "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\selected_threshold.json",
+          "method": "percentile_97_5",
+          "value": 1.2131887987199024,
+          "status": "provisional",
+          "version": "phase3_threshold_v1"
+        },
+        "errors": []
+      }
+    },
+    {
+      "name": "tracker_matches_batch_event_logic",
+      "passed": true,
+      "details": {
+        "states_match": true,
+        "confirmations_match": true,
+        "tracker_events": 0,
+        "batch_events": 0
+      }
+    },
+    {
+      "name": "warm_up_requires_96_consecutive_valid_readings",
+      "passed": true,
+      "details": {
+        "first_95_warming": true,
+        "96th_scored": true,
+        "score_96": 1.261236282219881,
+        "window_start": "2020-04-08T17:45:00",
+        "window_end": "2020-04-09T17:30:00"
+      }
+    },
+    {
+      "name": "invalid_input_rejected_without_score",
+      "passed": true,
+      "details": {
+        "reason": "feature OTI is not finite"
+      }
+    },
+    {
+      "name": "gap_clears_buffer_and_resets_warmup",
+      "passed": true,
+      "details": {
+        "inference_status": "warming_up",
+        "buffer_level": 1,
+        "gap_reset_count": 1
+      }
+    },
+    {
+      "name": "multi_device_buffers_isolated",
+      "passed": true,
+      "details": {
+        "device_a_last": [
+          27.0,
+          28.0,
+          1.0,
+          42.733333,
+          250.433333
+        ],
+        "device_b_last": [
+          28.0,
+          29.0,
+          2.0,
+          43.733333,
+          251.433333
+        ]
+      }
+    },
+    {
+      "name": "repeated_inference_is_reproducible",
+      "passed": true,
+      "details": {
+        "windows_scored_each": 1,
+        "score": 1.261236282219881
+      }
+    },
+    {
+      "name": "health_and_readiness_reported",
+      "passed": true,
+      "details": {
+        "status": "READY",
+        "devices": [
+          "T1"
+        ]
+      }
+    }
+  ],
+  "limitations": [
+    "The runtime is an offline standalone module; no live feed exists.",
+    "It performs no Layer 3 logic and never modifies frozen artifacts."
+  ]
+}

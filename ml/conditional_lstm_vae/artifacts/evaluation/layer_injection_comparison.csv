@@ -1,0 +1,14 @@
+scenario_id,pattern,family,layer1_alerts_clean,layer1_alerts_injected,layer1_delta
+S001,oti_gradual,temperature,4,5,1
+S002,oti_sudden,temperature,4,6,2
+S003,diff_abnormal,temperature,4,4,0
+S004,current_surge,current,4,4,0
+S005,current_sustained,current,4,5,1
+S006,current_fluctuation,current,4,4,0
+S007,voltage_sag,voltage,4,4,0
+S008,voltage_sustained,voltage,4,4,0
+S009,voltage_fluctuation,voltage,4,4,0
+S010,combined_oti_current,combined,4,7,3
+S011,combined_oti_voltage,combined,4,6,2
+S012,combined_current_voltage,combined,4,5,1
+S013,combined_all,combined,4,7,3

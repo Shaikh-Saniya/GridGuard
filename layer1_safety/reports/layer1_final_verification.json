@@ -1,0 +1,21 @@
+{
+  "report_type": "layer1_final_verification",
+  "independence": {
+    "scanned_files": 39,
+    "violations": [],
+    "passed": true
+  },
+  "determinism": {
+    "reports_identical": true,
+    "alert_count": 5,
+    "passed": true
+  },
+  "api_engine_equivalence": {
+    "readings": 1000,
+    "direct_alerts": 24,
+    "api_alerts": 24,
+    "identical": true,
+    "passed": true
+  },
+  "all_passed": true
+}

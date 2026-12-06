@@ -1,0 +1,3 @@
+detector,scored_endpoints,endpoint_hours,exceedance_endpoints,confirmed_events,events_per_endpoint_hour,mean_event_duration_minutes,max_event_duration_minutes,segments_with_events,peak_baseline_score,threshold
+rolling_z_score,446,111.5,28,0,0,0,0,0,4.159677729,2.288819696
+lstm_vae,452,113,221,4,0.03539823009,1627.5,3075,4,1.355087527,1.213188799

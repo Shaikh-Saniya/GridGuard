@@ -1,7 +1,7 @@
 # GridGuard LSTM-VAE - Phase 1 Dataset Verification
 
 - **Status:** `PASSED`
-- **Generated (UTC):** `2026-12-05T19:39:32+00:00`
+- **Generated (UTC):** `2026-12-06T01:47:06+00:00`
 - **Critical checks:** 149/149 passed
 - **Dataset directory:** `C:\Grid-Guard-Ai-main (1)\Grid-Guard-Ai-main\ml\conditional_lstm_vae\layer2\gridguard_layer2\backend\data\processed\model_ready`
 
@@ -187,8 +187,8 @@
 - `platform`: `Windows-10-10.0.26300-SP0`
 - `numpy`: `2.4.4`
 - `pandas`: `3.0.2`
-- `torch_available`: `False`
-- `torch_version`: `None`
+- `torch_available`: `True`
+- `torch_version`: `2.15.0+cpu`
 
 <details>
 <summary>SHA-256 provenance hashes</summary>

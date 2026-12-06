@@ -1,0 +1,37 @@
+{
+  "configuration_version": "layer1_settings_v1",
+  "source_timezone": "Asia/Kolkata",
+  "expected_interval_seconds": 900,
+  "interval_min_seconds": 840,
+  "interval_max_seconds": 960,
+  "n_enter": 3,
+  "n_exit": 2,
+  "minimum_hold_seconds": 0,
+  "latching_enabled": false,
+  "stale_timeout_seconds": 21600,
+  "missing_readings_to_stale": 4,
+  "diff_validation_tolerance": 0.01,
+  "oti": {
+    "warning_activation": 45.0,
+    "warning_recovery": 42.0,
+    "critical_activation": 50.0,
+    "critical_downgrade": 47.0,
+    "n_enter": 3,
+    "n_critical_enter": 3,
+    "n_critical_downgrade": 2,
+    "n_critical_close": 2,
+    "n_warning_close": 2
+  },
+  "batch_max_size": 500,
+  "persistence": {
+    "database_filename": "layer1_safety.db",
+    "busy_timeout_ms": 5000,
+    "max_attempts": 5,
+    "retry_window_seconds": 60,
+    "stale_sweep_interval_seconds": 60
+  },
+  "datasets": {
+    "training_ready": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/training_ready.csv",
+    "cleaned": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/transformer_layer2_cleaned.csv"
+  }
+}

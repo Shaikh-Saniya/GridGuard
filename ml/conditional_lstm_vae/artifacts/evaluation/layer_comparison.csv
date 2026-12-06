@@ -1,0 +1,8 @@
+metric,value,detail
+layer1_alerts,29,"{""L1_OTI_WARNING"": 15, ""L1_ATI_HIGH"": 13, ""L1_DIFF_HIGH"": 1}"
+layer2_events,4,
+layer1_only_endpoints,0,
+layer2_only_endpoints,383,
+both_endpoints,55,
+neither_endpoints,14,
+layer1_alarms_after_combining,29,Layer 2 output cannot suppress or delay Layer 1 alarms (combine function preserves every alarm)

@@ -1,0 +1,102 @@
+{
+  "configuration_version": "layer1_rules_v1",
+  "rules": [
+    {
+      "rule_id": "L1_ATI_HIGH",
+      "rule_name": "Ambient temperature high",
+      "description": "Ambient temperature at or above 42 degC activates; at or below 39 degC recovers. Hysteresis band 39-42 degC. Provisional demonstration threshold, not a certified protection limit.",
+      "enabled": true,
+      "input_parameter": "ATI",
+      "rule_type": "upper",
+      "activation_threshold": 42.0,
+      "recovery_threshold": 39.0,
+      "activation_count": 3,
+      "recovery_count": 2,
+      "severity": "warning",
+      "unit": "degC",
+      "threshold_classification": "provisional_demonstration_threshold"
+    },
+    {
+      "rule_id": "L1_OTI_WARNING",
+      "rule_name": "Oil temperature warning/critical",
+      "description": "Single OTI alert lifecycle with two severity tiers. WARNING activates at >=45 degC (three consecutive readings); CRITICAL at >=50 degC (three consecutive, either directly during activation or by escalation while WARNING). Close at <=42 degC for two consecutive readings; CRITICAL downgrades to WARNING after two consecutive readings <=47 degC, but the close condition is always checked before downgrade. Provisional demonstration thresholds, not certified protection limits.",
+      "enabled": true,
+      "input_parameter": "OTI",
+      "rule_type": "upper_with_critical_tier",
+      "activation_threshold": 45.0,
+      "recovery_threshold": 42.0,
+      "activation_count": 3,
+      "recovery_count": 2,
+      "severity": "warning",
+      "unit": "degC",
+      "threshold_classification": "provisional_demonstration_threshold",
+      "critical_tier": {
+        "activation_threshold": 50.0,
+        "downgrade_threshold": 47.0,
+        "activation_count": 3,
+        "downgrade_count": 2,
+        "close_count": 2
+      }
+    },
+    {
+      "rule_id": "L1_DIFF_HIGH",
+      "rule_name": "Oil-to-ambient temperature difference high",
+      "description": "OTI_ATI_DIFF at or above 8 degC activates; at or below 6 degC recovers. Hysteresis band 6-8 degC. The supplied value is validated against OTI - ATI within tolerance 0.01 before evaluation. Provisional demonstration threshold, not a certified protection limit.",
+      "enabled": true,
+      "input_parameter": "OTI_ATI_DIFF",
+      "rule_type": "upper",
+      "activation_threshold": 8.0,
+      "recovery_threshold": 6.0,
+      "activation_count": 3,
+      "recovery_count": 2,
+      "severity": "warning",
+      "unit": "degC",
+      "threshold_classification": "provisional_demonstration_threshold"
+    },
+    {
+      "rule_id": "L1_CURRENT_HIGH",
+      "rule_name": "Aggregated current high",
+      "description": "CURRENT_AGG at or above 150 A activates; at or below 135 A recovers. Hysteresis band 135-150 A. Thresholds derived from the historical dataset for demonstration; not certified protection limits.",
+      "enabled": true,
+      "input_parameter": "CURRENT_AGG",
+      "rule_type": "upper",
+      "activation_threshold": 150.0,
+      "recovery_threshold": 135.0,
+      "activation_count": 3,
+      "recovery_count": 2,
+      "severity": "warning",
+      "unit": "A",
+      "threshold_classification": "data_derived_demonstration_threshold"
+    },
+    {
+      "rule_id": "L1_VOLTAGE_LOW",
+      "rule_name": "Aggregated voltage low",
+      "description": "VOLTAGE_AGG at or below 220 V activates; at or above 223 V recovers. Hysteresis band 220-223 V. 220 V is close to the historical dataset's first percentile; the resulting alert frequency is not independent evidence of fault detection.",
+      "enabled": true,
+      "input_parameter": "VOLTAGE_AGG",
+      "rule_type": "lower",
+      "activation_threshold": 220.0,
+      "recovery_threshold": 223.0,
+      "activation_count": 3,
+      "recovery_count": 2,
+      "severity": "warning",
+      "unit": "V",
+      "threshold_classification": "data_derived_demonstration_threshold"
+    },
+    {
+      "rule_id": "L1_VOLTAGE_HIGH",
+      "rule_name": "Aggregated voltage high",
+      "description": "VOLTAGE_AGG at or above 260 V activates; at or below 257 V recovers. Simulation test rule retained even though the historical dataset does not reach its activation threshold.",
+      "enabled": true,
+      "input_parameter": "VOLTAGE_AGG",
+      "rule_type": "upper",
+      "activation_threshold": 260.0,
+      "recovery_threshold": 257.0,
+      "activation_count": 3,
+      "recovery_count": 2,
+      "severity": "warning",
+      "unit": "V",
+      "threshold_classification": "simulation_test_threshold"
+    }
+  ]
+}

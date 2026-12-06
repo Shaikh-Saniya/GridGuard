@@ -1,0 +1,184 @@
+{
+  "report_type": "phase3_event_logic_tests",
+  "generated_at_utc": "2026-12-05T20:46:00+00:00",
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "failed_names": []
+  },
+  "event_logic_tests": [
+    {
+      "name": "persistence_nine_confirm_event",
+      "passed": true,
+      "details": {
+        "events": 1,
+        "end_reason": "exit_rule",
+        "confirmation_delay": 120.0,
+        "release_delay": 45.0
+      }
+    },
+    {
+      "name": "persistence_eight_do_not_confirm",
+      "passed": true,
+      "details": {
+        "events": 0
+      }
+    },
+    {
+      "name": "counter_reset_on_timestamp_gap",
+      "passed": true,
+      "details": {
+        "events": 0,
+        "gap_resets": 1
+      }
+    },
+    {
+      "name": "counter_reset_on_segment_boundary",
+      "passed": true,
+      "details": {
+        "events": 0,
+        "boundary_resets": 1
+      }
+    },
+    {
+      "name": "hysteresis_event_stays_open_between_thresholds",
+      "passed": true,
+      "details": {
+        "events": 1,
+        "end_reason": "exit_rule",
+        "n_endpoints": 14,
+        "release_delay": 45.0
+      }
+    },
+    {
+      "name": "exit_requires_three_consecutive_below_exit",
+      "passed": true,
+      "details": {
+        "events": 1,
+        "n_endpoints": 12,
+        "end_reason": "exit_rule"
+      }
+    },
+    {
+      "name": "events_not_merged_across_gap",
+      "passed": true,
+      "details": {
+        "events": 2,
+        "event_ids": [
+          "CAL-E001",
+          "CAL-E002"
+        ]
+      }
+    },
+    {
+      "name": "invalid_score_resets_counters",
+      "passed": true,
+      "details": {
+        "events": 0,
+        "invalid_resets": 1
+      }
+    },
+    {
+      "name": "open_event_closed_at_data_end",
+      "passed": true,
+      "details": {
+        "events": 1,
+        "end_reason": "data_end"
+      }
+    },
+    {
+      "name": "segment_boundary_blocks_cross_segment_confirmation",
+      "passed": true,
+      "details": {
+        "events": 1,
+        "segments": [
+          2
+        ]
+      }
+    }
+  ],
+  "layer_integration_tests": [
+    {
+      "name": "layer1_alarm_preserved_when_layer2_silent",
+      "passed": true,
+      "details": {
+        "row": {
+          "timestamp": "2020-03-01T00:00:00",
+          "layer1_alarm": true,
+          "layer1_source": "OTI_overlimit_rule",
+          "layer2_anomaly": false,
+          "layer2_event_id": "",
+          "combined_status": "layer1_only"
+        }
+      }
+    },
+    {
+      "name": "simultaneous_outputs_report_both_active",
+      "passed": true,
+      "details": {
+        "row": {
+          "timestamp": "2020-03-01T01:00:00",
+          "layer1_alarm": true,
+          "layer1_source": "OTI_overlimit_rule",
+          "layer2_anomaly": true,
+          "layer2_event_id": "CAL-E001",
+          "combined_status": "both_active"
+        }
+      }
+    },
+    {
+      "name": "layer2_only_status_reachable",
+      "passed": true,
+      "details": {
+        "row": {
+          "timestamp": "2020-03-01T02:00:00",
+          "layer1_alarm": false,
+          "layer1_source": "",
+          "layer2_anomaly": true,
+          "layer2_event_id": "CAL-E002",
+          "combined_status": "layer2_only"
+        }
+      }
+    },
+    {
+      "name": "neither_active_status_reachable",
+      "passed": true,
+      "details": {
+        "row": {
+          "timestamp": "2020-03-01T03:00:00",
+          "layer1_alarm": false,
+          "layer1_source": "",
+          "layer2_anomaly": false,
+          "layer2_event_id": "",
+          "combined_status": "neither_active"
+        }
+      }
+    },
+    {
+      "name": "layer2_cannot_suppress_or_delay_layer1",
+      "passed": true,
+      "details": {
+        "layer1_alarm_timestamps": [
+          "2020-03-01T00:00:00",
+          "2020-03-01T02:00:00"
+        ]
+      }
+    },
+    {
+      "name": "layer1_source_preserved",
+      "passed": true,
+      "details": {
+        "row": {
+          "timestamp": "2020-03-01T00:00:00",
+          "layer1_alarm": true,
+          "layer1_source": "voltage_sag_rule",
+          "layer2_anomaly": true,
+          "layer2_event_id": "CAL-E009",
+          "combined_status": "both_active"
+        }
+      }
+    }
+  ],
+  "status": "passed"
+}

@@ -1,0 +1,1263 @@
+{
+  "phase": 3,
+  "report_type": "phase3_calibration_report",
+  "status": "completed",
+  "generated_at_utc": "2026-12-05T22:29:31+00:00",
+  "objective": "Convert the frozen Phase 2 LSTM-VAE into a scored, threshold-calibrated, temporally confirmed anomaly-event component using calibration data only.",
+  "environment": {
+    "python": "3.11.9",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2",
+    "torch_available": true,
+    "torch_version": "2.15.0+cpu"
+  },
+  "freeze": {
+    "checkpoint": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+    "checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+    "selected_configuration": "C",
+    "architecture": {
+      "input_dim": 5,
+      "hidden_size": 96,
+      "latent_dim": 16,
+      "window_length": 96
+    },
+    "scaler": {
+      "path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\scaler.json",
+      "sha256": "345d14eaa1e67c1eac7c917eac984d5ec053dd385856ac926da9710052f727ef",
+      "size_bytes": 727
+    },
+    "deterministic_scoring": true
+  },
+  "calibration": {
+    "windows": 378,
+    "endpoint_hours": 94.5,
+    "represented_segments": 30,
+    "contributing_segments": 5,
+    "segment_window_counts": {
+      "2": 265,
+      "6": 16,
+      "11": 90,
+      "26": 1,
+      "28": 6
+    },
+    "largest_segment_share_pct": 70.1058201058201,
+    "score_summary": {
+      "count": 378,
+      "min": 0.4255528343678128,
+      "max": 1.247306860190735,
+      "mean": 0.8877109971267324,
+      "median": 0.8869858190319813,
+      "std": 0.20178383233571306,
+      "p90": 1.1517101955161366,
+      "p95": 1.1953552395692424,
+      "p97_5": 1.2131887987199024,
+      "p99": 1.2302408708385313,
+      "mad": 0.18637278146185215,
+      "scaled_mad": 0.276316285795342
+    },
+    "limitations": [
+      "378 overlapping windows are not 378 independent operating periods.",
+      "94.5 endpoint-hours is endpoint exposure, not 94.5 hours of independent evidence.",
+      "The largest contributing segment supplies most scored windows; coverage is uneven."
+    ]
+  },
+  "seasonal_investigation": {
+    "splits": {
+      "train": {
+        "raw_rows": 10298,
+        "raw_window_count": 617,
+        "raw_start": "2019-07-04T17:15:00",
+        "raw_end": "2019-12-01T01:45:00",
+        "months": [
+          "2019-07",
+          "2019-08",
+          "2019-09",
+          "2019-10",
+          "2019-11",
+          "2019-12"
+        ],
+        "raw_feature_summary": {
+          "ATI": {
+            "count": 10298,
+            "mean": 28.60362853631773,
+            "std": 3.9862675218427395,
+            "min": 19.0,
+            "p5": 23.0,
+            "p25": 26.0,
+            "median": 28.0,
+            "p75": 31.0,
+            "p95": 36.0,
+            "max": 43.0
+          },
+          "OTI": {
+            "count": 10298,
+            "mean": 31.262850391629446,
+            "std": 5.508647740846035,
+            "min": 19.0,
+            "p5": 24.0,
+            "p25": 27.0,
+            "median": 30.0,
+            "p75": 34.0,
+            "p95": 42.0,
+            "max": 54.0
+          },
+          "OTI_ATI_DIFF": {
+            "count": 10298,
+            "mean": 2.6592218553117113,
+            "std": 2.406325021851521,
+            "min": -7.0,
+            "p5": -1.0,
+            "p25": 1.0,
+            "median": 2.0,
+            "p75": 4.0,
+            "p95": 7.0,
+            "max": 16.0
+          },
+          "CURRENT_AGG": {
+            "count": 10298,
+            "mean": 90.1822506045834,
+            "std": 37.182655728869825,
+            "min": 0.066667,
+            "p5": 41.461666900000004,
+            "p25": 59.27500025,
+            "median": 84.8833335,
+            "p75": 119.866667,
+            "p95": 154.333333,
+            "max": 222.966667
+          },
+          "VOLTAGE_AGG": {
+            "count": 10298,
+            "mean": 235.90487958545347,
+            "std": 8.085237411801309,
+            "min": 150.2,
+            "p5": 223.1,
+            "p25": 230.533333,
+            "median": 236.233333,
+            "p75": 241.233333,
+            "p95": 248.566667,
+            "max": 258.833333
+          }
+        },
+        "monthly_profile": [
+          {
+            "month": "2019-07",
+            "rows": 1231,
+            "start": "2019-07-04T17:15:00",
+            "end": "2019-07-31T23:45:00",
+            "mean_ATI": 29.587327376116978,
+            "mean_OTI": 32.77782290820471,
+            "mean_OTI_ATI_DIFF": 3.1904955320877337,
+            "mean_CURRENT_AGG": 90.75338479772543,
+            "mean_VOLTAGE_AGG": 233.6025589049553
+          },
+          {
+            "month": "2019-08",
+            "rows": 2407,
+            "start": "2019-08-01T00:15:00",
+            "end": "2019-08-31T23:45:00",
+            "mean_ATI": 30.185292895720814,
+            "mean_OTI": 34.62048192771084,
+            "mean_OTI_ATI_DIFF": 4.435189031990029,
+            "mean_CURRENT_AGG": 100.38845035646032,
+            "mean_VOLTAGE_AGG": 230.76909707685914
+          },
+          {
+            "month": "2019-09",
+            "rows": 2046,
+            "start": "2019-09-01T00:15:00",
+            "end": "2019-09-30T23:45:00",
+            "mean_ATI": 29.769631802052785,
+            "mean_OTI": 32.51678071016618,
+            "mean_OTI_ATI_DIFF": 2.747148908113392,
+            "mean_CURRENT_AGG": 97.95555555816226,
+            "mean_VOLTAGE_AGG": 232.6671554188661
+          },
+          {
+            "month": "2019-10",
+            "rows": 2460,
+            "start": "2019-10-01T00:00:00",
+            "end": "2019-10-31T23:45:00",
+            "mean_ATI": 28.01971544715447,
+            "mean_OTI": 29.63658536585366,
+            "mean_OTI_ATI_DIFF": 1.616869918699187,
+            "mean_CURRENT_AGG": 89.85941735650407,
+            "mean_VOLTAGE_AGG": 237.70890243699188
+          },
+          {
+            "month": "2019-11",
+            "rows": 2147,
+            "start": "2019-11-01T00:15:00",
+            "end": "2019-11-30T23:45:00",
+            "mean_ATI": 25.85095482068002,
+            "mean_OTI": 27.326734979040523,
+            "mean_OTI_ATI_DIFF": 1.475780158360503,
+            "mean_CURRENT_AGG": 71.52689023288309,
+            "mean_VOLTAGE_AGG": 243.95394347741032
+          },
+          {
+            "month": "2019-12",
+            "rows": 7,
+            "start": "2019-12-01T00:15:00",
+            "end": "2019-12-01T01:45:00",
+            "mean_ATI": 20.428571428571427,
+            "mean_OTI": 22.571428571428573,
+            "mean_OTI_ATI_DIFF": 2.142857142857143,
+            "mean_CURRENT_AGG": 43.56190471428572,
+            "mean_VOLTAGE_AGG": 250.352381
+          }
+        ],
+        "score_summary": {
+          "count": 617,
+          "min": 0.25753526268034427,
+          "max": 1.2267391080521426,
+          "mean": 0.6313914575239433,
+          "median": 0.6136689292173554,
+          "std": 0.18029878759472245,
+          "p90": 0.8701457266072533,
+          "p95": 0.9588830736199584,
+          "p97_5": 1.0054448395354645,
+          "p99": 1.085819488718176,
+          "mad": 0.12771620117325533,
+          "scaled_mad": 0.18935203985946833
+        },
+        "feature_error_summary": {
+          "ATI": {
+            "mean": 0.796713837895762,
+            "median": 0.7811442967145243,
+            "p95": 1.2878021647605338,
+            "p99": 1.5205113572806792,
+            "share_of_mean_total": 1.2618381645835768
+          },
+          "OTI": {
+            "mean": 0.618174290731939,
+            "median": 0.5673496374247,
+            "p95": 1.201868853051335,
+            "p99": 1.242961510154534,
+            "share_of_mean_total": 0.979066604980947
+          },
+          "OTI_ATI_DIFF": {
+            "mean": 0.5427658080989208,
+            "median": 0.4798242104975334,
+            "p95": 1.2670289133288277,
+            "p99": 1.4975476548306013,
+            "share_of_mean_total": 0.859634386292498
+          },
+          "CURRENT_AGG": {
+            "mean": 0.8201703097472488,
+            "median": 0.868261281164909,
+            "p95": 1.198254369552222,
+            "p99": 1.3562539318861226,
+            "share_of_mean_total": 1.2989886067885972
+          },
+          "VOLTAGE_AGG": {
+            "mean": 0.3791330411458446,
+            "median": 0.3521039806254301,
+            "p95": 0.704375773691948,
+            "p99": 1.022285737716842,
+            "share_of_mean_total": 0.600472237354379
+          }
+        },
+        "score_vs_mean_scaled_level_correlation": {
+          "ATI": 0.3228210381259333,
+          "OTI": 0.3928676413998602,
+          "OTI_ATI_DIFF": 0.40967231125749404,
+          "CURRENT_AGG": 0.16429050733608172,
+          "VOLTAGE_AGG": -0.19894406456988595
+        }
+      },
+      "validation": {
+        "raw_rows": 2574,
+        "raw_window_count": 918,
+        "raw_start": "2019-12-01T02:00:00",
+        "raw_end": "2020-02-04T00:30:00",
+        "months": [
+          "2019-12",
+          "2020-01",
+          "2020-02"
+        ],
+        "raw_feature_summary": {
+          "ATI": {
+            "count": 2574,
+            "mean": 21.0483682983683,
+            "std": 4.764632235206909,
+            "min": 12.0,
+            "p5": 14.0,
+            "p25": 18.0,
+            "median": 20.0,
+            "p75": 24.0,
+            "p95": 30.0,
+            "max": 37.0
+          },
+          "OTI": {
+            "count": 2574,
+            "mean": 22.771367521367523,
+            "std": 4.864109068117634,
+            "min": 12.0,
+            "p5": 16.0,
+            "p25": 19.0,
+            "median": 22.0,
+            "p75": 26.0,
+            "p95": 32.0,
+            "max": 42.0
+          },
+          "OTI_ATI_DIFF": {
+            "count": 2574,
+            "mean": 1.722999222999223,
+            "std": 1.6325765867415556,
+            "min": -6.0,
+            "p5": -1.0,
+            "p25": 1.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p95": 4.0,
+            "max": 9.0
+          },
+          "CURRENT_AGG": {
+            "count": 2574,
+            "mean": 59.4054649017094,
+            "std": 25.9134066917215,
+            "min": 22.033333,
+            "p5": 27.221666449999997,
+            "p25": 35.41666675,
+            "median": 55.083332999999996,
+            "p75": 76.29166674999999,
+            "p95": 108.933333,
+            "max": 129.1
+          },
+          "VOLTAGE_AGG": {
+            "count": 2574,
+            "mean": 248.38350817443666,
+            "std": 4.16317748544685,
+            "min": 238.7,
+            "p5": 242.0,
+            "p25": 245.30833325,
+            "median": 247.533333,
+            "p75": 252.2,
+            "p95": 255.033333,
+            "max": 257.133333
+          }
+        },
+        "monthly_profile": [
+          {
+            "month": "2019-12",
+            "rows": 1046,
+            "start": "2019-12-01T02:00:00",
+            "end": "2019-12-15T00:00:00",
+            "mean_ATI": 22.815009560229445,
+            "mean_OTI": 24.438336520076483,
+            "mean_OTI_ATI_DIFF": 1.6233269598470363,
+            "mean_CURRENT_AGG": 59.907377295411095,
+            "mean_VOLTAGE_AGG": 246.83876674091778
+          },
+          {
+            "month": "2020-01",
+            "rows": 1348,
+            "start": "2020-01-17T14:45:00",
+            "end": "2020-01-31T23:45:00",
+            "mean_ATI": 19.859050445103858,
+            "mean_OTI": 21.683234421364986,
+            "mean_OTI_ATI_DIFF": 1.8241839762611276,
+            "mean_CURRENT_AGG": 59.42781899035609,
+            "mean_VOLTAGE_AGG": 249.39755194881306
+          },
+          {
+            "month": "2020-02",
+            "rows": 180,
+            "start": "2020-02-01T00:00:00",
+            "end": "2020-02-04T00:30:00",
+            "mean_ATI": 19.68888888888889,
+            "mean_OTI": 21.233333333333334,
+            "mean_OTI_ATI_DIFF": 1.5444444444444445,
+            "mean_CURRENT_AGG": 56.321388927777775,
+            "mean_VOLTAGE_AGG": 249.7661111277778
+          }
+        ],
+        "score_summary": {
+          "count": 918,
+          "min": 0.35218730855370467,
+          "max": 1.6835652497421563,
+          "mean": 0.9285762838601074,
+          "median": 0.8511778455558336,
+          "std": 0.30698060069936645,
+          "p90": 1.3625806491184398,
+          "p95": 1.4579816479798613,
+          "p97_5": 1.5494154788231795,
+          "p99": 1.6569939869760815,
+          "mad": 0.23079019043020638,
+          "scaled_mad": 0.34216953633182395
+        },
+        "feature_error_summary": {
+          "ATI": {
+            "mean": 2.1694397213851437,
+            "median": 1.8677669692527692,
+            "p95": 3.7679140401709805,
+            "p99": 4.2802228208780955,
+            "share_of_mean_total": 2.3363074839330875
+          },
+          "OTI": {
+            "mean": 1.106142322774125,
+            "median": 0.9769256521357763,
+            "p95": 1.9051977437344765,
+            "p99": 2.1437209384945235,
+            "share_of_mean_total": 1.1912239651177312
+          },
+          "OTI_ATI_DIFF": {
+            "mean": 0.5286390565133743,
+            "median": 0.5078054725431813,
+            "p95": 0.8846728153976555,
+            "p99": 0.9195010655335794,
+            "share_of_mean_total": 0.5693006225786995
+          },
+          "CURRENT_AGG": {
+            "mean": 0.5231976649397009,
+            "median": 0.5403221354972483,
+            "p95": 0.6401128474412674,
+            "p99": 0.6655294553148008,
+            "share_of_mean_total": 0.5634406930626736
+          },
+          "VOLTAGE_AGG": {
+            "mean": 0.3154626536881903,
+            "median": 0.32020770829104406,
+            "p95": 0.486167702368104,
+            "p99": 0.5277289035852145,
+            "share_of_mean_total": 0.3397272353078055
+          }
+        },
+        "score_vs_mean_scaled_level_correlation": {
+          "ATI": -0.8174013742688101,
+          "OTI": -0.8110647311718863,
+          "OTI_ATI_DIFF": 0.11066736267044998,
+          "CURRENT_AGG": 0.18498840981701775,
+          "VOLTAGE_AGG": 0.6108204033411915
+        }
+      },
+      "calibration": {
+        "raw_rows": 1716,
+        "raw_window_count": 378,
+        "raw_start": "2020-02-04T00:45:00",
+        "raw_end": "2020-02-29T05:15:00",
+        "months": [
+          "2020-02"
+        ],
+        "raw_feature_summary": {
+          "ATI": {
+            "count": 1716,
+            "mean": 22.524184149184148,
+            "std": 5.243363346447802,
+            "min": 12.0,
+            "p5": 15.0,
+            "p25": 19.0,
+            "median": 21.0,
+            "p75": 25.0,
+            "p95": 33.0,
+            "max": 40.0
+          },
+          "OTI": {
+            "count": 1716,
+            "mean": 24.268356643356643,
+            "std": 5.185356362816567,
+            "min": 11.0,
+            "p5": 17.0,
+            "p25": 21.0,
+            "median": 23.0,
+            "p75": 27.0,
+            "p95": 34.0,
+            "max": 43.0
+          },
+          "OTI_ATI_DIFF": {
+            "count": 1716,
+            "mean": 1.744172494172494,
+            "std": 1.6416582463325269,
+            "min": -6.0,
+            "p5": -1.0,
+            "p25": 1.0,
+            "median": 2.0,
+            "p75": 3.0,
+            "p95": 4.0,
+            "max": 7.0
+          },
+          "CURRENT_AGG": {
+            "count": 1716,
+            "mean": 59.816987177156186,
+            "std": 26.93271442729807,
+            "min": 22.733333,
+            "p5": 27.09166675,
+            "p25": 34.3583335,
+            "median": 54.3666665,
+            "p75": 79.033333,
+            "p95": 110.57500024999999,
+            "max": 124.8
+          },
+          "VOLTAGE_AGG": {
+            "count": 1716,
+            "mean": 248.14704738694638,
+            "std": 3.8654819826480864,
+            "min": 238.033333,
+            "p5": 242.68333324999998,
+            "p25": 245.233333,
+            "median": 247.1833335,
+            "p75": 251.6,
+            "p95": 254.40833325,
+            "max": 256.633333
+          }
+        },
+        "monthly_profile": [
+          {
+            "month": "2020-02",
+            "rows": 1716,
+            "start": "2020-02-04T00:45:00",
+            "end": "2020-02-29T05:15:00",
+            "mean_ATI": 22.524184149184148,
+            "mean_OTI": 24.268356643356643,
+            "mean_OTI_ATI_DIFF": 1.744172494172494,
+            "mean_CURRENT_AGG": 59.816987177156186,
+            "mean_VOLTAGE_AGG": 248.14704738694638
+          }
+        ],
+        "score_summary": {
+          "count": 378,
+          "min": 0.4255528343678128,
+          "max": 1.247306860190735,
+          "mean": 0.8877109971267324,
+          "median": 0.8869858190319813,
+          "std": 0.20178383233571306,
+          "p90": 1.1517101955161366,
+          "p95": 1.1953552395692424,
+          "p97_5": 1.2131887987199024,
+          "p99": 1.2302408708385313,
+          "mad": 0.18637278146185215,
+          "scaled_mad": 0.276316285795342
+        },
+        "feature_error_summary": {
+          "ATI": {
+            "mean": 2.098028591316985,
+            "median": 2.0994563527248786,
+            "p95": 2.9523995298843553,
+            "p99": 3.0422279035094912,
+            "share_of_mean_total": 2.363413991837102
+          },
+          "OTI": {
+            "mean": 0.9951734370621196,
+            "median": 1.090251400348666,
+            "p95": 1.3971367324203838,
+            "p99": 1.4558644593489791,
+            "share_of_mean_total": 1.1210556591990102
+          },
+          "OTI_ATI_DIFF": {
+            "mean": 0.5235306677212116,
+            "median": 0.43872444896876694,
+            "p95": 0.8543398635457998,
+            "p99": 0.877064236734344,
+            "share_of_mean_total": 0.5897535001996497
+          },
+          "CURRENT_AGG": {
+            "mean": 0.5851117034715364,
+            "median": 0.5918328701065835,
+            "p95": 0.6951313100798578,
+            "p99": 0.7293406732393234,
+            "share_of_mean_total": 0.6591240903462684
+          },
+          "VOLTAGE_AGG": {
+            "mean": 0.2367105860618063,
+            "median": 0.21848735850687356,
+            "p95": 0.401021005036257,
+            "p99": 0.4714629606879641,
+            "share_of_mean_total": 0.26665275841796604
+          }
+        },
+        "score_vs_mean_scaled_level_correlation": {
+          "ATI": -0.09391326832015459,
+          "OTI": -0.09645091598999507,
+          "OTI_ATI_DIFF": -0.017246431127165028,
+          "CURRENT_AGG": 0.014624175733120172,
+          "VOLTAGE_AGG": 0.5909962963830967
+        }
+      }
+    },
+    "notes": [],
+    "raw_mean_shift": {
+      "ATI": {
+        "validation_minus_train": -7.55526023794943,
+        "calibration_minus_train": -6.079444387133581
+      },
+      "OTI": {
+        "validation_minus_train": -8.491482870261922,
+        "calibration_minus_train": -6.994493748272802
+      },
+      "OTI_ATI_DIFF": {
+        "validation_minus_train": -0.9362226323124883,
+        "calibration_minus_train": -0.9150493611392172
+      },
+      "CURRENT_AGG": {
+        "validation_minus_train": -30.776785702874,
+        "calibration_minus_train": -30.365263427427216
+      },
+      "VOLTAGE_AGG": {
+        "validation_minus_train": 12.478628588983184,
+        "calibration_minus_train": 12.242167801492911
+      }
+    },
+    "score_mean_shift": {
+      "train": 0.6313914575239433,
+      "validation": 0.9285762838601074,
+      "calibration": 0.8877109971267324,
+      "validation_over_train": 1.4706823679585408,
+      "calibration_over_train": 1.4059597838209097
+    },
+    "interpretation": [
+      "Training covers 2019-07, 2019-08, 2019-09, 2019-10, 2019-11, 2019-12; validation covers 2019-12, 2020-01, 2020-02; calibration covers 2020-02. The partitions are chronological and therefore seasonally distinct.",
+      "Mean ambient temperature shifts by -7.56 degC and mean oil temperature by -8.49 degC from training to validation, so the validation and calibration partitions operate under measurably different seasonal conditions.",
+      "Mean reconstruction score moves from 0.6314 (train) to 0.9286 (validation) and 0.8877 (calibration). Elevated out-of-sample scores are consistent with this seasonal/operating-condition shift; they are NOT automatically anomalies and no individual high score is classified as a fault.",
+      "Correlations between per-window operating level and score are descriptive only; association does not establish causation."
+    ]
+  },
+  "feature_dominance": {
+    "splits": {
+      "validation": {
+        "windows": 918,
+        "feature_error_summary": {
+          "ATI": {
+            "mean": 2.1694397213851437,
+            "median": 1.8677669692527692,
+            "p95": 3.7679140401709805,
+            "p99": 4.2802228208780955,
+            "share_of_mean_total": 2.3363074839330875
+          },
+          "OTI": {
+            "mean": 1.106142322774125,
+            "median": 0.9769256521357763,
+            "p95": 1.9051977437344765,
+            "p99": 2.1437209384945235,
+            "share_of_mean_total": 1.1912239651177312
+          },
+          "OTI_ATI_DIFF": {
+            "mean": 0.5286390565133743,
+            "median": 0.5078054725431813,
+            "p95": 0.8846728153976555,
+            "p99": 0.9195010655335794,
+            "share_of_mean_total": 0.5693006225786995
+          },
+          "CURRENT_AGG": {
+            "mean": 0.5231976649397009,
+            "median": 0.5403221354972483,
+            "p95": 0.6401128474412674,
+            "p99": 0.6655294553148008,
+            "share_of_mean_total": 0.5634406930626736
+          },
+          "VOLTAGE_AGG": {
+            "mean": 0.3154626536881903,
+            "median": 0.32020770829104406,
+            "p95": 0.486167702368104,
+            "p99": 0.5277289035852145,
+            "share_of_mean_total": 0.3397272353078055
+          }
+        },
+        "dominant_feature_counts": {
+          "ATI": 918,
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        },
+        "ati_dominant_window_pct": 100.0,
+        "ati_error_vs_total_score_pearson_r": 0.9852419309860221,
+        "mean_score": 0.9285762838601074,
+        "mean_non_ati_feature_error": 0.6183604244788476,
+        "ati_share_median_all_windows": 0.45805173244493935,
+        "ati_share_median_top_decile": 0.517063296938542,
+        "high_score_windows": 92
+      },
+      "calibration": {
+        "windows": 378,
+        "feature_error_summary": {
+          "ATI": {
+            "mean": 2.098028591316985,
+            "median": 2.0994563527248786,
+            "p95": 2.9523995298843553,
+            "p99": 3.0422279035094912,
+            "share_of_mean_total": 2.363413991837102
+          },
+          "OTI": {
+            "mean": 0.9951734370621196,
+            "median": 1.090251400348666,
+            "p95": 1.3971367324203838,
+            "p99": 1.4558644593489791,
+            "share_of_mean_total": 1.1210556591990102
+          },
+          "OTI_ATI_DIFF": {
+            "mean": 0.5235306677212116,
+            "median": 0.43872444896876694,
+            "p95": 0.8543398635457998,
+            "p99": 0.877064236734344,
+            "share_of_mean_total": 0.5897535001996497
+          },
+          "CURRENT_AGG": {
+            "mean": 0.5851117034715364,
+            "median": 0.5918328701065835,
+            "p95": 0.6951313100798578,
+            "p99": 0.7293406732393234,
+            "share_of_mean_total": 0.6591240903462684
+          },
+          "VOLTAGE_AGG": {
+            "mean": 0.2367105860618063,
+            "median": 0.21848735850687356,
+            "p95": 0.401021005036257,
+            "p99": 0.4714629606879641,
+            "share_of_mean_total": 0.26665275841796604
+          }
+        },
+        "dominant_feature_counts": {
+          "ATI": 378,
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        },
+        "ati_dominant_window_pct": 100.0,
+        "ati_error_vs_total_score_pearson_r": 0.9955123558448987,
+        "mean_score": 0.8877109971267324,
+        "mean_non_ati_feature_error": 0.5851315985791685,
+        "ati_share_median_all_windows": 0.47104865121370426,
+        "ati_share_median_top_decile": 0.49009925410737587,
+        "high_score_windows": 38
+      }
+    },
+    "notes": [
+      "ATI dominance is a property of the frozen model on the given partitions; the model, scaler and score formula were not modified to change it.",
+      "A dominant feature identifies where reconstruction error concentrates; it is not a physical fault diagnosis.",
+      "Because ATI dominates, changes in other features may contribute little to the overall score; Phase 4 feature-wise injection experiments quantify this sensitivity directly."
+    ]
+  },
+  "threshold_candidates": [
+    {
+      "method": "percentile_95",
+      "family": "empirical_percentile",
+      "threshold_value": 1.1953552395692424,
+      "parameters": {
+        "percentile": 95.0
+      },
+      "exceedance_endpoints": 19,
+      "exceedance_rate_pct": 5.026455026455026,
+      "confirmed_events": 1,
+      "events_per_endpoint_hour": 0.010582010582010581,
+      "mean_event_duration_minutes": 480.0,
+      "median_event_duration_minutes": 480.0,
+      "max_event_duration_minutes": 480.0,
+      "segments_with_events": 1,
+      "isolated_exceedance_runs": 1,
+      "max_exceedance_run_length": 15,
+      "selected": false,
+      "event_mean_feature_mse": {
+        "ATI": 2.7594420299118503,
+        "OTI": 1.2659558711561383,
+        "OTI_ATI_DIFF": 0.8129551790310718,
+        "CURRENT_AGG": 0.6262616458001289,
+        "VOLTAGE_AGG": 0.20621867625390033
+      },
+      "dominant_event_feature": "ATI"
+    },
+    {
+      "method": "percentile_97_5",
+      "family": "empirical_percentile",
+      "threshold_value": 1.2131887987199024,
+      "parameters": {
+        "percentile": 97.5
+      },
+      "exceedance_endpoints": 10,
+      "exceedance_rate_pct": 2.6455026455026456,
+      "confirmed_events": 1,
+      "events_per_endpoint_hour": 0.010582010582010581,
+      "mean_event_duration_minutes": 405.0,
+      "median_event_duration_minutes": 405.0,
+      "max_event_duration_minutes": 405.0,
+      "segments_with_events": 1,
+      "isolated_exceedance_runs": 0,
+      "max_exceedance_run_length": 10,
+      "selected": true,
+      "event_mean_feature_mse": {
+        "ATI": 2.749292697176496,
+        "OTI": 1.255956338368364,
+        "OTI_ATI_DIFF": 0.8157306558838703,
+        "CURRENT_AGG": 0.6314345290138199,
+        "VOLTAGE_AGG": 0.19709972647302676
+      },
+      "dominant_event_feature": "ATI"
+    },
+    {
+      "method": "percentile_99",
+      "family": "empirical_percentile",
+      "threshold_value": 1.2302408708385313,
+      "parameters": {
+        "percentile": 99.0
+      },
+      "exceedance_endpoints": 4,
+      "exceedance_rate_pct": 1.0582010582010581,
+      "confirmed_events": 0,
+      "events_per_endpoint_hour": 0.0,
+      "mean_event_duration_minutes": 0.0,
+      "median_event_duration_minutes": 0.0,
+      "max_event_duration_minutes": 0.0,
+      "segments_with_events": 0,
+      "isolated_exceedance_runs": 1,
+      "max_exceedance_run_length": 4,
+      "selected": false,
+      "event_mean_feature_mse": {},
+      "dominant_event_feature": ""
+    },
+    {
+      "method": "mad_k_3",
+      "family": "median_mad",
+      "threshold_value": 1.7159346764180072,
+      "parameters": {
+        "k": 3.0,
+        "mad_scale_factor": 1.4826,
+        "median": 0.8869858190319813,
+        "mad": 0.18637278146185215,
+        "robust_scale": 0.276316285795342
+      },
+      "exceedance_endpoints": 0,
+      "exceedance_rate_pct": 0.0,
+      "confirmed_events": 0,
+      "events_per_endpoint_hour": 0.0,
+      "mean_event_duration_minutes": 0.0,
+      "median_event_duration_minutes": 0.0,
+      "max_event_duration_minutes": 0.0,
+      "segments_with_events": 0,
+      "isolated_exceedance_runs": 0,
+      "max_exceedance_run_length": 0,
+      "selected": false,
+      "event_mean_feature_mse": {},
+      "dominant_event_feature": ""
+    },
+    {
+      "method": "mad_k_3_5",
+      "family": "median_mad",
+      "threshold_value": 1.8540928193156783,
+      "parameters": {
+        "k": 3.5,
+        "mad_scale_factor": 1.4826,
+        "median": 0.8869858190319813,
+        "mad": 0.18637278146185215,
+        "robust_scale": 0.276316285795342
+      },
+      "exceedance_endpoints": 0,
+      "exceedance_rate_pct": 0.0,
+      "confirmed_events": 0,
+      "events_per_endpoint_hour": 0.0,
+      "mean_event_duration_minutes": 0.0,
+      "median_event_duration_minutes": 0.0,
+      "max_event_duration_minutes": 0.0,
+      "segments_with_events": 0,
+      "isolated_exceedance_runs": 0,
+      "max_exceedance_run_length": 0,
+      "selected": false,
+      "event_mean_feature_mse": {},
+      "dominant_event_feature": ""
+    },
+    {
+      "method": "mad_k_4",
+      "family": "median_mad",
+      "threshold_value": 1.9922509622133493,
+      "parameters": {
+        "k": 4.0,
+        "mad_scale_factor": 1.4826,
+        "median": 0.8869858190319813,
+        "mad": 0.18637278146185215,
+        "robust_scale": 0.276316285795342
+      },
+      "exceedance_endpoints": 0,
+      "exceedance_rate_pct": 0.0,
+      "confirmed_events": 0,
+      "events_per_endpoint_hour": 0.0,
+      "mean_event_duration_minutes": 0.0,
+      "median_event_duration_minutes": 0.0,
+      "max_event_duration_minutes": 0.0,
+      "segments_with_events": 0,
+      "isolated_exceedance_runs": 0,
+      "max_exceedance_run_length": 0,
+      "selected": false,
+      "event_mean_feature_mse": {},
+      "dominant_event_feature": ""
+    }
+  ],
+  "selection": {
+    "selected_method": "percentile_97_5",
+    "selected_value": 1.2131887987199024,
+    "rule": "closest calibration exceedance rate to the neutral 2.5% target among candidates with at least one confirmed event; ties prefer the MAD family then the higher threshold",
+    "rationale": "percentile_97_5 has a calibration exceedance rate of 2.65%, closest to the neutral 2.5% target among candidates with at least one confirmed event (1 events, 1 segments). 2.5% is a neutral comparison target from the predefined percentile family, not a guaranteed false-alarm rate; the threshold is provisional.",
+    "status": "provisional"
+  },
+  "event_policy": {
+    "entry_threshold": 1.2131887987199024,
+    "exit_ratio": 0.8,
+    "exit_threshold": 0.970551038975922,
+    "n_enter": 9,
+    "n_exit": 3,
+    "sampling_interval_minutes": 15
+  },
+  "parameter_sensitivity": [
+    {
+      "sweep_parameter": "n_enter",
+      "sweep_value": 3,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 30.0,
+      "mean_event_duration_minutes": 405.0
+    },
+    {
+      "sweep_parameter": "n_enter",
+      "sweep_value": 5,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 60.0,
+      "mean_event_duration_minutes": 405.0
+    },
+    {
+      "sweep_parameter": "n_enter",
+      "sweep_value": 7,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 90.0,
+      "mean_event_duration_minutes": 405.0
+    },
+    {
+      "sweep_parameter": "n_enter",
+      "sweep_value": 9,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 120.0,
+      "mean_event_duration_minutes": 405.0
+    },
+    {
+      "sweep_parameter": "exit_ratio",
+      "sweep_value": 0.7,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 120.0,
+      "mean_event_duration_minutes": 450.0
+    },
+    {
+      "sweep_parameter": "exit_ratio",
+      "sweep_value": 0.8,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 120.0,
+      "mean_event_duration_minutes": 405.0
+    },
+    {
+      "sweep_parameter": "exit_ratio",
+      "sweep_value": 0.9,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 120.0,
+      "mean_event_duration_minutes": 240.0
+    },
+    {
+      "sweep_parameter": "n_exit",
+      "sweep_value": 1,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 120.0,
+      "mean_event_duration_minutes": 405.0
+    },
+    {
+      "sweep_parameter": "n_exit",
+      "sweep_value": 2,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 120.0,
+      "mean_event_duration_minutes": 405.0
+    },
+    {
+      "sweep_parameter": "n_exit",
+      "sweep_value": 3,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 120.0,
+      "mean_event_duration_minutes": 405.0
+    },
+    {
+      "sweep_parameter": "n_exit",
+      "sweep_value": 5,
+      "confirmed_events": 1,
+      "mean_confirmation_delay_minutes": 120.0,
+      "mean_event_duration_minutes": 405.0
+    }
+  ],
+  "events": {
+    "confirmed_events": 1,
+    "events_per_endpoint_hour": 0.010582010582010581,
+    "by_segment": {
+      "2": 1
+    },
+    "mean_duration_minutes": 405.0,
+    "max_duration_minutes": 405.0,
+    "peak_anomaly_score": 1.247306860190735,
+    "end_status_counts": {
+      "closed_by_exit_rule": 1
+    }
+  },
+  "layer_integration": {
+    "rules": [
+      "Layer 1 runs independently of Layer 2.",
+      "Layer 2 never suppresses, delays or replaces a Layer 1 alarm.",
+      "A Layer 2 anomaly event is an additional warning only.",
+      "Alarm sources are preserved and distinguishable."
+    ],
+    "verified_by": "scripts/test_phase3_logic.py (layer integration tests)"
+  },
+  "logic_tests": {
+    "command": "python -m pytest test_phase3_logic.py -q",
+    "returncode": 0,
+    "passed": true,
+    "output_path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\phase3_logic_tests.txt",
+    "tail": "................                                                         [100%]\n============================== warnings summary ===============================\n..\\..\\Users\\SHAIKH SANIYA\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\anyio\\pytest_plugin.py:14\n  C:\\Users\\SHAIKH SANIYA\\AppData\\Local\\Programs\\Python\\Python311\\Lib\\site-packages\\anyio\\pytest_plugin.py:14: PytestRemovedIn10Warning: _pytest.python.CallSpec2 has been renamed to CallSpec.\n  The CallSpec2 alias will be removed in pytest 10.\n  Update imports to use CallSpec instead.\n  See https://docs.pytest.org/en/stable/deprecations.html#callspec2-renamed\n    from _pytest.python import CallSpec2\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n16 passed, 1 warning in 0.60s\n"
+  },
+  "plots": [
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\calibration_score_over_time.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\score_distribution_with_thresholds.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\calibration_feature_errors.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\calibration_events_over_time.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\threshold_candidate_comparison.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\event_count_comparison.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\seasonal_feature_distributions.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\partition_score_distributions.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\ati_dominance.png",
+    "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\parameter_sensitivity.png"
+  ],
+  "plot_errors": [],
+  "artifacts": {
+    "calibration_scores_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\calibration_scores.csv",
+    "calibration_feature_errors_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\scores\\calibration_feature_errors.csv",
+    "threshold_comparison_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\threshold_comparison.csv",
+    "parameter_sensitivity_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\parameter_sensitivity.csv",
+    "calibration_events_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\calibration_events.csv",
+    "selected_threshold_json": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\selected_threshold.json",
+    "feature_dominance_csv": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\evaluation\\feature_dominance_analysis.csv",
+    "feature_dominance_json": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\feature_dominance_report.json",
+    "seasonal_investigation_json": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\seasonal_investigation.json"
+  },
+  "acceptance_checks": [
+    {
+      "name": "phase1_verification_passed",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "status": "passed"
+      }
+    },
+    {
+      "name": "phase2_training_completed",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "status": "completed"
+      }
+    },
+    {
+      "name": "phase2_checkpoint_frozen",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "checkpoint": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt",
+        "sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+        "expected": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d"
+      }
+    },
+    {
+      "name": "model_configuration_matches_metadata",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "architecture": {
+          "input_dim": 5,
+          "hidden_size": 96,
+          "latent_dim": 16,
+          "window_length": 96
+        },
+        "feature_columns": [
+          "ATI",
+          "OTI",
+          "OTI_ATI_DIFF",
+          "CURRENT_AGG",
+          "VOLTAGE_AGG"
+        ]
+      }
+    },
+    {
+      "name": "phase3_logic_tests_pass",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "returncode": 0,
+        "output": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\phase3_logic_tests.txt"
+      }
+    },
+    {
+      "name": "calibration_scores_reproducible",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "bitwise_equal": true,
+        "max_difference": 0.0
+      }
+    },
+    {
+      "name": "validation_scores_consistent_with_phase2",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "rows": 918
+      }
+    },
+    {
+      "name": "seasonal_investigation_completed",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "score_mean_shift": {
+          "train": 0.6313914575239433,
+          "validation": 0.9285762838601074,
+          "calibration": 0.8877109971267324,
+          "validation_over_train": 1.4706823679585408,
+          "calibration_over_train": 1.4059597838209097
+        }
+      }
+    },
+    {
+      "name": "ati_dominance_investigation_completed",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "calibration_ati_dominant_pct": 100.0,
+        "calibration_ati_share_top_decile": 0.49009925410737587
+      }
+    },
+    {
+      "name": "six_candidates_compared",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "candidates": [
+          "percentile_95",
+          "percentile_97_5",
+          "percentile_99",
+          "mad_k_3",
+          "mad_k_3_5",
+          "mad_k_4"
+        ]
+      }
+    },
+    {
+      "name": "provisional_threshold_selected_and_justified",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "method": "percentile_97_5",
+        "value": 1.2131887987199024,
+        "rationale": "percentile_97_5 has a calibration exceedance rate of 2.65%, closest to the neutral 2.5% target among candidates with at least one confirmed event (1 events, 1 segments). 2.5% is a neutral comparison target from the predefined percentile family, not a guaranteed false-alarm rate; the threshold is provisional."
+      }
+    },
+    {
+      "name": "temporal_parameters_evaluated",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "combinations": 11
+      }
+    },
+    {
+      "name": "test_partition_and_demo_cases_untouched",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "verified_files": [
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\calibration_windows.npz",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\windows\\test_windows.npz",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\layer2\\gridguard_layer2\\backend\\data\\processed\\model_ready\\evaluation_pool.csv",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\models\\lstm_vae_best.pt"
+        ]
+      }
+    },
+    {
+      "name": "calibration_scores_have_timestamps_and_segments",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "rows": 378
+      }
+    },
+    {
+      "name": "five_feature_wise_errors_saved",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "rows": 1890
+      }
+    },
+    {
+      "name": "events_grouped_within_segments",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "events": 1
+      }
+    },
+    {
+      "name": "threshold_and_model_versions_saved",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "threshold_version": "phase3_threshold_v1",
+        "model_version": "phase2_selected"
+      }
+    },
+    {
+      "name": "no_undocumented_parameters_introduced",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "event_policy": {
+          "entry_threshold": 1.2131887987199024,
+          "exit_ratio": 0.8,
+          "exit_threshold": 0.970551038975922,
+          "n_enter": 9,
+          "n_exit": 3,
+          "sampling_interval_minutes": 15
+        }
+      }
+    },
+    {
+      "name": "calibration_limitations_reported",
+      "status": "PASS",
+      "critical": true,
+      "details": {
+        "limitations": [
+          "Calibration coverage is limited: 378 windows / 94.5 endpoint-hours from 5 contributing segments.",
+          "The largest contributing segment supplies most calibration windows.",
+          "Overlapping stride-1 windows are not independent observations.",
+          "No guaranteed false-alarm rate is implied by any percentile or MAD threshold.",
+          "The test partition and the 20 reserved demonstration cases were not used."
+        ]
+      }
+    },
+    {
+      "name": "plots_generated",
+      "status": "PASS",
+      "critical": false,
+      "details": {
+        "plots": [
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\calibration_score_over_time.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\score_distribution_with_thresholds.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\calibration_feature_errors.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\calibration_events_over_time.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\threshold_candidate_comparison.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\event_count_comparison.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\seasonal_feature_distributions.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\partition_score_distributions.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\ati_dominance.png",
+          "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\ml\\conditional_lstm_vae\\artifacts\\reports\\phase3\\plots\\parameter_sensitivity.png"
+        ],
+        "errors": []
+      }
+    }
+  ],
+  "limitations": [
+    "The threshold is provisional: calibration coverage is limited and uneven, and verified fault labels do not exist.",
+    "No industrial false-alarm rate is established or claimed.",
+    "Reconstruction scores are in scaled units and are not probabilities of transformer failure.",
+    "The test partition was not used for any threshold or policy decision.",
+    "The 20 reserved demonstration cases were not used."
+  ]
+}

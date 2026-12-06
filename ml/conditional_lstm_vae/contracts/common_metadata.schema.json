@@ -1,0 +1,33 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "gridguard/common_metadata/1.0.0",
+  "title": "GridGuard common metadata contract (shared envelope)",
+  "type": "object",
+  "required": [
+    "contract_version",
+    "device_id",
+    "source_timestamp",
+    "normalized_timestamp",
+    "timezone_convention",
+    "input_validity"
+  ],
+  "properties": {
+    "contract_version": {"type": "string", "enum": ["1.0.0"]},
+    "device_id": {"type": "string", "minLength": 1},
+    "source_timestamp": {"type": ["string", "null"]},
+    "normalized_timestamp": {"type": ["string", "null"], "format": "date-time"},
+    "timezone_convention": {"type": "string"},
+    "replay_session_id": {"type": ["string", "null"]},
+    "input_validity": {"type": "string", "enum": ["VALID", "MISSING", "INVALID", "UNKNOWN"]},
+    "data_quality": {"type": "string", "enum": ["VALID", "MISSING", "INVALID", "STALE", "UNKNOWN"]},
+    "source_identity": {
+      "type": "object",
+      "properties": {
+        "layer": {"type": "string", "enum": ["layer1", "layer2", "replay", "system"]},
+        "component": {"type": "string"},
+        "record_id": {"type": ["string", "null"]}
+      }
+    }
+  },
+  "additionalProperties": true
+}

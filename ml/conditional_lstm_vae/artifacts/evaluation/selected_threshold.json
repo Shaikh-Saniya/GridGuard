@@ -1,0 +1,51 @@
+{
+  "threshold_method": "percentile_97_5",
+  "threshold_family": "empirical_percentile",
+  "threshold_value": 1.2131887987199024,
+  "threshold_status": "provisional",
+  "threshold_parameters": {
+    "percentile": 97.5
+  },
+  "selection_rule": "closest calibration exceedance rate to the neutral 2.5% target among candidates with at least one confirmed event; ties prefer the MAD family then the higher threshold",
+  "selection_reason": "percentile_97_5 has a calibration exceedance rate of 2.65%, closest to the neutral 2.5% target among candidates with at least one confirmed event (1 events, 1 segments). 2.5% is a neutral comparison target from the predefined percentile family, not a guaranteed false-alarm rate; the threshold is provisional.",
+  "calibration_windows": 378,
+  "calibration_endpoint_hours": 94.5,
+  "calibration_exceedance_rate_pct": 2.6455026455026456,
+  "calibration_confirmed_events": 1,
+  "calibration_events_per_endpoint_hour": 0.010582010582010581,
+  "event_policy": {
+    "entry_threshold": 1.2131887987199024,
+    "exit_ratio": 0.8,
+    "exit_threshold": 0.970551038975922,
+    "n_enter": 9,
+    "n_exit": 3,
+    "sampling_interval_minutes": 15
+  },
+  "event_policy_version": "phase3_event_policy_v1",
+  "model_version": "phase2_selected",
+  "model_checkpoint_sha256": "fdc80189587c6620940dd962e20afad207fbe96630aecbfbdb2a48076cbfa05d",
+  "selected_configuration": "C",
+  "feature_order": [
+    "ATI",
+    "OTI",
+    "OTI_ATI_DIFF",
+    "CURRENT_AGG",
+    "VOLTAGE_AGG"
+  ],
+  "window_length": 96,
+  "sampling_interval_minutes": 15,
+  "score_formula": "mean squared reconstruction error over 96 time steps and 5 features (scaled units squared)",
+  "score_is_not": [
+    "probability of failure",
+    "percentage of anomaly"
+  ],
+  "configuration_version": "phase3_threshold_v1",
+  "created_at_utc": "2026-12-05T22:29:24+00:00",
+  "limitations": [
+    "Calibration coverage is limited: 378 windows / 94.5 endpoint-hours from 5 contributing segments.",
+    "The largest contributing segment supplies most calibration windows.",
+    "Overlapping stride-1 windows are not independent observations.",
+    "No guaranteed false-alarm rate is implied by any percentile or MAD threshold.",
+    "The test partition and the 20 reserved demonstration cases were not used."
+  ]
+}

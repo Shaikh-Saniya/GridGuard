@@ -1,0 +1,117 @@
+{
+  "splits": {
+    "validation": {
+      "windows": 918,
+      "feature_error_summary": {
+        "ATI": {
+          "mean": 2.1694397213851437,
+          "median": 1.8677669692527692,
+          "p95": 3.7679140401709805,
+          "p99": 4.2802228208780955,
+          "share_of_mean_total": 2.3363074839330875
+        },
+        "OTI": {
+          "mean": 1.106142322774125,
+          "median": 0.9769256521357763,
+          "p95": 1.9051977437344765,
+          "p99": 2.1437209384945235,
+          "share_of_mean_total": 1.1912239651177312
+        },
+        "OTI_ATI_DIFF": {
+          "mean": 0.5286390565133743,
+          "median": 0.5078054725431813,
+          "p95": 0.8846728153976555,
+          "p99": 0.9195010655335794,
+          "share_of_mean_total": 0.5693006225786995
+        },
+        "CURRENT_AGG": {
+          "mean": 0.5231976649397009,
+          "median": 0.5403221354972483,
+          "p95": 0.6401128474412674,
+          "p99": 0.6655294553148008,
+          "share_of_mean_total": 0.5634406930626736
+        },
+        "VOLTAGE_AGG": {
+          "mean": 0.3154626536881903,
+          "median": 0.32020770829104406,
+          "p95": 0.486167702368104,
+          "p99": 0.5277289035852145,
+          "share_of_mean_total": 0.3397272353078055
+        }
+      },
+      "dominant_feature_counts": {
+        "ATI": 918,
+        "OTI": 0,
+        "OTI_ATI_DIFF": 0,
+        "CURRENT_AGG": 0,
+        "VOLTAGE_AGG": 0
+      },
+      "ati_dominant_window_pct": 100.0,
+      "ati_error_vs_total_score_pearson_r": 0.9852419309860221,
+      "mean_score": 0.9285762838601074,
+      "mean_non_ati_feature_error": 0.6183604244788476,
+      "ati_share_median_all_windows": 0.45805173244493935,
+      "ati_share_median_top_decile": 0.517063296938542,
+      "high_score_windows": 92
+    },
+    "calibration": {
+      "windows": 378,
+      "feature_error_summary": {
+        "ATI": {
+          "mean": 2.098028591316985,
+          "median": 2.0994563527248786,
+          "p95": 2.9523995298843553,
+          "p99": 3.0422279035094912,
+          "share_of_mean_total": 2.363413991837102
+        },
+        "OTI": {
+          "mean": 0.9951734370621196,
+          "median": 1.090251400348666,
+          "p95": 1.3971367324203838,
+          "p99": 1.4558644593489791,
+          "share_of_mean_total": 1.1210556591990102
+        },
+        "OTI_ATI_DIFF": {
+          "mean": 0.5235306677212116,
+          "median": 0.43872444896876694,
+          "p95": 0.8543398635457998,
+          "p99": 0.877064236734344,
+          "share_of_mean_total": 0.5897535001996497
+        },
+        "CURRENT_AGG": {
+          "mean": 0.5851117034715364,
+          "median": 0.5918328701065835,
+          "p95": 0.6951313100798578,
+          "p99": 0.7293406732393234,
+          "share_of_mean_total": 0.6591240903462684
+        },
+        "VOLTAGE_AGG": {
+          "mean": 0.2367105860618063,
+          "median": 0.21848735850687356,
+          "p95": 0.401021005036257,
+          "p99": 0.4714629606879641,
+          "share_of_mean_total": 0.26665275841796604
+        }
+      },
+      "dominant_feature_counts": {
+        "ATI": 378,
+        "OTI": 0,
+        "OTI_ATI_DIFF": 0,
+        "CURRENT_AGG": 0,
+        "VOLTAGE_AGG": 0
+      },
+      "ati_dominant_window_pct": 100.0,
+      "ati_error_vs_total_score_pearson_r": 0.9955123558448987,
+      "mean_score": 0.8877109971267324,
+      "mean_non_ati_feature_error": 0.5851315985791685,
+      "ati_share_median_all_windows": 0.47104865121370426,
+      "ati_share_median_top_decile": 0.49009925410737587,
+      "high_score_windows": 38
+    }
+  },
+  "notes": [
+    "ATI dominance is a property of the frozen model on the given partitions; the model, scaler and score formula were not modified to change it.",
+    "A dominant feature identifies where reconstruction error concentrates; it is not a physical fault diagnosis.",
+    "Because ATI dominates, changes in other features may contribute little to the overall score; Phase 4 feature-wise injection experiments quantify this sensitivity directly."
+  ]
+}
