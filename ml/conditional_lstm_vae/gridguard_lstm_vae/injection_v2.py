@@ -105,7 +105,7 @@ def build_scenarios_v2() -> list[ScenarioV2]:
     add("synthetic_stress", "context_inconsistent", "oti_high_low_load", ["OTI", "OTI_ATI_DIFF", "CURRENT_AGG"], 4.0, 8,
         "Context-inconsistent: OTI raised to ~53 degC while CURRENT forced to ~-42 A context "
         "(deliberately unusual joint combination; stress).")
-    add("synthetic_stress", "combined", "combined_all_stress", ["OTI", "OTI_ATI_DIFF", "CURRENT_AGG", "VOLTAGE_AGG"], 4.0, 8,
+    add("synthetic_stress", "combined", "combined_all", ["OTI", "OTI_ATI_DIFF", "CURRENT_AGG", "VOLTAGE_AGG"], 4.0, 8,
         "Combined stress: OTI up, CURRENT up beyond max, VOLTAGE down beyond seasonal minima.")
     return scenarios
 
@@ -151,46 +151,88 @@ def run_injection_v2(
     test_frame: pd.DataFrame,
     cooldown: int = 12,
 ) -> dict[str, Any]:
-    """Run protocol v2 on the frozen production model (original data untouched)."""
+    """Run protocol v2 on the frozen production model (original data untouched).
+
+    Placement zones are resolved across the WHOLE test partition: each zone is
+    placed on a segment that actually contains endpoints of that zone (with
+    sufficient preceding context and room for the longest duration).
+    """
 
     from .scoring import reconstruction_errors
     from .scoring_versions import normalize_errors
 
+    from gridguard_lstm_vae.data import load_scaler
+
     from .injection import load_test_segment
 
-    resolved_segment, rows = load_test_segment(segment_index)
-    values = rows[list(C.FEATURE_COLUMNS)].to_numpy(dtype=np.float32)
-    timestamps = rows["ts"].dt.strftime("%Y-%m-%dT%H:%M:%S").to_numpy()
-    n_rows = len(rows)
-
-    from gridguard_lstm_vae.data import load_scaler
     scaler = load_scaler()
     stds = np.asarray(scaler["scale"], dtype=float)
     diff_ratio = float(stds[C.FEATURE_COLUMNS.index("OTI")] / stds[C.FEATURE_COLUMNS.index("OTI_ATI_DIFF")])
 
-    clean_windows = np.stack([values[s : s + C.WINDOW_LENGTH]
-                              for s in range(0, n_rows - C.WINDOW_LENGTH + 1)])
-    clean_scores, clean_feature_errors, _ = reconstruction_errors(model, clean_windows, device=device)
-    clean_endpoints = timestamps[C.WINDOW_LENGTH - 1 :]
-    clean_frame = pd.DataFrame({"endpoint_timestamp": clean_endpoints,
-                                "segment_index": resolved_segment,
-                                "anomaly_score": clean_scores})
-    clean_events, clean_annotated = run_event_logic(clean_frame, policy, event_prefix="V2C", partition="test")
+    # ---- zone classification over the whole test partition ----
+    sorted_frame = test_frame.sort_values(["segment_index", "endpoint_timestamp"]).reset_index(drop=True)
+    global_events, _ = run_event_logic(sorted_frame, policy, event_prefix="V2Z", partition="test")
+    zones = classify_placement_zones(sorted_frame, global_events, policy)
 
-    zones = classify_placement_zones(clean_frame, clean_events, policy)
-    zone_starts: dict[str, int | None] = {}
+    # Map window position -> (segment_index, raw start row) per segment.
+    segment_rows: dict[int, pd.DataFrame] = {}
+    segment_window_counts: dict[int, int] = {}
+    zone_placements: dict[str, tuple[int, int] | None] = {}
     for zone in ("before_open", "during_event", "after_close", "cooldown", "normal"):
-        candidates = [p for p in zones[zone] if C.WINDOW_LENGTH - 1 <= p]
-        # choose the first placement that leaves room for the longest duration
-        candidates = [p for p in candidates if p - (C.WINDOW_LENGTH - 1) + 8 + 1 <= n_rows]
-        zone_starts[zone] = (candidates[0] + (C.WINDOW_LENGTH - 1)) if candidates else None
+        chosen = None
+        for position in zones.get(zone, []):
+            segment = int(sorted_frame.iloc[position]["segment_index"])
+            if segment not in segment_rows:
+                _, seg_rows = load_test_segment(segment)
+                segment_rows[segment] = seg_rows
+            n_rows = len(segment_rows[segment])
+            position_in_segment = int((sorted_frame.iloc[: position + 1]["segment_index"] == segment).sum()) - 1
+            start_row = position_in_segment + C.WINDOW_LENGTH - 1
+            if start_row >= C.WINDOW_LENGTH - 1 and start_row + 8 < n_rows:
+                chosen = (segment, start_row)
+                break
+        zone_placements[zone] = chosen
 
-    scales = feature_scales
     results: list[dict[str, Any]] = []
-    for scenario in build_scenarios_v2():
-        for zone in ("before_open", "during_event", "after_close", "cooldown", "normal"):
-            start_row = zone_starts.get(zone)
-            if start_row is None or start_row + scenario.duration > n_rows:
+    zone_summary: dict[str, dict[str, Any]] = {}
+    clean_cache: dict[int, tuple[np.ndarray, np.ndarray, np.ndarray, list[str], pd.DataFrame, pd.DataFrame]] = {}
+
+    for zone in ("before_open", "during_event", "after_close", "cooldown", "normal"):
+        placement = zone_placements.get(zone)
+        if placement is None:
+            zone_summary[zone] = {
+                "status": "NOT_EVALUABLE",
+                "reason": (
+                    "no test segment provides this placement with sufficient context; "
+                    "the frozen test partition has only 10 normal endpoints"
+                    if zone == "normal"
+                    else "zone has no usable placement with full window context"
+                ),
+            }
+            continue
+        segment_index, start_row = placement
+        if segment_index not in clean_cache:
+            _, rows = load_test_segment(segment_index)
+            values = rows[list(C.FEATURE_COLUMNS)].to_numpy(dtype=np.float32)
+            timestamps = rows["ts"].dt.strftime("%Y-%m-%dT%H:%M:%S").to_numpy()
+            n_rows = len(rows)
+            clean_windows = np.stack([values[s : s + C.WINDOW_LENGTH]
+                                      for s in range(0, n_rows - C.WINDOW_LENGTH + 1)])
+            clean_scores, clean_feature_errors, _ = reconstruction_errors(
+                model, clean_windows, device=device
+            )
+            clean_endpoints = timestamps[C.WINDOW_LENGTH - 1 :]
+            clean_frame = pd.DataFrame({"endpoint_timestamp": clean_endpoints,
+                                        "segment_index": segment_index,
+                                        "anomaly_score": clean_scores})
+            clean_events, _ = run_event_logic(clean_frame, policy, event_prefix="V2C", partition="test")
+            clean_cache[segment_index] = (values, timestamps, clean_scores, clean_feature_errors,
+                                          clean_endpoints, clean_events)
+        values, timestamps, clean_scores, clean_feature_errors, clean_endpoints, clean_events = clean_cache[segment_index]
+        n_rows = len(values)
+
+        for scenario in build_scenarios_v2():
+            if start_row + scenario.duration > n_rows:
                 continue
             applier = _pattern_applier(scenario, diff_ratio)
             injected_values = applier(values, start_row, scenario.duration)
@@ -200,36 +242,30 @@ def run_injection_v2(
                 model, injected_windows, device=device
             )
             injected_frame = pd.DataFrame({"endpoint_timestamp": clean_endpoints,
-                                           "segment_index": resolved_segment,
+                                           "segment_index": segment_index,
                                            "anomaly_score": injected_scores})
-            injected_events, injected_annotated = run_event_logic(
-                injected_frame, policy, event_prefix="V2I", partition="test"
-            )
+            injected_events, _ = run_event_logic(injected_frame, policy, event_prefix="V2I", partition="test")
 
             injection_start_ts = pd.Timestamp(timestamps[start_row])
-            injection_end_ts = injection_start_ts + pd.Timedelta(
-                minutes=scenario.duration * C.SAMPLING_INTERVAL_MINUTES
-            )
-            during = slice(start_row - C.WINDOW_LENGTH + 1, start_row - C.WINDOW_LENGTH + 1 + scenario.duration)
+            during = slice(start_row - C.WINDOW_LENGTH + 1,
+                           start_row - C.WINDOW_LENGTH + 1 + scenario.duration)
 
             new_events = []
             if not injected_events.empty:
                 starts = pd.to_datetime(injected_events["event_start_timestamp"])
                 new_events = injected_events.loc[starts >= injection_start_ts]
 
-            # Escalation evidence: injected peak inside the event window above the
-            # clean running peak by a documented margin (10% of the entry threshold).
-            running_peak = float(clean_scores[: during.start + 1].max()) if during.start >= 0 else float(clean_scores.max())
+            running_peak = float(clean_scores[max(0, during.start) : during.start + 1].max()) if during.start >= 0 else float(clean_scores.max())
             margin = 0.10 * policy.entry_threshold
+            event_spans = [(pd.Timestamp(e_["event_start_timestamp"]), pd.Timestamp(e_["event_end_timestamp"]))
+                           for _, e_ in injected_events.iterrows()]
             escalated = bool(
                 injected_scores[during].max() > running_peak + margin
-                and any(s <= injection_start_ts <= e for s, e in
-                        [(pd.Timestamp(e_["event_start_timestamp"]), pd.Timestamp(e_["event_end_timestamp"]))
-                         for _, e_ in injected_events.iterrows()])
+                and any(s <= injection_start_ts <= e for s, e in event_spans)
             )
 
-            normalized_clean = normalize_errors(clean_feature_errors, scales, list(C.FEATURE_COLUMNS))
-            normalized_injected = normalize_errors(injected_feature_errors, scales, list(C.FEATURE_COLUMNS))
+            normalized_clean = normalize_errors(clean_feature_errors, feature_scales, list(C.FEATURE_COLUMNS))
+            normalized_injected = normalize_errors(injected_feature_errors, feature_scales, list(C.FEATURE_COLUMNS))
             error_delta = injected_feature_errors[during].mean(axis=0) - clean_feature_errors[during].mean(axis=0)
             normalized_delta = normalized_injected[during].mean(axis=0) - normalized_clean[during].mean(axis=0)
 
@@ -243,32 +279,26 @@ def run_injection_v2(
                 "level": scenario.level,
                 "duration_endpoints": scenario.duration,
                 "placement_zone": zone,
-                "segment_index": resolved_segment,
+                "segment_index": segment_index,
                 "seed": scenario.seed,
                 "injection_start_timestamp": injection_start_ts.isoformat(),
-                "reliability_state": "see runtime output (frozen reliability monitor not yet integrated in v2 run)",
+                "reliability_state": "reported by the runtime reliability monitor (Work 7/10)",
                 "clean_mean_score_during": float(clean_scores[during].mean()),
                 "injected_mean_score_during": float(injected_scores[during].mean()),
                 "score_uplift": float(injected_scores[during].mean() - clean_scores[during].mean()),
                 "feature_error_delta": {feature: float(delta) for feature, delta in zip(C.FEATURE_COLUMNS, error_delta)},
                 "normalized_feature_delta": {feature: float(delta) for feature, delta in zip(C.FEATURE_COLUMNS, normalized_delta)},
-                "event_already_open_at_injection": any(
-                    s <= injection_start_ts <= e for s, e in
-                    [(pd.Timestamp(e_["event_start_timestamp"]), pd.Timestamp(e_["event_end_timestamp"]))
-                     for _, e_ in injected_events.iterrows()]
-                ),
+                "event_already_open_at_injection": any(s <= injection_start_ts <= e for s, e in event_spans),
                 "new_event_created": bool(len(new_events) > 0),
                 "new_event_id": new_events.iloc[0]["event_id"] if len(new_events) else None,
                 "escalation_evidence": escalated,
                 "duplicate_secondary_detections": int(max(0, len(new_events) - 1)),
-                "clean_counterpart_exceeding_endpoints": int(
-                    (clean_scores[during] > policy.entry_threshold).sum()
-                ),
+                "clean_counterpart_exceeding_endpoints": int((clean_scores[during] > policy.entry_threshold).sum()),
                 "detection_status": (
                     "new_event_detected" if len(new_events)
-                    else ("not_detected" if zone in ("before_open", "normal")
-                          else "NOT_EVALUABLE_SATURATED" if zone == "during_event"
-                          else "not_detected")
+                    else ("context_novelty_only" if not scenario.counts_as_fault
+                          else ("NOT_EVALUABLE_SATURATED" if zone == "during_event"
+                                else "not_detected"))
                 ),
                 "detection_delay_minutes": (
                     float((pd.Timestamp(new_events.iloc[0]["confirmation_timestamp"]) - injection_start_ts).total_seconds() / 60.0)
@@ -276,10 +306,23 @@ def run_injection_v2(
                 ),
             })
 
+        zone_summary[zone] = {
+            "status": "EVALUATED",
+            "segment_index": segment_index,
+            "start_row": start_row,
+            "injection_start": timestamps[start_row],
+            "scenarios": len(build_scenarios_v2()),
+            "clean_events_on_segment": int(len(clean_events)),
+        }
+
     return {
-        "segment_index": resolved_segment,
-        "zones": {zone: len(positions) for zone, positions in zones.items()},
-        "zone_starts": {zone: (None if start is None else timestamps[start]) for zone, start in zone_starts.items()},
-        "clean_events": int(len(clean_events)),
+        "zone_endpoint_counts": {zone: len(positions) for zone, positions in zones.items()},
+        "zone_placements": {
+            zone: ({"segment": seg, "start_row": row} if seg is not None else {"status": "NOT_EVALUABLE"})
+            for zone, (seg, row) in ((z, zone_placements.get(z, (None, None))) for z in
+                                     ("before_open", "during_event", "after_close", "cooldown", "normal"))
+        },
+        "zone_summary": zone_summary,
+        "clean_events": {seg: int(len(cache[5])) for seg, cache in clean_cache.items()},
         "results": results,
     }

@@ -1,0 +1,25 @@
+{
+  "protocol": "fault-injection v2",
+  "model": "frozen production checkpoint (sha256 verified by phase scripts)",
+  "scenarios": 11,
+  "placements": {
+    "before_open": 0,
+    "during_event": 206,
+    "after_close": 0,
+    "cooldown": 0,
+    "normal": 0
+  },
+  "categories": {
+    "synthetic_stress": 6,
+    "historically_grounded": 5
+  },
+  "by_detection_status": {
+    "NOT_EVALUABLE_SATURATED": 11
+  },
+  "interpretation": {
+    "new_event_detected": "a new confirmed event started at/after the injection onset",
+    "NOT_EVALUABLE_SATURATED": "injection inside an already-open event: new-event attribution impossible; score-level uplift is the evidence",
+    "not_detected": "no new event and no escalation evidence"
+  },
+  "seed": 42
+}
