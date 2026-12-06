@@ -8,6 +8,8 @@ from app.modules.motor.models.motor_rule_event import MotorRuleEvent
 from app.modules.motor.models.motor_run import MotorRun
 from app.modules.motor.models.motor_runtime_state import MotorRuntimeState
 from app.modules.motor.models.motor_state_event import MotorStateEvent
+from app.modules.motor.models.motor_device import MotorDevice
+from app.modules.motor.models.motor_protective_trip import MotorProtectiveTrip
 
 __all__ = [
     "MotorAlert",
@@ -20,4 +22,6 @@ __all__ = [
     "MotorRun",
     "MotorRuntimeState",
     "MotorStateEvent",
+    "MotorDevice",
+    "MotorProtectiveTrip",
 ]
