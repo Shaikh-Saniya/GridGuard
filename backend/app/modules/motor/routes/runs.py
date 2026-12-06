@@ -115,11 +115,6 @@ def list_runs(
     return query.order_by(MotorRun.started_at.desc()).limit(limit).all()
 
 
-@router.get("/{run_id}")
-def run_detail(run_id: str, db: Session = Depends(get_db)):
-    return db.query(MotorRun).filter(MotorRun.run_id == run_id).first()
-
-
 @router.get("/{run_id}/readings")
 def run_readings(
     run_id: str,
@@ -135,3 +130,8 @@ def run_readings(
         .limit(limit)
         .all()
     )
+
+
+@router.get("/{run_id}")
+def run_detail(run_id: str, db: Session = Depends(get_db)):
+    return db.query(MotorRun).filter(MotorRun.run_id == run_id).first()

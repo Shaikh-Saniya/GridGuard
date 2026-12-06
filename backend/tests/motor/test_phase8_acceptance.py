@@ -1,14 +1,16 @@
 import asyncio
 import os
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
+from fastapi import BackgroundTasks
 
 from app.database.base import Base
 from app.modules.motor.alerting import process_rule_alerts, qualifying_trigger
 from app.modules.motor.models.motor_alert import MotorAlert
 from app.modules.motor.models.motor_reading import MotorReading
+from app.modules.motor.models.motor_run import MotorRun
 from app.modules.motor.models.motor_runtime_state import MotorRuntimeState
 from app.modules.motor.routes import (
     alerts,
@@ -144,7 +146,7 @@ def test_motor_replay_and_websocket_helpers(tmp_path):
         seed_reading(db)
         request = replay_route.ReplayRequest(speed_multiplier=1.0)
         try:
-            replay_route.replay_run("missing-run", request, db)
+            replay_route.replay_run("missing-run", request, BackgroundTasks(), db)
         except Exception as exc:
             assert getattr(exc, "status_code", None) == 404
 
@@ -159,6 +161,64 @@ def test_motor_replay_and_websocket_helpers(tmp_path):
         except Exception as exc:
             assert getattr(exc, "status_code", None) == 404
         os.environ.pop("ENV", None)
+    finally:
+        db.close()
+        engine.dispose()
+
+
+def test_replay_runs_as_background_playback_and_applies_speed(tmp_path, monkeypatch):
+    db, engine = motor_session(tmp_path)
+    test_session_factory = sessionmaker(bind=engine)
+    monkeypatch.setattr(replay_route, "SessionLocal", test_session_factory)
+    sleep_calls = []
+    monkeypatch.setattr(replay_route.time, "sleep", sleep_calls.append)
+    try:
+        started_at = datetime(2026, 1, 1)
+        db.add(MotorRun(
+            run_id="recorded-source",
+            motor_id="motor-A",
+            source="RECORDED",
+            started_at=started_at,
+            speed_multiplier=1.0,
+            status="COMPLETED",
+        ))
+        for offset in range(2):
+            db.add(MotorReading(
+                motor_id="motor-A",
+                run_id="recorded-source",
+                source="RECORDED",
+                ts=started_at + timedelta(seconds=10 * offset),
+                t_amb=32.0,
+                humidity=54.0,
+                t_motor=58.0 + offset,
+                current_mA=1800.0,
+                voltage_V=230.0,
+                power_W=414.0,
+                vibration_count=3,
+                pwm_setting=5,
+                motor_state="RUNNING",
+                sensor_ok=True,
+                reason_code="OK",
+            ))
+        db.commit()
+
+        background_tasks = BackgroundTasks()
+        response = replay_route.replay_run(
+            "recorded-source",
+            replay_route.ReplayRequest(speed_multiplier=2.0),
+            background_tasks,
+            db,
+        )
+        assert response["status"] == "RUNNING"
+        assert response["speed_multiplier"] == 2.0
+        asyncio.run(background_tasks())
+
+        replay = db.query(MotorRun).filter(MotorRun.run_id == response["replay_run_id"]).one()
+        replay_readings = db.query(MotorReading).filter(MotorReading.run_id == replay.run_id).all()
+        assert replay.status == "COMPLETED"
+        assert replay.speed_multiplier == 2.0
+        assert len(replay_readings) == 2
+        assert sleep_calls == [5.0]
     finally:
         db.close()
         engine.dispose()
