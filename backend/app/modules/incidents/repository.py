@@ -95,10 +95,36 @@ def compute_incident_key(
     device_id: str,
     demo_run_id: str | None,
     first_detected_at_utc: datetime,
+    disambiguator: str | None = None,
 ) -> str:
     detected = _to_naive_utc(first_detected_at_utc)
-    token = _digest(device_id, demo_run_id, detected.isoformat())[:24].upper()
-    return f"INC-{token}"
+    token = _digest(device_id, demo_run_id, detected.isoformat())
+    if disambiguator:
+        token = _digest(token, disambiguator)
+    return f"INC-{token[:24].upper()}"
+
+
+def find_source_event_by_event_id(
+    db: Session,
+    source_layer: str,
+    device_id: str,
+    source_event_id: str,
+) -> LayerSourceEvent | None:
+    """Look up the most recent source-event snapshot by source event identity."""
+
+    return (
+        db.query(LayerSourceEvent)
+        .filter(
+            LayerSourceEvent.source_layer == source_layer,
+            LayerSourceEvent.device_id == device_id,
+            LayerSourceEvent.source_event_id == source_event_id,
+        )
+        .order_by(
+            LayerSourceEvent.event_start_at_utc.desc(),
+            LayerSourceEvent.updated_at.desc(),
+        )
+        .first()
+    )
 
 
 def upsert_source_event_snapshot(
@@ -342,6 +368,9 @@ def append_event_history(
     if to_status == "CLOSED":
         incident.closed_at_utc = occurred
         incident.close_reason = close_reason or reason
+    else:
+        incident.closed_at_utc = None
+        incident.close_reason = None
     db.flush()
     return row, True
 

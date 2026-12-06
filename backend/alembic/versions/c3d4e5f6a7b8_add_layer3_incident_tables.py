@@ -109,6 +109,13 @@ def upgrade() -> None:
         sa.Column("critical_episode_count", sa.Integer(), nullable=False),
         sa.Column("primary_source_layer", sa.String(), nullable=True),
         sa.Column("association_policy_version", sa.String(), nullable=False),
+        sa.Column(
+            "data_quality_status",
+            sa.String(),
+            nullable=False,
+            server_default="NORMAL",
+        ),
+        sa.Column("data_quality_reason", sa.String(), nullable=True),
         sa.Column("first_detected_at_utc", sa.DateTime(), nullable=False),
         sa.Column("last_updated_at_utc", sa.DateTime(), nullable=False),
         sa.Column("closed_at_utc", sa.DateTime(), nullable=True),
@@ -132,8 +139,12 @@ def upgrade() -> None:
             name="ck_unified_incident_severity_origin",
         ),
         sa.CheckConstraint(
-            "primary_source_layer IS NULL OR primary_source_layer IN ('LAYER1','LAYER2')",
+            f"primary_source_layer IS NULL OR primary_source_layer IN ('LAYER1','LAYER2')",
             name="ck_unified_incident_primary_layer",
+        ),
+        sa.CheckConstraint(
+            "data_quality_status IN ('NORMAL','STALE','UNRELIABLE','UNAVAILABLE')",
+            name="ck_unified_incident_data_quality",
         ),
         sa.PrimaryKeyConstraint("id"),
         sa.UniqueConstraint("incident_key"),

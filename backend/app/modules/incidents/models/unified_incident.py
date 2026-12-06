@@ -22,6 +22,7 @@ from sqlalchemy import (
 
 from app.database.base import Base
 from app.modules.incidents.constants import (
+    DATA_QUALITY_STATUSES,
     SEVERITY_ORIGINS,
     SOURCE_LAYERS,
     UNIFIED_INCIDENT_SEVERITIES,
@@ -49,6 +50,13 @@ class UnifiedIncident(Base):
 
     primary_source_layer = Column(String, nullable=True)
     association_policy_version = Column(String, nullable=False)
+
+    # Data quality is deliberately separate from lifecycle status so STALE,
+    # UNRELIABLE and UNAVAILABLE remain distinguishable from NORMAL.
+    data_quality_status = Column(
+        String, nullable=False, default="NORMAL", server_default="NORMAL"
+    )
+    data_quality_reason = Column(String, nullable=True)
 
     first_detected_at_utc = Column(DateTime, nullable=False)
     last_updated_at_utc = Column(DateTime, nullable=False)
@@ -78,6 +86,10 @@ class UnifiedIncident(Base):
         CheckConstraint(
             f"primary_source_layer IS NULL OR primary_source_layer IN ({sql_in(SOURCE_LAYERS)})",
             name="ck_unified_incident_primary_layer",
+        ),
+        CheckConstraint(
+            f"data_quality_status IN ({sql_in(DATA_QUALITY_STATUSES)})",
+            name="ck_unified_incident_data_quality",
         ),
         Index("ix_unified_incidents_device_status", "device_id", "status"),
         Index("ix_unified_incidents_demo_run", "demo_run_id"),

@@ -141,6 +141,8 @@ class UnifiedIncidentOut(BaseModel):
     critical_episode_count: int
     primary_source_layer: str | None = None
     association_policy_version: str
+    data_quality_status: str
+    data_quality_reason: str | None = None
     first_detected_at_utc: datetime
     last_updated_at_utc: datetime
     closed_at_utc: datetime | None = None

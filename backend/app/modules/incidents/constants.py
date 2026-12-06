@@ -43,6 +43,19 @@ SOURCE_STATUSES = tuple(dict.fromkeys(LAYER1_STATUSES + LAYER2_SOURCE_STATES))
 UNIFIED_INCIDENT_STATUSES = ("ACTIVE", "RECOVERING", "STALE", "CLOSED")
 UNIFIED_INCIDENT_SEVERITIES = ("WARNING", "CRITICAL")
 
+# Data-quality status stays distinct from the incident lifecycle status. These
+# values are never treated as NORMAL and telemetry gaps are never bridged.
+DATA_QUALITY_NORMAL = "NORMAL"
+DATA_QUALITY_STALE = "STALE"
+DATA_QUALITY_UNRELIABLE = "UNRELIABLE"
+DATA_QUALITY_UNAVAILABLE = "UNAVAILABLE"
+DATA_QUALITY_STATUSES = (
+    DATA_QUALITY_NORMAL,
+    DATA_QUALITY_STALE,
+    DATA_QUALITY_UNRELIABLE,
+    DATA_QUALITY_UNAVAILABLE,
+)
+
 # Layer 1 authority vs the explicit Layer 3 presentation default used for a
 # Layer 2-only confirmed event.
 SEVERITY_ORIGIN_LAYER1_AUTHORITY = "LAYER1_AUTHORITY"
