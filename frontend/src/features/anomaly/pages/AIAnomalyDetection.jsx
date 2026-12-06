@@ -1,222 +1,120 @@
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
+import { AlertTriangle, BrainCircuit, ShieldCheck } from 'lucide-react';
 import Header from '../../../components/layout/Header';
-import ReconstructionScatterChart from '../../../components/charts/ReconstructionScatterChart';
-import { AlertTriangle, Thermometer, Activity, Zap, ShieldCheck } from 'lucide-react';
-import { useTransformer } from '../../../contexts/TransformerContext';
 import { api } from '../../../services/apiClient';
 
+const FEATURE_ORDER = ['ATI', 'OTI', 'OTI_ATI_DIFF', 'CURRENT_AGG', 'VOLTAGE_AGG'];
+
+function Detail({ label, value }) {
+  return (
+    <div className="rounded-xl border border-pink-400/10 bg-black/25 p-3">
+      <p className="text-[11px] text-slate-500">{label}</p>
+      <p className="mt-1 break-all text-sm font-semibold text-slate-200">{value ?? 'N/A'}</p>
+    </div>
+  );
+}
+
 export default function AIAnomalyDetection() {
-  const { selectedTransformer } = useTransformer();
-  const [anomaly, setAnomaly] = useState(null);
-  const [loading, setLoading] = useState(true);
+  const [model, setModel] = useState(null);
+  const [incidents, setIncidents] = useState([]);
   const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    setLoading(true);
-    setError(null);
-    api.getAnomalyStatus(selectedTransformer)
-      .then(res => {
-        setAnomaly(res);
-        setLoading(false);
+    let active = true;
+    Promise.all([api.getTransformerModelStatus(), api.getTransformerIncidents()])
+      .then(([modelStatus, incidentData]) => {
+        if (!active) return;
+        setModel(modelStatus);
+        const sources = (incidentData.recent_incidents || [])
+          .flatMap((incident) => incident.source_events || [])
+          .filter((source) => source.source_layer === 'LAYER2');
+        setIncidents(sources);
       })
-      .catch(err => {
-        console.error('Failed to load anomaly status:', err);
-        setError(err.message || 'Unable to load current ML status.');
-        setLoading(false);
+      .catch((err) => {
+        if (active) setError(err.message || 'Backend unavailable');
+      })
+      .finally(() => {
+        if (active) setLoading(false);
       });
-  }, [selectedTransformer]);
-
-  if (loading) {
-    return (
-      <div className="space-y-6 animate-pulse">
-        <Header 
-          title="AI Anomaly Detection" 
-          subtitle="Backend anomaly analysis"
-        />
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <div className="h-40 bg-slate-800/40 rounded-xl" />
-          <div className="h-40 bg-slate-800/40 rounded-xl" />
-        </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <div className="h-48 bg-slate-800/40 rounded-xl" />
-          <div className="h-48 bg-slate-800/40 rounded-xl" />
-          <div className="h-48 bg-slate-800/40 rounded-xl" />
-        </div>
-      </div>
-    );
-  }
-
-  if (error) {
-    return (
-      <div className="space-y-6">
-        <Header 
-          title="AI Anomaly Detection" 
-          subtitle="Backend anomaly analysis"
-        />
-        <div className="gridguard-card p-6 border-l-4 border-red-500 bg-red-950/20 text-slate-200">
-          <div className="flex items-center gap-3">
-            <AlertTriangle className="w-6 h-6 text-red-500 shrink-0" />
-            <div>
-              <h3 className="text-base font-bold text-red-400">Unable to load current ML status</h3>
-              <p className="text-xs text-slate-400 mt-1">{error}</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    );
-  }
-
-  if (!anomaly || !anomaly.current_result) {
-    return (
-      <div className="space-y-6">
-        <Header 
-          title="AI Anomaly Detection" 
-          subtitle="Backend anomaly analysis"
-        />
-        <div className="gridguard-card p-6 text-center text-slate-400 text-xs">
-          No anomaly detection telemetry available for current transformer.
-        </div>
-      </div>
-    );
-  }
-
-  const curr = anomaly.current_result;
-  const isAnomaly = curr.is_anomaly;
-  const raw = curr.raw_features || {};
-
-  const timeString = curr.timestamp 
-    ? new Date(curr.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
-    : 'Just now';
+    return () => { active = false; };
+  }, []);
 
   return (
     <div className="space-y-6">
-      <Header 
-        title="AI Anomaly Detection" 
-        subtitle={`Backend anomaly analysis for ${curr.transformer_id || selectedTransformer}`}
-      />
+      <Header title="AI Anomaly Detection" subtitle="Frozen Layer 2 model configuration and runtime availability" />
 
-      {/* Top 2 Cards: Anomaly Score + Model Status */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {/* Anomaly Score Card */}
-        <div className="gridguard-card p-6 flex flex-col justify-between">
-          <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Anomaly Score</span>
-            <div className="flex items-baseline gap-2 mt-2">
-              <span className="text-4xl font-black text-white">{curr.anomaly_score == null ? '--' : curr.anomaly_score.toFixed(4)}</span>
-              <span className="text-sm text-slate-400 font-medium">/ 1.00</span>
+      {error && <div className="gridguard-card border-l-4 border-red-500 p-4 text-sm text-red-300">Backend unavailable: {error}</div>}
+      {loading && <div className="gridguard-card h-40 animate-pulse" />}
+
+      {!loading && model && (
+        <>
+          <section className="gridguard-card border-l-4 border-amber-400 p-5">
+            <div className="flex items-start gap-3">
+              <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+              <div>
+                <h2 className="font-bold text-white">Inference runtime is not connected</h2>
+                <p className="mt-1 text-sm text-slate-400">Artifacts and threshold configuration are reported from the frozen package. No current reconstruction score or model decision is available from the active API.</p>
+              </div>
             </div>
-            <div className="mt-3 flex items-center gap-3">
-              <span className={`inline-block px-3 py-1 rounded-full text-xs font-bold ${isAnomaly ? 'bg-red-500 text-white glow-red' : 'bg-emerald-500 text-white'}`}>
-                {curr.status || (isAnomaly ? 'Anomaly Detected' : 'Normal')}
-              </span>
-              <span className="text-xs text-slate-400">
-                Reconstruction Error: <span className="font-bold text-slate-200">{curr.reconstruction_error == null ? '--' : curr.reconstruction_error.toFixed(4)}</span> (Threshold: {curr.threshold == null ? '--' : curr.threshold.toFixed(4)})
-              </span>
-            </div>
-          </div>
-        </div>
+          </section>
 
-        {/* Model Status Card */}
-        <div className="gridguard-card p-6 flex items-center justify-between">
-          <div>
-            <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">Model Status</span>
-            <h3 className="text-2xl font-bold text-white mt-1">Backend Inference</h3>
-            <p className="text-xs text-slate-300 mt-1">{anomaly.model_status || 'Inference mode unavailable'}</p>
-          </div>
+          <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+            <article className="gridguard-card p-5 lg:col-span-2">
+              <div className="flex items-center gap-2">
+                <BrainCircuit className="h-5 w-5 text-pink-300" />
+                <h2 className="font-bold text-white">Frozen runtime contract</h2>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                <Detail label="Runtime" value={model.runtime_status} />
+                <Detail label="Artifact integrity" value={model.hashes_match ? 'VERIFIED' : 'MISMATCH'} />
+                <Detail label="Configuration" value={model.configuration_matches ? 'VERIFIED' : 'MISMATCH'} />
+                <Detail label="Window / warm-up" value={`${model.window} readings`} />
+                <Detail label="Entry threshold" value={model.threshold} />
+                <Detail label="Recovery boundary" value={model.recovery_threshold} />
+                <Detail label="Threshold version" value={model.threshold_version} />
+                <Detail label="Event policy" value={`${model.n_enter} enter · ${model.exit_ratio} exit ratio · ${model.n_exit} exit`} />
+                <Detail label="Model event output" value={model.event_status} />
+              </div>
+              <div className="mt-4">
+                <p className="text-[11px] text-slate-500">Exact feature order</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {(model.features || FEATURE_ORDER).map((feature, index) => (
+                    <span key={feature} className="rounded-lg border border-pink-400/20 bg-pink-500/5 px-3 py-1.5 text-xs text-pink-100">{index + 1}. {feature}</span>
+                  ))}
+                </div>
+              </div>
+            </article>
 
-          {/* Animated Neural Network Nodes SVG */}
-          <div className="w-24 h-24 relative flex items-center justify-center">
-            <svg className="w-full h-full text-cyan-400" viewBox="0 0 100 100" fill="none">
-              <line x1="20" y1="30" x2="50" y2="20" stroke="#7C3AED" strokeWidth="1.5" />
-              <line x1="20" y1="30" x2="50" y2="50" stroke="#7C3AED" strokeWidth="1.5" />
-              <line x1="20" y1="70" x2="50" y2="50" stroke="#7C3AED" strokeWidth="1.5" />
-              <line x1="20" y1="70" x2="50" y2="80" stroke="#7C3AED" strokeWidth="1.5" />
-              
-              <line x1="50" y1="20" x2="80" y2="50" stroke="#00F0FF" strokeWidth="1.5" />
-              <line x1="50" y1="50" x2="80" y2="50" stroke="#00F0FF" strokeWidth="1.5" />
-              <line x1="50" y1="80" x2="80" y2="50" stroke="#00F0FF" strokeWidth="1.5" />
+            <article className="gridguard-card p-5">
+              <div className="flex items-center gap-2">
+                <ShieldCheck className="h-5 w-5 text-emerald-300" />
+                <h2 className="font-bold text-white">Artifact fingerprints</h2>
+              </div>
+              <div className="mt-4 space-y-3">
+                <Detail label="Checkpoint SHA-256" value={model.model_sha256} />
+                <Detail label="Scaler SHA-256" value={model.scaler_sha256} />
+              </div>
+            </article>
+          </section>
 
-              <circle cx="20" cy="30" r="5" fill="#10B981" />
-              <circle cx="20" cy="70" r="5" fill="#10B981" />
-              <circle cx="50" cy="20" r="5" fill="#7C3AED" className="animate-pulse" />
-              <circle cx="50" cy="50" r="6" fill="#00F0FF" className="animate-ping" />
-              <circle cx="50" cy="50" r="5" fill="#00F0FF" />
-              <circle cx="50" cy="80" r="5" fill="#7C3AED" className="animate-pulse" />
-              <circle cx="80" cy="50" r="5" fill={isAnomaly ? '#EF4444' : '#10B981'} />
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      {/* Middle Grid: Input Features + Reconstruction Error + Detection Result */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Input Features (3 ML Model Features) */}
-        <div className="gridguard-card p-5 space-y-3">
-          <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">3 Model ML Input Features</h4>
-          
-          <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#0B0F17] border border-slate-800">
-            <Thermometer className="w-5 h-5 text-red-400 shrink-0" />
-            <div>
-              <p className="text-[11px] text-slate-400">Temp / Deviation</p>
-              <p className="text-sm font-bold text-white">{raw.temperature ?? '--'} °C <span className="text-xs font-medium text-slate-400">({curr.temperature_deviation == null ? '--' : `${curr.temperature_deviation.toFixed(1)}°C dev`})</span></p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#0B0F17] border border-slate-800">
-            <Zap className="w-5 h-5 text-amber-400 shrink-0" />
-            <div>
-              <p className="text-[11px] text-slate-400">Load Current</p>
-              <p className="text-sm font-bold text-white">{raw.current ?? '--'} A</p>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-3 p-2.5 rounded-lg bg-[#0B0F17] border border-slate-800">
-            <Activity className="w-5 h-5 text-cyan-400 shrink-0" />
-            <div>
-              <p className="text-[11px] text-slate-400">Voltage</p>
-              <p className="text-sm font-bold text-white">{raw.voltage ?? '--'} V</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Reconstruction Error Scatter Chart */}
-        <div className="md:col-span-1">
-          <ReconstructionScatterChart data={anomaly.reconstruction_history || []} />
-        </div>
-
-        {/* Detection Result Card */}
-        <div className="gridguard-card p-5 flex flex-col justify-between">
-          <div>
-            <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">Detection Result</h4>
-            <div className="flex items-center gap-3 mt-4">
-              {isAnomaly ? (
-                <>
-                  <span className="text-2xl font-black text-red-500 tracking-tight">Anomaly Detected</span>
-                  <AlertTriangle className="w-8 h-8 text-red-500 animate-bounce" />
-                </>
-              ) : (
-                <>
-                  <span className="text-2xl font-black text-emerald-400 tracking-tight">Normal State</span>
-                  <ShieldCheck className="w-8 h-8 text-emerald-400" />
-                </>
-              )}
-            </div>
-          </div>
-
-          <div className="mt-4 pt-3 border-t border-slate-800">
-            <p className="text-[11px] text-slate-400">Time Evaluated</p>
-            <p className="text-sm font-bold text-white mt-0.5">{timeString}</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Explanation Banner */}
-      <div className={`gridguard-card p-5 border-l-4 ${isAnomaly ? 'border-red-500 bg-red-950/10' : 'border-emerald-500 bg-emerald-950/10'}`}>
-        <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider mb-1">ML Inference Explanation</h4>
-        <p className="text-xs text-slate-200 leading-relaxed font-medium">
-          {curr.explanation}
-        </p>
-      </div>
+          <section className="gridguard-card p-5">
+            <h2 className="font-bold text-white">Persisted Layer 2 source events</h2>
+            {incidents.length === 0 ? (
+              <p className="mt-3 text-sm text-slate-400">No Layer 2 events are persisted in the connected incident database.</p>
+            ) : (
+              <ul className="mt-3 space-y-2">
+                {incidents.map((source, index) => (
+                  <li key={`${source.source_event_id || 'event'}-${index}`} className="flex flex-wrap justify-between gap-2 rounded-lg border border-pink-400/10 bg-black/20 p-3 text-xs">
+                    <span className="text-slate-300">{source.source_event_id || 'Unknown source event'} · {source.source_status}</span>
+                    <span className="text-slate-500">{source.source_timestamp || 'Timestamp unavailable'}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </>
+      )}
     </div>
   );
 }

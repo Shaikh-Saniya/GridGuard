@@ -162,7 +162,7 @@ const HEALTH_TREND_30D = [
 ];
 
 export function SampleDataProvider({ children }) {
-  const [sampleMode, setSampleMode] = useState(true);
+  const [sampleMode, setSampleMode] = useState(false);
   const [assets, setAssets] = useState(INITIAL_ASSETS);
   const [selectedAssetId, setSelectedAssetId] = useState('TX-101');
   const [alerts, setAlerts] = useState(INITIAL_ALERTS);

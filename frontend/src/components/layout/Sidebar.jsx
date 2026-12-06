@@ -1,5 +1,5 @@
 import React from 'react';
-import { NavLink } from 'react-router-dom';
+import { NavLink, useLocation } from 'react-router-dom';
 import { 
   Home, 
   LayoutDashboard, 
@@ -16,27 +16,35 @@ import {
   Cog,
   Monitor,
   SlidersHorizontal,
+  Network,
+  Database,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 
 const navItems = [
-  { name: 'Home', path: '/', icon: Home },
-  { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-  { name: 'Live Monitoring', path: '/live-monitoring', icon: Activity },
-  { name: 'El Niño Monitor', path: '/el-nino-monitor', icon: Globe },
-  { name: 'Thermal Stress', path: '/thermal-stress', icon: Thermometer },
-  { name: 'AI Anomaly Detection', path: '/ai-anomaly-detection', icon: Cpu },
-  { name: 'Predictive Maintenance', path: '/predictive-maintenance', icon: Wrench },
-  { name: 'Data Simulation', path: '/simulation', icon: FlaskConical },
-  { name: 'Alerts & Reports', path: '/alerts-reports', icon: BellRing },
-  { name: 'Motor Monitor', path: '/monitor', icon: Cog },
-  { name: 'Motor Rules', path: '/monitor/rules', icon: Zap },
-  { name: 'Devices & Sensors', path: '/devices-sensors', icon: Monitor },
-  { name: 'Settings', path: '/settings', icon: SlidersHorizontal },
+  { name: 'Dashboard', path: '/transformer/dashboard', icon: LayoutDashboard, workspace: 'transformer' },
+  { name: 'Asset Information', path: '/transformer/asset-information', icon: Monitor, workspace: 'transformer' },
+  { name: 'Live Monitoring', path: '/transformer/live-monitoring', icon: Activity, workspace: 'transformer' },
+  { name: 'Thermal & Climate', path: '/transformer/thermal-climate', icon: Thermometer, workspace: 'transformer' },
+  { name: 'AI Anomaly', path: '/transformer/ai-anomaly', icon: Cpu, workspace: 'transformer' },
+  { name: 'Three-Layer Analysis', path: '/transformer/demo', icon: Network, workspace: 'transformer' },
+  { name: 'Predictive Maintenance', path: '/transformer/predictive-health', icon: Wrench, workspace: 'transformer' },
+  { name: 'Simulation & Replay', path: '/transformer/simulation', icon: FlaskConical, workspace: 'transformer' },
+  { name: 'Alerts & Reports', path: '/transformer/alerts', icon: BellRing, workspace: 'transformer' },
+  { name: 'Devices & Sensors', path: '/transformer/devices', icon: Database, workspace: 'transformer' },
+  { name: 'Dashboard', path: '/motor/dashboard', icon: LayoutDashboard, workspace: 'motor' },
+  { name: 'Live Monitoring', path: '/monitor', icon: Cog, workspace: 'motor' },
+  { name: 'Motor Rules', path: '/monitor/rules', icon: Zap, workspace: 'motor' },
+  { name: 'Settings', path: '/settings', icon: SlidersHorizontal, workspace: 'shared' },
 ];
 
 export default function Sidebar({ isOpen, onClose }) {
   const { user, logout } = useAuth();
+  const location = useLocation();
+  const workspace = location.pathname.startsWith('/motor') || location.pathname.startsWith('/monitor')
+    ? 'motor'
+    : 'transformer';
+  const visibleNav = navItems.filter((item) => item.workspace === workspace || item.workspace === 'shared');
 
   return (
     <aside className={`
@@ -47,12 +55,12 @@ export default function Sidebar({ isOpen, onClose }) {
       {/* Brand Header */}
       <div>
         <div className="flex items-center gap-3 px-6 py-5 border-b border-slate-800/60">
-          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-purple-600 via-indigo-600 to-cyan-500 flex items-center justify-center shadow-lg shadow-purple-900/30">
+          <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-pink-600 via-fuchsia-600 to-rose-900 flex items-center justify-center shadow-lg shadow-pink-900/30">
             <Shield className="w-5 h-5 text-white stroke-[2.5]" />
           </div>
           <div>
             <h1 className="font-bold text-lg text-white tracking-wide flex items-center gap-1">
-              GridGuard <span className="text-purple-400">AI</span>
+              GridGuard               <span className="text-pink-400">AI</span>
             </h1>
             <p className="text-[10px] text-slate-400 font-medium tracking-tight">POWER GRID INFRASTRUCTURE</p>
           </div>
@@ -60,7 +68,7 @@ export default function Sidebar({ isOpen, onClose }) {
 
         {/* Navigation Order */}
         <nav className="mt-4 px-3 space-y-1.5">
-          {navItems.map((item) => {
+          {visibleNav.map((item) => {
             const Icon = item.icon;
             return (
               <NavLink

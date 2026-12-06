@@ -1,37 +1,67 @@
 @import "tailwindcss";
 
 @layer base {
+  :root {
+    color-scheme: dark;
+    --gg-pink: #ff3fa4;
+    --gg-magenta: #d91378;
+  }
+
+  html {
+    min-height: 100%;
+    background: #07050a;
+  }
+
   body {
-    background-color: #070A10;
-    color: #F1F5F9;
+    min-height: 100vh;
+    background:
+      radial-gradient(ellipse at 12% 0%, rgba(255, 31, 145, 0.21), transparent 38%),
+      radial-gradient(ellipse at 88% 16%, rgba(160, 12, 88, 0.18), transparent 34%),
+      radial-gradient(ellipse at 55% 100%, rgba(255, 45, 154, 0.12), transparent 42%),
+      linear-gradient(145deg, #09060b 0%, #100710 48%, #080509 100%);
+    background-attachment: fixed;
+    color: #F8F3F7;
     font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
     overflow-x: hidden;
+  }
+
+  body::before {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    content: "";
+    background-image:
+      radial-gradient(1px 1px at 12% 23%, rgba(255, 174, 218, 0.32) 50%, transparent 100%),
+      radial-gradient(1px 1px at 74% 14%, rgba(255, 174, 218, 0.22) 50%, transparent 100%),
+      radial-gradient(1px 1px at 83% 72%, rgba(255, 174, 218, 0.2) 50%, transparent 100%),
+      radial-gradient(1px 1px at 31% 84%, rgba(255, 174, 218, 0.18) 50%, transparent 100%);
   }
 }
 
 /* Custom glowing effects and industrial card design */
 .gridguard-card {
-  background: linear-gradient(135deg, rgba(18, 24, 39, 0.95) 0%, rgba(14, 19, 32, 0.98) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.07);
-  box-shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+  background: linear-gradient(145deg, rgba(28, 12, 25, 0.94) 0%, rgba(13, 9, 15, 0.97) 100%);
+  border: 1px solid rgba(255, 90, 172, 0.16);
+  box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.7), 0 0 20px -14px rgba(255, 63, 164, 0.65);
   border-radius: 0.75rem;
   transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .gridguard-card:hover {
-  border-color: rgba(139, 92, 246, 0.25);
-  box-shadow: 0 4px 25px -2px rgba(124, 58, 237, 0.12);
+  border-color: rgba(255, 83, 169, 0.36);
+  box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.7), 0 0 24px -12px rgba(255, 63, 164, 0.5);
 }
 
 .nav-active {
-  background: linear-gradient(90deg, rgba(124, 58, 237, 0.25) 0%, rgba(139, 92, 246, 0.1) 100%);
-  border-left: 3px solid #8B5CF6;
+  background: linear-gradient(90deg, rgba(255, 63, 164, 0.2) 0%, rgba(217, 19, 120, 0.06) 100%);
+  border-left: 3px solid #FF3FA4;
   color: #FFFFFF;
-  box-shadow: inset 0 0 15px rgba(139, 92, 246, 0.2);
+  box-shadow: inset 0 0 15px rgba(255, 63, 164, 0.12);
 }
 
 .glow-purple {
-  box-shadow: 0 0 20px rgba(139, 92, 246, 0.35);
+  box-shadow: 0 0 20px rgba(255, 63, 164, 0.28);
 }
 
 .glow-cyan {
@@ -67,21 +97,21 @@
    These are additive; the rest of the platform keeps its own styling.
    ------------------------------------------------------------------ */
 .gg-card {
-  background: #120f16;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(145deg, rgba(28, 12, 25, 0.94), rgba(13, 9, 15, 0.97));
+  border: 1px solid rgba(255, 90, 172, 0.16);
   border-radius: 16px;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .gg-card:hover {
-  border-color: rgba(200, 166, 220, 0.18);
+  border-color: rgba(255, 90, 172, 0.34);
 }
 
 .gg-card-glow-plum {
   background:
-    radial-gradient(120% 85% at 50% -15%, rgba(186, 140, 212, 0.24) 0%, rgba(18, 15, 22, 0) 65%),
-    #120f16;
-  border: 1px solid rgba(255, 255, 255, 0.09);
+    radial-gradient(120% 85% at 50% -15%, rgba(255, 63, 164, 0.2) 0%, rgba(18, 15, 22, 0) 65%),
+    linear-gradient(145deg, rgba(28, 12, 25, 0.96), rgba(13, 9, 15, 0.98));
+  border: 1px solid rgba(255, 90, 172, 0.18);
   border-radius: 16px;
 }
 
@@ -100,8 +130,8 @@
 }
 
 .gg-pill-active-soft {
-  background: linear-gradient(135deg, rgba(200, 166, 220, 0.38) 0%, rgba(145, 110, 168, 0.28) 100%);
-  border: 1px solid rgba(200, 166, 220, 0.35);
+  background: linear-gradient(135deg, rgba(255, 63, 164, 0.34) 0%, rgba(217, 19, 120, 0.24) 100%);
+  border: 1px solid rgba(255, 90, 172, 0.4);
   color: #f5effa;
 }
 
@@ -114,7 +144,7 @@
 
 .gg-pill-outline:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(200, 166, 220, 0.35);
+  border-color: rgba(255, 90, 172, 0.4);
   color: #ffffff;
 }
 

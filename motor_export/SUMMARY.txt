@@ -1,0 +1,19 @@
+MOTOR EXPORT SUMMARY
+Timestamp: 2026-12-06T18:35:22.666223+00:00
+Total exported files: 80
+
+Counts by category:
+  motor-config: 2
+  motor-core: 15
+  motor-frontend: 13
+  motor-orm: 13
+  motor-routes: 17
+  motor-rules: 10
+  motor-schemas: 5
+  motor-test: 4
+  shared-dependency: 1
+
+Python dependencies:
+  fastapi, sqlalchemy, pydantic, pyyaml>=6.0, websockets, httpx, pytest, python-multipart
+
+Verification verdict: PASS

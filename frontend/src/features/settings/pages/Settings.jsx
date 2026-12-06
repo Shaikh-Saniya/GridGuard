@@ -53,7 +53,7 @@ export default function Settings({ onMenuClick }) {
             </button>
           </div>
           <div className="divide-y divide-white/[0.06] text-[12.5px]">
-            {assets.map((a) => (
+            {sampleMode ? assets.map((a) => (
               <div key={a.id} className="py-2.5 flex items-center justify-between">
                 <div>
                   <span className="text-white font-medium">{a.id}</span>
@@ -63,7 +63,11 @@ export default function Settings({ onMenuClick }) {
                   {a.status}
                 </span>
               </div>
-            ))}
+            )) : (
+              <p className="py-3 text-[#8E8999]">
+                Live asset status is shown in the connected Transformer and Motor workspaces.
+              </p>
+            )}
           </div>
         </div>
       </div>

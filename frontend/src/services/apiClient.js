@@ -38,6 +38,21 @@ export const api = {
   // Transformers
   getTransformers: () => fetchJson('/transformers'),
   getTransformerById: (id) => fetchJson(`/transformers/${id}`),
+  getTransformerHealth: () => fetchJson('/transformer/health'),
+  getTransformerOverview: (transformerId) => fetchJson(`/transformer/overview${transformerId ? `?transformer_id=${encodeURIComponent(transformerId)}` : ''}`),
+  getTransformerAssets: () => fetchJson('/transformer/assets'),
+  getTransformerRules: () => fetchJson('/transformer/rules/status'),
+  getTransformerModelStatus: () => fetchJson('/transformer/model/status'),
+  getTransformerIncidents: () => fetchJson('/transformer/incidents'),
+  getTransformerIncident: (incidentId) => fetchJson(`/transformer/incidents/${incidentId}`),
+  getTransformerDemoCases: () => fetchJson('/transformer/demo/cases'),
+  startTransformerDemo: (payload) => fetchJson('/transformer/demo/run', { method: 'POST', body: JSON.stringify(payload) }),
+  getTransformerDemoRun: (runId) => fetchJson(`/transformer/demo/run/${runId}`),
+  pauseTransformerDemo: (runId) => fetchJson('/transformer/demo/pause', { method: 'POST', body: JSON.stringify({ run_id: runId }) }),
+  resumeTransformerDemo: (runId) => fetchJson('/transformer/demo/resume', { method: 'POST', body: JSON.stringify({ run_id: runId }) }),
+  stopTransformerDemo: (runId) => fetchJson('/transformer/demo/stop', { method: 'POST', body: JSON.stringify({ run_id: runId }) }),
+  resetTransformerDemo: (runId) => fetchJson('/transformer/demo/reset', { method: 'POST', body: JSON.stringify({ run_id: runId }) }),
+  stepTransformerDemo: (runId) => fetchJson('/transformer/demo/step', { method: 'POST', body: JSON.stringify({ run_id: runId }) }),
 
   // Telemetry & History
   getTelemetryHistory: (id, range) => fetchJson(`/transformers/${id}/telemetry?limit=100`),

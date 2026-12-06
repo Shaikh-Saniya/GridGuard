@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Bell, Menu } from 'lucide-react';
 import { useSampleData } from '../../contexts/SampleDataContext';
+import { api } from '../../services/apiClient';
 
 export default function TopBar({
   titleWhite,
@@ -14,7 +15,26 @@ export default function TopBar({
 }) {
   const navigate = useNavigate();
   const { sampleMode, setSampleMode, alerts } = useSampleData();
-  const openAlertsCount = alerts.filter((a) => !a.acknowledged).length;
+  const [liveOpenAlertsCount, setLiveOpenAlertsCount] = useState(null);
+  const openAlertsCount = sampleMode
+    ? alerts.filter((a) => !a.acknowledged).length
+    : liveOpenAlertsCount;
+
+  useEffect(() => {
+    if (sampleMode) return undefined;
+
+    let active = true;
+    api.getDashboardSummary()
+      .then((summary) => {
+        if (active) setLiveOpenAlertsCount(summary.active_alerts_count ?? null);
+      })
+      .catch((error) => {
+        console.error('Unable to load the live alert count', error);
+        if (active) setLiveOpenAlertsCount(null);
+      });
+
+    return () => { active = false; };
+  }, [sampleMode]);
 
   return (
     <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">

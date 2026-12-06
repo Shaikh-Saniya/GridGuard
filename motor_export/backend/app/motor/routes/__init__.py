@@ -1,0 +1,34 @@
+from fastapi import APIRouter
+
+from app.motor.routes.alerts import router as alerts_router
+from app.motor.routes.config_route import router as config_router
+from app.motor.routes.devices import router as devices_router
+from app.motor.routes.dq_route import router as dq_router
+from app.motor.routes.events import router as events_router
+from app.motor.routes.health_route import router as health_route_router
+from app.motor.routes.ingest import router as ingest_router
+from app.motor.routes.overview import router as overview_router
+from app.motor.routes.readings import router as readings_router
+from app.motor.routes.replay_route import router as replay_router
+from app.motor.routes.rules_status import router as rules_status_router
+from app.motor.routes.runs import router as runs_router
+from app.motor.routes.scenario import router as scenario_router
+from app.motor.routes.simulation import router as simulation_router
+from app.motor.routes.state import router as state_router
+
+motor_router = APIRouter()
+motor_router.include_router(overview_router)
+motor_router.include_router(config_router)
+motor_router.include_router(ingest_router)
+motor_router.include_router(devices_router)
+motor_router.include_router(scenario_router)
+motor_router.include_router(replay_router)
+motor_router.include_router(alerts_router)
+motor_router.include_router(runs_router)
+motor_router.include_router(readings_router)
+motor_router.include_router(events_router)
+motor_router.include_router(rules_status_router)
+motor_router.include_router(health_route_router)
+motor_router.include_router(state_router)
+motor_router.include_router(dq_router)
+motor_router.include_router(simulation_router)

@@ -1,0 +1,585 @@
+{
+  "report_version": "phase6_25_case_demo_v1",
+  "generated_at_utc": "2026-12-06T12:45:10.453140+00:00",
+  "demo_version": "phase6_25_case_demo_v1",
+  "case_count": 25,
+  "cases": [
+    {
+      "case_id": "CASE-01",
+      "group": "normal",
+      "title": "Approved normal case CASE-01 (Baseline A - Dec 2019)",
+      "expected": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents": 0
+      },
+      "actual": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents_created": 0,
+        "layer1_critical_episodes": 0,
+        "unified_incidents": 0
+      },
+      "passed": true,
+      "notes": [
+        "data_quality_passed=True",
+        "source_reused=False",
+        "created_incident_keys=[]"
+      ]
+    },
+    {
+      "case_id": "CASE-02",
+      "group": "normal",
+      "title": "Approved normal case CASE-02 (Baseline A - Dec 2019)",
+      "expected": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents": 0
+      },
+      "actual": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents_created": 0,
+        "layer1_critical_episodes": 0,
+        "unified_incidents": 0
+      },
+      "passed": true,
+      "notes": [
+        "data_quality_passed=True",
+        "source_reused=True",
+        "created_incident_keys=[]"
+      ]
+    },
+    {
+      "case_id": "CASE-03",
+      "group": "normal",
+      "title": "Approved normal case CASE-03 (Baseline A - Dec 2019)",
+      "expected": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents": 0
+      },
+      "actual": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents_created": 0,
+        "layer1_critical_episodes": 0,
+        "unified_incidents": 0
+      },
+      "passed": true,
+      "notes": [
+        "data_quality_passed=True",
+        "source_reused=True",
+        "created_incident_keys=[]"
+      ]
+    },
+    {
+      "case_id": "CASE-04",
+      "group": "normal",
+      "title": "Approved normal case CASE-04 (Baseline A - Dec 2019)",
+      "expected": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents": 0
+      },
+      "actual": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents_created": 0,
+        "layer1_critical_episodes": 0,
+        "unified_incidents": 0
+      },
+      "passed": true,
+      "notes": [
+        "data_quality_passed=True",
+        "source_reused=True",
+        "created_incident_keys=[]"
+      ]
+    },
+    {
+      "case_id": "CASE-05",
+      "group": "normal",
+      "title": "Approved normal case CASE-05 (Baseline A - Dec 2019)",
+      "expected": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents": 0
+      },
+      "actual": {
+        "layer1_alerts": 0,
+        "layer2_confirmed_events": 0,
+        "unified_incidents_created": 0,
+        "layer1_critical_episodes": 0,
+        "unified_incidents": 0
+      },
+      "passed": true,
+      "notes": [
+        "data_quality_passed=True",
+        "source_reused=True",
+        "created_incident_keys=[]"
+      ]
+    },
+    {
+      "case_id": "CASE-06",
+      "group": "safety",
+      "title": "Layer 1 safety case CASE-06: L1_OTI_WARNING critical",
+      "expected": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity_origin": "LAYER1_AUTHORITY"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity": "WARNING",
+        "severity_origin": "LAYER1_AUTHORITY",
+        "critical_episode_count": 0,
+        "data_quality_status": "NORMAL",
+        "source_status": "CLOSED",
+        "source_event_id": "L1-L1_OTI_WARNING-TX-DEMO-SAFETY-000038",
+        "source_severity": "CRITICAL"
+      },
+      "passed": true,
+      "notes": [
+        "alert_id=L1-L1_OTI_WARNING-TX-DEMO-SAFETY-000038",
+        "alert_status=CLOSED",
+        "alert_started_at=2019-08-05T08:15:00+00:00",
+        "layer1_critical_episodes_total=6"
+      ]
+    },
+    {
+      "case_id": "CASE-07",
+      "group": "safety",
+      "title": "Layer 1 safety case CASE-07: L1_VOLTAGE_LOW warning",
+      "expected": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity_origin": "LAYER1_AUTHORITY"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity": "WARNING",
+        "severity_origin": "LAYER1_AUTHORITY",
+        "critical_episode_count": 0,
+        "data_quality_status": "NORMAL",
+        "source_status": "CLOSED",
+        "source_event_id": "L1-L1_VOLTAGE_LOW-TX-DEMO-SAFETY-000001",
+        "source_severity": "WARNING"
+      },
+      "passed": true,
+      "notes": [
+        "alert_id=L1-L1_VOLTAGE_LOW-TX-DEMO-SAFETY-000001",
+        "alert_status=CLOSED",
+        "alert_started_at=2019-07-16T01:00:00+00:00",
+        "layer1_critical_episodes_total=6"
+      ]
+    },
+    {
+      "case_id": "CASE-08",
+      "group": "safety",
+      "title": "Layer 1 safety case CASE-08: L1_DIFF_HIGH warning",
+      "expected": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity_origin": "LAYER1_AUTHORITY"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity": "WARNING",
+        "severity_origin": "LAYER1_AUTHORITY",
+        "critical_episode_count": 0,
+        "data_quality_status": "NORMAL",
+        "source_status": "CLOSED",
+        "source_event_id": "L1-L1_DIFF_HIGH-TX-DEMO-SAFETY-000002",
+        "source_severity": "WARNING"
+      },
+      "passed": true,
+      "notes": [
+        "alert_id=L1-L1_DIFF_HIGH-TX-DEMO-SAFETY-000002",
+        "alert_status=CLOSED",
+        "alert_started_at=2019-07-16T05:15:00+00:00",
+        "layer1_critical_episodes_total=6"
+      ]
+    },
+    {
+      "case_id": "CASE-09",
+      "group": "safety",
+      "title": "Layer 1 safety case CASE-09: L1_OTI_WARNING warning",
+      "expected": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity_origin": "LAYER1_AUTHORITY"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity": "WARNING",
+        "severity_origin": "LAYER1_AUTHORITY",
+        "critical_episode_count": 0,
+        "data_quality_status": "NORMAL",
+        "source_status": "CLOSED",
+        "source_event_id": "L1-L1_OTI_WARNING-TX-DEMO-SAFETY-000003",
+        "source_severity": "WARNING"
+      },
+      "passed": true,
+      "notes": [
+        "alert_id=L1-L1_OTI_WARNING-TX-DEMO-SAFETY-000003",
+        "alert_status=CLOSED",
+        "alert_started_at=2019-07-16T07:30:00+00:00",
+        "layer1_critical_episodes_total=6"
+      ]
+    },
+    {
+      "case_id": "CASE-10",
+      "group": "safety",
+      "title": "Layer 1 safety case CASE-10: L1_CURRENT_HIGH warning",
+      "expected": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity_origin": "LAYER1_AUTHORITY"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity": "WARNING",
+        "severity_origin": "LAYER1_AUTHORITY",
+        "critical_episode_count": 0,
+        "data_quality_status": "NORMAL",
+        "source_status": "CLOSED",
+        "source_event_id": "L1-L1_CURRENT_HIGH-TX-DEMO-SAFETY-000004",
+        "source_severity": "WARNING"
+      },
+      "passed": true,
+      "notes": [
+        "alert_id=L1-L1_CURRENT_HIGH-TX-DEMO-SAFETY-000004",
+        "alert_status=CLOSED",
+        "alert_started_at=2019-07-16T14:15:00+00:00",
+        "layer1_critical_episodes_total=6"
+      ]
+    },
+    {
+      "case_id": "CASE-11",
+      "group": "ai",
+      "title": "Layer 2 AI case 11: confirmed event on rejected segment B creates L2-only incident",
+      "expected": {
+        "created_incident": true,
+        "unified_status": "ACTIVE",
+        "severity": "WARNING",
+        "severity_origin": "LAYER3_DEFAULT"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "ACTIVE",
+        "severity": "WARNING",
+        "severity_origin": "LAYER3_DEFAULT",
+        "data_quality_status": "NORMAL",
+        "source_status": "ACTIVE"
+      },
+      "passed": true,
+      "notes": [
+        "segment_key=B",
+        "event_id=L2-E001"
+      ]
+    },
+    {
+      "case_id": "CASE-12",
+      "group": "ai",
+      "title": "Layer 2 AI case 12: confirmed event on rejected segment C (closed by exit rule)",
+      "expected": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity": "WARNING",
+        "severity_origin": "LAYER3_DEFAULT"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "severity": "WARNING",
+        "severity_origin": "LAYER1_AUTHORITY",
+        "source_status": "CLOSED"
+      },
+      "passed": true,
+      "notes": [
+        "segment_key=C",
+        "event_id=L2-E001"
+      ]
+    },
+    {
+      "case_id": "CASE-13",
+      "group": "ai",
+      "title": "Layer 2 AI case 13: candidate state (pending exceedance) creates no incident",
+      "expected": {
+        "created_incident": false,
+        "unified_status": null
+      },
+      "actual": {
+        "created_incident": false,
+        "unified_status": null,
+        "ignored": true,
+        "ignore_reason": "state_only_snapshot_no_incident",
+        "source_status": "CANDIDATE"
+      },
+      "passed": true,
+      "notes": [
+        "state-only snapshot never creates an incident"
+      ]
+    },
+    {
+      "case_id": "CASE-14",
+      "group": "ai",
+      "title": "Layer 2 AI case 14: recovering state maps to unified RECOVERING",
+      "expected": {
+        "created_incident": true,
+        "unified_status": "RECOVERING"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "RECOVERING",
+        "severity": "WARNING",
+        "severity_origin": "LAYER3_DEFAULT",
+        "data_quality_status": "NORMAL"
+      },
+      "passed": true,
+      "notes": [
+        "source status RECOVERING with open event interval"
+      ]
+    },
+    {
+      "case_id": "CASE-15",
+      "group": "ai",
+      "title": "Layer 2 AI case 15: unreliable state reported as data quality UNRELIABLE",
+      "expected": {
+        "ignored": true,
+        "unified_data_quality_status": "UNRELIABLE"
+      },
+      "actual": {
+        "ignored": true,
+        "ignore_reason": "state_only_snapshot_no_incident",
+        "unified_data_quality_status": "UNRELIABLE",
+        "unified_data_quality_reason": "layer2_unreliable"
+      },
+      "passed": true,
+      "notes": [
+        "state-only snapshot never creates an incident"
+      ]
+    },
+    {
+      "case_id": "CASE-16",
+      "group": "management",
+      "title": "Layer 3 management: Layer 1 critical + Layer 2 event merge keeps Layer 1 authority",
+      "expected": {
+        "created_incident": true,
+        "second_created": false,
+        "second_linked": true,
+        "second_association_used": "demo_scenario_overlap_v1",
+        "severity": "CRITICAL",
+        "severity_origin": "LAYER1_AUTHORITY",
+        "status": "ACTIVE"
+      },
+      "actual": {
+        "first_created": true,
+        "second_created": false,
+        "second_linked": true,
+        "second_association_used": "demo_scenario_overlap_v1",
+        "unified_status": "ACTIVE",
+        "unified_severity": "CRITICAL",
+        "unified_severity_origin": "LAYER1_AUTHORITY",
+        "critical_episode_count": 1
+      },
+      "passed": true,
+      "notes": [
+        "first_incident=INC-56EAC962AD26F811A4BFB959",
+        "second_incident=INC-56EAC962AD26F811A4BFB959"
+      ]
+    },
+    {
+      "case_id": "CASE-17",
+      "group": "management",
+      "title": "Layer 3 management: Layer 2-only confirmed event closed by event close",
+      "expected": {
+        "created_incident": true,
+        "unified_status": "CLOSED"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "CLOSED",
+        "source_status": "CLOSED"
+      },
+      "passed": true,
+      "notes": [
+        "closed source event closes the Layer 2-only unified incident"
+      ]
+    },
+    {
+      "case_id": "CASE-18",
+      "group": "management",
+      "title": "Layer 3 management: critical episode opens on CRITICAL and closes on downgrade",
+      "expected": {
+        "critical_episode_count_after_critical": 1,
+        "critical_episode_count_after_downgrade": 0,
+        "severity_after_downgrade": "WARNING"
+      },
+      "actual": {
+        "critical_episode_count_after_critical": 1,
+        "critical_episode_count_after_downgrade": 0,
+        "severity_after_downgrade": "WARNING",
+        "unified_status_after_downgrade": "ACTIVE"
+      },
+      "passed": true,
+      "notes": [
+        "same source event escalated/decalibrated; episode lifecycle is idempotent"
+      ]
+    },
+    {
+      "case_id": "CASE-19",
+      "group": "management",
+      "title": "Layer 3 management: duplicate source-event ingest is idempotent",
+      "expected": {
+        "first_created": true,
+        "second_created": false,
+        "second_linked_source": true,
+        "second_association_used": "existing_source",
+        "critical_episode_count": 1
+      },
+      "actual": {
+        "first_created": true,
+        "second_created": false,
+        "second_linked_source": true,
+        "second_association_used": "existing_source",
+        "critical_episode_count": 1
+      },
+      "passed": true,
+      "notes": [
+        "second ingest refreshed the same source event, no duplicate incident"
+      ]
+    },
+    {
+      "case_id": "CASE-20",
+      "group": "management",
+      "title": "Layer 3 management: Layer 2 close cannot close a Layer 1-driven incident",
+      "expected": {
+        "status": "ACTIVE",
+        "severity": "CRITICAL"
+      },
+      "actual": {
+        "status": "ACTIVE",
+        "severity": "CRITICAL",
+        "severity_origin": "LAYER1_AUTHORITY",
+        "source_status": "CLOSED"
+      },
+      "passed": true,
+      "notes": [
+        "Layer 2 closed event ingested while Layer 1 source stayed open"
+      ]
+    },
+    {
+      "case_id": "CASE-21",
+      "group": "data_quality",
+      "title": "Layer 3 data-quality case 21: Layer 1 stale maps to unified STALE + DQ STALE",
+      "expected": {
+        "unified_status": "STALE",
+        "data_quality_status": "STALE"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "STALE",
+        "unified_data_quality_status": "STALE",
+        "unified_data_quality_reason": "layer1_stale",
+        "source_status": "STALE"
+      },
+      "passed": true,
+      "notes": [
+        "closure_reason=layer1_stale"
+      ]
+    },
+    {
+      "case_id": "CASE-22",
+      "group": "data_quality",
+      "title": "Layer 3 data-quality case 22: Layer 2 unreliable keeps incident open and flags DQ UNRELIABLE",
+      "expected": {
+        "created_incident": true,
+        "dq_status": "UNRELIABLE"
+      },
+      "actual": {
+        "created_incident": true,
+        "unified_status": "ACTIVE",
+        "dq_status_after_unreliable": "UNRELIABLE",
+        "dq_reason_after_unreliable": "layer2_unreliable",
+        "ignored": true
+      },
+      "passed": true,
+      "notes": [
+        "state-only UNRELIABLE snapshot never closes an open incident"
+      ]
+    },
+    {
+      "case_id": "CASE-23",
+      "group": "data_quality",
+      "title": "Layer 3 data-quality case 23: Layer 2 unavailable reported as DQ UNAVAILABLE, no incident",
+      "expected": {
+        "ignored": true,
+        "dq_status": "UNAVAILABLE"
+      },
+      "actual": {
+        "ignored": true,
+        "dq_status": "UNAVAILABLE",
+        "dq_reason": "layer2_unavailable"
+      },
+      "passed": true,
+      "notes": [
+        "no source event -> no incident; DQ surfaced explicitly"
+      ]
+    },
+    {
+      "case_id": "CASE-24",
+      "group": "data_quality",
+      "title": "Layer 3 data-quality case 24: recovery closes incident and restores DQ NORMAL",
+      "expected": {
+        "incident_closed": true,
+        "dq_after_recovery": "NORMAL"
+      },
+      "actual": {
+        "unified_status": "CLOSED",
+        "dq_after_recovery": "NORMAL",
+        "dq_reason_after_recovery": null
+      },
+      "passed": true,
+      "notes": [
+        "recovery path: event close -> incident CLOSED -> source state NORMAL -> DQ NORMAL"
+      ]
+    },
+    {
+      "case_id": "CASE-25",
+      "group": "data_quality",
+      "title": "Layer 3 data-quality case 25: warming-up produces no incident",
+      "expected": {
+        "created_incident": false,
+        "unified_status": null
+      },
+      "actual": {
+        "created_incident": false,
+        "unified_status": null,
+        "ignored": true,
+        "source_status": "WARMING_UP"
+      },
+      "passed": true,
+      "notes": [
+        "warm-up state never creates an incident and is not treated as DQ abnormal"
+      ]
+    }
+  ],
+  "summary": {
+    "total_cases": 25,
+    "passed_cases": 25,
+    "failed_cases": 0,
+    "groups": {
+      "normal": 5,
+      "safety": 5,
+      "ai": 5,
+      "management": 5,
+      "data_quality": 5
+    }
+  }
+}

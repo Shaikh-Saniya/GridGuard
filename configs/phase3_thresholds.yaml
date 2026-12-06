@@ -1,0 +1,13 @@
+threshold: 1.2131887987199024
+threshold_version: phase3_threshold_v1
+features:
+  - ATI
+  - OTI
+  - OTI_ATI_DIFF
+  - CURRENT_AGG
+  - VOLTAGE_AGG
+window: 96
+n_enter: 9
+exit_ratio: 0.80
+n_exit: 3
+recovery_threshold: 0.9705510389759219

@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import Sidebar from './Sidebar';
+import WorkspaceHeader from './WorkspaceHeader';
 
 export default function Layout({ children }) {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#070A10] text-slate-100 flex">
+    <div className="min-h-screen text-slate-100 flex">
       {/* Persistent Left Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
 
@@ -18,8 +19,9 @@ export default function Layout({ children }) {
       )}
 
       {/* Main Content Viewport */}
-      <div className="flex-1 md:ml-64 p-4 sm:p-6 lg:p-8 min-w-0">
-        {children}
+      <div className="flex-1 md:ml-64 min-w-0">
+        <WorkspaceHeader onMenuClick={() => setSidebarOpen(true)} />
+        <main className="p-4 sm:p-6 lg:p-8">{children}</main>
       </div>
     </div>
   );
