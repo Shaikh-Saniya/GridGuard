@@ -27,6 +27,13 @@ import pandas as pd
 
 from . import config as C
 from .events import EventPolicy, run_event_logic
+from .feature_scoring import (
+    ALERT_FEATURES,
+    FEATURE_SCORE_VERSION,
+    feature_flag_matrix,
+    feature_threshold_values,
+    run_feature_event_logic,
+)
 from .injection import _apply_pattern, load_test_segment
 
 CONTEXT_FEATURE = "ATI"
@@ -92,6 +99,8 @@ def build_scenarios_v2() -> list[ScenarioV2]:
         "Gradual OTI ramp over the scenario duration; DIFF recalculated.")
     add("historically_grounded", "combined", "combined_oti_current", ["OTI", "OTI_ATI_DIFF", "CURRENT_AGG"], 2.0, 8,
         "Grounded joint pattern: rising OTI with high current (observed July-August co-motion).")
+    add("historically_grounded", "combined", "combined_oti_voltage", ["OTI", "OTI_ATI_DIFF", "VOLTAGE_AGG"], 2.0, 8,
+        "Grounded joint pattern: rising OTI with a simultaneous voltage excursion.")
     # ---- Synthetic stress (outside historical ranges / unusual combinations) ----
     add("synthetic_stress", "temperature", "oti_sudden", ["OTI", "OTI_ATI_DIFF"], 4.0, 8,
         "OTI step to ~53.3 degC (beyond the training p99.9; stress).")
@@ -150,6 +159,8 @@ def run_injection_v2(
     segment_index: int | None = None,
     test_frame: pd.DataFrame,
     cooldown: int = 12,
+    feature_thresholds: dict[str, Any] | None = None,
+    cmax_threshold: float | None = None,
 ) -> dict[str, Any]:
     """Run protocol v2 on the frozen production model (original data untouched).
 
@@ -269,6 +280,228 @@ def run_injection_v2(
             error_delta = injected_feature_errors[during].mean(axis=0) - clean_feature_errors[during].mean(axis=0)
             normalized_delta = normalized_injected[during].mean(axis=0) - normalized_clean[during].mean(axis=0)
 
+            # Per-score-version response (Work 5 comparison evidence).
+            transformer_idx = [i for i, f in enumerate(C.FEATURE_COLUMNS) if f != "ATI"]
+            def _versions(errors: np.ndarray, z: np.ndarray) -> dict[str, np.ndarray]:
+                return {
+                    "A": errors.mean(axis=1),
+                    "B_max": z.max(axis=1),
+                    "B_mean": z.mean(axis=1),
+                    "C_max": z[:, transformer_idx].max(axis=1),
+                    "C_mean": z[:, transformer_idx].mean(axis=1),
+                }
+            clean_versions = _versions(clean_feature_errors, normalized_clean)
+            injected_versions = _versions(injected_feature_errors, normalized_injected)
+            version_uplift = {
+                version: float(injected_versions[version][during].mean() - clean_versions[version][during].mean())
+                for version in clean_versions
+            }
+
+            # ---- Version D: independent per-feature flags and events ----
+            featurewise: dict[str, Any] = {}
+            if feature_thresholds is not None:
+                from .scoring_versions import aggregate
+
+                feature_names = list(C.FEATURE_COLUMNS)
+                threshold_values = feature_threshold_values(feature_thresholds)
+                alert_positions = {
+                    feature: position for position, feature in enumerate(ALERT_FEATURES)
+                }
+                feature_indices = {
+                    feature: feature_names.index(feature) for feature in ALERT_FEATURES
+                }
+                clean_flags = feature_flag_matrix(normalized_clean, feature_names, feature_thresholds)
+                injected_flags = feature_flag_matrix(normalized_injected, feature_names, feature_thresholds)
+
+                feature_alert_flags = {
+                    feature: bool(injected_flags[during, alert_positions[feature]].any())
+                    for feature in ALERT_FEATURES
+                }
+                feature_alert_endpoints = {
+                    feature: int(injected_flags[during, alert_positions[feature]].sum())
+                    for feature in ALERT_FEATURES
+                }
+                clean_feature_alert_endpoints = {
+                    feature: int(clean_flags[during, alert_positions[feature]].sum())
+                    for feature in ALERT_FEATURES
+                }
+                feature_mean_z = {
+                    feature: float(normalized_injected[during, feature_indices[feature]].mean())
+                    for feature in ALERT_FEATURES
+                }
+                feature_max_z = {
+                    feature: float(normalized_injected[during, feature_indices[feature]].max())
+                    for feature in ALERT_FEATURES
+                }
+
+                feature_frame = pd.DataFrame(
+                    {
+                        "endpoint_timestamp": clean_endpoints,
+                        "segment_index": segment_index,
+                    }
+                )
+                union_events, feature_events, _ = run_feature_event_logic(
+                    feature_frame,
+                    normalized_injected,
+                    feature_names,
+                    feature_thresholds,
+                    event_prefix="V2D",
+                    model_version="frozen_production_checkpoint",
+                    threshold_config_version=FEATURE_SCORE_VERSION,
+                )
+
+                def _new_events(events: pd.DataFrame) -> pd.DataFrame:
+                    if events.empty:
+                        return events
+                    starts = pd.to_datetime(events["event_start_timestamp"])
+                    return events.loc[starts >= injection_start_ts]
+
+                expected_features = [
+                    feature for feature in scenario.affected_features
+                    if feature in ALERT_FEATURES
+                ]
+                feature_event_created: dict[str, bool] = {}
+                feature_event_detection_status: dict[str, str] = {}
+                feature_detection_delay_minutes: dict[str, float | None] = {}
+                feature_event_ids: dict[str, str | None] = {}
+                for feature in ALERT_FEATURES:
+                    subset = (
+                        feature_events.loc[feature_events["feature"] == feature]
+                        if not feature_events.empty
+                        else feature_events
+                    )
+                    new_feature_events = _new_events(subset)
+                    created = bool(len(new_feature_events) > 0)
+                    feature_event_created[feature] = created
+                    if not scenario.counts_as_fault:
+                        status = "context_novelty_only"
+                    elif feature not in expected_features:
+                        status = "not_expected_for_scenario"
+                    elif zone == "during_event":
+                        status = "NOT_EVALUABLE_SATURATED"
+                    elif created:
+                        status = "new_event_detected"
+                    else:
+                        status = "not_detected"
+                    feature_event_detection_status[feature] = status
+                    if created:
+                        delays = (
+                            pd.to_datetime(new_feature_events["confirmation_timestamp"])
+                            - injection_start_ts
+                        ).dt.total_seconds() / 60.0
+                        feature_detection_delay_minutes[feature] = float(delays.min())
+                        feature_event_ids[feature] = str(new_feature_events.iloc[0]["event_id"])
+                    else:
+                        feature_detection_delay_minutes[feature] = None
+                        feature_event_ids[feature] = None
+
+                new_union_events = _new_events(union_events)
+                union_created = bool(len(new_union_events) > 0)
+                if not scenario.counts_as_fault:
+                    union_status = "context_novelty_only"
+                elif zone == "during_event":
+                    union_status = "NOT_EVALUABLE_SATURATED"
+                elif union_created:
+                    union_status = "new_event_detected"
+                else:
+                    union_status = "not_detected"
+                union_delay = (
+                    float(
+                        (
+                            pd.to_datetime(new_union_events["confirmation_timestamp"]).min()
+                            - injection_start_ts
+                        ).total_seconds()
+                        / 60.0
+                    )
+                    if union_created
+                    else None
+                )
+
+                cmax_clean = aggregate(normalized_clean, feature_names, list(ALERT_FEATURES), "max")
+                cmax_injected = aggregate(normalized_injected, feature_names, list(ALERT_FEATURES), "max")
+                cmax_event_created = False
+                cmax_detection_status = "not_evaluated"
+                cmax_detection_delay = None
+                cmax_event_id = None
+                if cmax_threshold is not None:
+                    cmax_frame = pd.DataFrame(
+                        {
+                            "endpoint_timestamp": clean_endpoints,
+                            "segment_index": segment_index,
+                            "anomaly_score": cmax_injected,
+                        }
+                    )
+                    cmax_events, _ = run_event_logic(
+                        cmax_frame,
+                        EventPolicy(entry_threshold=float(cmax_threshold)),
+                        event_prefix="V2D-Cmax",
+                        model_version="frozen_production_checkpoint",
+                        threshold_config_version="C_max_inner_p97_5",
+                    )
+                    new_cmax_events = _new_events(cmax_events)
+                    cmax_event_created = bool(len(new_cmax_events) > 0)
+                    if not scenario.counts_as_fault:
+                        cmax_detection_status = "context_novelty_only"
+                    elif zone == "during_event":
+                        cmax_detection_status = "NOT_EVALUABLE_SATURATED"
+                    elif cmax_event_created:
+                        cmax_detection_status = "new_event_detected"
+                    else:
+                        cmax_detection_status = "not_detected"
+                    if cmax_event_created:
+                        cmax_detection_delay = float(
+                            (
+                                pd.to_datetime(new_cmax_events["confirmation_timestamp"]).min()
+                                - injection_start_ts
+                            ).total_seconds()
+                            / 60.0
+                        )
+                        cmax_event_id = str(new_cmax_events.iloc[0]["event_id"])
+
+                featurewise = {
+                    "feature_thresholds": {feature: float(value) for feature, value in threshold_values.items()},
+                    "feature_alert_flags_during": feature_alert_flags,
+                    "feature_alert_endpoints_during": feature_alert_endpoints,
+                    "clean_feature_alert_endpoints_during": clean_feature_alert_endpoints,
+                    "feature_mean_z_during": feature_mean_z,
+                    "feature_max_z_during": feature_max_z,
+                    "feature_event_created": feature_event_created,
+                    "feature_event_detection_status": feature_event_detection_status,
+                    "feature_detection_delay_minutes": feature_detection_delay_minutes,
+                    "feature_event_ids": feature_event_ids,
+                    "expected_alert_features": expected_features,
+                    "expected_feature_flag_detected": bool(
+                        any(feature_alert_flags[feature] for feature in expected_features)
+                    ),
+                    "expected_feature_event_detected": bool(
+                        any(feature_event_created[feature] for feature in expected_features)
+                    ),
+                    "union_feature_event_created": union_created,
+                    "union_feature_detection_status": union_status,
+                    "union_detection_delay_minutes": union_delay,
+                    "union_event_id": (
+                        str(new_union_events.iloc[0]["event_id"]) if union_created else None
+                    ),
+                    "cmax_threshold": float(cmax_threshold) if cmax_threshold is not None else None,
+                    "cmax_injected_exceeding_endpoints_during": (
+                        int((cmax_injected[during] > float(cmax_threshold)).sum())
+                        if cmax_threshold is not None
+                        else None
+                    ),
+                    "cmax_clean_counterpart_exceeding_endpoints": (
+                        int((cmax_clean[during] > float(cmax_threshold)).sum())
+                        if cmax_threshold is not None
+                        else None
+                    ),
+                    "cmax_event_created": cmax_event_created,
+                    "cmax_detection_status": cmax_detection_status,
+                    "cmax_detection_delay_minutes": cmax_detection_delay,
+                    "cmax_event_id": cmax_event_id,
+                    "expected_cmax_event_detected": bool(
+                        cmax_event_created and bool(expected_features)
+                    ),
+                }
+
             results.append({
                 "scenario_id": scenario.scenario_id,
                 "category": scenario.category,
@@ -286,6 +519,7 @@ def run_injection_v2(
                 "clean_mean_score_during": float(clean_scores[during].mean()),
                 "injected_mean_score_during": float(injected_scores[during].mean()),
                 "score_uplift": float(injected_scores[during].mean() - clean_scores[during].mean()),
+                "score_uplift_by_version": {version: value for version, value in version_uplift.items()},
                 "feature_error_delta": {feature: float(delta) for feature, delta in zip(C.FEATURE_COLUMNS, error_delta)},
                 "normalized_feature_delta": {feature: float(delta) for feature, delta in zip(C.FEATURE_COLUMNS, normalized_delta)},
                 "event_already_open_at_injection": any(s <= injection_start_ts <= e for s, e in event_spans),
@@ -295,8 +529,11 @@ def run_injection_v2(
                 "duplicate_secondary_detections": int(max(0, len(new_events) - 1)),
                 "clean_counterpart_exceeding_endpoints": int((clean_scores[during] > policy.entry_threshold).sum()),
                 "detection_status": (
-                    "new_event_detected" if len(new_events)
-                    else ("context_novelty_only" if not scenario.counts_as_fault
+                    # ATI-only injections are context novelty and can never be
+                    # counted as transformer-fault detections, even if the
+                    # combined score happens to open an event.
+                    "context_novelty_only" if not scenario.counts_as_fault
+                    else ("new_event_detected" if len(new_events)
                           else ("NOT_EVALUABLE_SATURATED" if zone == "during_event"
                                 else "not_detected"))
                 ),
@@ -304,6 +541,7 @@ def run_injection_v2(
                     float((pd.Timestamp(new_events.iloc[0]["confirmation_timestamp"]) - injection_start_ts).total_seconds() / 60.0)
                     if len(new_events) else None
                 ),
+                **featurewise,
             })
 
         zone_summary[zone] = {
@@ -315,13 +553,17 @@ def run_injection_v2(
             "clean_events_on_segment": int(len(clean_events)),
         }
 
+    zone_placements_out: dict[str, Any] = {}
+    for zone in ("before_open", "during_event", "after_close", "cooldown", "normal"):
+        placement = zone_placements.get(zone)
+        zone_placements_out[zone] = (
+            {"segment": placement[0], "start_row": placement[1]}
+            if placement is not None
+            else {"status": "NOT_EVALUABLE"}
+        )
     return {
         "zone_endpoint_counts": {zone: len(positions) for zone, positions in zones.items()},
-        "zone_placements": {
-            zone: ({"segment": seg, "start_row": row} if seg is not None else {"status": "NOT_EVALUABLE"})
-            for zone, (seg, row) in ((z, zone_placements.get(z, (None, None))) for z in
-                                     ("before_open", "during_event", "after_close", "cooldown", "normal"))
-        },
+        "zone_placements": zone_placements_out,
         "zone_summary": zone_summary,
         "clean_events": {seg: int(len(cache[5])) for seg, cache in clean_cache.items()},
         "results": results,

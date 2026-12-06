@@ -66,7 +66,7 @@ def main(argv: list[str] | None = None) -> int:
         "protocol": "fault-injection v2",
         "model": "frozen production checkpoint (sha256 verified by phase scripts)",
         "scenarios": int(len(frame)),
-        "placements": output["zones"],
+        "placements": output["zone_endpoint_counts"],
         "categories": {str(key): int(value) for key, value in
                        frame["category"].value_counts().items()},
         "by_detection_status": {str(key): int(value) for key, value in

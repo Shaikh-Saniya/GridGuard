@@ -1,0 +1,151 @@
+{
+  "protocol": "Version D feature-wise injection evaluation",
+  "score_version": "D_featurewise_v1",
+  "threshold_policy": "bonferroni_familywise_2_5pct",
+  "model": "frozen production checkpoint",
+  "scenarios": 24,
+  "placements": {
+    "before_open": 9,
+    "during_event": 438,
+    "after_close": 5,
+    "cooldown": 0,
+    "normal": 0
+  },
+  "categories": {
+    "historically_grounded": 12,
+    "synthetic_stress": 12
+  },
+  "by_union_feature_detection_status": {
+    "NOT_EVALUABLE_SATURATED": 11,
+    "new_event_detected": 11,
+    "context_novelty_only": 2
+  },
+  "by_cmax_detection_status": {
+    "NOT_EVALUABLE_SATURATED": 11,
+    "new_event_detected": 11,
+    "context_novelty_only": 2
+  },
+  "fault_rows": 22,
+  "evaluable_fault_rows": 11,
+  "expected_feature_flag_detected": 11,
+  "expected_feature_event_detected": 11,
+  "expected_cmax_event_detected": 11,
+  "feature_flag_detection_rate_pct": 100.0,
+  "feature_event_detection_rate_pct": 100.0,
+  "cmax_event_detection_rate_pct": 100.0,
+  "by_family": {
+    "combined": {
+      "rows": 6,
+      "evaluable_fault_rows": 3,
+      "mean_score_uplift": 0.7144480199048239,
+      "union_feature_new_events": 6,
+      "expected_feature_flag_detections": 6,
+      "expected_feature_event_detections": 6,
+      "cmax_new_events": 6,
+      "feature_flag_detection_rate_pct": 100.0,
+      "feature_event_detection_rate_pct": 100.0,
+      "cmax_event_detection_rate_pct": 100.0
+    },
+    "context_inconsistent": {
+      "rows": 2,
+      "evaluable_fault_rows": 1,
+      "mean_score_uplift": 1.1433501636075296,
+      "union_feature_new_events": 2,
+      "expected_feature_flag_detections": 2,
+      "expected_feature_event_detections": 2,
+      "cmax_new_events": 2,
+      "feature_flag_detection_rate_pct": 100.0,
+      "feature_event_detection_rate_pct": 100.0,
+      "cmax_event_detection_rate_pct": 100.0
+    },
+    "context_novelty": {
+      "rows": 2,
+      "evaluable_fault_rows": 0,
+      "mean_score_uplift": 0.1937949063002279,
+      "union_feature_new_events": 2,
+      "expected_feature_flag_detections": 0,
+      "expected_feature_event_detections": 0,
+      "cmax_new_events": 2,
+      "feature_flag_detection_rate_pct": null,
+      "feature_event_detection_rate_pct": null,
+      "cmax_event_detection_rate_pct": null
+    },
+    "current": {
+      "rows": 4,
+      "evaluable_fault_rows": 2,
+      "mean_score_uplift": 0.05624229093514854,
+      "union_feature_new_events": 4,
+      "expected_feature_flag_detections": 4,
+      "expected_feature_event_detections": 4,
+      "cmax_new_events": 4,
+      "feature_flag_detection_rate_pct": 100.0,
+      "feature_event_detection_rate_pct": 100.0,
+      "cmax_event_detection_rate_pct": 100.0
+    },
+    "temperature": {
+      "rows": 6,
+      "evaluable_fault_rows": 3,
+      "mean_score_uplift": 0.5479230370823486,
+      "union_feature_new_events": 6,
+      "expected_feature_flag_detections": 5,
+      "expected_feature_event_detections": 6,
+      "cmax_new_events": 6,
+      "feature_flag_detection_rate_pct": 100.0,
+      "feature_event_detection_rate_pct": 100.0,
+      "cmax_event_detection_rate_pct": 100.0
+    },
+    "voltage": {
+      "rows": 4,
+      "evaluable_fault_rows": 2,
+      "mean_score_uplift": 0.015594750705335059,
+      "union_feature_new_events": 4,
+      "expected_feature_flag_detections": 4,
+      "expected_feature_event_detections": 4,
+      "cmax_new_events": 4,
+      "feature_flag_detection_rate_pct": 100.0,
+      "feature_event_detection_rate_pct": 100.0,
+      "cmax_event_detection_rate_pct": 100.0
+    }
+  },
+  "interpretation": {
+    "NOT_EVALUABLE_SATURATED": "Injection inside an already-open event: new-event attribution is impossible; score/flag-level evidence is the valid signal.",
+    "new_event_detected": "A new confirmed feature/union event started at or after injection onset.",
+    "not_detected": "No new event and no qualifying flag during the injection window.",
+    "context_novelty_only": "ATI-only scenario; never counted as a transformer-fault detection."
+  },
+  "seed": 42,
+  "by_expected_feature": {
+    "OTI": {
+      "scenario_rows": 14,
+      "evaluable_rows": 7,
+      "own_flag_detections": 7,
+      "own_event_detections": 5,
+      "own_flag_detection_rate_pct": 100.0,
+      "own_event_detection_rate_pct": 71.42857142857143
+    },
+    "OTI_ATI_DIFF": {
+      "scenario_rows": 14,
+      "evaluable_rows": 7,
+      "own_flag_detections": 7,
+      "own_event_detections": 7,
+      "own_flag_detection_rate_pct": 100.0,
+      "own_event_detection_rate_pct": 100.0
+    },
+    "CURRENT_AGG": {
+      "scenario_rows": 10,
+      "evaluable_rows": 5,
+      "own_flag_detections": 5,
+      "own_event_detections": 5,
+      "own_flag_detection_rate_pct": 100.0,
+      "own_event_detection_rate_pct": 100.0
+    },
+    "VOLTAGE_AGG": {
+      "scenario_rows": 8,
+      "evaluable_rows": 4,
+      "own_flag_detections": 4,
+      "own_event_detections": 4,
+      "own_flag_detection_rate_pct": 100.0,
+      "own_event_detection_rate_pct": 100.0
+    }
+  }
+}

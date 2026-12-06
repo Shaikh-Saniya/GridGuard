@@ -1,0 +1,152 @@
+{
+  "report_type": "work2_evaluation_status_correction",
+  "generated_at_utc": "2026-12-06T00:00:00+00:00",
+  "original_result_preserved": {
+    "path": "ml/conditional_lstm_vae/artifacts/reports/phase4/phase4_evaluation_report.json",
+    "sha256": "510b8f6a8ea08808846125e59f78e1c58e0f64fb16562c183a862a8ba20f03a9",
+    "synthetic_injection_verbatim": {
+      "classification": "controlled synthetic experiments on copies of held-out test data",
+      "total_scenarios": 29,
+      "detected": 0,
+      "not_detected": 29,
+      "preexisting_event_active": 29,
+      "overall_detection_rate_pct": 0.0,
+      "by_family": {
+        "combined": {
+          "scenarios": 4,
+          "detection_rate_pct": 0.0
+        },
+        "current": {
+          "scenarios": 11,
+          "detection_rate_pct": 0.0
+        },
+        "temperature": {
+          "scenarios": 11,
+          "detection_rate_pct": 0.0
+        },
+        "voltage": {
+          "scenarios": 3,
+          "detection_rate_pct": 0.0
+        }
+      },
+      "by_level": {
+        "1.0": {
+          "scenarios": 6,
+          "detection_rate_pct": 0.0
+        },
+        "2.0": {
+          "scenarios": 6,
+          "detection_rate_pct": 0.0
+        },
+        "3.0": {
+          "scenarios": 17,
+          "detection_rate_pct": 0.0
+        }
+      },
+      "by_duration": {
+        "4": {
+          "scenarios": 6,
+          "detection_rate_pct": 0.0
+        },
+        "8": {
+          "scenarios": 17,
+          "detection_rate_pct": 0.0
+        },
+        "12": {
+          "scenarios": 6,
+          "detection_rate_pct": 0.0
+        }
+      },
+      "mean_detection_delay_minutes": null,
+      "score_level_sensitivity": {
+        "note": "Event-level attribution is impossible on this test partition because the frozen calibration threshold is exceeded by 48.9% of test endpoints (seasonal shift), so every injection point falls inside an already-open event. Score-level uplift is therefore the primary sensitivity evidence.",
+        "mean_uplift_by_family": {
+          "combined": 0.5685906176930848,
+          "current": -0.0036906827532462135,
+          "temperature": 0.33048394030315964,
+          "voltage": 0.0064635019899177415
+        },
+        "mean_uplift_by_level": {
+          "1.0": 0.009537736075243367,
+          "2.0": 0.17296717571903605,
+          "3.0": 0.2819676081779685
+        },
+        "max_uplift": 0.9444841063066325
+      },
+      "threshold_transfer_finding": {
+        "calibration_exceedance_rate_pct": 2.6455026455026456,
+        "test_exceedance_rate_pct": 48.89380530973451,
+        "finding": "The provisional P97.5 calibration threshold transfers poorly to the March-April test period: 48.9% of test endpoints exceed it versus 2.65% in calibration. The event layer saturates (no quiet region exists anywhere in the test partition), so injected abnormalities cannot be attributed to new confirmed events. The threshold is documented as provisional and was NOT retuned after observing test results; recalibration with more representative normal data is a prerequisite for operational use."
+      },
+      "label": "Synthetic scenario detection rate - NOT real-world fault detection accuracy",
+      "scenario_design": {
+        "patterns": [
+          "combined_all",
+          "combined_current_voltage",
+          "combined_oti_current",
+          "combined_oti_voltage",
+          "current_fluctuation",
+          "current_surge",
+          "current_sustained",
+          "diff_abnormal",
+          "oti_gradual",
+          "oti_sudden",
+          "voltage_fluctuation",
+          "voltage_sag",
+          "voltage_sustained"
+        ],
+        "levels": [
+          1.0,
+          2.0,
+          3.0
+        ],
+        "durations": [
+          4,
+          8,
+          12
+        ],
+        "seed": 42,
+        "route": "scaled-unit perturbations on copies; OTI_ATI_DIFF recalculated consistently"
+      }
+    },
+    "instruction": "This original object is preserved verbatim. It is not edited, replaced, or re-interpreted in place."
+  },
+  "corrected_interpretation": {
+    "label": "NOT_EVALUABLE_SATURATED",
+    "not_a_detection_rate": true,
+    "statement": "The recorded 0/29 result must NOT be reported as a 0% fault-detection rate. It is not evaluable for new-event detection because all 29 injection points fell inside the already-open event E004; no new-event attribution was possible.",
+    "evidence": {
+      "test_endpoints": 452,
+      "strictly_normal_endpoints": 10,
+      "pending_exceedance_endpoints": 4,
+      "endpoints_inside_confirmed_events": 438,
+      "confirmed_events": 4,
+      "injected_scenarios": 29,
+      "scenarios_inside_preexisting_event": 29,
+      "test_exceedance_rate_pct": 48.89380530973451,
+      "calibration_exceedance_rate_pct": 2.6455026455026456
+    },
+    "why_not_evaluable": [
+      "The frozen P97.5 threshold transfers poorly to the March-April test period (48.9% exceedance versus 2.65% in calibration).",
+      "The event layer saturates: 438 of 452 endpoints lie inside confirmed events, leaving only 10 strictly normal and 4 pending endpoints.",
+      "Every injection therefore occurred inside an already-open event, so no injection could create or fail to create a new event.",
+      "Score-level uplift remains valid evidence of sensitivity and is reported separately by injection protocol v2."
+    ],
+    "test_set_status": "The test set has already been inspected and must not be described as untouched.",
+    "threshold_status": "The frozen P97.5 threshold remains provisional and was not retuned after observing test results."
+  },
+  "status_separation": {
+    "implementation_verification": {
+      "definition": "Code, schema, persistence, determinism, API and runtime behaviour, and regression compatibility.",
+      "does_not_establish": "successful anomaly detection or operational performance"
+    },
+    "performance_evidence": {
+      "definition": "Normal-condition score distributions, exceedance, injection response, detection delay, false-alarm behaviour, seasonal/regime transfer, feature sensitivity and reliability behaviour.",
+      "failed_remains_failed": true,
+      "unmeasurable_label": [
+        "NOT_EVALUABLE",
+        "INSUFFICIENT_EVIDENCE"
+      ]
+    }
+  }
+}

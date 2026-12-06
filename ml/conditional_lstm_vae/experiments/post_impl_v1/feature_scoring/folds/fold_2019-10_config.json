@@ -1,0 +1,193 @@
+{
+  "fold": "2019-10",
+  "score_version": "D_featurewise_v1",
+  "derived_from": "inner_oof_normal_feature_errors_only",
+  "outer_month_used_for_calibration": false,
+  "inner_windows": 3259,
+  "scales": {
+    "ATI": {
+      "median": 1.1916442,
+      "mad": 0.334323672,
+      "robust_scale": 0.4956682761072,
+      "method": "mad",
+      "n": 3259
+    },
+    "OTI": {
+      "median": 1.183449614,
+      "mad": 0.5325977621999999,
+      "robust_scale": 0.7896294422377198,
+      "method": "mad",
+      "n": 3259
+    },
+    "OTI_ATI_DIFF": {
+      "median": 0.7868973942,
+      "mad": 0.25996475379999995,
+      "robust_scale": 0.3854237439838799,
+      "method": "mad",
+      "n": 3259
+    },
+    "CURRENT_AGG": {
+      "median": 0.8297543039,
+      "mad": 0.11954623959999999,
+      "robust_scale": 0.17723925483095998,
+      "method": "mad",
+      "n": 3259
+    },
+    "VOLTAGE_AGG": {
+      "median": 1.284400727,
+      "mad": 0.4656175524999999,
+      "robust_scale": 0.6903245833364998,
+      "method": "mad",
+      "n": 3259
+    }
+  },
+  "calibration": {
+    "score_version": "D_featurewise_v1",
+    "status": "CALIBRATED",
+    "derived_from": "inner_oof_normal_feature_errors_only",
+    "threshold_family": "per_feature_empirical_percentile",
+    "threshold_policy": "bonferroni_familywise_2_5pct",
+    "familywise_target_pct": 2.5,
+    "per_feature_percentile": 99.375,
+    "included_features": [
+      "OTI",
+      "OTI_ATI_DIFF",
+      "CURRENT_AGG",
+      "VOLTAGE_AGG"
+    ],
+    "context_feature": "ATI",
+    "thresholds": {
+      "OTI": {
+        "status": "CALIBRATED",
+        "threshold_value": 2.616632924593351,
+        "threshold_raw": 2.0436371847775807,
+        "percentile": 99.375,
+        "median": 0.0,
+        "mad": 0.0,
+        "robust_scale": 0.7810179125890121,
+        "scale_method": "iqr",
+        "method": "percentile_99_375",
+        "n": 3259,
+        "fallback_used": false
+      },
+      "OTI_ATI_DIFF": {
+        "status": "CALIBRATED",
+        "threshold_value": 14.796885407379131,
+        "threshold_raw": 8.904182355931308,
+        "percentile": 99.375,
+        "median": 0.0,
+        "mad": 0.0,
+        "robust_scale": 0.6017605807429472,
+        "scale_method": "iqr",
+        "method": "percentile_99_375",
+        "n": 3259,
+        "fallback_used": false
+      },
+      "CURRENT_AGG": {
+        "status": "CALIBRATED",
+        "threshold_value": 12.034887470875907,
+        "threshold_raw": 31.21383167821346,
+        "percentile": 99.375,
+        "median": 0.0,
+        "mad": 0.0,
+        "robust_scale": 2.5936122588391513,
+        "scale_method": "iqr",
+        "method": "percentile_99_375",
+        "n": 3259,
+        "fallback_used": false
+      },
+      "VOLTAGE_AGG": {
+        "status": "CALIBRATED",
+        "threshold_value": 3.19976153375054,
+        "threshold_raw": 1.0796372448167146,
+        "percentile": 99.375,
+        "median": 0.0,
+        "mad": 0.0,
+        "robust_scale": 0.3374117831684908,
+        "scale_method": "iqr",
+        "method": "percentile_99_375",
+        "n": 3259,
+        "fallback_used": false
+      }
+    },
+    "note": "Each feature threshold is independent. The union of feature flags is not a calibrated probability and no guaranteed false-alarm rate is implied by an empirical percentile."
+  },
+  "cmax_baseline": {
+    "threshold": 10.607741734714088,
+    "source": "inner_oof_C_max_p97_5"
+  },
+  "inner_block_rates_pct": {
+    "2019-07": {
+      "OTI": 0.0,
+      "OTI_ATI_DIFF": 0.0,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 0.0,
+      "union": 0.0,
+      "C_max": 0.0
+    },
+    "2019-08": {
+      "OTI": 4.565217391304348,
+      "OTI_ATI_DIFF": 4.565217391304348,
+      "CURRENT_AGG": 4.565217391304348,
+      "VOLTAGE_AGG": 4.565217391304348,
+      "union": 7.608695652173914,
+      "C_max": 17.82608695652174
+    },
+    "2019-09": {
+      "OTI": 0.0,
+      "OTI_ATI_DIFF": 0.0,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 0.0,
+      "union": 0.0,
+      "C_max": 0.0
+    },
+    "2019-11": {
+      "OTI": 0.0,
+      "OTI_ATI_DIFF": 0.0,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 0.0,
+      "union": 0.0,
+      "C_max": 0.0
+    },
+    "2019-12": {
+      "OTI": 0.0,
+      "OTI_ATI_DIFF": 0.0,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 0.0,
+      "union": 0.0,
+      "C_max": 0.0
+    },
+    "2020-01": {
+      "OTI": 0.0,
+      "OTI_ATI_DIFF": 0.0,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 0.0,
+      "union": 0.0,
+      "C_max": 0.0
+    },
+    "2020-02": {
+      "OTI": 0.0,
+      "OTI_ATI_DIFF": 0.0,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 0.0,
+      "union": 0.0,
+      "C_max": 0.0
+    },
+    "2020-03": {
+      "OTI": 0.0,
+      "OTI_ATI_DIFF": 0.0,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 0.0,
+      "union": 0.0,
+      "C_max": 0.0
+    },
+    "2020-04": {
+      "OTI": 0.0,
+      "OTI_ATI_DIFF": 0.0,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 0.0,
+      "union": 0.0,
+      "C_max": 0.0
+    }
+  }
+}

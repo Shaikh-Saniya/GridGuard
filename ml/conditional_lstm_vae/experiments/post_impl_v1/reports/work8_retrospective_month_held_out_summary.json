@@ -1,0 +1,352 @@
+{
+  "report_type": "work8_retrospective_month_held_out_summary",
+  "label": "RETROSPECTIVE_MONTH_HELD_OUT_CROSS_VALIDATION",
+  "independent_validation": false,
+  "selection_conditioned": true,
+  "selection_rationale": {
+    "rule": "Among versions that exclude ATI from the transformer-fault alert channel, use the pre-registered primary aggregation S_max. A and B include ATI in the alert score and are preserved as comparisons only.",
+    "selected_version": "C_max",
+    "selected_on": "inner out-of-fold evidence only (no outer-month result used)",
+    "inner_evidence": {
+      "note": "B_max had a marginally lower inner deviation from the 2.5% neutral target, but B includes ATI and would let context novelty trigger transformer-fault events. C_max is therefore the defensible pre-registered choice.",
+      "selected": "C_max"
+    },
+    "alternative": "C_mean (pre-registered S_mean) is reported but was not selected after viewing held-out results."
+  },
+  "outer_aggregate_by_version": {
+    "A": {
+      "folds": 10,
+      "mean_exceedance_rate_pct": 2.0791145523128844,
+      "max_exceedance_rate_pct": 37.80821917808219,
+      "mean_score": 1.1132556819225181,
+      "seed_spread_exceedance_pct": 37.80821917808219
+    },
+    "B_max": {
+      "folds": 10,
+      "mean_exceedance_rate_pct": 3.951260671034346,
+      "max_exceedance_rate_pct": 53.97260273972603,
+      "mean_score": 3.0414443739514803,
+      "seed_spread_exceedance_pct": 53.97260273972603
+    },
+    "B_mean": {
+      "folds": 10,
+      "mean_exceedance_rate_pct": 2.5845741512805245,
+      "max_exceedance_rate_pct": 51.23287671232877,
+      "mean_score": 0.9654498436378323,
+      "seed_spread_exceedance_pct": 51.23287671232877
+    },
+    "C_max": {
+      "folds": 10,
+      "mean_exceedance_rate_pct": 3.951260671034346,
+      "max_exceedance_rate_pct": 53.97260273972603,
+      "mean_score": 2.7080955249359016,
+      "seed_spread_exceedance_pct": 53.97260273972603
+    },
+    "C_mean": {
+      "folds": 10,
+      "mean_exceedance_rate_pct": 1.1542584871947588,
+      "max_exceedance_rate_pct": 9.347826086956522,
+      "mean_score": 0.9561466295302383,
+      "seed_spread_exceedance_pct": 9.347826086956522
+    }
+  },
+  "per_fold": {
+    "2019-07": {
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 219
+        }
+      },
+      "C_max": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "C_mean": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      }
+    },
+    "2019-08": {
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 460
+        }
+      },
+      "C_max": {
+        "42": 22.39130434782609,
+        "43": 23.695652173913043,
+        "44": 18.478260869565215
+      },
+      "C_mean": {
+        "42": 9.130434782608695,
+        "43": 9.347826086956522,
+        "44": 8.478260869565217
+      }
+    },
+    "2019-09": {
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 463
+        }
+      },
+      "C_max": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "C_mean": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      }
+    },
+    "2019-10": {
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 883
+        }
+      },
+      "C_max": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "C_mean": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      }
+    },
+    "2019-11": {
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 400
+        }
+      },
+      "C_max": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "C_mean": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      }
+    },
+    "2019-12": {
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 434
+        }
+      },
+      "C_max": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "C_mean": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      }
+    },
+    "2020-01": {
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 453
+        }
+      },
+      "C_max": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "C_mean": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      }
+    },
+    "2020-02": {
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 378
+        }
+      },
+      "C_max": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "C_mean": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      }
+    },
+    "2020-03": {
+      "reliability": {
+        "rule_status": "INSUFFICIENT_EVIDENCE",
+        "final_state": "INSUFFICIENT_EVIDENCE",
+        "state_counts": {
+          "INSUFFICIENT_EVIDENCE": 87
+        }
+      },
+      "C_max": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "C_mean": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      }
+    },
+    "2020-04": {
+      "reliability": {
+        "rule_status": "DERIVED",
+        "final_state": "NORMAL",
+        "state_counts": {
+          "NORMAL": 365
+        }
+      },
+      "C_max": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 53.97260273972603
+      },
+      "C_mean": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 7.671232876712329
+      }
+    }
+  },
+  "reliability_summary": {
+    "2019-07": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 219
+      }
+    },
+    "2019-08": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 460
+      }
+    },
+    "2019-09": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 463
+      }
+    },
+    "2019-10": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 883
+      }
+    },
+    "2019-11": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 400
+      }
+    },
+    "2019-12": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 434
+      }
+    },
+    "2020-01": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 453
+      }
+    },
+    "2020-02": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 378
+      }
+    },
+    "2020-03": {
+      "rule_status": "INSUFFICIENT_EVIDENCE",
+      "final_state": "INSUFFICIENT_EVIDENCE",
+      "state_counts": {
+        "INSUFFICIENT_EVIDENCE": 87
+      }
+    },
+    "2020-04": {
+      "rule_status": "DERIVED",
+      "final_state": "NORMAL",
+      "state_counts": {
+        "NORMAL": 365
+      }
+    }
+  },
+  "injection_protocol": "fault-injection v2 (separate protocol; frozen production model, test partition)",
+  "injection_summary": {
+    "protocol": "fault-injection v2",
+    "model": "frozen production checkpoint (sha256 verified by phase scripts)",
+    "scenarios": 24,
+    "placements": {
+      "before_open": 9,
+      "during_event": 438,
+      "after_close": 5,
+      "cooldown": 0,
+      "normal": 0
+    },
+    "categories": {
+      "historically_grounded": 12,
+      "synthetic_stress": 12
+    },
+    "by_detection_status": {
+      "new_event_detected": 21,
+      "context_novelty_only": 2,
+      "NOT_EVALUABLE_SATURATED": 1
+    },
+    "interpretation": {
+      "new_event_detected": "a new confirmed event started at/after the injection onset",
+      "NOT_EVALUABLE_SATURATED": "injection inside an already-open event: new-event attribution impossible; score-level uplift is the evidence",
+      "not_detected": "no new event and no escalation evidence"
+    },
+    "seed": 42
+  },
+  "known_failures": [
+    "C_max exceedance is high in 2019-08 (18.5-23.7%) and for seed 44 in 2020-04 (53.97%); the March-April regime remains poorly represented.",
+    "Reliability cut-offs are INSUFFICIENT_EVIDENCE in 9 of 10 folds because one inner month dominates the block-rate distribution; only 2020-04 yields DERIVED cut-offs.",
+    "Fault-injection new-event attribution is NOT_EVALUABLE_SATURATED for most placements because the frozen test partition is dominated by open events; score-level uplift is the evidence.",
+    "These are retrospective, selection-conditioned results, not independent validation."
+  ],
+  "test_set_status": "already inspected; not untouched"
+}

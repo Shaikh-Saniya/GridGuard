@@ -1,0 +1,1479 @@
+{
+  "report_type": "work6_threshold_evidence",
+  "note": "Supplementary evidence only; no threshold was changed after viewing outer results.",
+  "folds": {
+    "2019-07": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.8833653299199993,
+          "median": 0.9058403482999999,
+          "mad": 0.24888360848000013,
+          "mad_robust_scale": 0.3689948379324482,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.0128248620973443,
+            "p95": 2.8362238000519997,
+            "p97_5": 2.8833653299199993,
+            "p99": 3.235850896983974
+          },
+          "n": 3923,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 14.321387741281162,
+          "median": 1.3697805293189336,
+          "mad": 0.9476305172122477,
+          "mad_robust_scale": 1.4049570048188784,
+          "candidates": {
+            "median_plus_3x_robust_scale": 5.5846515437755695,
+            "p95": 13.153832060844293,
+            "p97_5": 14.321387741281162,
+            "p99": 18.767635164778355
+          },
+          "n": 3923,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 4.758741903668711,
+          "median": 0.4497561447240373,
+          "mad": 0.33921217263887665,
+          "mad_robust_scale": 0.5029159671543985,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.9585040461872327,
+            "p95": 4.514395542748587,
+            "p97_5": 4.758741903668711,
+            "p99": 5.591175900863219
+          },
+          "n": 3923,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 14.321387741281162,
+          "median": 1.3163677307555395,
+          "mad": 0.9404208804521752,
+          "mad_robust_scale": 1.394267997358395,
+          "candidates": {
+            "median_plus_3x_robust_scale": 5.499171722830724,
+            "p95": 13.153832060844293,
+            "p97_5": 14.321387741281162,
+            "p99": 18.767635164778355
+          },
+          "n": 3923,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 5.908160381426696,
+          "median": 0.4007905417816883,
+          "mad": 0.27845079751703716,
+          "mad_robust_scale": 0.4128311523987593,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.6392839989779662,
+            "p95": 5.587501819481023,
+            "p97_5": 5.908160381426696,
+            "p99": 6.914576002675048
+          },
+          "n": 3923,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 2.8833653299199993,
+          "leave_one_month_out_min": 2.00755923379,
+          "leave_one_month_out_max": 2.9137324015565,
+          "leave_one_month_out_range": 0.9061731677665001
+        },
+        "B_max": {
+          "full_threshold_p97_5": 14.321387741281162,
+          "leave_one_month_out_min": 5.28484602976363,
+          "leave_one_month_out_max": 14.874262433337583,
+          "leave_one_month_out_range": 9.589416403573953
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 4.758741903668711,
+          "leave_one_month_out_min": 2.150562828093052,
+          "leave_one_month_out_max": 4.972633971246928,
+          "leave_one_month_out_range": 2.822071143153876
+        },
+        "C_max": {
+          "full_threshold_p97_5": 14.321387741281162,
+          "leave_one_month_out_min": 3.9856084637343763,
+          "leave_one_month_out_max": 14.874262433337583,
+          "leave_one_month_out_range": 10.888653969603206
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 5.908160381426696,
+          "leave_one_month_out_min": 2.0552817020018876,
+          "leave_one_month_out_max": 6.199618170586967,
+          "leave_one_month_out_range": 4.144336468585079
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0
+          },
+          "segments": 2
+        },
+        "43": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0
+          },
+          "segments": 2
+        },
+        "44": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0
+          },
+          "segments": 2
+        }
+      }
+    },
+    "2019-08": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.833285191795,
+          "median": 1.10865434361,
+          "mad": 0.33139311667,
+          "mad_robust_scale": 0.49132343477494195,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.582624647934826,
+            "p95": 2.489590435639999,
+            "p97_5": 2.833285191795,
+            "p99": 2.962114361082
+          },
+          "n": 3682,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 10.193556273233657,
+          "median": 1.8132684800743708,
+          "mad": 1.4098983155229439,
+          "mad_robust_scale": 2.0903152425943166,
+          "candidates": {
+            "median_plus_3x_robust_scale": 8.08421420785732,
+            "p95": 8.682309720303216,
+            "p97_5": 10.193556273233657,
+            "p99": 10.811230805046623
+          },
+          "n": 3682,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 4.22609852507409,
+          "median": 0.5569783795523116,
+          "mad": 0.412164605833662,
+          "mad_robust_scale": 0.6110752446089872,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.390204113379273,
+            "p95": 3.1564873551323376,
+            "p97_5": 4.22609852507409,
+            "p99": 4.600615908808532
+          },
+          "n": 3682,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 10.193556273233657,
+          "median": 1.5626007890108697,
+          "mad": 1.1617478081088868,
+          "mad_robust_scale": 1.7224073003022355,
+          "candidates": {
+            "median_plus_3x_robust_scale": 6.729822689917577,
+            "p95": 8.682309720303216,
+            "p97_5": 10.193556273233657,
+            "p99": 10.811230805046623
+          },
+          "n": 3682,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 5.139617515514475,
+          "median": 0.5091811678167688,
+          "mad": 0.38999898665576216,
+          "mad_robust_scale": 0.5782124976158329,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.2438186606642674,
+            "p95": 3.7402526755501713,
+            "p97_5": 5.139617515514475,
+            "p99": 5.584217573540803
+          },
+          "n": 3682,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 2.833285191795,
+          "leave_one_month_out_min": 2.2509966284859995,
+          "leave_one_month_out_max": 2.89951444456,
+          "leave_one_month_out_range": 0.6485178160740004
+        },
+        "B_max": {
+          "full_threshold_p97_5": 10.193556273233657,
+          "leave_one_month_out_min": 7.817848785833049,
+          "leave_one_month_out_max": 10.713081638655451,
+          "leave_one_month_out_range": 2.895232852822402
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 4.22609852507409,
+          "leave_one_month_out_min": 2.8162246576741805,
+          "leave_one_month_out_max": 4.486110115514891,
+          "leave_one_month_out_range": 1.6698854578407105
+        },
+        "C_max": {
+          "full_threshold_p97_5": 10.193556273233657,
+          "leave_one_month_out_min": 7.817848785833049,
+          "leave_one_month_out_max": 10.713081638655451,
+          "leave_one_month_out_range": 2.895232852822402
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 5.139617515514475,
+          "leave_one_month_out_min": 3.519030961878367,
+          "leave_one_month_out_max": 5.456559517681674,
+          "leave_one_month_out_range": 1.9375285558033069
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 22.39130434782609,
+          "per_segment_exceedance_pct": {
+            "0": 100.0,
+            "1": 0.0,
+            "2": 47.82608695652174,
+            "3": 0.0,
+            "4": 100.0,
+            "5": 26.45739910313901,
+            "6": 0.0
+          },
+          "segments": 7
+        },
+        "43": {
+          "overall_exceedance_pct": 23.695652173913043,
+          "per_segment_exceedance_pct": {
+            "0": 100.0,
+            "1": 0.0,
+            "2": 52.17391304347826,
+            "3": 0.0,
+            "4": 100.0,
+            "5": 28.699551569506728,
+            "6": 0.0
+          },
+          "segments": 7
+        },
+        "44": {
+          "overall_exceedance_pct": 18.478260869565215,
+          "per_segment_exceedance_pct": {
+            "0": 100.0,
+            "1": 0.0,
+            "2": 39.130434782608695,
+            "3": 0.0,
+            "4": 100.0,
+            "5": 19.282511210762333,
+            "6": 0.0
+          },
+          "segments": 7
+        }
+      }
+    },
+    "2019-09": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.97344025879,
+          "median": 0.99226889584,
+          "mad": 0.34655536978,
+          "mad_robust_scale": 0.513802991235828,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.533677869547484,
+            "p95": 2.9297962253,
+            "p97_5": 2.97344025879,
+            "p99": 3.526891964539979
+          },
+          "n": 3679,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 13.40780326963853,
+          "median": 1.4107722726719516,
+          "mad": 1.024677816850782,
+          "mad_robust_scale": 1.5191873312629693,
+          "candidates": {
+            "median_plus_3x_robust_scale": 5.968334266460859,
+            "p95": 12.249537098154223,
+            "p97_5": 13.40780326963853,
+            "p99": 17.73130833306006
+          },
+          "n": 3679,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 4.995951214008248,
+          "median": 0.44053416563274794,
+          "mad": 0.32266742566368634,
+          "mad_robust_scale": 0.47838672528898135,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.875694341499692,
+            "p95": 4.769980188043954,
+            "p97_5": 4.995951214008248,
+            "p99": 6.361736270645061
+          },
+          "n": 3679,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 13.40780326963853,
+          "median": 1.1513770352429313,
+          "mad": 0.7612002945165648,
+          "mad_robust_scale": 1.128555556650259,
+          "candidates": {
+            "median_plus_3x_robust_scale": 4.5370437051937085,
+            "p95": 12.249537098154223,
+            "p97_5": 13.40780326963853,
+            "p99": 17.73130833306006
+          },
+          "n": 3679,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 6.242804448884086,
+          "median": 0.3190074625211749,
+          "mad": 0.24991210141740786,
+          "mad_robust_scale": 0.3705196815614489,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.4305665072055216,
+            "p95": 5.958288378446096,
+            "p97_5": 6.242804448884086,
+            "p99": 7.9060924230609
+          },
+          "n": 3679,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 2.97344025879,
+          "leave_one_month_out_min": 2.3069654532199997,
+          "leave_one_month_out_max": 3.002345080905,
+          "leave_one_month_out_range": 0.6953796276850004
+        },
+        "B_max": {
+          "full_threshold_p97_5": 13.40780326963853,
+          "leave_one_month_out_min": 7.522525461980101,
+          "leave_one_month_out_max": 16.26143098341018,
+          "leave_one_month_out_range": 8.738905521430077
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 4.995951214008248,
+          "leave_one_month_out_min": 3.2669225805145414,
+          "leave_one_month_out_max": 5.074697449977646,
+          "leave_one_month_out_range": 1.8077748694631044
+        },
+        "C_max": {
+          "full_threshold_p97_5": 13.40780326963853,
+          "leave_one_month_out_min": 7.522525461980101,
+          "leave_one_month_out_max": 16.26143098341018,
+          "leave_one_month_out_range": 8.738905521430077
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 6.242804448884086,
+          "leave_one_month_out_min": 3.9719040753960635,
+          "leave_one_month_out_max": 6.329797666749766,
+          "leave_one_month_out_range": 2.3578935913537022
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0
+          },
+          "segments": 4
+        },
+        "43": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0
+          },
+          "segments": 4
+        },
+        "44": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0
+          },
+          "segments": 4
+        }
+      }
+    },
+    "2019-10": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.516769110587,
+          "median": 1.0522234104400001,
+          "mad": 0.3297082670800001,
+          "mad_robust_scale": 0.48882547677280813,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.5186998407584245,
+            "p95": 2.476861492444,
+            "p97_5": 2.516769110587,
+            "p99": 3.268490361336002
+          },
+          "n": 3259,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 10.607741734714088,
+          "median": 1.55592121713112,
+          "mad": 1.4391920482559362,
+          "mad_robust_scale": 2.133746130744251,
+          "candidates": {
+            "median_plus_3x_robust_scale": 7.957159609363872,
+            "p95": 10.137793255301668,
+            "p97_5": 10.607741734714088,
+            "p99": 13.572410874039964
+          },
+          "n": 3259,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 4.3809720079210575,
+          "median": 0.42399154213598234,
+          "mad": 0.4176144406914387,
+          "mad_robust_scale": 0.619155169769127,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.281457051443363,
+            "p95": 4.036005326773192,
+            "p97_5": 4.3809720079210575,
+            "p99": 6.064180266950155
+          },
+          "n": 3259,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 10.607741734714088,
+          "median": 0.8515524291949117,
+          "mad": 0.7874063521990248,
+          "mad_robust_scale": 1.167408657770274,
+          "candidates": {
+            "median_plus_3x_robust_scale": 4.353778402505734,
+            "p95": 10.137793255301668,
+            "p97_5": 10.607741734714088,
+            "p99": 13.572410874039964
+          },
+          "n": 3259,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 5.476215009901321,
+          "median": 0.25950387442973866,
+          "mad": 0.25457651344731924,
+          "mad_robust_scale": 0.3774351388369955,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.3918092909407251,
+            "p95": 5.032724387208091,
+            "p97_5": 5.476215009901321,
+            "p99": 7.553536781105929
+          },
+          "n": 3259,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 2.516769110587,
+          "leave_one_month_out_min": 2.07255117554,
+          "leave_one_month_out_max": 2.5259579704775,
+          "leave_one_month_out_range": 0.4534067949375
+        },
+        "B_max": {
+          "full_threshold_p97_5": 10.607741734714088,
+          "leave_one_month_out_min": 9.249569044755615,
+          "leave_one_month_out_max": 10.76441952055378,
+          "leave_one_month_out_range": 1.5148504757981645
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 4.3809720079210575,
+          "leave_one_month_out_min": 3.061522653064925,
+          "leave_one_month_out_max": 4.398327198063548,
+          "leave_one_month_out_range": 1.336804544998623
+        },
+        "C_max": {
+          "full_threshold_p97_5": 10.607741734714088,
+          "leave_one_month_out_min": 9.249569044755615,
+          "leave_one_month_out_max": 10.76441952055378,
+          "leave_one_month_out_range": 1.5148504757981645
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 5.476215009901321,
+          "leave_one_month_out_min": 3.772010846746904,
+          "leave_one_month_out_max": 5.497908997579434,
+          "leave_one_month_out_range": 1.72589815083253
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "segments": 6
+        },
+        "43": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "segments": 6
+        },
+        "44": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "segments": 6
+        }
+      }
+    },
+    "2019-11": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.2567448256819995,
+          "median": 1.00966943806,
+          "mad": 0.3756589308299999,
+          "mad_robust_scale": 0.5569519308485579,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.6805252306056735,
+            "p95": 2.203804074688,
+            "p97_5": 2.2567448256819995,
+            "p99": 2.6747494377462107
+          },
+          "n": 3742,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 9.513576139139722,
+          "median": 1.2030224758123915,
+          "mad": 0.961689987067881,
+          "mad_robust_scale": 1.4258015748268402,
+          "candidates": {
+            "median_plus_3x_robust_scale": 5.480427200292912,
+            "p95": 8.563004403165108,
+            "p97_5": 9.513576139139722,
+            "p99": 12.632976560505783
+          },
+          "n": 3742,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 3.010519708813172,
+          "median": 0.3191213980752241,
+          "mad": 0.2766272159122197,
+          "mad_robust_scale": 0.41012751031145694,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.5495039290095949,
+            "p95": 2.8090884922985695,
+            "p97_5": 3.010519708813172,
+            "p99": 3.8722267739981637
+          },
+          "n": 3742,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 9.513576139139722,
+          "median": 0.9665533582430839,
+          "mad": 0.8971248218137098,
+          "mad_robust_scale": 1.330077260821006,
+          "candidates": {
+            "median_plus_3x_robust_scale": 4.956785140706102,
+            "p95": 8.563004403165108,
+            "p97_5": 9.513576139139722,
+            "p99": 12.632976560505783
+          },
+          "n": 3742,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 3.75096220503056,
+          "median": 0.32505602915870924,
+          "mad": 0.30625221719582746,
+          "mad_robust_scale": 0.4540495372145338,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.6872046408023105,
+            "p95": 3.485191554321812,
+            "p97_5": 3.75096220503056,
+            "p99": 4.830321958926017
+          },
+          "n": 3742,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 2.2567448256819995,
+          "leave_one_month_out_min": 2.1191635041874997,
+          "leave_one_month_out_max": 2.274564870842,
+          "leave_one_month_out_range": 0.15540136665450044
+        },
+        "B_max": {
+          "full_threshold_p97_5": 9.513576139139722,
+          "leave_one_month_out_min": 6.448230143439507,
+          "leave_one_month_out_max": 11.482860160945433,
+          "leave_one_month_out_range": 5.034630017505926
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 3.010519708813172,
+          "leave_one_month_out_min": 2.207502121986965,
+          "leave_one_month_out_max": 3.1933837960038094,
+          "leave_one_month_out_range": 0.9858816740168446
+        },
+        "C_max": {
+          "full_threshold_p97_5": 9.513576139139722,
+          "leave_one_month_out_min": 5.080821543045491,
+          "leave_one_month_out_max": 11.482860160945433,
+          "leave_one_month_out_range": 6.402038617899943
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 3.75096220503056,
+          "leave_one_month_out_min": 2.4900705529907925,
+          "leave_one_month_out_max": 3.9540660455490757,
+          "leave_one_month_out_range": 1.4639954925582832
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0,
+            "10": 0.0
+          },
+          "segments": 11
+        },
+        "43": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0,
+            "10": 0.0
+          },
+          "segments": 11
+        },
+        "44": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0,
+            "6": 0.0,
+            "7": 0.0,
+            "8": 0.0,
+            "9": 0.0,
+            "10": 0.0
+          },
+          "segments": 11
+        }
+      }
+    },
+    "2019-12": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.3420492832304998,
+          "median": 0.96220683635,
+          "mad": 0.4219106231920001,
+          "mad_robust_scale": 0.6255246899444593,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.838780906183378,
+            "p95": 2.293000226438,
+            "p97_5": 2.3420492832304998,
+            "p99": 2.7670745358555875
+          },
+          "n": 3708,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 11.091766028965964,
+          "median": 1.3690575807871772,
+          "mad": 1.120769866555735,
+          "mad_robust_scale": 1.6616534041555326,
+          "candidates": {
+            "median_plus_3x_robust_scale": 6.354017793253775,
+            "p95": 9.967260845599235,
+            "p97_5": 11.091766028965964,
+            "p99": 14.564062060028045
+          },
+          "n": 3708,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 3.11686141807124,
+          "median": 0.31667289291652634,
+          "mad": 0.29749639439687037,
+          "mad_robust_scale": 0.4410681543328,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.6398773559149262,
+            "p95": 2.9042251599218227,
+            "p97_5": 3.11686141807124,
+            "p99": 4.095123474817229
+          },
+          "n": 3708,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 11.091766028965964,
+          "median": 0.967266126344076,
+          "mad": 0.6525977966701197,
+          "mad_robust_scale": 0.9675414933431195,
+          "candidates": {
+            "median_plus_3x_robust_scale": 3.8698906063734344,
+            "p95": 9.967260845599235,
+            "p97_5": 11.091766028965964,
+            "p99": 14.564062060028045
+          },
+          "n": 3708,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 3.869950850966666,
+          "median": 0.3196268703751961,
+          "mad": 0.27051211014240717,
+          "mad_robust_scale": 0.40106125449713287,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.5228106338665945,
+            "p95": 3.580674143394092,
+            "p97_5": 3.869950850966666,
+            "p99": 5.0559655160569505
+          },
+          "n": 3708,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 2.3420492832304998,
+          "leave_one_month_out_min": 2.2853666431554993,
+          "leave_one_month_out_max": 2.356808429644,
+          "leave_one_month_out_range": 0.07144178648850064
+        },
+        "B_max": {
+          "full_threshold_p97_5": 11.091766028965964,
+          "leave_one_month_out_min": 6.50227959075548,
+          "leave_one_month_out_max": 13.44112532104386,
+          "leave_one_month_out_range": 6.93884573028838
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 3.11686141807124,
+          "leave_one_month_out_min": 2.0788487462166194,
+          "leave_one_month_out_max": 3.3191416535477147,
+          "leave_one_month_out_range": 1.2402929073310953
+        },
+        "C_max": {
+          "full_threshold_p97_5": 11.091766028965964,
+          "leave_one_month_out_min": 5.9817024242277785,
+          "leave_one_month_out_max": 13.44112532104386,
+          "leave_one_month_out_range": 7.459422896816081
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 3.869950850966666,
+          "leave_one_month_out_min": 2.4088837328275163,
+          "leave_one_month_out_max": 4.1318947319030865,
+          "leave_one_month_out_range": 1.7230109990755702
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0
+          },
+          "segments": 4
+        },
+        "43": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0
+          },
+          "segments": 4
+        },
+        "44": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0
+          },
+          "segments": 4
+        }
+      }
+    },
+    "2020-01": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.2613308278799993,
+          "median": 1.05963106772,
+          "mad": 0.3752029217799999,
+          "mad_robust_scale": 0.5562758518310279,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.7284586232130836,
+            "p95": 2.222433569508,
+            "p97_5": 2.2613308278799993,
+            "p99": 2.7069906846071894
+          },
+          "n": 3689,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 9.978586500806035,
+          "median": 1.385086321958679,
+          "mad": 1.0454289945833215,
+          "mad_robust_scale": 1.5499530273692324,
+          "candidates": {
+            "median_plus_3x_robust_scale": 6.0349454040663755,
+            "p95": 8.964540589903015,
+            "p97_5": 9.978586500806035,
+            "p99": 13.263978825200386
+          },
+          "n": 3689,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.9203725917171193,
+          "median": 0.3484389368379356,
+          "mad": 0.31942585718207006,
+          "mad_robust_scale": 0.47358077585813707,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.7691812644123468,
+            "p95": 2.7030432067592844,
+            "p97_5": 2.9203725917171193,
+            "p99": 3.856271401283343
+          },
+          "n": 3689,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 9.978586500806035,
+          "median": 0.9990807976316103,
+          "mad": 0.5971691967505909,
+          "mad_robust_scale": 0.885363051102426,
+          "candidates": {
+            "median_plus_3x_robust_scale": 3.655169950938888,
+            "p95": 8.964540589903015,
+            "p97_5": 9.978586500806035,
+            "p99": 13.263978825200386
+          },
+          "n": 3689,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 3.6400706115151777,
+          "median": 0.3114935555156295,
+          "mad": 0.22267763832778092,
+          "mad_robust_scale": 0.33014186658476796,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.3019191552699336,
+            "p95": 3.3649811339914066,
+            "p97_5": 3.6400706115151777,
+            "p99": 4.817752848684432
+          },
+          "n": 3689,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 2.2613308278799993,
+          "leave_one_month_out_min": 2.106952939634,
+          "leave_one_month_out_max": 2.2695143955000003,
+          "leave_one_month_out_range": 0.16256145586600024
+        },
+        "B_max": {
+          "full_threshold_p97_5": 9.978586500806035,
+          "leave_one_month_out_min": 5.4339683634236255,
+          "leave_one_month_out_max": 12.148598516277204,
+          "leave_one_month_out_range": 6.714630152853578
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 2.9203725917171193,
+          "leave_one_month_out_min": 1.9386000687679634,
+          "leave_one_month_out_max": 3.0885221838171435,
+          "leave_one_month_out_range": 1.14992211504918
+        },
+        "C_max": {
+          "full_threshold_p97_5": 9.978586500806035,
+          "leave_one_month_out_min": 5.4339683634236255,
+          "leave_one_month_out_max": 12.148598516277204,
+          "leave_one_month_out_range": 6.714630152853578
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 3.6400706115151777,
+          "leave_one_month_out_min": 2.338857767717359,
+          "leave_one_month_out_max": 3.85813285795621,
+          "leave_one_month_out_range": 1.519275090238851
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "segments": 6
+        },
+        "43": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "segments": 6
+        },
+        "44": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0,
+            "5": 0.0
+          },
+          "segments": 6
+        }
+      }
+    },
+    "2020-02": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.6379263652155003,
+          "median": 0.97026507311,
+          "mad": 0.32284680486000006,
+          "mad_robust_scale": 0.47865267288543606,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.406223091766308,
+            "p95": 2.563062736877,
+            "p97_5": 2.6379263652155003,
+            "p99": 2.7134864703728
+          },
+          "n": 3764,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 9.470177384006648,
+          "median": 1.4771151026189444,
+          "mad": 1.0897467757213994,
+          "mad_robust_scale": 1.6156585696845467,
+          "candidates": {
+            "median_plus_3x_robust_scale": 6.324090811672585,
+            "p95": 9.144434807916854,
+            "p97_5": 9.470177384006648,
+            "p99": 12.287019537199761
+          },
+          "n": 3764,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.9240356139548354,
+          "median": 0.3499319037691113,
+          "mad": 0.3014722360740531,
+          "mad_robust_scale": 0.4469627372033911,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.6908201153792846,
+            "p95": 2.8168337796391927,
+            "p97_5": 2.9240356139548354,
+            "p99": 3.7554756800308526
+          },
+          "n": 3764,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 9.246264490259344,
+          "median": 0.8804261409117748,
+          "mad": 0.7375136023454968,
+          "mad_robust_scale": 1.0934376668374335,
+          "candidates": {
+            "median_plus_3x_robust_scale": 4.1607391414240755,
+            "p95": 8.368101407282953,
+            "p97_5": 9.246264490259344,
+            "p99": 12.287019537199761
+          },
+          "n": 3764,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 3.622249494716858,
+          "median": 0.2750758078673131,
+          "mad": 0.22761186368239505,
+          "mad_robust_scale": 0.3374573490955189,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.2874478551538697,
+            "p95": 3.329104813808544,
+            "p97_5": 3.622249494716858,
+            "p99": 4.63109248672691
+          },
+          "n": 3764,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 2.6379263652155003,
+          "leave_one_month_out_min": 2.21637994243,
+          "leave_one_month_out_max": 2.66109357256,
+          "leave_one_month_out_range": 0.44471363012999987
+        },
+        "B_max": {
+          "full_threshold_p97_5": 9.470177384006648,
+          "leave_one_month_out_min": 9.225161099436459,
+          "leave_one_month_out_max": 11.013561366989617,
+          "leave_one_month_out_range": 1.7884002675531576
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 2.9240356139548354,
+          "leave_one_month_out_min": 2.7778750613278453,
+          "leave_one_month_out_max": 3.0599594014827756,
+          "leave_one_month_out_range": 0.2820843401549302
+        },
+        "C_max": {
+          "full_threshold_p97_5": 9.246264490259344,
+          "leave_one_month_out_min": 4.388507849964512,
+          "leave_one_month_out_max": 11.013561366989617,
+          "leave_one_month_out_range": 6.625053517025105
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 3.622249494716858,
+          "leave_one_month_out_min": 1.4786197503363387,
+          "leave_one_month_out_max": 3.787039977514954,
+          "leave_one_month_out_range": 2.3084202271786154
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0
+          },
+          "segments": 5
+        },
+        "43": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0
+          },
+          "segments": 5
+        },
+        "44": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0,
+            "3": 0.0,
+            "4": 0.0
+          },
+          "segments": 5
+        }
+      }
+    },
+    "2020-03": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 1.7119938584780001,
+          "median": 0.70330227222,
+          "mad": 0.17990241797999995,
+          "mad_robust_scale": 0.2667233248971479,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.5034722469114437,
+            "p95": 1.6384107142739994,
+            "p97_5": 1.7119938584780001,
+            "p99": 1.895945872136
+          },
+          "n": 4055,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 13.557623418216325,
+          "median": 1.5144220107993283,
+          "mad": 1.0620049731834005,
+          "mad_robust_scale": 1.5745285732417094,
+          "candidates": {
+            "median_plus_3x_robust_scale": 6.238007730524457,
+            "p95": 11.892223907515126,
+            "p97_5": 13.557623418216325,
+            "p99": 16.683667190931363
+          },
+          "n": 4055,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 4.2111839118637135,
+          "median": 0.4801900434388589,
+          "mad": 0.3992108691952197,
+          "mad_robust_scale": 0.5918700346688327,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.255800147445357,
+            "p95": 3.951446901296054,
+            "p97_5": 4.2111839118637135,
+            "p99": 4.70376778726295
+          },
+          "n": 4055,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 13.557623418216325,
+          "median": 1.2634325987780137,
+          "mad": 1.056575903872571,
+          "mad_robust_scale": 1.5664794350814737,
+          "candidates": {
+            "median_plus_3x_robust_scale": 5.962870904022435,
+            "p95": 11.892223907515126,
+            "p97_5": 13.557623418216325,
+            "p99": 16.683667190931363
+          },
+          "n": 4055,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 5.263979889829642,
+          "median": 0.42354505353952376,
+          "mad": 0.37250956392979495,
+          "mad_robust_scale": 0.5522826794823139,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.0803930919864655,
+            "p95": 4.939308626620067,
+            "p97_5": 5.263979889829642,
+            "p99": 5.879709734078687
+          },
+          "n": 4055,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 1.7119938584780001,
+          "leave_one_month_out_min": 1.4583411541931002,
+          "leave_one_month_out_max": 1.7523418094624994,
+          "leave_one_month_out_range": 0.2940006552693992
+        },
+        "B_max": {
+          "full_threshold_p97_5": 13.557623418216325,
+          "leave_one_month_out_min": 10.885545476471274,
+          "leave_one_month_out_max": 13.88867080555905,
+          "leave_one_month_out_range": 3.0031253290877764
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 4.2111839118637135,
+          "leave_one_month_out_min": 2.9245347517618567,
+          "leave_one_month_out_max": 4.261154344144449,
+          "leave_one_month_out_range": 1.3366195923825925
+        },
+        "C_max": {
+          "full_threshold_p97_5": 13.557623418216325,
+          "leave_one_month_out_min": 10.885545476471274,
+          "leave_one_month_out_max": 13.88867080555905,
+          "leave_one_month_out_range": 3.0031253290877764
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 5.263979889829642,
+          "leave_one_month_out_min": 3.441496371265072,
+          "leave_one_month_out_max": 5.326442930180562,
+          "leave_one_month_out_range": 1.8849465589154901
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0
+          },
+          "segments": 3
+        },
+        "43": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0
+          },
+          "segments": 3
+        },
+        "44": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0
+          },
+          "segments": 3
+        }
+      }
+    },
+    "2020-04": {
+      "status": "EVALUATED",
+      "threshold_candidates": {
+        "A": {
+          "method": "percentile_97.5",
+          "threshold_value": 1.3248827116811999,
+          "median": 0.72346327446,
+          "mad": 0.2023658759,
+          "mad_robust_scale": 0.30002764760934,
+          "candidates": {
+            "median_plus_3x_robust_scale": 1.62354621728802,
+            "p95": 1.2754146068079997,
+            "p97_5": 1.3248827116811999,
+            "p99": 1.5556149717887942
+          },
+          "n": 3777,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 7.717856748162251,
+          "median": 1.578008744320125,
+          "mad": 1.1236252978345858,
+          "mad_robust_scale": 1.6658868665695568,
+          "candidates": {
+            "median_plus_3x_robust_scale": 6.575669344028795,
+            "p95": 6.640435302625414,
+            "p97_5": 7.717856748162251,
+            "p99": 11.339391703821974
+          },
+          "n": 3777,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "B_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.3479544702512576,
+          "median": 0.5286069426015672,
+          "mad": 0.4598934913366758,
+          "mad_robust_scale": 0.6818380902557555,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.5741212133688336,
+            "p95": 2.1531318940745536,
+            "p97_5": 2.3479544702512576,
+            "p99": 3.0543435740700926
+          },
+          "n": 3777,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_max": {
+          "method": "percentile_97.5",
+          "threshold_value": 7.717856748162251,
+          "median": 1.3184941406370623,
+          "mad": 1.0993795391583845,
+          "mad_robust_scale": 1.6299401047562208,
+          "candidates": {
+            "median_plus_3x_robust_scale": 6.208314454905724,
+            "p95": 6.640435302625414,
+            "p97_5": 7.717856748162251,
+            "p99": 11.339391703821974
+          },
+          "n": 3777,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        },
+        "C_mean": {
+          "method": "percentile_97.5",
+          "threshold_value": 2.833962221179409,
+          "median": 0.41041214959208083,
+          "mad": 0.4001787343710929,
+          "mad_robust_scale": 0.5933049915785823,
+          "candidates": {
+            "median_plus_3x_robust_scale": 2.1903271243278275,
+            "p95": 2.6078894263009818,
+            "p97_5": 2.833962221179409,
+            "p99": 3.7954118930510767
+          },
+          "n": 3777,
+          "note": "prototype operating threshold on correlated overlapping windows; no guaranteed false-alarm rate"
+        }
+      },
+      "leave_one_inner_month_out_sensitivity": {
+        "A": {
+          "full_threshold_p97_5": 1.3248827116811999,
+          "leave_one_month_out_min": 1.287325620438,
+          "leave_one_month_out_max": 1.3516880291684996,
+          "leave_one_month_out_range": 0.0643624087304997
+        },
+        "B_max": {
+          "full_threshold_p97_5": 7.717856748162251,
+          "leave_one_month_out_min": 5.259742203056157,
+          "leave_one_month_out_max": 8.942381339866518,
+          "leave_one_month_out_range": 3.6826391368103613
+        },
+        "B_mean": {
+          "full_threshold_p97_5": 2.3479544702512576,
+          "leave_one_month_out_min": 2.1996125905917916,
+          "leave_one_month_out_max": 2.5811210944084326,
+          "leave_one_month_out_range": 0.38150850381664103
+        },
+        "C_max": {
+          "full_threshold_p97_5": 7.717856748162251,
+          "leave_one_month_out_min": 5.259742203056157,
+          "leave_one_month_out_max": 8.942381339866518,
+          "leave_one_month_out_range": 3.6826391368103613
+        },
+        "C_mean": {
+          "full_threshold_p97_5": 2.833962221179409,
+          "leave_one_month_out_min": 2.622675130820611,
+          "leave_one_month_out_max": 2.9358622296706427,
+          "leave_one_month_out_range": 0.3131870988500318
+        }
+      },
+      "outer_C_max_per_seed": {
+        "42": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0
+          },
+          "segments": 3
+        },
+        "43": {
+          "overall_exceedance_pct": 0.0,
+          "per_segment_exceedance_pct": {
+            "0": 0.0,
+            "1": 0.0,
+            "2": 0.0
+          },
+          "segments": 3
+        },
+        "44": {
+          "overall_exceedance_pct": 53.97260273972603,
+          "per_segment_exceedance_pct": {
+            "0": 58.97435897435898,
+            "1": 40.74074074074074,
+            "2": 57.28155339805825
+          },
+          "segments": 3
+        }
+      }
+    }
+  }
+}

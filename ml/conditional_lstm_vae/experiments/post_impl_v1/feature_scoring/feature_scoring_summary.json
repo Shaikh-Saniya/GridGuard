@@ -1,0 +1,659 @@
+{
+  "label": "RETROSPECTIVE_MONTH_HELD_OUT_CROSS_VALIDATION",
+  "independent_validation": false,
+  "selection_conditioned": true,
+  "production_runtime_connected": false,
+  "frozen_artifacts_modified": false,
+  "score_version": "D_featurewise_v1",
+  "threshold_policy": "bonferroni_familywise_2_5pct",
+  "alert_features": [
+    "OTI",
+    "OTI_ATI_DIFF",
+    "CURRENT_AGG",
+    "VOLTAGE_AGG"
+  ],
+  "context_feature": "ATI",
+  "event_policy": {
+    "n_enter": 9,
+    "exit_ratio": 0.8,
+    "n_exit": 3
+  },
+  "folds": {
+    "2019-07": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 0.0,
+        "union_max_exceedance_rate_pct": 0.0,
+        "union_total_events": 0,
+        "union_mean_events_per_24h": 0.0,
+        "cmax_mean_exceedance_rate_pct": 0.0,
+        "cmax_max_exceedance_rate_pct": 0.0,
+        "cmax_total_events": 0,
+        "cmax_mean_events_per_24h": 0.0,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_event_totals": {
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        }
+      }
+    },
+    "2019-08": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 17.391304347826086,
+        "union_max_exceedance_rate_pct": 18.695652173913043,
+        "union_total_events": 10,
+        "union_mean_events_per_24h": 0.6956521739130435,
+        "cmax_mean_exceedance_rate_pct": 21.52173913043478,
+        "cmax_max_exceedance_rate_pct": 23.695652173913043,
+        "cmax_total_events": 12,
+        "cmax_mean_events_per_24h": 0.8347826086956521,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 6.449275362318841,
+          "OTI_ATI_DIFF": 17.391304347826086,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 6.956521739130435,
+          "OTI_ATI_DIFF": 18.695652173913043,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_event_totals": {
+          "OTI": 3,
+          "OTI_ATI_DIFF": 10,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        }
+      }
+    },
+    "2019-09": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 0.0,
+        "union_max_exceedance_rate_pct": 0.0,
+        "union_total_events": 0,
+        "union_mean_events_per_24h": 0.0,
+        "cmax_mean_exceedance_rate_pct": 0.0,
+        "cmax_max_exceedance_rate_pct": 0.0,
+        "cmax_total_events": 0,
+        "cmax_mean_events_per_24h": 0.0,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_event_totals": {
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        }
+      }
+    },
+    "2019-10": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 0.0,
+        "union_max_exceedance_rate_pct": 0.0,
+        "union_total_events": 0,
+        "union_mean_events_per_24h": 0.0,
+        "cmax_mean_exceedance_rate_pct": 0.0,
+        "cmax_max_exceedance_rate_pct": 0.0,
+        "cmax_total_events": 0,
+        "cmax_mean_events_per_24h": 0.0,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_event_totals": {
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        }
+      }
+    },
+    "2019-11": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 0.0,
+        "union_max_exceedance_rate_pct": 0.0,
+        "union_total_events": 0,
+        "union_mean_events_per_24h": 0.0,
+        "cmax_mean_exceedance_rate_pct": 0.0,
+        "cmax_max_exceedance_rate_pct": 0.0,
+        "cmax_total_events": 0,
+        "cmax_mean_events_per_24h": 0.0,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_event_totals": {
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        }
+      }
+    },
+    "2019-12": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 0.0,
+        "union_max_exceedance_rate_pct": 0.0,
+        "union_total_events": 0,
+        "union_mean_events_per_24h": 0.0,
+        "cmax_mean_exceedance_rate_pct": 0.0,
+        "cmax_max_exceedance_rate_pct": 0.0,
+        "cmax_total_events": 0,
+        "cmax_mean_events_per_24h": 0.0,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_event_totals": {
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        }
+      }
+    },
+    "2020-01": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 0.0,
+        "union_max_exceedance_rate_pct": 0.0,
+        "union_total_events": 0,
+        "union_mean_events_per_24h": 0.0,
+        "cmax_mean_exceedance_rate_pct": 0.0,
+        "cmax_max_exceedance_rate_pct": 0.0,
+        "cmax_total_events": 0,
+        "cmax_mean_events_per_24h": 0.0,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_event_totals": {
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        }
+      }
+    },
+    "2020-02": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 0.0,
+        "union_max_exceedance_rate_pct": 0.0,
+        "union_total_events": 0,
+        "union_mean_events_per_24h": 0.0,
+        "cmax_mean_exceedance_rate_pct": 0.0,
+        "cmax_max_exceedance_rate_pct": 0.0,
+        "cmax_total_events": 0,
+        "cmax_mean_events_per_24h": 0.0,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_event_totals": {
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        }
+      }
+    },
+    "2020-03": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 0.0,
+        "union_max_exceedance_rate_pct": 0.0,
+        "union_total_events": 0,
+        "union_mean_events_per_24h": 0.0,
+        "cmax_mean_exceedance_rate_pct": 0.0,
+        "cmax_max_exceedance_rate_pct": 0.0,
+        "cmax_total_events": 0,
+        "cmax_mean_events_per_24h": 0.0,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 0.0,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 0.0
+        },
+        "feature_event_totals": {
+          "OTI": 0,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 0
+        }
+      }
+    },
+    "2020-04": {
+      "status": "EVALUATED",
+      "seeds": [
+        42,
+        43,
+        44
+      ],
+      "summary": {
+        "evaluated_fold_seed_rows": 3,
+        "union_mean_exceedance_rate_pct": 27.21461187214612,
+        "union_max_exceedance_rate_pct": 78.9041095890411,
+        "union_total_events": 10,
+        "union_mean_events_per_24h": 0.8767123287671232,
+        "cmax_mean_exceedance_rate_pct": 17.990867579908677,
+        "cmax_max_exceedance_rate_pct": 53.97260273972603,
+        "cmax_total_events": 8,
+        "cmax_mean_events_per_24h": 0.7013698630136985,
+        "feature_mean_exceedance_rate_pct": {
+          "OTI": 14.429223744292237,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 12.78538812785388
+        },
+        "feature_max_exceedance_rate_pct": {
+          "OTI": 40.54794520547945,
+          "OTI_ATI_DIFF": 0.0,
+          "CURRENT_AGG": 0.0,
+          "VOLTAGE_AGG": 38.35616438356164
+        },
+        "feature_event_totals": {
+          "OTI": 5,
+          "OTI_ATI_DIFF": 0,
+          "CURRENT_AGG": 0,
+          "VOLTAGE_AGG": 5
+        }
+      }
+    }
+  },
+  "aggregate": {
+    "evaluated_fold_seed_rows": 30,
+    "union_mean_exceedance_rate_pct": 4.460591621997221,
+    "union_max_exceedance_rate_pct": 78.9041095890411,
+    "union_total_events": 20,
+    "union_mean_events_per_24h": 0.1572364502680167,
+    "cmax_mean_exceedance_rate_pct": 3.951260671034346,
+    "cmax_max_exceedance_rate_pct": 53.97260273972603,
+    "cmax_total_events": 20,
+    "cmax_mean_events_per_24h": 0.15361524717093508,
+    "feature_mean_exceedance_rate_pct": {
+      "OTI": 2.0878499106611077,
+      "OTI_ATI_DIFF": 1.7391304347826086,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 1.278538812785388
+    },
+    "feature_max_exceedance_rate_pct": {
+      "OTI": 40.54794520547945,
+      "OTI_ATI_DIFF": 18.695652173913043,
+      "CURRENT_AGG": 0.0,
+      "VOLTAGE_AGG": 38.35616438356164
+    },
+    "feature_event_totals": {
+      "OTI": 8,
+      "OTI_ATI_DIFF": 10,
+      "CURRENT_AGG": 0,
+      "VOLTAGE_AGG": 5
+    }
+  },
+  "comparison_to_cmax": {
+    "union_mean_exceedance_rate_pct": 4.460591621997221,
+    "cmax_mean_exceedance_rate_pct": 3.951260671034346,
+    "union_max_exceedance_rate_pct": 78.9041095890411,
+    "cmax_max_exceedance_rate_pct": 53.97260273972603,
+    "union_total_events": 20,
+    "cmax_total_events": 20,
+    "feature_event_totals": {
+      "OTI": 8,
+      "OTI_ATI_DIFF": 10,
+      "CURRENT_AGG": 0,
+      "VOLTAGE_AGG": 5
+    },
+    "note": "Both methods use inner-derived thresholds. The comparison is retrospective and month-held-out, not independent validation."
+  },
+  "per_month": {
+    "2019-07": {
+      "union_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "union_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "cmax_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      }
+    },
+    "2019-08": {
+      "union_exceedance_rate_pct": {
+        "42": 17.608695652173914,
+        "43": 18.695652173913043,
+        "44": 15.869565217391305
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 22.39130434782609,
+        "43": 23.695652173913043,
+        "44": 18.478260869565215
+      },
+      "union_event_count": {
+        "42": 3,
+        "43": 4,
+        "44": 3
+      },
+      "cmax_event_count": {
+        "42": 4,
+        "43": 4,
+        "44": 4
+      }
+    },
+    "2019-09": {
+      "union_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "union_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "cmax_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      }
+    },
+    "2019-10": {
+      "union_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "union_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "cmax_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      }
+    },
+    "2019-11": {
+      "union_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "union_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "cmax_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      }
+    },
+    "2019-12": {
+      "union_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "union_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "cmax_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      }
+    },
+    "2020-01": {
+      "union_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "union_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "cmax_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      }
+    },
+    "2020-02": {
+      "union_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "union_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "cmax_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      }
+    },
+    "2020-03": {
+      "union_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 0.0
+      },
+      "union_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      },
+      "cmax_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 0
+      }
+    },
+    "2020-04": {
+      "union_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 2.73972602739726,
+        "44": 78.9041095890411
+      },
+      "cmax_exceedance_rate_pct": {
+        "42": 0.0,
+        "43": 0.0,
+        "44": 53.97260273972603
+      },
+      "union_event_count": {
+        "42": 0,
+        "43": 1,
+        "44": 9
+      },
+      "cmax_event_count": {
+        "42": 0,
+        "43": 0,
+        "44": 8
+      }
+    }
+  }
+}

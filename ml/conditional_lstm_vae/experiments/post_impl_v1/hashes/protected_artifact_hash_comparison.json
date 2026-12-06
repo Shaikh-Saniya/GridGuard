@@ -1,0 +1,41 @@
+{
+  "report_type": "protected_artifact_hash_comparison",
+  "baseline_file": "C:/Grid-Guard-Ai-main (1)/Grid-Guard-Ai-main/ml/conditional_lstm_vae/experiments/post_impl_v1/hashes/protected_baseline_hashes.json",
+  "unchanged": [
+    "ml/conditional_lstm_vae/artifacts/models/lstm_vae_best.pt",
+    "ml/conditional_lstm_vae/artifacts/models/lstm_vae_A_best.pt",
+    "ml/conditional_lstm_vae/artifacts/models/lstm_vae_B_best.pt",
+    "ml/conditional_lstm_vae/artifacts/models/lstm_vae_C_best.pt",
+    "ml/conditional_lstm_vae/artifacts/models/model_config.json",
+    "ml/conditional_lstm_vae/artifacts/models/model_metadata.json",
+    "ml/conditional_lstm_vae/artifacts/models/training_history.csv",
+    "ml/conditional_lstm_vae/artifacts/evaluation/selected_threshold.json",
+    "ml/conditional_lstm_vae/artifacts/evaluation/threshold_comparison.csv",
+    "ml/conditional_lstm_vae/artifacts/evaluation/calibration_events.csv",
+    "ml/conditional_lstm_vae/artifacts/evaluation/fault_injection_results.csv",
+    "ml/conditional_lstm_vae/artifacts/evaluation/fault_injection_summary.csv",
+    "ml/conditional_lstm_vae/artifacts/evaluation/baseline_comparison.csv",
+    "ml/conditional_lstm_vae/artifacts/evaluation/test_events.csv",
+    "ml/conditional_lstm_vae/artifacts/scores/validation_scores.csv",
+    "ml/conditional_lstm_vae/artifacts/scores/calibration_scores.csv",
+    "ml/conditional_lstm_vae/artifacts/scores/test_scores.csv",
+    "ml/conditional_lstm_vae/artifacts/scores/baseline_scores.csv",
+    "ml/conditional_lstm_vae/artifacts/reports/phase2/phase2_training_report.json",
+    "ml/conditional_lstm_vae/artifacts/reports/phase3/phase3_calibration_report.json",
+    "ml/conditional_lstm_vae/artifacts/reports/phase4/phase4_evaluation_report.json",
+    "layer1_safety/config/rules.json",
+    "layer1_safety/config/settings.json",
+    "layer1_safety/reports/layer1_replay_report.json",
+    "layer1_safety/reports/layer1_final_verification.json",
+    "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/training_ready.csv",
+    "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/scaler.json"
+  ],
+  "changed": [],
+  "missing": [],
+  "summary": {
+    "total": 27,
+    "unchanged": 27,
+    "changed": 0,
+    "missing": 0
+  }
+}

@@ -1,20 +1,22 @@
 {
   "protocol": "fault-injection v2",
   "model": "frozen production checkpoint (sha256 verified by phase scripts)",
-  "scenarios": 11,
+  "scenarios": 24,
   "placements": {
-    "before_open": 0,
-    "during_event": 206,
-    "after_close": 0,
+    "before_open": 9,
+    "during_event": 438,
+    "after_close": 5,
     "cooldown": 0,
     "normal": 0
   },
   "categories": {
-    "synthetic_stress": 6,
-    "historically_grounded": 5
+    "historically_grounded": 12,
+    "synthetic_stress": 12
   },
   "by_detection_status": {
-    "NOT_EVALUABLE_SATURATED": 11
+    "new_event_detected": 21,
+    "context_novelty_only": 2,
+    "NOT_EVALUABLE_SATURATED": 1
   },
   "interpretation": {
     "new_event_detected": "a new confirmed event started at/after the injection onset",

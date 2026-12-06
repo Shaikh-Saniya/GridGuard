@@ -1,0 +1,464 @@
+{
+  "report_type": "work9_event_configuration_verification",
+  "generated_at_utc": "2026-12-06T07:30:40.768987+00:00",
+  "configuration_checks": {
+    "config_constants": {
+      "N_ENTER": 9,
+      "EXIT_THRESHOLD_RATIO": 0.8,
+      "N_EXIT": 3
+    },
+    "frozen_artifact": {
+      "n_enter": 9,
+      "exit_ratio": 0.8,
+      "n_exit": 3,
+      "sampling_interval_minutes": 15
+    },
+    "approved_expected": {
+      "n_enter": 9,
+      "exit_ratio": 0.8,
+      "n_exit": 3
+    },
+    "span_minutes": {
+      "n_enter_span_from_first_to_ninth": 120,
+      "n_exit_span_from_first_to_third": 30
+    },
+    "forbidden_settings_present": {
+      "n_exit_equals_4": false,
+      "minimum_hold_120min": false,
+      "merge_gap_240min": false
+    },
+    "values_match_approved": true
+  },
+  "baseline_frozen_test_partition": {
+    "endpoints": 452,
+    "exposure_hours": 113.0,
+    "events": 4,
+    "events_per_24h": 0.8495575221238938,
+    "mean_duration_minutes": 1627.5,
+    "median_duration_minutes": 1177.5,
+    "reopenings_within_240min": 0,
+    "reopening_fraction": 0.0,
+    "events_per_segment": {
+      "32": 1,
+      "37": 1,
+      "55": 1,
+      "57": 1
+    }
+  },
+  "retrospective_month_held_out_folds": {
+    "2019-07": {
+      "status": "EVALUATED",
+      "threshold": 14.321387741281162,
+      "per_seed": {
+        "42": {
+          "endpoints": 219,
+          "exposure_hours": 54.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "43": {
+          "endpoints": 219,
+          "exposure_hours": 54.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "44": {
+          "endpoints": 219,
+          "exposure_hours": 54.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        }
+      }
+    },
+    "2019-08": {
+      "status": "EVALUATED",
+      "threshold": 10.193556273233657,
+      "per_seed": {
+        "42": {
+          "endpoints": 460,
+          "exposure_hours": 115.0,
+          "events": 4,
+          "events_per_24h": 0.8347826086956522,
+          "mean_duration_minutes": 866.25,
+          "median_duration_minutes": 255.0,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {
+            "0": 1,
+            "2": 1,
+            "4": 1,
+            "5": 1
+          }
+        },
+        "43": {
+          "endpoints": 460,
+          "exposure_hours": 115.0,
+          "events": 4,
+          "events_per_24h": 0.8347826086956522,
+          "mean_duration_minutes": 993.75,
+          "median_duration_minutes": 255.0,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {
+            "0": 1,
+            "2": 1,
+            "4": 1,
+            "5": 1
+          }
+        },
+        "44": {
+          "endpoints": 460,
+          "exposure_hours": 115.0,
+          "events": 4,
+          "events_per_24h": 0.8347826086956522,
+          "mean_duration_minutes": 828.75,
+          "median_duration_minutes": 232.5,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {
+            "0": 1,
+            "2": 1,
+            "4": 1,
+            "5": 1
+          }
+        }
+      }
+    },
+    "2019-09": {
+      "status": "EVALUATED",
+      "threshold": 13.40780326963853,
+      "per_seed": {
+        "42": {
+          "endpoints": 463,
+          "exposure_hours": 115.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "43": {
+          "endpoints": 463,
+          "exposure_hours": 115.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "44": {
+          "endpoints": 463,
+          "exposure_hours": 115.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        }
+      }
+    },
+    "2019-10": {
+      "status": "EVALUATED",
+      "threshold": 10.607741734714088,
+      "per_seed": {
+        "42": {
+          "endpoints": 883,
+          "exposure_hours": 220.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "43": {
+          "endpoints": 883,
+          "exposure_hours": 220.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "44": {
+          "endpoints": 883,
+          "exposure_hours": 220.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        }
+      }
+    },
+    "2019-11": {
+      "status": "EVALUATED",
+      "threshold": 9.513576139139722,
+      "per_seed": {
+        "42": {
+          "endpoints": 400,
+          "exposure_hours": 100.0,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "43": {
+          "endpoints": 400,
+          "exposure_hours": 100.0,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "44": {
+          "endpoints": 400,
+          "exposure_hours": 100.0,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        }
+      }
+    },
+    "2019-12": {
+      "status": "EVALUATED",
+      "threshold": 11.091766028965964,
+      "per_seed": {
+        "42": {
+          "endpoints": 434,
+          "exposure_hours": 108.5,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "43": {
+          "endpoints": 434,
+          "exposure_hours": 108.5,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "44": {
+          "endpoints": 434,
+          "exposure_hours": 108.5,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        }
+      }
+    },
+    "2020-01": {
+      "status": "EVALUATED",
+      "threshold": 9.978586500806035,
+      "per_seed": {
+        "42": {
+          "endpoints": 453,
+          "exposure_hours": 113.25,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "43": {
+          "endpoints": 453,
+          "exposure_hours": 113.25,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "44": {
+          "endpoints": 453,
+          "exposure_hours": 113.25,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        }
+      }
+    },
+    "2020-02": {
+      "status": "EVALUATED",
+      "threshold": 9.246264490259344,
+      "per_seed": {
+        "42": {
+          "endpoints": 378,
+          "exposure_hours": 94.5,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "43": {
+          "endpoints": 378,
+          "exposure_hours": 94.5,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "44": {
+          "endpoints": 378,
+          "exposure_hours": 94.5,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        }
+      }
+    },
+    "2020-03": {
+      "status": "EVALUATED",
+      "threshold": 13.557623418216325,
+      "per_seed": {
+        "42": {
+          "endpoints": 87,
+          "exposure_hours": 21.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "43": {
+          "endpoints": 87,
+          "exposure_hours": 21.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "44": {
+          "endpoints": 87,
+          "exposure_hours": 21.75,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        }
+      }
+    },
+    "2020-04": {
+      "status": "EVALUATED",
+      "threshold": 7.717856748162251,
+      "per_seed": {
+        "42": {
+          "endpoints": 365,
+          "exposure_hours": 91.25,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "43": {
+          "endpoints": 365,
+          "exposure_hours": 91.25,
+          "events": 0,
+          "events_per_24h": 0.0,
+          "mean_duration_minutes": null,
+          "median_duration_minutes": null,
+          "reopenings_within_240min": 0,
+          "reopening_fraction": 0.0,
+          "events_per_segment": {}
+        },
+        "44": {
+          "endpoints": 365,
+          "exposure_hours": 91.25,
+          "events": 8,
+          "events_per_24h": 2.104109589041096,
+          "mean_duration_minutes": 427.5,
+          "median_duration_minutes": 480.0,
+          "reopenings_within_240min": 4,
+          "reopening_fraction": 0.5714285714285714,
+          "events_per_segment": {
+            "0": 2,
+            "1": 2,
+            "2": 4
+          }
+        }
+      }
+    }
+  },
+  "notes": [
+    "No merge-gap policy exists; re-openings within 240 minutes are reported, not merged.",
+    "Fragmentation is reported for the frozen baseline and for the retrospective C_max month-held-out folds.",
+    "The calibration and runtime event-state logic share one implementation (gridguard_lstm_vae.events)."
+  ]
+}

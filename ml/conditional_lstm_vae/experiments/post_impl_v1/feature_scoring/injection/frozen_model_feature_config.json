@@ -1,0 +1,122 @@
+{
+  "score_version": "D_featurewise_v1",
+  "threshold_policy": "bonferroni_familywise_2_5pct",
+  "derived_from": "frozen model calibration-partition normal errors (held out for the frozen model)",
+  "calibration_windows": 378,
+  "scales": {
+    "ATI": {
+      "median": 2.0994563525,
+      "mad": 0.5033881734999999,
+      "robust_scale": 0.7463233060310998,
+      "method": "mad",
+      "n": 378
+    },
+    "OTI": {
+      "median": 1.0902514,
+      "mad": 0.22061850869999994,
+      "robust_scale": 0.32708900099861987,
+      "method": "mad",
+      "n": 378
+    },
+    "OTI_ATI_DIFF": {
+      "median": 0.43872444899999996,
+      "mad": 0.09003216649999995,
+      "robust_scale": 0.13348169005289992,
+      "method": "mad",
+      "n": 378
+    },
+    "CURRENT_AGG": {
+      "median": 0.5918328701,
+      "mad": 0.03140944029999998,
+      "robust_scale": 0.046567636188779966,
+      "method": "mad",
+      "n": 378
+    },
+    "VOLTAGE_AGG": {
+      "median": 0.2184873585,
+      "mad": 0.0549005717,
+      "robust_scale": 0.08139558760242,
+      "method": "mad",
+      "n": 378
+    }
+  },
+  "feature_calibration": {
+    "score_version": "D_featurewise_v1",
+    "status": "CALIBRATED",
+    "derived_from": "inner_oof_normal_feature_errors_only",
+    "threshold_family": "per_feature_empirical_percentile",
+    "threshold_policy": "bonferroni_familywise_2_5pct",
+    "familywise_target_pct": 2.5,
+    "per_feature_percentile": 99.375,
+    "included_features": [
+      "OTI",
+      "OTI_ATI_DIFF",
+      "CURRENT_AGG",
+      "VOLTAGE_AGG"
+    ],
+    "context_feature": "ATI",
+    "thresholds": {
+      "OTI": {
+        "status": "CALIBRATED",
+        "threshold_value": 1.1429101987797423,
+        "threshold_raw": 0.004164547006751591,
+        "percentile": 99.375,
+        "median": 0.0015455854475584965,
+        "mad": 0.0015455854475584965,
+        "robust_scale": 0.002291484984550227,
+        "scale_method": "mad",
+        "method": "percentile_99_375",
+        "n": 378,
+        "fallback_used": false
+      },
+      "OTI_ATI_DIFF": {
+        "status": "CALIBRATED",
+        "threshold_value": 3.293169459694559,
+        "threshold_raw": 0.000493114136295376,
+        "percentile": 99.375,
+        "median": 8.382797667285984e-05,
+        "mad": 8.382797667285984e-05,
+        "robust_scale": 0.00012428335821518198,
+        "scale_method": "mad",
+        "method": "percentile_99_375",
+        "n": 378,
+        "fallback_used": false
+      },
+      "CURRENT_AGG": {
+        "status": "CALIBRATED",
+        "threshold_value": 2.9969946160645233,
+        "threshold_raw": 0.005200773332377949,
+        "percentile": 99.375,
+        "median": 0.0009554371585381083,
+        "mad": 0.0009554371585381083,
+        "robust_scale": 0.0014165311312485992,
+        "scale_method": "mad",
+        "method": "percentile_99_375",
+        "n": 378,
+        "fallback_used": false
+      },
+      "VOLTAGE_AGG": {
+        "status": "CALIBRATED",
+        "threshold_value": 3.1385168307164455,
+        "threshold_raw": 0.01103705920313859,
+        "percentile": 99.375,
+        "median": 0.0019523681157781816,
+        "mad": 0.0019523681157781816,
+        "robust_scale": 0.002894580968452732,
+        "scale_method": "mad",
+        "method": "percentile_99_375",
+        "n": 378,
+        "fallback_used": false
+      }
+    },
+    "note": "Each feature threshold is independent. The union of feature flags is not a calibrated probability and no guaranteed false-alarm rate is implied by an empirical percentile."
+  },
+  "cmax_baseline_threshold": 3.2376809607836625,
+  "cmax_baseline_source": "frozen-model calibration C_max P97.5",
+  "event_policy": {
+    "n_enter": 9,
+    "exit_ratio": 0.8,
+    "n_exit": 3
+  },
+  "production_runtime_connected": false
+}
