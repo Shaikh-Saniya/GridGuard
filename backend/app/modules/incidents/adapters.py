@@ -105,6 +105,7 @@ def layer1_alert_to_snapshot(
         source_status=status,
         source_severity=severity,
         severity_origin="LAYER1_AUTHORITY",
+        rule_id=str(alert["rule_id"]) if alert.get("rule_id") else None,
         confirmed_at_utc=normalize_utc(confirmed_at, tz),
         event_end_at_utc=event_end_utc,
         close_reason=(

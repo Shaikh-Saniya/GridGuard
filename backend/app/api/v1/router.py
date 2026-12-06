@@ -21,6 +21,7 @@ from app.modules.simulation.simulator_router import router as simulator_router
 from app.modules.telemetry.router import router as telemetry_router
 from app.modules.thermal_stress.router import router as thermal_stress_router
 from app.modules.transformer.router import router as transformer_router
+from app.modules.transformer.demo_router import router as transformer_demo_router
 
 api_router = APIRouter()
 
@@ -32,6 +33,7 @@ api_router.include_router(environment_router)
 # AUTH_REQUIRED=true, which is the documented production setting.
 protected = [Depends(require_auth)]
 api_router.include_router(transformer_router, dependencies=protected)
+api_router.include_router(transformer_demo_router, dependencies=protected)
 api_router.include_router(telemetry_router, dependencies=protected)
 api_router.include_router(dashboard_router, dependencies=protected)
 api_router.include_router(thermal_stress_router, dependencies=protected)

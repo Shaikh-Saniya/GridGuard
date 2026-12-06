@@ -30,6 +30,7 @@ from app.modules.incidents.constants import (
     DATA_QUALITY_STALE,
     DATA_QUALITY_UNRELIABLE,
     DATA_QUALITY_UNAVAILABLE,
+    DATA_QUALITY_NORMAL,
 )
 from app.modules.incidents.models.incident_source_link import IncidentSourceLink
 from app.modules.incidents.models.layer_source_event import LayerSourceEvent
@@ -367,16 +368,16 @@ class Layer3DecisionEngine:
         db = self.db
         status = snapshot.source_status
         if status == "STALE":
-            data_quality_status = DATA_QUALITY_STALE
+            effective = DATA_QUALITY_STALE
             data_quality_reason = "layer1_stale"
         elif status == LAYER2_UNRELIABLE:
-            data_quality_status = DATA_QUALITY_UNRELIABLE
+            effective = DATA_QUALITY_UNRELIABLE
             data_quality_reason = "layer2_unreliable"
         elif status == LAYER2_UNAVAILABLE:
-            data_quality_status = DATA_QUALITY_UNAVAILABLE
+            effective = DATA_QUALITY_UNAVAILABLE
             data_quality_reason = "layer2_unavailable"
         elif status == "NORMAL":
-            data_quality_status = None
+            effective = DATA_QUALITY_NORMAL
             data_quality_reason = None
         else:
             return None
@@ -390,25 +391,13 @@ class Layer3DecisionEngine:
             )
             .all()
         )
-        applied: str | None = None
         for incident in incidents:
-            if data_quality_status is None:
-                if incident.data_quality_status != "NORMAL":
-                    incident.data_quality_status = "NORMAL"
-                    incident.data_quality_reason = None
-                    incident.last_updated_at_utc = snapshot.snapshot_at_utc or incident.last_updated_at_utc
-                    self.db.flush()
-                    applied = "NORMAL"
-            else:
-                if incident.data_quality_status != data_quality_status:
-                    incident.data_quality_status = data_quality_status
-                    incident.data_quality_reason = data_quality_reason
-                    incident.last_updated_at_utc = (
-                        snapshot.snapshot_at_utc or incident.last_updated_at_utc
-                    )
-                    self.db.flush()
-                    applied = data_quality_status
-        return applied
+            if incident.data_quality_status != effective:
+                incident.data_quality_status = effective
+                incident.data_quality_reason = data_quality_reason
+                incident.last_updated_at_utc = snapshot.snapshot_at_utc or incident.last_updated_at_utc
+                self.db.flush()
+        return effective
 
     # ------------------------------------------------------------------
     # Internals

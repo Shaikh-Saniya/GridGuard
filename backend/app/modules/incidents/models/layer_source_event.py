@@ -23,6 +23,7 @@ from sqlalchemy import (
     Column,
     DateTime,
     Index,
+    Integer,
     String,
     Text,
 )
@@ -55,6 +56,11 @@ class LayerSourceEvent(Base):
     source_status = Column(String, nullable=False)
     source_severity = Column(String, nullable=True)
     severity_origin = Column(String, nullable=True)
+    rule_id = Column(String, nullable=True)
+    individual_deduction = Column(
+        Integer,
+        nullable=True,
+    )
     confirmed_at_utc = Column(DateTime, nullable=True)
     event_end_at_utc = Column(DateTime, nullable=True)
     close_reason = Column(String, nullable=True)

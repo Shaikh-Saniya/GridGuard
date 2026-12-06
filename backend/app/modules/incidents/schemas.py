@@ -61,6 +61,8 @@ class SourceEventSnapshotIn(BaseModel):
     source_status: str
     source_severity: Severity | None = None
     severity_origin: SeverityOrigin | None = None
+    rule_id: str | None = None
+    individual_deduction: int | None = None
     confirmed_at_utc: datetime | None = None
     event_end_at_utc: datetime | None = None
     close_reason: str | None = None
@@ -113,6 +115,8 @@ class SourceEventSnapshotOut(BaseModel):
     source_status: str
     source_severity: str | None = None
     severity_origin: str | None = None
+    rule_id: str | None = None
+    individual_deduction: int | None = None
     confirmed_at_utc: datetime | None = None
     event_end_at_utc: datetime | None = None
     close_reason: str | None = None

@@ -161,6 +161,8 @@ def upsert_source_event_snapshot(
             source_status=snapshot.source_status,
             source_severity=snapshot.source_severity,
             severity_origin=snapshot.severity_origin,
+            rule_id=snapshot.rule_id,
+            individual_deduction=snapshot.individual_deduction,
             confirmed_at_utc=confirmed_utc,
             event_end_at_utc=end_utc,
             close_reason=snapshot.close_reason,
@@ -183,6 +185,10 @@ def upsert_source_event_snapshot(
             row.source_severity = snapshot.source_severity
         if snapshot.severity_origin is not None:
             row.severity_origin = snapshot.severity_origin
+        if snapshot.rule_id is not None:
+            row.rule_id = snapshot.rule_id
+        if snapshot.individual_deduction is not None:
+            row.individual_deduction = snapshot.individual_deduction
         if confirmed_utc is not None:
             row.confirmed_at_utc = confirmed_utc
         if end_utc is not None:
