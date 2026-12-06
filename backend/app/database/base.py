@@ -21,6 +21,10 @@ def load_models() -> None:
 
     # Isolated motor domain models
     import app.modules.motor.models
+
+    # Layer 3 unified incident management
+    import app.modules.incidents.models
+
     import app.modules.reports.models
     import app.modules.telemetry.models
     import app.modules.transformer.models  # noqa: F401
