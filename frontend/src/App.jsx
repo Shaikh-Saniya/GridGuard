@@ -14,6 +14,7 @@ import PredictiveMaintenance from './pages/PredictiveMaintenance';
 import DataSimulation from './pages/DataSimulation';
 import AlertsReports from './pages/AlertsReports';
 import DevicesSensors from './pages/DevicesSensors';
+import MotorMonitor from './pages/motor/Monitor';
 import MotorRules from './pages/motor/Rules';
 import Settings from './pages/Settings';
 
@@ -33,7 +34,11 @@ export default function App() {
               <Route path="/predictive-maintenance" element={<Layout><PredictiveMaintenance /></Layout>} />
               <Route path="/simulation" element={<Layout><DataSimulation /></Layout>} />
               <Route path="/alerts-reports" element={<Layout><AlertsReports /></Layout>} />
-              <Route path="/monitor" element={<Layout><DevicesSensors /></Layout>} />
+              <Route path="/monitor" element={<Layout><MotorMonitor /></Layout>} />
+              <Route path="/motor/monitor" element={<Layout><MotorMonitor /></Layout>} />
+              <Route path="/motor/dashboard" element={<Layout><MotorMonitor /></Layout>} />
+              <Route path="/motor/devices" element={<Layout><DevicesSensors /></Layout>} />
+              <Route path="/motor/rules" element={<Layout><MotorRules /></Layout>} />
               <Route path="/devices-sensors" element={<Layout><DevicesSensors /></Layout>} />
               <Route path="/monitor/rules" element={<Layout><MotorRules /></Layout>} />
               <Route path="/settings" element={<Layout><Settings /></Layout>} />

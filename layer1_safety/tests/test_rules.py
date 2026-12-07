@@ -173,3 +173,58 @@ def test_candidate_counter_resets_after_interruption(engine, spec):
     alerts = open_alerts(engine, spec.rule_id)
     assert len(alerts) == 1
     assert alerts[0]["started_at"] == to_utc_iso(timestamps[3])
+
+
+def test_multiple_rules_activate_independently_on_the_same_reading_stream(engine):
+    timestamps = ts_step("2019-07-04T17:15:00", 3)
+    feed(
+        engine,
+        [
+            make_reading(
+                ts,
+                ATI=42.0,
+                OTI=50.0,
+                CURRENT_AGG=150.0,
+                VOLTAGE_AGG=220.0,
+            )
+            for ts in timestamps
+        ],
+    )
+
+    active_rule_ids = {
+        alert["rule_id"]
+        for alert in engine.all_alerts()
+        if alert["status"] == "ACTIVE"
+    }
+    assert active_rule_ids == {
+        "L1_ATI_HIGH",
+        "L1_OTI_WARNING",
+        "L1_DIFF_HIGH",
+        "L1_CURRENT_HIGH",
+        "L1_VOLTAGE_LOW",
+    }
+
+
+def test_recovering_one_rule_does_not_clear_an_unrelated_active_rule(engine):
+    timestamps = ts_step("2019-07-04T17:15:00", 5)
+    feed(
+        engine,
+        [
+            make_reading(ts, ATI=42.0, OTI=36.0, CURRENT_AGG=150.0)
+            for ts in timestamps[:3]
+        ],
+    )
+    feed(
+        engine,
+        [
+            make_reading(ts, ATI=39.0, OTI=36.0, CURRENT_AGG=150.0)
+            for ts in timestamps[3:]
+        ],
+    )
+
+    ati_alerts = all_alerts_for(engine, "L1_ATI_HIGH")
+    current_alerts = open_alerts(engine, "L1_CURRENT_HIGH")
+    assert len(ati_alerts) == 1
+    assert ati_alerts[0]["status"] == "CLOSED"
+    assert len(current_alerts) == 1
+    assert current_alerts[0]["status"] == "ACTIVE"

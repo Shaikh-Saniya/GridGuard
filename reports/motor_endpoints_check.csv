@@ -1,0 +1,13 @@
+endpoint,status
+/api/v1/motor/overview,200
+/api/v1/motor/readings/latest,200
+/api/v1/motor/state,200
+/api/v1/motor/health,200
+/api/v1/motor/rules/status,200
+/api/v1/motor/alerts,200
+/api/v1/motor/events,200
+/api/v1/motor/dq,200
+/api/v1/motor/devices,200
+/api/v1/motor/runs,200
+/api/v1/transformer/health,200
+/docs,200

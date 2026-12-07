@@ -1,92 +1,73 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import {
-  ResponsiveContainer,
-  ComposedChart,
-  Line,
-  XAxis,
-  YAxis,
-  Tooltip,
-  CartesianGrid,
-  ReferenceLine,
-  ReferenceArea,
-} from 'recharts';
+import React, { useEffect, useMemo, useState } from 'react';
+import { AlertTriangle, BrainCircuit, Radio } from 'lucide-react';
 import TopBar from '../components/layout/TopBar';
+import Layer2HistoryChart from '../components/Layer2HistoryChart';
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
 
 export default function AIAnomalyDetection({ onMenuClick }) {
-  const navigate = useNavigate();
-  const {
-    sampleMode,
-    assets,
-    selectedAsset,
-    selectedAssetId,
-    setSelectedAssetId,
-    reconstructionHistory24,
-  } = useSampleData();
-
-  const [viewWindow, setViewWindow] = useState('24 runs');
-  const [liveAnomaly, setLiveAnomaly] = useState(null);
+  const { assets, selectedAsset, selectedAssetId, setSelectedAssetId, sampleMode } = useSampleData();
+  const [model, setModel] = useState(null);
+  const [events, setEvents] = useState([]);
+  const [error, setError] = useState('');
+  const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    if (sampleMode || selectedAsset.type !== 'Transformer') return;
+    if (sampleMode || selectedAsset.type !== 'Transformer') {
+      setLoading(false);
+      setModel(null);
+      setEvents([]);
+      setError('');
+      return undefined;
+    }
+
     let active = true;
-    api.getAnomalyStatus(selectedAssetId)
-      .then((res) => { if (active) setLiveAnomaly(res); })
-      .catch(() => { if (active) setLiveAnomaly(null); });
-    return () => { active = false; };
-  }, [sampleMode, selectedAssetId, selectedAsset.type]);
+    const load = async () => {
+      try {
+        const [modelStatus, history] = await Promise.all([
+          api.getTransformerModelStatus(),
+          api.getTransformerLayer2History(selectedAssetId, 96),
+        ]);
+        if (!active) return;
+        setModel(modelStatus);
+        setEvents(history.events || []);
+        setError('');
+      } catch (err) {
+        if (active) setError(err.message || 'Layer 2 data is unavailable from the backend.');
+      } finally {
+        if (active) setLoading(false);
+      }
+    };
 
-  const curr = sampleMode || selectedAsset.type !== 'Transformer' ? null : liveAnomaly?.current_result;
-  const errVal = curr?.reconstruction_error ?? selectedAsset.reconstructionError ?? 0.3155;
-  const threshold = curr?.threshold ?? selectedAsset.threshold ?? 0.2432;
-  const ratio = Number((errVal / threshold).toFixed(2));
-  const isHighRisk = errVal >= threshold;
+    setLoading(true);
+    load();
+    const timer = window.setInterval(load, 5000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [sampleMode, selectedAsset.type, selectedAssetId]);
 
-  // Position marker on 4-zone bar (0 to 2.0x mapped to 0..100%)
-  const markerPct = Math.min(96, Math.max(4, (ratio / 2.0) * 100));
-
-  const featureShares =
-    selectedAsset.type === 'Motor'
-      ? [
-          { label: 'Body temperature', pct: 48 },
-          { label: 'Supply current', pct: 34 },
-          { label: 'Vibration events', pct: 18 },
-        ]
-      : [
-          { label: 'Temperature deviation', pct: 64 },
-          { label: 'Current', pct: 23 },
-          { label: 'Voltage', pct: 13 },
-        ];
-
-  const seriesData =
-    viewWindow === '7 d'
-      ? [
-          { idx: 1, label: '6 d ago', value: 0.145, is_anomaly: false },
-          { idx: 2, label: '5 d ago', value: 0.162, is_anomaly: false },
-          { idx: 3, label: '4 d ago', value: 0.194, is_anomaly: false },
-          { idx: 4, label: '3 d ago', value: 0.221, is_anomaly: false },
-          { idx: 5, label: '2 d ago', value: 0.268, is_anomaly: true },
-          { idx: 6, label: '1 d ago', value: 0.295, is_anomaly: true },
-          { idx: 7, label: 'today', value: errVal, is_anomaly: errVal > threshold },
-        ]
-      : selectedAsset.type === 'Motor'
-      ? reconstructionHistory24.map((pt, i) => ({
-          ...pt,
-          value: Number((0.11 + (i % 5) * 0.012).toFixed(4)),
-          is_anomaly: false,
-        }))
-      : reconstructionHistory24;
+  const latest = events.length ? events[events.length - 1] : null;
+  const latestPayload = latest?.payload || {};
+  const threshold = latestPayload.threshold ?? model?.threshold;
+  const score = latestPayload.overall_score;
+  const scoreNumber = score == null ? null : Number(score);
+  const eventState = latestPayload.detail?.event_state || latest?.source_status || 'NO_DATA';
+  const eventTone = ['ACTIVE', 'RECOVERING', 'CONFIRMED'].includes(latest?.source_status)
+    ? 'text-red-300'
+    : latest?.source_status === 'NORMAL'
+      ? 'text-emerald-300'
+      : 'text-amber-300';
+  const featureOrder = useMemo(() => model?.features || [], [model?.features]);
 
   return (
     <div className="space-y-5">
       <TopBar
         titleWhite="AI Anomaly"
         titleAccent="Detection"
-        subtitle={`LSTM autoencoder on the last 96 readings · ${selectedAssetId}`}
+        subtitle={`Frozen Layer 2 model status and persisted inference history · ${selectedAssetId}`}
         onMenuClick={onMenuClick}
-        showSampleToggle={false}
         rightContent={
           <div className="flex items-center gap-2">
             {assets.slice(0, 3).map((asset) => (
@@ -94,9 +75,7 @@ export default function AIAnomalyDetection({ onMenuClick }) {
                 key={asset.id}
                 onClick={() => setSelectedAssetId(asset.id)}
                 className={`px-4 py-1.5 rounded-full text-[12px] font-medium transition-all cursor-pointer ${
-                  selectedAssetId === asset.id
-                    ? 'gg-pill-active-soft text-white'
-                    : 'gg-pill-outline text-[#A6A0B2]'
+                  selectedAssetId === asset.id ? 'gg-pill-active-soft text-white' : 'gg-pill-outline text-[#A6A0B2]'
                 }`}
               >
                 {asset.id}
@@ -106,238 +85,126 @@ export default function AIAnomalyDetection({ onMenuClick }) {
         }
       />
 
-      {/* Top 3-Column Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        {/* Card 1: Reconstruction Error (5 cols) */}
-        <div className="lg:col-span-5 gg-card-glow-plum p-5 flex flex-col justify-between">
-          <div className="flex items-center justify-between">
-            <span className="text-[14px] font-medium text-[#E9E4F0]">Reconstruction error</span>
-            <span
-              className={`px-3 py-0.5 rounded-full text-[11px] font-medium ${
-                isHighRisk ? 'gg-badge-critical' : 'gg-badge-normal'
-              }`}
-            >
-              {isHighRisk ? 'High risk' : 'Normal'}
-            </span>
-          </div>
-
-          <div className="mt-4 flex items-baseline gap-2.5 flex-wrap">
-            <span className="text-[38px] font-semibold text-white leading-none tabular-nums">
-              {errVal.toFixed(4)}
-            </span>
-            <span className="text-[12.5px] text-[#9E98AA] tabular-nums">
-              threshold {threshold.toFixed(4)} · {ratio.toFixed(2)}×
-            </span>
-          </div>
-
-          {/* 4-Zone Segmented Risk Gauge Bar */}
-          <div className="my-5">
-            <div className="relative h-2 rounded-full overflow-visible flex gap-0.5">
-              <div className="h-full w-[35%] rounded-l-full bg-[#3A6852]" />
-              <div className="h-full w-[15%] bg-[#6E5C3E]" />
-              <div className="h-full w-[30%] bg-[#7B454F]" />
-              <div className="h-full w-[20%] rounded-r-full bg-[#662D37]" />
-              {/* Indicator Needle */}
-              <div
-                className="absolute -top-1.5 w-[3px] h-5 rounded-full bg-white shadow-[0_0_8px_rgba(255,255,255,0.8)] transition-all duration-500"
-                style={{ left: `calc(${markerPct}% - 1.5px)` }}
-              />
-            </div>
-            <div className="flex items-center justify-between text-[9.5px] text-[#8E8999] tracking-wide mt-2">
-              <span>LOW · under 0.7×</span>
-              <span>MEDIUM</span>
-              <span>HIGH · 1–1.6×</span>
-              <span>CRITICAL</span>
-            </div>
-          </div>
-
-          <p className="text-[12px] text-[#A9A3B5] leading-relaxed">
-            {isHighRisk
-              ? 'The model could not rebuild the last 24 hours well. Temperature deviation was the hardest signal to rebuild, under heatwave conditions.'
-              : 'Signal patterns match the learned healthy baseline across the 24-hour window with low reconstruction error.'}
-          </p>
+      {error && (
+        <div role="alert" className="gg-card border-l-4 border-red-500 p-4 text-sm text-red-200">
+          Layer 2 backend data unavailable: {error}
         </div>
+      )}
 
-        {/* Card 2: Which Signal Moved Most (4 cols) */}
-        <div className="lg:col-span-4 gg-card p-5 flex flex-col justify-between">
-          <div>
-            <h3 className="text-[14px] font-medium text-[#E9E4F0] mb-4">
-              Which signal moved most
-            </h3>
-
-            <div className="space-y-4">
-              {featureShares.map((feat) => (
-                <div key={feat.label} className="space-y-1.5">
-                  <div className="flex items-center justify-between text-[12px]">
-                    <span className="text-[#D4CEE0]">{feat.label}</span>
-                    <span className="text-white font-medium tabular-nums">{feat.pct}%</span>
+      {(sampleMode || selectedAsset.type !== 'Transformer') ? (
+        <section className="gg-card border-l-4 border-amber-400 p-5">
+          <div className="flex items-start gap-3">
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-amber-300" />
+            <div>
+              <h2 className="font-semibold text-white">
+                {sampleMode ? 'Sample mode is active' : 'Layer 2 is not configured for this asset type'}
+              </h2>
+              <p className="mt-1 text-sm text-slate-400">
+                {sampleMode
+                  ? 'Sample values are not shown as model inference. Switch to backend mode to see persisted Transformer Layer 2 results.'
+                  : 'The configured frozen Layer 2 pipeline evaluates Transformer telemetry. No Motor anomaly result is available from this API.'}
+              </p>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <>
+          <section className="grid gap-4 lg:grid-cols-3">
+            <article className="gg-card p-5 lg:col-span-2">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <BrainCircuit className="h-5 w-5 text-violet-300" />
+                    <h2 className="font-semibold text-white">Frozen Layer 2 runtime</h2>
                   </div>
-                  <div className="w-full h-2 rounded-full bg-white/[0.06] overflow-hidden">
-                    <div
-                      className="h-full rounded-full transition-all duration-500"
-                      style={{
-                        width: `${feat.pct}%`,
-                        background:
-                          feat.pct > 50
-                            ? 'linear-gradient(90deg, #C8A6DC 0%, #E2B8F0 100%)'
-                            : feat.pct > 20
-                            ? 'rgba(200, 166, 220, 0.55)'
-                            : 'rgba(200, 166, 220, 0.35)',
-                      }}
-                    />
+                  <p className="mt-1 text-xs text-slate-500">Values below come from the backend model contract and persisted source events.</p>
+                </div>
+                <span className="rounded-full border border-violet-400/30 px-3 py-1 text-xs text-violet-200">
+                  {model?.runtime_status || (loading ? 'CHECKING' : 'UNAVAILABLE')}
+                </span>
+              </div>
+              <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                {[
+                  ['Latest reconstruction score', scoreNumber == null || !Number.isFinite(scoreNumber) ? 'No inference' : scoreNumber.toFixed(6)],
+                  ['Entry threshold', threshold ?? 'Unavailable'],
+                  ['Latest event state', eventState],
+                  ['Window', model?.window ? `${model.window} readings` : 'Unavailable'],
+                  ['Threshold version', model?.threshold_version || 'Unavailable'],
+                  ['Event policy', model ? `${model.n_enter} enter · ${model.exit_ratio} exit ratio · ${model.n_exit} exit` : 'Unavailable'],
+                  ['Artifact integrity', model ? (model.hashes_match ? 'VERIFIED' : 'MISMATCH') : 'Unavailable'],
+                  ['Configuration', model ? (model.configuration_matches ? 'VERIFIED' : 'MISMATCH') : 'Unavailable'],
+                  ['Persisted snapshots', events.length],
+                ].map(([label, value]) => (
+                  <div key={label} className="rounded-xl border border-white/10 bg-black/20 p-3">
+                    <p className="text-[11px] text-slate-500">{label}</p>
+                    <p className="mt-1 break-all text-sm font-semibold text-slate-200">{value}</p>
+                  </div>
+                ))}
+              </div>
+              {featureOrder.length > 0 && (
+                <div className="mt-4">
+                  <p className="text-[11px] text-slate-500">Configured feature order</p>
+                  <div className="mt-2 flex flex-wrap gap-2">
+                    {featureOrder.map((feature, index) => (
+                      <span key={feature} className="rounded-lg border border-violet-400/20 bg-violet-500/5 px-3 py-1.5 text-xs text-violet-100">
+                        {index + 1}. {feature}
+                      </span>
+                    ))}
                   </div>
                 </div>
-              ))}
-            </div>
-          </div>
+              )}
+            </article>
 
-          <p className="text-[11px] text-[#8E8999] mt-4">
-            Share of reconstruction error per feature (sample)
-          </p>
-        </div>
-
-        {/* Card 3: Model Specs (3 cols) */}
-        <div className="lg:col-span-3 gg-card p-5 flex flex-col justify-between">
-          <h3 className="text-[14px] font-medium text-[#E9E4F0] mb-3">Model</h3>
-          <div className="divide-y divide-white/[0.06] text-[12px]">
-            {[
-              ['Type', 'LSTM autoencoder'],
-              ['Input', '96 steps × 3'],
-              ['Window', '24 h at 15 min'],
-              ['Threshold', '95th pct of normal'],
-              ['Validation loss', '0.0825'],
-            ].map(([k, v]) => (
-              <div key={k} className="py-2.5 flex items-center justify-between gap-2">
-                <span className="text-[#8E8999]">{k}</span>
-                <span className="text-white font-medium text-right tabular-nums">{v}</span>
+            <article className="gg-card p-5">
+              <div className="flex items-center gap-2">
+                <Radio className="h-5 w-5 text-violet-300" />
+                <h2 className="font-semibold text-white">Latest persisted event</h2>
               </div>
-            ))}
-          </div>
-        </div>
-      </div>
+              {latest ? (
+                <div className="mt-4 space-y-3 text-sm">
+                  <p className={`font-semibold ${eventTone}`}>{latest.source_status} · {eventState}</p>
+                  <p className="break-all text-xs text-slate-400">{latest.source_event_id || 'No confirmed event identity'}</p>
+                  <p className="text-xs text-slate-500">{latest.timestamp || 'Timestamp unavailable'}</p>
+                  <p className="text-xs text-slate-400">{latest.device_id}</p>
+                </div>
+              ) : (
+                <p className="mt-4 text-sm text-slate-500">
+                  {loading ? 'Loading persisted events…' : 'No Layer 2 inference snapshots have been persisted yet.'}
+                </p>
+              )}
+            </article>
+          </section>
 
-      {/* Middle Full-Width Chart: Reconstruction Error Over Time */}
-      <div className="gg-card p-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-          <div>
-            <h3 className="text-[14.5px] font-medium text-[#E9E4F0]">
-              Reconstruction error over time
-            </h3>
-            <div className="flex flex-wrap items-center gap-4 mt-1.5 text-[11.5px] text-[#A6A0B2]">
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#B4A7D6]" />
-                Normal
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-2 h-2 rounded-full bg-[#E5808A]" />
-                Above threshold
-              </span>
-              <span className="inline-flex items-center gap-1.5">
-                <span className="w-4 border-t border-dashed border-[#D9A75A]" />
-                Threshold {threshold.toFixed(4)}
-              </span>
+          <section className="gg-card p-5">
+            <div className="mb-4 flex flex-wrap items-end justify-between gap-2">
+              <div>
+                <h2 className="font-semibold text-white">Actual reconstruction scores</h2>
+                <p className="mt-1 text-xs text-slate-500">Persisted backend inference history; no synthetic points or feature-share estimates.</p>
+              </div>
+              <span className="text-xs text-slate-500">Auto-refreshes every 5 seconds</span>
             </div>
-          </div>
+            <Layer2HistoryChart events={events} threshold={threshold} />
+          </section>
 
-          <div className="flex items-center gap-1.5">
-            {['24 runs', '7 d'].map((tab) => (
-              <button
-                key={tab}
-                onClick={() => setViewWindow(tab)}
-                className={`px-3.5 py-1 rounded-full text-[11.5px] font-medium transition-all cursor-pointer ${
-                  viewWindow === tab ? 'gg-pill-active-soft' : 'gg-pill-outline text-[#9B95A6]'
-                }`}
-              >
-                {tab}
-              </button>
-            ))}
-          </div>
-        </div>
-
-        <div className="h-60 w-full">
-          <ResponsiveContainer width="100%" height="100%">
-            <ComposedChart data={seriesData} margin={{ top: 10, right: 16, left: -18, bottom: 0 }}>
-              <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
-              <ReferenceArea y1={threshold} y2={0.4} fill="rgba(229, 128, 138, 0.05)" />
-              <XAxis
-                dataKey="label"
-                stroke="#7B7587"
-                fontSize={11}
-                tickLine={false}
-                interval="preserveStartEnd"
-                tickFormatter={(val) => (val === 'oldest' || val === 'latest' || val.includes('ago') || val === 'today' ? val : '')}
-              />
-              <YAxis
-                domain={[0, 0.4]}
-                ticks={[0, 0.2, 0.4]}
-                tickFormatter={(v) => (v === 0 ? '0' : v.toFixed(2))}
-                stroke="#7B7587"
-                fontSize={11}
-                tickLine={false}
-                axisLine={false}
-              />
-              <Tooltip
-                contentStyle={{
-                  backgroundColor: '#17131D',
-                  borderColor: 'rgba(200,166,220,0.25)',
-                  borderRadius: '12px',
-                  color: '#F3F0F7',
-                  fontSize: '12px',
-                }}
-                formatter={(val) => [Number(val).toFixed(4), 'Reconstruction Error']}
-              />
-              <ReferenceLine
-                y={threshold}
-                stroke="#D9A75A"
-                strokeDasharray="4 4"
-                strokeWidth={1.5}
-              />
-              <Line
-                type="linear"
-                dataKey="value"
-                stroke="rgba(255,255,255,0.22)"
-                strokeWidth={1.5}
-                dot={(props) => {
-                  const { cx, cy, payload, index } = props;
-                  if (cx == null || cy == null) return null;
-                  const fill = payload.value > threshold ? '#E5808A' : '#B8A8D8';
-                  return (
-                    <circle
-                      key={`dot-${index}`}
-                      cx={cx}
-                      cy={cy}
-                      r={4}
-                      fill={fill}
-                      stroke="#120F16"
-                      strokeWidth={1}
-                    />
-                  );
-                }}
-                activeDot={{ r: 6 }}
-              />
-            </ComposedChart>
-          </ResponsiveContainer>
-        </div>
-      </div>
-
-      {/* Bottom Explanation Banner */}
-      <div className="gg-card-glow-bottom p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-        <div>
-          <h3 className="text-[14px] font-medium text-white">What this means</h3>
-          <p className="text-[12.5px] text-[#B3ADC0] mt-1 max-w-3xl leading-relaxed">
-            {isHighRisk
-              ? 'The last day of readings does not look like the normal days the model learned from. The biggest difference is temperature above the seasonal expectation, which points to heat stress rather than an electrical fault.'
-              : 'All recent sensor windows closely match historical operating patterns. No heat-stress or electrical anomaly signature is currently elevated.'}
-          </p>
-        </div>
-
-        <button
-          onClick={() => navigate('/predictive-maintenance')}
-          className="px-5 py-2.5 rounded-full text-[12.5px] gg-btn-primary shrink-0 cursor-pointer"
-        >
-          Open maintenance plan
-        </button>
-      </div>
+          <section className="gg-card p-5">
+            <h2 className="font-semibold text-white">Persisted Layer 2 source events</h2>
+            {events.length === 0 ? (
+              <p className="mt-3 text-sm text-slate-500">No persisted Layer 2 events are available for this Transformer.</p>
+            ) : (
+              <ul className="mt-3 max-h-72 space-y-2 overflow-auto">
+                {[...events].reverse().map((event, index) => (
+                  <li key={`${event.timestamp}-${event.source_event_id || index}`} className="flex flex-wrap justify-between gap-2 rounded-lg border border-white/10 bg-black/20 p-3 text-xs">
+                    <span className="text-slate-300">
+                      {event.source_status} · {event.payload?.detail?.event_state || 'state unavailable'} · score {event.payload?.overall_score ?? 'N/A'}
+                    </span>
+                    <span className="text-slate-500">{event.timestamp || 'Timestamp unavailable'}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        </>
+      )}
     </div>
   );
 }

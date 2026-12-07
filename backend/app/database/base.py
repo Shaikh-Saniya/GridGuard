@@ -28,3 +28,5 @@ def load_models() -> None:
     import app.modules.reports.models
     import app.modules.telemetry.models
     import app.modules.transformer.models  # noqa: F401
+    import app.modules.transformer.layer1_models  # noqa: F401
+    import app.modules.replay.models  # noqa: F401

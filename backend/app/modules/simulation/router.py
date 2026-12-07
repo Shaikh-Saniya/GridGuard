@@ -2,14 +2,17 @@ import csv
 import io
 import os
 from datetime import datetime, timedelta
+import json
+from pathlib import Path
 from typing import Any
+import uuid
 
 from fastapi import APIRouter, Depends, File, HTTPException, UploadFile
 from pydantic import BaseModel, Field, FiniteFloat
 from sqlalchemy.orm import Session
 
 from app.database.dependencies import get_db
-from app.ml.inference import get_ml_service
+from app.ml.frozen_layer2 import evaluate_frozen_layer2
 from app.modules.maintenance.service import MaintenanceRecommendationService
 from app.modules.telemetry.models import SensorReading
 from app.modules.thermal_stress.service import ThermalStressService
@@ -38,59 +41,205 @@ class ScenarioRequest(BaseModel):
     base_ambient_temperature: FiniteFloat = 32.7
 
 def _find_dataset_file() -> str:
-    candidates = [
-        os.path.join("models", "final_test_results.csv"),
-        os.path.join("backend", "models", "final_test_results.csv"),
-        os.path.join("app", "models", "final_test_results.csv")
-    ]
-    for path in candidates:
-        if os.path.exists(path):
-            return path
-    return ""
+    repo_root = Path(__file__).resolve().parents[4]
+    normal_cases_path = repo_root / "baseline_precheck" / "normal_cases.json"
+    if not normal_cases_path.is_file():
+        return ""
+
+    normal_cases = json.loads(normal_cases_path.read_text(encoding="utf-8"))
+    case = next((item for item in normal_cases.get("cases", []) if item.get("case_id") == "CASE-01"), None)
+    if case is None:
+        return ""
+
+    partition = str(case["source_partition"])
+    model_ready = repo_root / "ml" / "conditional_lstm_vae" / "layer2" / "gridguard_layer2" / "backend" / "data" / "processed" / "model_ready"
+    return str((model_ready / f"{partition}.csv").resolve())
 
 def load_verified_normal_sequence() -> list[dict[str, Any]]:
     csv_path = _find_dataset_file()
-    sequence = []
+    if not csv_path:
+        raise HTTPException(
+            status_code=503,
+            detail="Verified normal dataset is unavailable: held-out test_results.csv was not found.",
+        )
+
     now = datetime.utcnow()
     start_time = now - timedelta(hours=24)
 
-    if csv_path:
-        try:
-            with open(csv_path, "r") as f:
-                reader = csv.DictReader(f)
-                rows = [r for r in reader if r.get("is_anomaly", "").lower() == "false"][:96]
-                for i, r in enumerate(rows):
-                    step_time = start_time + timedelta(minutes=15 * i)
-                    sequence.append({
-                        "step": i + 1,
-                        "timestamp": step_time.strftime("%H:%M"),
-                        "full_timestamp": step_time.isoformat(),
-                        "temperature": float(r.get("raw_temperature", 40.0)),
-                        "ambient_temperature": 32.7,
-                        "current": float(r.get("current", 108.4)),
-                        "voltage": float(r.get("voltage", 228.3)),
-                        "humidity": 54.0,
-                        "vibration": 2.35
-                    })
-        except Exception as e:
-            print(f"Error loading verified normal dataset: {e}")
+    repo_root = Path(__file__).resolve().parents[4]
+    normal_cases = json.loads((repo_root / "baseline_precheck" / "normal_cases.json").read_text(encoding="utf-8"))
+    case = next((item for item in normal_cases.get("cases", []) if item.get("case_id") == "CASE-01"), None)
+    if case is None:
+        raise HTTPException(status_code=503, detail="CASE-01 verified normal configuration is unavailable.")
 
-    if len(sequence) < 96:
-        for i in range(96):
+    start = str(case["source_start"])
+    end = str(case["source_end"])
+    try:
+        with open(csv_path, "r", encoding="utf-8-sig", newline="") as f:
+            rows = [
+                r for r in csv.DictReader(f)
+                if start <= str(r.get("DeviceTimeStamp") or "") <= end
+            ]
+    except (OSError, csv.Error) as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Verified normal dataset could not be read: {exc}",
+        ) from exc
+
+    if len(rows) < 96:
+        raise HTTPException(
+            status_code=503,
+            detail=f"Verified normal dataset has only {len(rows)} source rows; 96 are required.",
+        )
+
+    selected = rows[-96:]
+    sequence = []
+    for i, r in enumerate(selected):
+        try:
+            ati = float(r["ATI"])
+            oti = float(r["OTI"])
+            difference = float(r["OTI_ATI_DIFF"])
+            current = float(r["CURRENT_AGG"])
+            voltage = float(r["VOLTAGE_AGG"])
+        except (KeyError, TypeError, ValueError) as exc:
+            raise HTTPException(
+                status_code=503,
+                detail=f"Verified normal dataset row {i + 1} has missing or invalid model features.",
+            ) from exc
+
+        source_timestamp = str(r.get("DeviceTimeStamp") or "").strip()
+        if source_timestamp:
+            step_time = datetime.fromisoformat(source_timestamp)
+        else:
             step_time = start_time + timedelta(minutes=15 * i)
-            sequence.append({
-                "step": i + 1,
-                "timestamp": step_time.strftime("%H:%M"),
-                "full_timestamp": step_time.isoformat(),
-                "temperature": 40.0,
-                "ambient_temperature": 32.7,
-                "current": 108.4,
-                "voltage": 228.3,
-                "humidity": 54.0,
-                "vibration": 2.35
-            })
+        sequence.append({
+            "step": i + 1,
+            "timestamp": step_time.strftime("%H:%M"),
+            "full_timestamp": step_time.isoformat(),
+            "temperature": ati,
+            "ATI": ati,
+            "OTI": oti,
+            "OTI_ATI_DIFF": difference,
+            "ambient_temperature": 32.7,
+            "current": current,
+            "voltage": voltage,
+            "humidity": 54.0,
+            "vibration": 2.35,
+            "source_timestamp": source_timestamp,
+        })
 
     return sequence
+
+def _evaluate_frozen_sequence(
+    *,
+    transformer_id: str,
+    sequence: list[dict[str, Any]],
+    current_time: datetime,
+) -> dict[str, Any]:
+    device_id = f"{transformer_id}::simulation::{uuid.uuid4().hex}"
+    last_output: dict[str, Any] | None = None
+
+    for index, row in enumerate(sequence):
+        raw_timestamp = row.get("full_timestamp") or row.get("timestamp")
+        timestamp = current_time
+        if raw_timestamp:
+            try:
+                timestamp = datetime.fromisoformat(str(raw_timestamp))
+            except ValueError:
+                try:
+                    timestamp = datetime.strptime(str(raw_timestamp), "%H:%M")
+                except ValueError:
+                    timestamp = current_time
+
+        ati = row.get("ATI", row.get("temperature"))
+        oti = row.get("OTI", ati)
+        difference = row.get("OTI_ATI_DIFF")
+        if difference is None and ati is not None and oti is not None:
+            difference = float(oti) - float(ati)
+
+        last_output = evaluate_frozen_layer2(
+            device_id=device_id,
+            timestamp=timestamp,
+            ati=float(ati) if ati is not None else None,
+            oti=float(oti) if oti is not None else None,
+            oti_ati_diff=float(difference) if difference is not None else None,
+            current_agg=float(row.get("current", row.get("CURRENT_AGG", 0.0))),
+            voltage_agg=float(row.get("voltage", row.get("VOLTAGE_AGG", 0.0))),
+            derive_difference=False,
+        )
+
+    if last_output is None:
+        raise HTTPException(status_code=503, detail="Frozen Layer 2 received no simulation readings.")
+
+    overall_score = last_output.get("overall_score")
+    threshold = last_output.get("threshold")
+    is_available = bool(last_output.get("layer2_available"))
+    is_anomaly = is_available and str(last_output.get("anomaly_status")) in {
+        "exceedance_pending_confirmation",
+        "event_active",
+    }
+    ratio = (
+        float(overall_score) / float(threshold)
+        if overall_score is not None and threshold is not None and float(threshold) > 0
+        else None
+    )
+    anomaly_score = max(0.0, min(1.0, ratio)) if ratio is not None else 0.0
+    health_score = round(100.0 * (1.0 - anomaly_score), 2) if is_available else None
+
+    if ratio is None:
+        risk_category = "UNKNOWN"
+    elif ratio < 1.0:
+        risk_category = "LOW"
+    elif ratio < 1.5:
+        risk_category = "MEDIUM"
+    elif ratio < 3.0:
+        risk_category = "HIGH"
+    else:
+        risk_category = "CRITICAL"
+
+    feature_errors = last_output.get("feature_errors") or {}
+    dominant_signal = max(feature_errors, key=feature_errors.get) if feature_errors else "None"
+    dominant_signal = {
+        "ATI": "Top-oil temperature",
+        "OTI": "Oil temperature",
+        "OTI_ATI_DIFF": "Temperature difference",
+        "CURRENT_AGG": "Current",
+        "VOLTAGE_AGG": "Voltage",
+    }.get(dominant_signal, dominant_signal)
+
+    latest = sequence[-1]
+    return {
+        "anomaly_score": round(anomaly_score, 6),
+        "reconstruction_error": overall_score,
+        "threshold": threshold,
+        "threshold_ratio": round(ratio, 4) if ratio is not None else None,
+        "is_anomaly": is_anomaly,
+        "status": "ANOMALY DETECTED" if is_anomaly else ("NORMAL" if is_available else "INFERENCE UNAVAILABLE"),
+        "health_score": health_score,
+        "risk_category": risk_category,
+        "dominant_signal": dominant_signal,
+        "observation_count": len(sequence),
+        "explanation": (
+            f"96-reading frozen Layer 2 inference. Reconstruction score: "
+            f"{overall_score if overall_score is not None else 'unavailable'}"
+            f"; threshold: {threshold if threshold is not None else 'unavailable'}."
+        ),
+        "ml_mode": "production" if is_available else "unavailable",
+        "model_type": f"Frozen {last_output.get('model_version') or 'Layer 2'} LSTM-VAE",
+        "anomaly_status": last_output.get("anomaly_status"),
+        "inference_status": last_output.get("inference_status"),
+        "window_start": last_output.get("window_start"),
+        "window_end": last_output.get("window_end"),
+        "feature_errors": feature_errors,
+        "raw_features": {
+            "temperature": latest.get("temperature"),
+            "current": latest.get("current"),
+            "voltage": latest.get("voltage"),
+            "humidity": latest.get("humidity"),
+            "vibration": latest.get("vibration"),
+        },
+        "is_complete_sequence": len(sequence) >= 96,
+    }
 
 @router.post("/inject")
 def inject_simulated_telemetry(payload: SimulationInjectPayload, db: Session = Depends(get_db)):
@@ -189,8 +338,11 @@ def inject_simulated_telemetry(payload: SimulationInjectPayload, db: Session = D
     is_complete_sequence = (obs_count >= 96)
     missing_count = max(0, 96 - obs_count)
 
-    ml_service = get_ml_service()
-    ml_result = ml_service.predict_sequence(obs_list, current_time=ts)
+    ml_result = _evaluate_frozen_sequence(
+        transformer_id=payload.transformer_id,
+        sequence=obs_list,
+        current_time=ts,
+    )
     ml_result["is_complete_sequence"] = is_complete_sequence
     notice = (
         "24-Hour (96-observation) sequence evaluated successfully."
@@ -242,8 +394,10 @@ def generate_and_evaluate_sequence(req: ScenarioRequest):
     if scen in ["verified_normal", "dataset_normal"]:
         sequence = load_verified_normal_sequence()
         scenario_label = "VERIFIED NORMAL (DATASET)"
+        dataset_path = _find_dataset_file()
     else:
         scenario_label = scen.upper()
+        dataset_path = None
         base_t = req.base_temperature
         base_c = req.base_current
         base_v = req.base_voltage
@@ -285,8 +439,19 @@ def generate_and_evaluate_sequence(req: ScenarioRequest):
                 "vibration": vib
             })
 
-    ml_service = get_ml_service()
-    ml_result = ml_service.predict_sequence(sequence, current_time=now)
+    inference_time = now
+    if scen in ["verified_normal", "dataset_normal"]:
+        source_timestamp = str(sequence[-1].get("source_timestamp") or "").strip()
+        if source_timestamp:
+            try:
+                inference_time = datetime.fromisoformat(source_timestamp)
+            except ValueError:
+                pass
+    ml_result = _evaluate_frozen_sequence(
+        transformer_id=req.transformer_id,
+        sequence=sequence,
+        current_time=inference_time,
+    )
     ml_result["is_complete_sequence"] = True
 
     maint_eval = MaintenanceRecommendationService.evaluate(
@@ -304,6 +469,8 @@ def generate_and_evaluate_sequence(req: ScenarioRequest):
     return {
         "scenario_type": scenario_label,
         "data_mode": f"SIMULATED SCENARIO ({scenario_label})",
+        "source_dataset": dataset_path,
+        "source_observation_count": len(sequence),
         "is_complete_sequence": True,
         "notice": "AI inference requires 96 observations (24 hours at 15-minute intervals). 96-step sequence evaluated successfully.",
         "observation_count": len(sequence),
@@ -346,8 +513,11 @@ async def evaluate_csv_sequence(file: UploadFile = File(...)):
         except ValueError:
             raise HTTPException(status_code=422, detail=f"Invalid numeric data on row {idx} in CSV file")
 
-    ml_service = get_ml_service()
-    ml_result = ml_service.predict_sequence(obs_list)
+    ml_result = _evaluate_frozen_sequence(
+        transformer_id="CSV-UPLOAD",
+        sequence=obs_list,
+        current_time=datetime.utcnow(),
+    )
     ml_result["is_complete_sequence"] = (len(obs_list) >= 96)
 
     maint_eval = MaintenanceRecommendationService.evaluate(

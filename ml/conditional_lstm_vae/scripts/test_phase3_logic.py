@@ -19,7 +19,11 @@ PROJECT_DIR = SCRIPT_DIR.parent
 if str(PROJECT_DIR) not in sys.path:
     sys.path.insert(0, str(PROJECT_DIR))
 
-from gridguard_lstm_vae.events import EventPolicy, run_event_logic  # noqa: E402
+from gridguard_lstm_vae.events import (  # noqa: E402
+    EndpointEventTracker,
+    EventPolicy,
+    run_event_logic,
+)
 from gridguard_lstm_vae.layer_integration import (  # noqa: E402
     combine_layer_outputs,
     combined_status,
@@ -79,6 +83,26 @@ def test_persistence_confirms_after_n_enter():
 def test_persistence_below_n_enter_confirms_nothing():
     events, _ = run_event_logic(build_frame([1.2] * 8), POLICY)
     assert len(events) == 0
+
+
+def test_entry_threshold_is_strict_and_uses_approved_persistence_policy():
+    tracker = EndpointEventTracker(POLICY)
+    timestamps = pd.date_range("2020-02-05T16:00:00", periods=12, freq="15min")
+
+    equality_results = [tracker.update(ts, ENTRY) for ts in timestamps[:3]]
+    assert all(result["event_state"] == "normal" for result in equality_results)
+    assert all(result["exceeds_entry"] is False for result in equality_results)
+
+    exceedance_results = [
+        tracker.update(ts, ENTRY + 0.01) for ts in timestamps[3:12]
+    ]
+    assert [result["event_state"] for result in exceedance_results[:8]] == [
+        "pending_exceedance"
+    ] * 8
+    assert exceedance_results[-1]["event_state"] == "event_exceedance"
+    assert exceedance_results[-1]["event_confirmed"]["n_enter"] == 9
+    assert POLICY.exit_ratio == 0.80
+    assert POLICY.n_exit == 3
 
 
 def test_counter_resets_on_timestamp_gap():

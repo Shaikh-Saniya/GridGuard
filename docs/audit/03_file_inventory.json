@@ -1,0 +1,6185 @@
+[
+  {
+    "path": "backend/alembic/env.py",
+    "subsystem": "other",
+    "lines": 54,
+    "public_symbols": [
+      {
+        "name": "run_migrations_offline",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function run_migrations_offline"
+      },
+      {
+        "name": "run_migrations_online",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function run_migrations_online"
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config",
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "alembic",
+      "logging",
+      "os",
+      "sqlalchemy",
+      "sys"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/alembic/versions/4c2a1f7e9b10_add_motor_tables.py",
+    "subsystem": "other",
+    "lines": 279,
+    "public_symbols": [
+      {
+        "name": "upgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function upgrade"
+      },
+      {
+        "name": "downgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function downgrade"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "alembic",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/alembic/versions/b7c1d2e3f4a5_add_motor_simulation_source.py",
+    "subsystem": "other",
+    "lines": 55,
+    "public_symbols": [
+      {
+        "name": "upgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function upgrade"
+      },
+      {
+        "name": "downgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function downgrade"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "alembic",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/alembic/versions/c3d4e5f6a7b8_add_layer3_incident_tables.py",
+    "subsystem": "other",
+    "lines": 323,
+    "public_symbols": [
+      {
+        "name": "upgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function upgrade"
+      },
+      {
+        "name": "downgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function downgrade"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "alembic",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/alembic/versions/d4e5f6a7b8c9_add_transformer_source_deductions.py",
+    "subsystem": "other",
+    "lines": 30,
+    "public_symbols": [
+      {
+        "name": "upgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function upgrade"
+      },
+      {
+        "name": "downgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function downgrade"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "alembic",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/alembic/versions/f1a2b3c4d5e6_add_motor_devices_and_trips.py",
+    "subsystem": "other",
+    "lines": 46,
+    "public_symbols": [
+      {
+        "name": "upgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function upgrade"
+      },
+      {
+        "name": "downgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function downgrade"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "alembic",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/alembic/versions/faea4dc1dd55_initial_gridguard_schema.py",
+    "subsystem": "other",
+    "lines": 179,
+    "public_symbols": [
+      {
+        "name": "upgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function upgrade"
+      },
+      {
+        "name": "downgrade",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function downgrade"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "alembic",
+      "sqlalchemy",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/__init__.py",
+    "subsystem": "other",
+    "lines": 0,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/api/__init__.py",
+    "subsystem": "shared",
+    "lines": 0,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/api/deps.py",
+    "subsystem": "shared",
+    "lines": 51,
+    "public_symbols": [
+      {
+        "name": "get_current_user",
+        "kind": "function",
+        "signature": "(db, token)",
+        "purpose": "Function get_current_user"
+      },
+      {
+        "name": "require_user",
+        "kind": "function",
+        "signature": "(current_user)",
+        "purpose": "Function require_user"
+      },
+      {
+        "name": "require_auth",
+        "kind": "function",
+        "signature": "(current_user)",
+        "purpose": "Enforce JWT authentication when ``AUTH_REQUIRED`` is enabled."
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config",
+      "app.core.security",
+      "app.database.dependencies",
+      "app.modules.auth.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/api/v1/__init__.py",
+    "subsystem": "shared",
+    "lines": 0,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/api/v1/router.py",
+    "subsystem": "shared",
+    "lines": 46,
+    "public_symbols": [],
+    "imports_from_project": [
+      "app.api.deps",
+      "app.modules.alerts.router",
+      "app.modules.anomaly.router",
+      "app.modules.auth.router",
+      "app.modules.dashboard.router",
+      "app.modules.environment.router",
+      "app.modules.maintenance.router",
+      "app.modules.motor.routes",
+      "app.modules.reports.router",
+      "app.modules.simulation.router",
+      "app.modules.simulation.simulator_router",
+      "app.modules.telemetry.router",
+      "app.modules.thermal_stress.router",
+      "app.modules.transformer.demo_router",
+      "app.modules.transformer.router"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/api/v1/ws.py",
+    "subsystem": "shared",
+    "lines": 58,
+    "public_symbols": [
+      {
+        "name": "ConnectionManager",
+        "kind": "class",
+        "signature": "class ConnectionManager",
+        "purpose": "Class ConnectionManager"
+      },
+      {
+        "name": "broadcast_telemetry",
+        "kind": "function",
+        "signature": "(transformer_code, payload)",
+        "purpose": "Push a flat telemetry frame to every subscriber of a transformer."
+      },
+      {
+        "name": "websocket_endpoint",
+        "kind": "function",
+        "signature": "(websocket, transformer_id)",
+        "purpose": "Function websocket_endpoint"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "asyncio",
+      "fastapi"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/core/__init__.py",
+    "subsystem": "shared",
+    "lines": 0,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/core/config.py",
+    "subsystem": "shared",
+    "lines": 61,
+    "public_symbols": [
+      {
+        "name": "Settings",
+        "kind": "class",
+        "signature": "class Settings",
+        "purpose": "Class Settings"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "os",
+      "pathlib",
+      "pydantic",
+      "pydantic_settings",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/core/exceptions.py",
+    "subsystem": "shared",
+    "lines": 54,
+    "public_symbols": [
+      {
+        "name": "AppError",
+        "kind": "class",
+        "signature": "class AppError",
+        "purpose": "Base class for expected, client-safe application errors."
+      },
+      {
+        "name": "NotFoundError",
+        "kind": "class",
+        "signature": "class NotFoundError",
+        "purpose": "Class NotFoundError"
+      },
+      {
+        "name": "ConflictError",
+        "kind": "class",
+        "signature": "class ConflictError",
+        "purpose": "Class ConflictError"
+      },
+      {
+        "name": "error_body",
+        "kind": "function",
+        "signature": "(code, message)",
+        "purpose": "Function error_body"
+      },
+      {
+        "name": "register_exception_handlers",
+        "kind": "function",
+        "signature": "(app)",
+        "purpose": "Function register_exception_handlers"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "logging"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/core/lifespan.py",
+    "subsystem": "shared",
+    "lines": 31,
+    "public_symbols": [
+      {
+        "name": "lifespan",
+        "kind": "function",
+        "signature": "(app)",
+        "purpose": "Function lifespan"
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config",
+      "app.core.logging"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "contextlib",
+      "fastapi",
+      "logging"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/core/logging.py",
+    "subsystem": "shared",
+    "lines": 24,
+    "public_symbols": [
+      {
+        "name": "configure_logging",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function configure_logging"
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "logging",
+      "sys"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/core/security.py",
+    "subsystem": "shared",
+    "lines": 44,
+    "public_symbols": [
+      {
+        "name": "get_password_hash",
+        "kind": "function",
+        "signature": "(password)",
+        "purpose": "Function get_password_hash"
+      },
+      {
+        "name": "verify_password",
+        "kind": "function",
+        "signature": "(plain_password, hashed_password)",
+        "purpose": "Function verify_password"
+      },
+      {
+        "name": "create_access_token",
+        "kind": "function",
+        "signature": "(subject, expires_delta)",
+        "purpose": "Function create_access_token"
+      },
+      {
+        "name": "decode_access_token",
+        "kind": "function",
+        "signature": "(token)",
+        "purpose": "Function decode_access_token"
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "hashlib",
+      "jwt",
+      "os",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/database/__init__.py",
+    "subsystem": "shared",
+    "lines": 6,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/database/base.py",
+    "subsystem": "shared",
+    "lines": 30,
+    "public_symbols": [
+      {
+        "name": "load_models",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Import every ORM model module so it registers on ``Base.metadata``."
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/database/dependencies.py",
+    "subsystem": "shared",
+    "lines": 15,
+    "public_symbols": [
+      {
+        "name": "get_db",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function get_db"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.session"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "collections",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/database/session.py",
+    "subsystem": "shared",
+    "lines": 18,
+    "public_symbols": [],
+    "imports_from_project": [
+      "app.core.config"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/integrations/__init__.py",
+    "subsystem": "other",
+    "lines": 0,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/integrations/weather/__init__.py",
+    "subsystem": "other",
+    "lines": 0,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/integrations/weather/client.py",
+    "subsystem": "other",
+    "lines": 166,
+    "public_symbols": [
+      {
+        "name": "WeatherService",
+        "kind": "class",
+        "signature": "class WeatherService",
+        "purpose": "Service for environmental and El Ni\u00f1o / ENSO data integration."
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "httpx",
+      "logging",
+      "re",
+      "typing",
+      "urllib"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/main.py",
+    "subsystem": "other",
+    "lines": 62,
+    "public_symbols": [
+      {
+        "name": "create_app",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function create_app"
+      }
+    ],
+    "imports_from_project": [
+      "app.api.v1.router",
+      "app.api.v1.ws",
+      "app.core.config",
+      "app.core.exceptions",
+      "app.core.lifespan",
+      "app.modules.motor.ws"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "logging"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/ml/__init__.py",
+    "subsystem": "other",
+    "lines": 0,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/ml/artifact_registry.py",
+    "subsystem": "other",
+    "lines": 69,
+    "public_symbols": [
+      {
+        "name": "ModelArtifacts",
+        "kind": "class",
+        "signature": "class ModelArtifacts",
+        "purpose": "Class ModelArtifacts"
+      },
+      {
+        "name": "ArtifactRegistry",
+        "kind": "class",
+        "signature": "class ArtifactRegistry",
+        "purpose": "Registry for the active transformer inference artifacts."
+      },
+      {
+        "name": "get_artifact_registry",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function get_artifact_registry"
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "dataclasses",
+      "pathlib"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/ml/inference.py",
+    "subsystem": "other",
+    "lines": 287,
+    "public_symbols": [
+      {
+        "name": "InferenceError",
+        "kind": "class",
+        "signature": "class InferenceError",
+        "purpose": "Raised when the configured production model cannot serve a prediction."
+      },
+      {
+        "name": "BaseMLInferenceService",
+        "kind": "class",
+        "signature": "class BaseMLInferenceService",
+        "purpose": "Class BaseMLInferenceService"
+      },
+      {
+        "name": "MockMLInferenceService",
+        "kind": "class",
+        "signature": "class MockMLInferenceService",
+        "purpose": "Development heuristic. ``ml_mode`` is always ``mock``."
+      },
+      {
+        "name": "RealMLInferenceService",
+        "kind": "class",
+        "signature": "class RealMLInferenceService",
+        "purpose": "LSTM autoencoder inference backed by a single configured artifact set."
+      },
+      {
+        "name": "get_ml_service",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Return the process-wide inference service."
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config",
+      "app.ml.artifact_registry",
+      "app.ml.model_loader",
+      "app.ml.preprocessing"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "functools",
+      "numpy",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/ml/model_loader.py",
+    "subsystem": "other",
+    "lines": 119,
+    "public_symbols": [
+      {
+        "name": "LoadedArtifacts",
+        "kind": "class",
+        "signature": "class LoadedArtifacts",
+        "purpose": "Class LoadedArtifacts"
+      },
+      {
+        "name": "load_artifacts",
+        "kind": "function",
+        "signature": "(registry)",
+        "purpose": "Function load_artifacts"
+      }
+    ],
+    "imports_from_project": [
+      "app.ml.artifact_registry"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "dataclasses",
+      "json",
+      "logging",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/ml/preprocessing.py",
+    "subsystem": "other",
+    "lines": 61,
+    "public_symbols": [
+      {
+        "name": "expected_temperature",
+        "kind": "function",
+        "signature": "(monthly_medians, overall_median, current_time)",
+        "purpose": "Function expected_temperature"
+      },
+      {
+        "name": "pad_or_trim",
+        "kind": "function",
+        "signature": "(observations, window_size)",
+        "purpose": "Ensure exactly ``window_size`` observations, keeping the latest window."
+      },
+      {
+        "name": "build_feature_matrix",
+        "kind": "function",
+        "signature": "(observations, features, expected_temp, window_size)",
+        "purpose": "Return a float32 ``(window_size, n_features)`` matrix in metadata order."
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "numpy",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/__init__.py",
+    "subsystem": "other",
+    "lines": 0,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/alerts/models.py",
+    "subsystem": "transformer",
+    "lines": 20,
+    "public_symbols": [
+      {
+        "name": "Alert",
+        "kind": "class",
+        "signature": "class Alert",
+        "purpose": "Class Alert"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/alerts/repository.py",
+    "subsystem": "transformer",
+    "lines": 51,
+    "public_symbols": [
+      {
+        "name": "AlertRepository",
+        "kind": "class",
+        "signature": "class AlertRepository",
+        "purpose": "Class AlertRepository"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.alerts.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "builtins",
+      "datetime",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/alerts/router.py",
+    "subsystem": "transformer",
+    "lines": 37,
+    "public_symbols": [
+      {
+        "name": "get_alerts",
+        "kind": "function",
+        "signature": "(transformer_id, acknowledged, limit, db)",
+        "purpose": "Function get_alerts"
+      },
+      {
+        "name": "acknowledge_alert",
+        "kind": "function",
+        "signature": "(alert_id, db)",
+        "purpose": "Function acknowledge_alert"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.alerts.repository",
+      "app.modules.alerts.schemas",
+      "app.modules.transformer.repository"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/alerts/schemas.py",
+    "subsystem": "transformer",
+    "lines": 23,
+    "public_symbols": [
+      {
+        "name": "AlertBase",
+        "kind": "class",
+        "signature": "class AlertBase",
+        "purpose": "Class AlertBase"
+      },
+      {
+        "name": "AlertCreate",
+        "kind": "class",
+        "signature": "class AlertCreate",
+        "purpose": "Class AlertCreate"
+      },
+      {
+        "name": "AlertResponse",
+        "kind": "class",
+        "signature": "class AlertResponse",
+        "purpose": "Class AlertResponse"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/alerts/service.py",
+    "subsystem": "transformer",
+    "lines": 87,
+    "public_symbols": [
+      {
+        "name": "AlertService",
+        "kind": "class",
+        "signature": "class AlertService",
+        "purpose": "Evaluates incoming telemetry & health metrics to generate alerts."
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.alerts.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/anomaly/models.py",
+    "subsystem": "transformer",
+    "lines": 21,
+    "public_symbols": [
+      {
+        "name": "AnomalyResult",
+        "kind": "class",
+        "signature": "class AnomalyResult",
+        "purpose": "Class AnomalyResult"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/anomaly/repository.py",
+    "subsystem": "transformer",
+    "lines": 24,
+    "public_symbols": [
+      {
+        "name": "AnomalyResultRepository",
+        "kind": "class",
+        "signature": "class AnomalyResultRepository",
+        "purpose": "Class AnomalyResultRepository"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.anomaly.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/anomaly/router.py",
+    "subsystem": "transformer",
+    "lines": 81,
+    "public_symbols": [
+      {
+        "name": "get_anomaly_detection_status",
+        "kind": "function",
+        "signature": "(transformer_id, db)",
+        "purpose": "Function get_anomaly_detection_status"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.ml.inference",
+      "app.modules.anomaly.repository",
+      "app.modules.anomaly.schemas",
+      "app.modules.telemetry.repository",
+      "app.modules.transformer.repository"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/anomaly/schemas.py",
+    "subsystem": "transformer",
+    "lines": 34,
+    "public_symbols": [
+      {
+        "name": "AnomalyResultResponse",
+        "kind": "class",
+        "signature": "class AnomalyResultResponse",
+        "purpose": "Class AnomalyResultResponse"
+      },
+      {
+        "name": "ReconstructionPoint",
+        "kind": "class",
+        "signature": "class ReconstructionPoint",
+        "purpose": "Class ReconstructionPoint"
+      },
+      {
+        "name": "AnomalyHistoryResponse",
+        "kind": "class",
+        "signature": "class AnomalyHistoryResponse",
+        "purpose": "Class AnomalyHistoryResponse"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/auth/models.py",
+    "subsystem": "other",
+    "lines": 18,
+    "public_symbols": [
+      {
+        "name": "User",
+        "kind": "class",
+        "signature": "class User",
+        "purpose": "Class User"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/auth/repository.py",
+    "subsystem": "other",
+    "lines": 29,
+    "public_symbols": [
+      {
+        "name": "UserRepository",
+        "kind": "class",
+        "signature": "class UserRepository",
+        "purpose": "Class UserRepository"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.auth.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/auth/router.py",
+    "subsystem": "other",
+    "lines": 40,
+    "public_symbols": [
+      {
+        "name": "get_auth_service",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function get_auth_service"
+      },
+      {
+        "name": "register",
+        "kind": "function",
+        "signature": "(user_in, service)",
+        "purpose": "Function register"
+      },
+      {
+        "name": "login",
+        "kind": "function",
+        "signature": "(login_in, service)",
+        "purpose": "Function login"
+      },
+      {
+        "name": "get_me",
+        "kind": "function",
+        "signature": "(current_user)",
+        "purpose": "Function get_me"
+      }
+    ],
+    "imports_from_project": [
+      "app.api.deps",
+      "app.database.dependencies",
+      "app.modules.auth.models",
+      "app.modules.auth.repository",
+      "app.modules.auth.schemas",
+      "app.modules.auth.service"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/auth/schemas.py",
+    "subsystem": "other",
+    "lines": 29,
+    "public_symbols": [
+      {
+        "name": "UserBase",
+        "kind": "class",
+        "signature": "class UserBase",
+        "purpose": "Class UserBase"
+      },
+      {
+        "name": "UserCreate",
+        "kind": "class",
+        "signature": "class UserCreate",
+        "purpose": "Class UserCreate"
+      },
+      {
+        "name": "UserLogin",
+        "kind": "class",
+        "signature": "class UserLogin",
+        "purpose": "Class UserLogin"
+      },
+      {
+        "name": "UserResponse",
+        "kind": "class",
+        "signature": "class UserResponse",
+        "purpose": "Class UserResponse"
+      },
+      {
+        "name": "Token",
+        "kind": "class",
+        "signature": "class Token",
+        "purpose": "Class Token"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/auth/service.py",
+    "subsystem": "other",
+    "lines": 35,
+    "public_symbols": [
+      {
+        "name": "AuthService",
+        "kind": "class",
+        "signature": "class AuthService",
+        "purpose": "Class AuthService"
+      }
+    ],
+    "imports_from_project": [
+      "app.core.security",
+      "app.modules.auth.models",
+      "app.modules.auth.repository"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/dashboard/models.py",
+    "subsystem": "other",
+    "lines": 17,
+    "public_symbols": [
+      {
+        "name": "HealthScore",
+        "kind": "class",
+        "signature": "class HealthScore",
+        "purpose": "Class HealthScore"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/dashboard/repository.py",
+    "subsystem": "other",
+    "lines": 27,
+    "public_symbols": [
+      {
+        "name": "HealthScoreRepository",
+        "kind": "class",
+        "signature": "class HealthScoreRepository",
+        "purpose": "Class HealthScoreRepository"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.dashboard.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/dashboard/router.py",
+    "subsystem": "other",
+    "lines": 109,
+    "public_symbols": [
+      {
+        "name": "get_dashboard_summary",
+        "kind": "function",
+        "signature": "(transformer_id, range, db)",
+        "purpose": "Function get_dashboard_summary"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.ml.inference",
+      "app.modules.alerts.repository",
+      "app.modules.dashboard.repository",
+      "app.modules.dashboard.schemas",
+      "app.modules.dashboard.service",
+      "app.modules.telemetry.repository",
+      "app.modules.thermal_stress.service",
+      "app.modules.transformer.repository"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/dashboard/schemas.py",
+    "subsystem": "other",
+    "lines": 28,
+    "public_symbols": [
+      {
+        "name": "HealthTrendPoint",
+        "kind": "class",
+        "signature": "class HealthTrendPoint",
+        "purpose": "Class HealthTrendPoint"
+      },
+      {
+        "name": "DashboardSummaryResponse",
+        "kind": "class",
+        "signature": "class DashboardSummaryResponse",
+        "purpose": "Class DashboardSummaryResponse"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/dashboard/service.py",
+    "subsystem": "other",
+    "lines": 6,
+    "public_symbols": [
+      {
+        "name": "get_health_status",
+        "kind": "function",
+        "signature": "(health_score)",
+        "purpose": "Function get_health_status"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/environment/models.py",
+    "subsystem": "other",
+    "lines": 25,
+    "public_symbols": [
+      {
+        "name": "EnvironmentalReading",
+        "kind": "class",
+        "signature": "class EnvironmentalReading",
+        "purpose": "Class EnvironmentalReading"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/environment/repository.py",
+    "subsystem": "other",
+    "lines": 20,
+    "public_symbols": [
+      {
+        "name": "EnvironmentalReadingRepository",
+        "kind": "class",
+        "signature": "class EnvironmentalReadingRepository",
+        "purpose": "Class EnvironmentalReadingRepository"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.environment.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/environment/router.py",
+    "subsystem": "other",
+    "lines": 55,
+    "public_symbols": [
+      {
+        "name": "get_environment_summary",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function get_environment_summary"
+      },
+      {
+        "name": "get_current_environment",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function get_current_environment"
+      },
+      {
+        "name": "get_enso_status",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function get_enso_status"
+      },
+      {
+        "name": "get_oni_latest",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function get_oni_latest"
+      },
+      {
+        "name": "get_oni_history",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function get_oni_history"
+      },
+      {
+        "name": "get_environment_history",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function get_environment_history"
+      }
+    ],
+    "imports_from_project": [
+      "app.integrations.weather.client",
+      "app.modules.environment.schemas"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/environment/schemas.py",
+    "subsystem": "other",
+    "lines": 40,
+    "public_symbols": [
+      {
+        "name": "EnvironmentReadingBase",
+        "kind": "class",
+        "signature": "class EnvironmentReadingBase",
+        "purpose": "Class EnvironmentReadingBase"
+      },
+      {
+        "name": "EnvironmentReadingResponse",
+        "kind": "class",
+        "signature": "class EnvironmentReadingResponse",
+        "purpose": "Class EnvironmentReadingResponse"
+      },
+      {
+        "name": "EnvironmentSummary",
+        "kind": "class",
+        "signature": "class EnvironmentSummary",
+        "purpose": "Class EnvironmentSummary"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/__init__.py",
+    "subsystem": "other",
+    "lines": 36,
+    "public_symbols": [],
+    "imports_from_project": [
+      "app.modules.incidents.constants",
+      "app.modules.incidents.engine",
+      "app.modules.incidents.schemas"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/adapters.py",
+    "subsystem": "other",
+    "lines": 209,
+    "public_symbols": [
+      {
+        "name": "to_zone",
+        "kind": "function",
+        "signature": "(source_timezone)",
+        "purpose": "Resolve the source timezone, defaulting to UTC for naive source stamps."
+      },
+      {
+        "name": "normalize_utc",
+        "kind": "function",
+        "signature": "(value, source_tz)",
+        "purpose": "Normalize a source timestamp to timezone-aware UTC."
+      },
+      {
+        "name": "layer1_alert_to_snapshot",
+        "kind": "function",
+        "signature": "(alert)",
+        "purpose": "Convert a Layer 1 ``Alert.to_dict()`` payload into a source snapshot."
+      },
+      {
+        "name": "layer2_output_to_snapshot",
+        "kind": "function",
+        "signature": "(output)",
+        "purpose": "Convert a Layer 2 ``Layer2Output.to_dict()`` payload into a snapshot."
+      },
+      {
+        "name": "source_event_snapshot_version",
+        "kind": "function",
+        "signature": "(snapshot)",
+        "purpose": "Function source_event_snapshot_version"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.incidents.constants",
+      "app.modules.incidents.schemas"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "datetime",
+      "typing",
+      "zoneinfo"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/constants.py",
+    "subsystem": "other",
+    "lines": 90,
+    "public_symbols": [
+      {
+        "name": "sql_in",
+        "kind": "function",
+        "signature": "(values)",
+        "purpose": "Return a comma-separated SQL literal list for a CHECK constraint."
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/engine.py",
+    "subsystem": "other",
+    "lines": 590,
+    "public_symbols": [
+      {
+        "name": "AssociationContext",
+        "kind": "class",
+        "signature": "class AssociationContext",
+        "purpose": "Class AssociationContext"
+      },
+      {
+        "name": "IngestResult",
+        "kind": "class",
+        "signature": "class IngestResult",
+        "purpose": "Class IngestResult"
+      },
+      {
+        "name": "DerivedUnifiedState",
+        "kind": "class",
+        "signature": "class DerivedUnifiedState",
+        "purpose": "Class DerivedUnifiedState"
+      },
+      {
+        "name": "Layer3DecisionEngine",
+        "kind": "class",
+        "signature": "class Layer3DecisionEngine",
+        "purpose": "Unified incident decision engine (Phase 4)."
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.incidents",
+      "app.modules.incidents.adapters",
+      "app.modules.incidents.constants",
+      "app.modules.incidents.models.incident_source_link",
+      "app.modules.incidents.models.layer_source_event",
+      "app.modules.incidents.models.unified_incident",
+      "app.modules.incidents.schemas"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "dataclasses",
+      "datetime",
+      "sqlalchemy",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/models/__init__.py",
+    "subsystem": "other",
+    "lines": 19,
+    "public_symbols": [],
+    "imports_from_project": [
+      "app.modules.incidents.models.incident_critical_episode",
+      "app.modules.incidents.models.incident_event_history",
+      "app.modules.incidents.models.incident_severity_history",
+      "app.modules.incidents.models.incident_source_link",
+      "app.modules.incidents.models.layer_source_event",
+      "app.modules.incidents.models.unified_incident"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/models/incident_critical_episode.py",
+    "subsystem": "other",
+    "lines": 53,
+    "public_symbols": [
+      {
+        "name": "IncidentCriticalEpisode",
+        "kind": "class",
+        "signature": "class IncidentCriticalEpisode",
+        "purpose": "Class IncidentCriticalEpisode"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/models/incident_event_history.py",
+    "subsystem": "other",
+    "lines": 59,
+    "public_symbols": [
+      {
+        "name": "IncidentEventHistory",
+        "kind": "class",
+        "signature": "class IncidentEventHistory",
+        "purpose": "Class IncidentEventHistory"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base",
+      "app.modules.incidents.constants"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/models/incident_severity_history.py",
+    "subsystem": "other",
+    "lines": 59,
+    "public_symbols": [
+      {
+        "name": "IncidentSeverityHistory",
+        "kind": "class",
+        "signature": "class IncidentSeverityHistory",
+        "purpose": "Class IncidentSeverityHistory"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base",
+      "app.modules.incidents.constants"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/models/incident_source_link.py",
+    "subsystem": "other",
+    "lines": 48,
+    "public_symbols": [
+      {
+        "name": "IncidentSourceLink",
+        "kind": "class",
+        "signature": "class IncidentSourceLink",
+        "purpose": "Class IncidentSourceLink"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/models/layer_source_event.py",
+    "subsystem": "other",
+    "lines": 114,
+    "public_symbols": [
+      {
+        "name": "LayerSourceEvent",
+        "kind": "class",
+        "signature": "class LayerSourceEvent",
+        "purpose": "Class LayerSourceEvent"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base",
+      "app.modules.incidents.constants"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/models/unified_incident.py",
+    "subsystem": "other",
+    "lines": 96,
+    "public_symbols": [
+      {
+        "name": "UnifiedIncident",
+        "kind": "class",
+        "signature": "class UnifiedIncident",
+        "purpose": "Class UnifiedIncident"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base",
+      "app.modules.incidents.constants"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/repository.py",
+    "subsystem": "other",
+    "lines": 449,
+    "public_symbols": [
+      {
+        "name": "SourceEventAlreadyLinkedError",
+        "kind": "class",
+        "signature": "class SourceEventAlreadyLinkedError",
+        "purpose": "Raised when a source event is already linked to a different incident."
+      },
+      {
+        "name": "compute_source_fingerprint",
+        "kind": "function",
+        "signature": "(snapshot)",
+        "purpose": "Composite fingerprint for a source snapshot."
+      },
+      {
+        "name": "compute_incident_key",
+        "kind": "function",
+        "signature": "(device_id, demo_run_id, first_detected_at_utc, disambiguator)",
+        "purpose": "Function compute_incident_key"
+      },
+      {
+        "name": "find_source_event_by_event_id",
+        "kind": "function",
+        "signature": "(db, source_layer, device_id, source_event_id)",
+        "purpose": "Look up the most recent source-event snapshot by source event identity."
+      },
+      {
+        "name": "upsert_source_event_snapshot",
+        "kind": "function",
+        "signature": "(db, snapshot)",
+        "purpose": "Insert or refresh one source snapshot. Identity is never changed."
+      },
+      {
+        "name": "get_or_create_incident",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Return the incident for ``incident_key`` or create it idempotently."
+      },
+      {
+        "name": "link_source_to_incident",
+        "kind": "function",
+        "signature": "(db, incident, source_row)",
+        "purpose": "Link a source event to an incident at most once."
+      },
+      {
+        "name": "append_severity_history",
+        "kind": "function",
+        "signature": "(db, incident)",
+        "purpose": "Append a severity transition once and refresh current severity."
+      },
+      {
+        "name": "append_event_history",
+        "kind": "function",
+        "signature": "(db, incident)",
+        "purpose": "Append a unified state transition once and refresh incident status."
+      },
+      {
+        "name": "register_critical_episode",
+        "kind": "function",
+        "signature": "(db, incident)",
+        "purpose": "Record a unified critical episode exactly once."
+      },
+      {
+        "name": "close_critical_episode",
+        "kind": "function",
+        "signature": "(db, incident)",
+        "purpose": "Close the matching open critical episode, if any. Idempotent."
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.incidents.constants",
+      "app.modules.incidents.models.incident_critical_episode",
+      "app.modules.incidents.models.incident_event_history",
+      "app.modules.incidents.models.incident_severity_history",
+      "app.modules.incidents.models.incident_source_link",
+      "app.modules.incidents.models.layer_source_event",
+      "app.modules.incidents.models.unified_incident",
+      "app.modules.incidents.schemas"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "datetime",
+      "hashlib",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/incidents/schemas.py",
+    "subsystem": "other",
+    "lines": 242,
+    "public_symbols": [
+      {
+        "name": "SourceEventSnapshotIn",
+        "kind": "class",
+        "signature": "class SourceEventSnapshotIn",
+        "purpose": "Normalized source-event snapshot accepted by Layer 3."
+      },
+      {
+        "name": "SourceEventSnapshotOut",
+        "kind": "class",
+        "signature": "class SourceEventSnapshotOut",
+        "purpose": "Class SourceEventSnapshotOut"
+      },
+      {
+        "name": "UnifiedIncidentOut",
+        "kind": "class",
+        "signature": "class UnifiedIncidentOut",
+        "purpose": "Class UnifiedIncidentOut"
+      },
+      {
+        "name": "IncidentSourceOut",
+        "kind": "class",
+        "signature": "class IncidentSourceOut",
+        "purpose": "Class IncidentSourceOut"
+      },
+      {
+        "name": "SeverityHistoryOut",
+        "kind": "class",
+        "signature": "class SeverityHistoryOut",
+        "purpose": "Class SeverityHistoryOut"
+      },
+      {
+        "name": "EventHistoryOut",
+        "kind": "class",
+        "signature": "class EventHistoryOut",
+        "purpose": "Class EventHistoryOut"
+      },
+      {
+        "name": "CriticalEpisodeOut",
+        "kind": "class",
+        "signature": "class CriticalEpisodeOut",
+        "purpose": "Class CriticalEpisodeOut"
+      },
+      {
+        "name": "IncidentDetailOut",
+        "kind": "class",
+        "signature": "class IncidentDetailOut",
+        "purpose": "Class IncidentDetailOut"
+      },
+      {
+        "name": "DedupeResult",
+        "kind": "class",
+        "signature": "class DedupeResult",
+        "purpose": "Result of an idempotent snapshot/link/append operation."
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.incidents.constants"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "datetime",
+      "pydantic",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/maintenance/models.py",
+    "subsystem": "other",
+    "lines": 20,
+    "public_symbols": [
+      {
+        "name": "MaintenanceRecommendation",
+        "kind": "class",
+        "signature": "class MaintenanceRecommendation",
+        "purpose": "Class MaintenanceRecommendation"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/maintenance/repository.py",
+    "subsystem": "other",
+    "lines": 21,
+    "public_symbols": [
+      {
+        "name": "MaintenanceRepository",
+        "kind": "class",
+        "signature": "class MaintenanceRepository",
+        "purpose": "Class MaintenanceRepository"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.maintenance.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/maintenance/router.py",
+    "subsystem": "other",
+    "lines": 82,
+    "public_symbols": [
+      {
+        "name": "get_predictive_maintenance",
+        "kind": "function",
+        "signature": "(transformer_id, db)",
+        "purpose": "Function get_predictive_maintenance"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.ml.inference",
+      "app.modules.maintenance.schemas",
+      "app.modules.maintenance.service",
+      "app.modules.telemetry.repository",
+      "app.modules.thermal_stress.service",
+      "app.modules.transformer.repository"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/maintenance/schemas.py",
+    "subsystem": "other",
+    "lines": 27,
+    "public_symbols": [
+      {
+        "name": "RecommendedAction",
+        "kind": "class",
+        "signature": "class RecommendedAction",
+        "purpose": "Class RecommendedAction"
+      },
+      {
+        "name": "MaintenanceResponse",
+        "kind": "class",
+        "signature": "class MaintenanceResponse",
+        "purpose": "Class MaintenanceResponse"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/maintenance/service.py",
+    "subsystem": "other",
+    "lines": 91,
+    "public_symbols": [
+      {
+        "name": "MaintenanceRecommendationService",
+        "kind": "class",
+        "signature": "class MaintenanceRecommendationService",
+        "purpose": "Rule-based predictive maintenance decision-support recommendation engine."
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/__init__.py",
+    "subsystem": "motor",
+    "lines": 1,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/alerting.py",
+    "subsystem": "motor",
+    "lines": 74,
+    "public_symbols": [
+      {
+        "name": "dedupe_key",
+        "kind": "function",
+        "signature": "(motor_id, source, alert_kind, rule_id, reason_code)",
+        "purpose": "Function dedupe_key"
+      },
+      {
+        "name": "qualifying_trigger",
+        "kind": "function",
+        "signature": "(previous_level, new_level)",
+        "purpose": "Function qualifying_trigger"
+      },
+      {
+        "name": "process_rule_alerts",
+        "kind": "function",
+        "signature": "(db, motor_id, run_id, source, rule_results)",
+        "purpose": "Function process_rule_alerts"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.models.motor_alert",
+      "app.modules.motor.models.motor_alert_hit_history"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "os",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/baseline.py",
+    "subsystem": "motor",
+    "lines": 74,
+    "public_symbols": [
+      {
+        "name": "BaselineStore",
+        "kind": "class",
+        "signature": "class BaselineStore",
+        "purpose": "Class BaselineStore"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "threading"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/config.py",
+    "subsystem": "motor",
+    "lines": 95,
+    "public_symbols": [
+      {
+        "name": "MotorConfig",
+        "kind": "class",
+        "signature": "class MotorConfig",
+        "purpose": "Class MotorConfig"
+      },
+      {
+        "name": "load_motor_config",
+        "kind": "function",
+        "signature": "(path)",
+        "purpose": "Function load_motor_config"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "dataclasses",
+      "pathlib",
+      "typing",
+      "yaml"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/data_quality.py",
+    "subsystem": "motor",
+    "lines": 8,
+    "public_symbols": [
+      {
+        "name": "calculate_data_quality",
+        "kind": "function",
+        "signature": "(validity_status)",
+        "purpose": "Function calculate_data_quality"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/dummy_feed.py",
+    "subsystem": "motor",
+    "lines": 62,
+    "public_symbols": [
+      {
+        "name": "DummyFeed",
+        "kind": "class",
+        "signature": "class DummyFeed",
+        "purpose": "Class DummyFeed"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.schemas.ingest"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "random",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/features.py",
+    "subsystem": "motor",
+    "lines": 109,
+    "public_symbols": [
+      {
+        "name": "FeatureBundle",
+        "kind": "class",
+        "signature": "class FeatureBundle",
+        "purpose": "Class FeatureBundle"
+      },
+      {
+        "name": "ema",
+        "kind": "function",
+        "signature": "(previous, value, alpha)",
+        "purpose": "Function ema"
+      },
+      {
+        "name": "ols_slope",
+        "kind": "function",
+        "signature": "(samples)",
+        "purpose": "Function ols_slope"
+      },
+      {
+        "name": "fit_cooling_tau",
+        "kind": "function",
+        "signature": "(samples, t_amb)",
+        "purpose": "Function fit_cooling_tau"
+      },
+      {
+        "name": "compute_basic_features",
+        "kind": "function",
+        "signature": "(ts, ambient_samples, humidity_samples, motor_samples, current_samples)",
+        "purpose": "Function compute_basic_features"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "dataclasses",
+      "datetime",
+      "math",
+      "statistics"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/health.py",
+    "subsystem": "motor",
+    "lines": 71,
+    "public_symbols": [
+      {
+        "name": "health_band",
+        "kind": "function",
+        "signature": "(score)",
+        "purpose": "Function health_band"
+      },
+      {
+        "name": "calculate_health",
+        "kind": "function",
+        "signature": "(rule_results, cfg, protective_trip)",
+        "purpose": "Function calculate_health"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/__init__.py",
+    "subsystem": "motor",
+    "lines": 27,
+    "public_symbols": [],
+    "imports_from_project": [
+      "app.modules.motor.models.motor_alert",
+      "app.modules.motor.models.motor_alert_hit_history",
+      "app.modules.motor.models.motor_baseline",
+      "app.modules.motor.models.motor_device",
+      "app.modules.motor.models.motor_feature",
+      "app.modules.motor.models.motor_health_history",
+      "app.modules.motor.models.motor_protective_trip",
+      "app.modules.motor.models.motor_reading",
+      "app.modules.motor.models.motor_rule_event",
+      "app.modules.motor.models.motor_run",
+      "app.modules.motor.models.motor_runtime_state",
+      "app.modules.motor.models.motor_state_event"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_alert.py",
+    "subsystem": "motor",
+    "lines": 49,
+    "public_symbols": [
+      {
+        "name": "MotorAlert",
+        "kind": "class",
+        "signature": "class MotorAlert",
+        "purpose": "Class MotorAlert"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_alert_hit_history.py",
+    "subsystem": "motor",
+    "lines": 35,
+    "public_symbols": [
+      {
+        "name": "MotorAlertHitHistory",
+        "kind": "class",
+        "signature": "class MotorAlertHitHistory",
+        "purpose": "Class MotorAlertHitHistory"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_baseline.py",
+    "subsystem": "motor",
+    "lines": 38,
+    "public_symbols": [
+      {
+        "name": "MotorBaseline",
+        "kind": "class",
+        "signature": "class MotorBaseline",
+        "purpose": "Class MotorBaseline"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_device.py",
+    "subsystem": "motor",
+    "lines": 14,
+    "public_symbols": [
+      {
+        "name": "MotorDevice",
+        "kind": "class",
+        "signature": "class MotorDevice",
+        "purpose": "Class MotorDevice"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_feature.py",
+    "subsystem": "motor",
+    "lines": 51,
+    "public_symbols": [
+      {
+        "name": "MotorFeature",
+        "kind": "class",
+        "signature": "class MotorFeature",
+        "purpose": "Class MotorFeature"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_health_history.py",
+    "subsystem": "motor",
+    "lines": 39,
+    "public_symbols": [
+      {
+        "name": "MotorHealthHistory",
+        "kind": "class",
+        "signature": "class MotorHealthHistory",
+        "purpose": "Class MotorHealthHistory"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_protective_trip.py",
+    "subsystem": "motor",
+    "lines": 17,
+    "public_symbols": [
+      {
+        "name": "MotorProtectiveTrip",
+        "kind": "class",
+        "signature": "class MotorProtectiveTrip",
+        "purpose": "Class MotorProtectiveTrip"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_reading.py",
+    "subsystem": "motor",
+    "lines": 48,
+    "public_symbols": [
+      {
+        "name": "MotorReading",
+        "kind": "class",
+        "signature": "class MotorReading",
+        "purpose": "Class MotorReading"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_rule_event.py",
+    "subsystem": "motor",
+    "lines": 33,
+    "public_symbols": [
+      {
+        "name": "MotorRuleEvent",
+        "kind": "class",
+        "signature": "class MotorRuleEvent",
+        "purpose": "Class MotorRuleEvent"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_run.py",
+    "subsystem": "motor",
+    "lines": 29,
+    "public_symbols": [
+      {
+        "name": "MotorRun",
+        "kind": "class",
+        "signature": "class MotorRun",
+        "purpose": "Class MotorRun"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_runtime_state.py",
+    "subsystem": "motor",
+    "lines": 51,
+    "public_symbols": [
+      {
+        "name": "MotorRuntimeState",
+        "kind": "class",
+        "signature": "class MotorRuntimeState",
+        "purpose": "Class MotorRuntimeState"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/models/motor_state_event.py",
+    "subsystem": "motor",
+    "lines": 24,
+    "public_symbols": [
+      {
+        "name": "MotorStateEvent",
+        "kind": "class",
+        "signature": "class MotorStateEvent",
+        "purpose": "Class MotorStateEvent"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/physics.py",
+    "subsystem": "motor",
+    "lines": 36,
+    "public_symbols": [
+      {
+        "name": "expected_steady_temp",
+        "kind": "function",
+        "signature": "(t_amb, r_th, power_W)",
+        "purpose": "Function expected_steady_temp"
+      },
+      {
+        "name": "expected_transient_temp",
+        "kind": "function",
+        "signature": "(t_amb, r_th, r_w, current_mA, tau_s)",
+        "purpose": "Function expected_transient_temp"
+      },
+      {
+        "name": "calculate_residual",
+        "kind": "function",
+        "signature": "(t_motor, t_expected)",
+        "purpose": "Function calculate_residual"
+      },
+      {
+        "name": "update_ewma",
+        "kind": "function",
+        "signature": "(residual_K, previous_ewma, lam)",
+        "purpose": "Function update_ewma"
+      },
+      {
+        "name": "residual_sigma",
+        "kind": "function",
+        "signature": "(samples)",
+        "purpose": "Function residual_sigma"
+      },
+      {
+        "name": "update_cusum",
+        "kind": "function",
+        "signature": "(residual_K, previous_pos, previous_neg, k)",
+        "purpose": "Function update_cusum"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "collections",
+      "math"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/protective.py",
+    "subsystem": "motor",
+    "lines": 33,
+    "public_symbols": [
+      {
+        "name": "ProtectiveResult",
+        "kind": "class",
+        "signature": "class ProtectiveResult",
+        "purpose": "Class ProtectiveResult"
+      },
+      {
+        "name": "evaluate_protective",
+        "kind": "function",
+        "signature": "(t_motor, current_mA, valid_sensor_count, casing_count, current_count)",
+        "purpose": "Function evaluate_protective"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "dataclasses"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/replay.py",
+    "subsystem": "motor",
+    "lines": 13,
+    "public_symbols": [
+      {
+        "name": "create_replay_run_id",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function create_replay_run_id"
+      },
+      {
+        "name": "replay_payload",
+        "kind": "function",
+        "signature": "(payload, replay_run_id)",
+        "purpose": "Function replay_payload"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/__init__.py",
+    "subsystem": "motor",
+    "lines": 36,
+    "public_symbols": [],
+    "imports_from_project": [
+      "app.modules.motor.routes.alerts",
+      "app.modules.motor.routes.config_route",
+      "app.modules.motor.routes.dev_token",
+      "app.modules.motor.routes.devices",
+      "app.modules.motor.routes.dq_route",
+      "app.modules.motor.routes.events",
+      "app.modules.motor.routes.health_route",
+      "app.modules.motor.routes.ingest",
+      "app.modules.motor.routes.overview",
+      "app.modules.motor.routes.readings",
+      "app.modules.motor.routes.replay_route",
+      "app.modules.motor.routes.rules_status",
+      "app.modules.motor.routes.runs",
+      "app.modules.motor.routes.scenario",
+      "app.modules.motor.routes.simulation",
+      "app.modules.motor.routes.state"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/alerts.py",
+    "subsystem": "motor",
+    "lines": 94,
+    "public_symbols": [
+      {
+        "name": "list_alerts",
+        "kind": "function",
+        "signature": "(motor_id, source, status, severity, acknowledged)",
+        "purpose": "Function list_alerts"
+      },
+      {
+        "name": "alert_detail",
+        "kind": "function",
+        "signature": "(alert_id, db)",
+        "purpose": "Function alert_detail"
+      },
+      {
+        "name": "acknowledge_alert",
+        "kind": "function",
+        "signature": "(alert_id, db)",
+        "purpose": "Function acknowledge_alert"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_alert",
+      "app.modules.motor.models.motor_alert_hit_history"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/config_route.py",
+    "subsystem": "motor",
+    "lines": 10,
+    "public_symbols": [
+      {
+        "name": "get_motor_config",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function get_motor_config"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/dev_token.py",
+    "subsystem": "motor",
+    "lines": 13,
+    "public_symbols": [
+      {
+        "name": "dev_token",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function dev_token"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "os"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/devices.py",
+    "subsystem": "motor",
+    "lines": 40,
+    "public_symbols": [
+      {
+        "name": "list_motor_devices",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function list_motor_devices"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_device",
+      "app.modules.motor.models.motor_run"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/dq_route.py",
+    "subsystem": "motor",
+    "lines": 22,
+    "public_symbols": [
+      {
+        "name": "data_quality",
+        "kind": "function",
+        "signature": "(motor_id, source, db)",
+        "purpose": "Function data_quality"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_reading"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/events.py",
+    "subsystem": "motor",
+    "lines": 24,
+    "public_symbols": [
+      {
+        "name": "rule_events",
+        "kind": "function",
+        "signature": "(motor_id, source, severity, limit, db)",
+        "purpose": "Function rule_events"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_rule_event"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/health_route.py",
+    "subsystem": "motor",
+    "lines": 29,
+    "public_symbols": [
+      {
+        "name": "health_history",
+        "kind": "function",
+        "signature": "(motor_id, source, db)",
+        "purpose": "Function health_history"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_health_history"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/ingest.py",
+    "subsystem": "motor",
+    "lines": 17,
+    "public_symbols": [
+      {
+        "name": "ingest_motor",
+        "kind": "function",
+        "signature": "(payload, db)",
+        "purpose": "Function ingest_motor"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.schemas.ingest",
+      "app.modules.motor.service",
+      "app.modules.motor.ws"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/overview.py",
+    "subsystem": "motor",
+    "lines": 45,
+    "public_symbols": [
+      {
+        "name": "motor_overview",
+        "kind": "function",
+        "signature": "(motor_id, source, db)",
+        "purpose": "Function motor_overview"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_alert",
+      "app.modules.motor.models.motor_health_history",
+      "app.modules.motor.models.motor_rule_event",
+      "app.modules.motor.models.motor_run"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/readings.py",
+    "subsystem": "motor",
+    "lines": 46,
+    "public_symbols": [
+      {
+        "name": "latest_reading",
+        "kind": "function",
+        "signature": "(motor_id, source, db)",
+        "purpose": "Function latest_reading"
+      },
+      {
+        "name": "reading_history",
+        "kind": "function",
+        "signature": "(motor_id, source, from_time, to_time, limit)",
+        "purpose": "Function reading_history"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_feature",
+      "app.modules.motor.models.motor_reading"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/replay_route.py",
+    "subsystem": "motor",
+    "lines": 123,
+    "public_symbols": [
+      {
+        "name": "ReplayRequest",
+        "kind": "class",
+        "signature": "class ReplayRequest",
+        "purpose": "Class ReplayRequest"
+      },
+      {
+        "name": "process_replay",
+        "kind": "function",
+        "signature": "(replay_run_id, original_run_id, speed_multiplier)",
+        "purpose": "Function process_replay"
+      },
+      {
+        "name": "replay_run",
+        "kind": "function",
+        "signature": "(run_id, request, background_tasks, db)",
+        "purpose": "Function replay_run"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.database.session",
+      "app.modules.motor.models.motor_reading",
+      "app.modules.motor.models.motor_run",
+      "app.modules.motor.replay",
+      "app.modules.motor.schemas.ingest",
+      "app.modules.motor.service"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "logging",
+      "pydantic",
+      "sqlalchemy",
+      "time",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/rules_status.py",
+    "subsystem": "motor",
+    "lines": 26,
+    "public_symbols": [
+      {
+        "name": "latest_rule_status",
+        "kind": "function",
+        "signature": "(motor_id, source, db)",
+        "purpose": "Function latest_rule_status"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_rule_event"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/runs.py",
+    "subsystem": "motor",
+    "lines": 137,
+    "public_symbols": [
+      {
+        "name": "import_motor_csv",
+        "kind": "function",
+        "signature": "(file, db)",
+        "purpose": "Function import_motor_csv"
+      },
+      {
+        "name": "export_motor_csv",
+        "kind": "function",
+        "signature": "(run_id, db)",
+        "purpose": "Function export_motor_csv"
+      },
+      {
+        "name": "list_runs",
+        "kind": "function",
+        "signature": "(motor_id, source, limit, db)",
+        "purpose": "Function list_runs"
+      },
+      {
+        "name": "run_readings",
+        "kind": "function",
+        "signature": "(run_id, limit, offset, db)",
+        "purpose": "Function run_readings"
+      },
+      {
+        "name": "run_detail",
+        "kind": "function",
+        "signature": "(run_id, db)",
+        "purpose": "Function run_detail"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_reading",
+      "app.modules.motor.models.motor_run",
+      "app.modules.motor.schemas.ingest",
+      "app.modules.motor.service"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "csv",
+      "datetime",
+      "fastapi",
+      "io",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/scenario.py",
+    "subsystem": "motor",
+    "lines": 44,
+    "public_symbols": [
+      {
+        "name": "ScenarioStart",
+        "kind": "class",
+        "signature": "class ScenarioStart",
+        "purpose": "Class ScenarioStart"
+      },
+      {
+        "name": "ScenarioStop",
+        "kind": "class",
+        "signature": "class ScenarioStop",
+        "purpose": "Class ScenarioStop"
+      },
+      {
+        "name": "start_scenario",
+        "kind": "function",
+        "signature": "(payload)",
+        "purpose": "Function start_scenario"
+      },
+      {
+        "name": "stop_scenario",
+        "kind": "function",
+        "signature": "(payload)",
+        "purpose": "Function stop_scenario"
+      },
+      {
+        "name": "active_scenarios",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function active_scenarios"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "pydantic",
+      "typing",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/simulation.py",
+    "subsystem": "motor",
+    "lines": 85,
+    "public_symbols": [
+      {
+        "name": "SimulationStart",
+        "kind": "class",
+        "signature": "class SimulationStart",
+        "purpose": "Class SimulationStart"
+      },
+      {
+        "name": "SimulationStop",
+        "kind": "class",
+        "signature": "class SimulationStop",
+        "purpose": "Class SimulationStop"
+      },
+      {
+        "name": "start_simulation",
+        "kind": "function",
+        "signature": "(payload)",
+        "purpose": "Function start_simulation"
+      },
+      {
+        "name": "stop_simulation",
+        "kind": "function",
+        "signature": "(payload)",
+        "purpose": "Function stop_simulation"
+      },
+      {
+        "name": "active_simulations",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function active_simulations"
+      },
+      {
+        "name": "simulation_scenarios",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function simulation_scenarios"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.simulation"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "pydantic",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/routes/state.py",
+    "subsystem": "motor",
+    "lines": 39,
+    "public_symbols": [
+      {
+        "name": "motor_state",
+        "kind": "function",
+        "signature": "(motor_id, source, db)",
+        "purpose": "Function motor_state"
+      },
+      {
+        "name": "reset_state",
+        "kind": "function",
+        "signature": "(motor_id, source, db)",
+        "purpose": "Function reset_state"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.motor.models.motor_runtime_state",
+      "app.modules.motor.models.motor_state_event"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/rules/overlap.py",
+    "subsystem": "motor",
+    "lines": 4,
+    "public_symbols": [
+      {
+        "name": "effective_r1_weight",
+        "kind": "function",
+        "signature": "(r1_result, r2_result, cfg)",
+        "purpose": "Function effective_r1_weight"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/rules/r1_high_ambient.py",
+    "subsystem": "motor",
+    "lines": 25,
+    "public_symbols": [
+      {
+        "name": "evaluate_r1",
+        "kind": "function",
+        "signature": "(t_amb, baseline, source, cfg)",
+        "purpose": "Function evaluate_r1"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.rules.types"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/rules/r2_high_load_high_ambient.py",
+    "subsystem": "motor",
+    "lines": 23,
+    "public_symbols": [
+      {
+        "name": "evaluate_r2",
+        "kind": "function",
+        "signature": "(t_amb, current_mA, rated_current_mA, source, cfg)",
+        "purpose": "Function evaluate_r2"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.rules.types"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/rules/r3_rise_rate.py",
+    "subsystem": "motor",
+    "lines": 19,
+    "public_symbols": [
+      {
+        "name": "evaluate_r3",
+        "kind": "function",
+        "signature": "(rise_rate, source, cfg)",
+        "purpose": "Function evaluate_r3"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.rules.types"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/rules/r4_excess_temp_normal_load.py",
+    "subsystem": "motor",
+    "lines": 20,
+    "public_symbols": [
+      {
+        "name": "evaluate_r4",
+        "kind": "function",
+        "signature": "(residual_K, normal_load, normal_ambient, source, cfg)",
+        "purpose": "Function evaluate_r4"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.rules.types"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/rules/r5_slow_cooling.py",
+    "subsystem": "motor",
+    "lines": 22,
+    "public_symbols": [
+      {
+        "name": "evaluate_r5",
+        "kind": "function",
+        "signature": "(state, tau_s, baseline_tau_s, source, cfg)",
+        "purpose": "Function evaluate_r5"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.rules.types"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/rules/r6_abnormal_cycles.py",
+    "subsystem": "motor",
+    "lines": 19,
+    "public_symbols": [
+      {
+        "name": "evaluate_r6",
+        "kind": "function",
+        "signature": "(cycle_count, source, cfg)",
+        "purpose": "Function evaluate_r6"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.rules.types"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/rules/r7_cumulative_stress.py",
+    "subsystem": "motor",
+    "lines": 19,
+    "public_symbols": [
+      {
+        "name": "evaluate_r7",
+        "kind": "function",
+        "signature": "(degree_minutes, source, cfg)",
+        "purpose": "Function evaluate_r7"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.rules.types"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/rules/types.py",
+    "subsystem": "motor",
+    "lines": 14,
+    "public_symbols": [
+      {
+        "name": "RuleResult",
+        "kind": "class",
+        "signature": "class RuleResult",
+        "purpose": "Class RuleResult"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "dataclasses"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/schemas/ingest.py",
+    "subsystem": "motor",
+    "lines": 59,
+    "public_symbols": [
+      {
+        "name": "IngestPayload",
+        "kind": "class",
+        "signature": "class IngestPayload",
+        "purpose": "Class IngestPayload"
+      },
+      {
+        "name": "ValiditySensor",
+        "kind": "class",
+        "signature": "class ValiditySensor",
+        "purpose": "Class ValiditySensor"
+      },
+      {
+        "name": "HealthBlock",
+        "kind": "class",
+        "signature": "class HealthBlock",
+        "purpose": "Class HealthBlock"
+      },
+      {
+        "name": "DataQualityBlock",
+        "kind": "class",
+        "signature": "class DataQualityBlock",
+        "purpose": "Class DataQualityBlock"
+      },
+      {
+        "name": "IngestResponse",
+        "kind": "class",
+        "signature": "class IngestResponse",
+        "purpose": "Class IngestResponse"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/schemas/rule.py",
+    "subsystem": "motor",
+    "lines": 14,
+    "public_symbols": [
+      {
+        "name": "RuleResultResponse",
+        "kind": "class",
+        "signature": "class RuleResultResponse",
+        "purpose": "Class RuleResultResponse"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/schemas/run.py",
+    "subsystem": "motor",
+    "lines": 20,
+    "public_symbols": [
+      {
+        "name": "MotorRunResponse",
+        "kind": "class",
+        "signature": "class MotorRunResponse",
+        "purpose": "Class MotorRunResponse"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/service.py",
+    "subsystem": "motor",
+    "lines": 389,
+    "public_symbols": [
+      {
+        "name": "MotorService",
+        "kind": "class",
+        "signature": "class MotorService",
+        "purpose": "Class MotorService"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.alerting",
+      "app.modules.motor.baseline",
+      "app.modules.motor.config",
+      "app.modules.motor.data_quality",
+      "app.modules.motor.features",
+      "app.modules.motor.health",
+      "app.modules.motor.models.motor_feature",
+      "app.modules.motor.models.motor_health_history",
+      "app.modules.motor.models.motor_reading",
+      "app.modules.motor.models.motor_rule_event",
+      "app.modules.motor.models.motor_run",
+      "app.modules.motor.models.motor_runtime_state",
+      "app.modules.motor.models.motor_state_event",
+      "app.modules.motor.protective",
+      "app.modules.motor.rules.r1_high_ambient",
+      "app.modules.motor.rules.r2_high_load_high_ambient",
+      "app.modules.motor.rules.r3_rise_rate",
+      "app.modules.motor.rules.r4_excess_temp_normal_load",
+      "app.modules.motor.rules.r5_slow_cooling",
+      "app.modules.motor.rules.r6_abnormal_cycles",
+      "app.modules.motor.rules.r7_cumulative_stress",
+      "app.modules.motor.state_machine",
+      "app.modules.motor.validity"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "fastapi",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/simulation.py",
+    "subsystem": "motor",
+    "lines": 194,
+    "public_symbols": [
+      {
+        "name": "SimulationFeed",
+        "kind": "class",
+        "signature": "class SimulationFeed",
+        "purpose": "Class SimulationFeed"
+      },
+      {
+        "name": "run_scenario",
+        "kind": "function",
+        "signature": "(scenario, motor_id, duration_s, speed_multiplier)",
+        "purpose": "Function run_scenario"
+      },
+      {
+        "name": "stop_scenario",
+        "kind": "function",
+        "signature": "(sim_run_id)",
+        "purpose": "Function stop_scenario"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.session",
+      "app.modules.motor.baseline",
+      "app.modules.motor.config",
+      "app.modules.motor.schemas.ingest",
+      "app.modules.motor.service"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "math",
+      "random",
+      "sqlalchemy",
+      "threading",
+      "time",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/state_machine.py",
+    "subsystem": "motor",
+    "lines": 68,
+    "public_symbols": [
+      {
+        "name": "MotorState",
+        "kind": "class",
+        "signature": "class MotorState",
+        "purpose": "Class MotorState"
+      },
+      {
+        "name": "StateDecision",
+        "kind": "class",
+        "signature": "class StateDecision",
+        "purpose": "Class StateDecision"
+      },
+      {
+        "name": "evaluate_state",
+        "kind": "function",
+        "signature": "(previous, current_mA, valid_sensor_count, now, cfg)",
+        "purpose": "Function evaluate_state"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "dataclasses",
+      "datetime",
+      "enum"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/validity.py",
+    "subsystem": "motor",
+    "lines": 99,
+    "public_symbols": [
+      {
+        "name": "check_reading",
+        "kind": "function",
+        "signature": "(sensor, value, ts, history, cfg)",
+        "purpose": "Function check_reading"
+      },
+      {
+        "name": "get_sensor_history",
+        "kind": "function",
+        "signature": "(motor_id, sensor)",
+        "purpose": "Function get_sensor_history"
+      },
+      {
+        "name": "tick_timeouts",
+        "kind": "function",
+        "signature": "(motor_id, now, last_seen, cfg)",
+        "purpose": "Function tick_timeouts"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "collections",
+      "datetime",
+      "math",
+      "threading",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/motor/ws.py",
+    "subsystem": "motor",
+    "lines": 43,
+    "public_symbols": [
+      {
+        "name": "motor_websocket",
+        "kind": "function",
+        "signature": "(websocket, motor_id, source)",
+        "purpose": "Function motor_websocket"
+      },
+      {
+        "name": "motor_state_websocket",
+        "kind": "function",
+        "signature": "(websocket, motor_id)",
+        "purpose": "Function motor_state_websocket"
+      },
+      {
+        "name": "broadcast_motor",
+        "kind": "function",
+        "signature": "(channel, payload)",
+        "purpose": "Function broadcast_motor"
+      },
+      {
+        "name": "broadcast_motor_state",
+        "kind": "function",
+        "signature": "(motor_id, payload)",
+        "purpose": "Function broadcast_motor_state"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "collections",
+      "fastapi"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/reports/models.py",
+    "subsystem": "other",
+    "lines": 18,
+    "public_symbols": [
+      {
+        "name": "Report",
+        "kind": "class",
+        "signature": "class Report",
+        "purpose": "Class Report"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/reports/repository.py",
+    "subsystem": "other",
+    "lines": 28,
+    "public_symbols": [
+      {
+        "name": "ReportRepository",
+        "kind": "class",
+        "signature": "class ReportRepository",
+        "purpose": "Class ReportRepository"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.reports.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/reports/router.py",
+    "subsystem": "other",
+    "lines": 86,
+    "public_symbols": [
+      {
+        "name": "list_reports",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "List stored reports."
+      },
+      {
+        "name": "create_custom_report",
+        "kind": "function",
+        "signature": "(req, db)",
+        "purpose": "Function create_custom_report"
+      },
+      {
+        "name": "download_daily_report",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function download_daily_report"
+      },
+      {
+        "name": "download_weekly_report",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function download_weekly_report"
+      },
+      {
+        "name": "download_monthly_report",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function download_monthly_report"
+      },
+      {
+        "name": "download_report_by_id",
+        "kind": "function",
+        "signature": "(report_id, db)",
+        "purpose": "Function download_report_by_id"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.reports.models",
+      "app.modules.reports.repository",
+      "app.modules.reports.schemas",
+      "app.modules.reports.service"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/reports/schemas.py",
+    "subsystem": "other",
+    "lines": 22,
+    "public_symbols": [
+      {
+        "name": "ReportCreate",
+        "kind": "class",
+        "signature": "class ReportCreate",
+        "purpose": "Class ReportCreate"
+      },
+      {
+        "name": "ReportResponse",
+        "kind": "class",
+        "signature": "class ReportResponse",
+        "purpose": "Class ReportResponse"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/reports/service.py",
+    "subsystem": "other",
+    "lines": 100,
+    "public_symbols": [
+      {
+        "name": "ReportService",
+        "kind": "class",
+        "signature": "class ReportService",
+        "purpose": "Class ReportService"
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config",
+      "app.modules.reports.models",
+      "app.modules.telemetry.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "csv",
+      "datetime",
+      "os",
+      "reportlab",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/simulation/router.py",
+    "subsystem": "other",
+    "lines": 376,
+    "public_symbols": [
+      {
+        "name": "SimulationInjectPayload",
+        "kind": "class",
+        "signature": "class SimulationInjectPayload",
+        "purpose": "Class SimulationInjectPayload"
+      },
+      {
+        "name": "ScenarioRequest",
+        "kind": "class",
+        "signature": "class ScenarioRequest",
+        "purpose": "Class ScenarioRequest"
+      },
+      {
+        "name": "load_verified_normal_sequence",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function load_verified_normal_sequence"
+      },
+      {
+        "name": "inject_simulated_telemetry",
+        "kind": "function",
+        "signature": "(payload, db)",
+        "purpose": "Injects a single simulated sensor reading into the system without connecting ESP32 hardware."
+      },
+      {
+        "name": "generate_and_evaluate_sequence",
+        "kind": "function",
+        "signature": "(req)",
+        "purpose": "Generates or loads a full 96-observation sequence (24 hours at 15-minute intervals) for a demo scenario"
+      },
+      {
+        "name": "evaluate_csv_sequence",
+        "kind": "function",
+        "signature": "(file)",
+        "purpose": "Evaluates a CSV sequence using the active backend inference path."
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.ml.inference",
+      "app.modules.maintenance.service",
+      "app.modules.telemetry.models",
+      "app.modules.thermal_stress.service",
+      "app.modules.transformer.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "csv",
+      "datetime",
+      "fastapi",
+      "io",
+      "os",
+      "pydantic",
+      "sqlalchemy",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/simulation/service.py",
+    "subsystem": "other",
+    "lines": 52,
+    "public_symbols": [
+      {
+        "name": "DevelopmentSimulatorService",
+        "kind": "class",
+        "signature": "class DevelopmentSimulatorService",
+        "purpose": "Simulates realistic IoT sensor streams for development and demo purposes."
+      }
+    ],
+    "imports_from_project": [
+      "app.core.config",
+      "app.modules.telemetry.schemas",
+      "app.modules.telemetry.service"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "random",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/simulation/simulator_router.py",
+    "subsystem": "other",
+    "lines": 34,
+    "public_symbols": [
+      {
+        "name": "trigger_simulation_tick",
+        "kind": "function",
+        "signature": "(transformer_id, db)",
+        "purpose": "Manually triggers a development simulator telemetry tick."
+      }
+    ],
+    "imports_from_project": [
+      "app.api.v1.ws",
+      "app.database.dependencies",
+      "app.modules.simulation.service"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy",
+      "starlette"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/telemetry/models.py",
+    "subsystem": "iot",
+    "lines": 26,
+    "public_symbols": [
+      {
+        "name": "SensorReading",
+        "kind": "class",
+        "signature": "class SensorReading",
+        "purpose": "Class SensorReading"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/telemetry/repository.py",
+    "subsystem": "iot",
+    "lines": 73,
+    "public_symbols": [
+      {
+        "name": "SensorReadingRepository",
+        "kind": "class",
+        "signature": "class SensorReadingRepository",
+        "purpose": "Class SensorReadingRepository"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.telemetry.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/telemetry/router.py",
+    "subsystem": "iot",
+    "lines": 68,
+    "public_symbols": [
+      {
+        "name": "ingest_telemetry",
+        "kind": "function",
+        "signature": "(payload, db)",
+        "purpose": "ESP32 Hardware & Development Simulator Software Ingestion Endpoint."
+      },
+      {
+        "name": "get_telemetry_history",
+        "kind": "function",
+        "signature": "(transformer_id, limit, offset, from_date, to_date)",
+        "purpose": "Function get_telemetry_history"
+      }
+    ],
+    "imports_from_project": [
+      "app.api.v1.ws",
+      "app.database.dependencies",
+      "app.modules.telemetry.repository",
+      "app.modules.telemetry.schemas",
+      "app.modules.telemetry.service",
+      "app.modules.transformer.repository"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "fastapi",
+      "sqlalchemy",
+      "starlette"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/telemetry/schemas.py",
+    "subsystem": "iot",
+    "lines": 30,
+    "public_symbols": [
+      {
+        "name": "TelemetryPayload",
+        "kind": "class",
+        "signature": "class TelemetryPayload",
+        "purpose": "Class TelemetryPayload"
+      },
+      {
+        "name": "TelemetryResponse",
+        "kind": "class",
+        "signature": "class TelemetryResponse",
+        "purpose": "Class TelemetryResponse"
+      },
+      {
+        "name": "TelemetryHistoryQuery",
+        "kind": "class",
+        "signature": "class TelemetryHistoryQuery",
+        "purpose": "Class TelemetryHistoryQuery"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/telemetry/service.py",
+    "subsystem": "iot",
+    "lines": 150,
+    "public_symbols": [
+      {
+        "name": "TelemetryService",
+        "kind": "class",
+        "signature": "class TelemetryService",
+        "purpose": "Class TelemetryService"
+      }
+    ],
+    "imports_from_project": [
+      "app.ml.inference",
+      "app.modules.alerts.service",
+      "app.modules.anomaly.models",
+      "app.modules.anomaly.repository",
+      "app.modules.dashboard.models",
+      "app.modules.dashboard.repository",
+      "app.modules.dashboard.service",
+      "app.modules.maintenance.models",
+      "app.modules.maintenance.repository",
+      "app.modules.maintenance.service",
+      "app.modules.telemetry.models",
+      "app.modules.telemetry.repository",
+      "app.modules.telemetry.schemas",
+      "app.modules.thermal_stress.service",
+      "app.modules.transformer.models",
+      "app.modules.transformer.repository"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/thermal_stress/router.py",
+    "subsystem": "transformer",
+    "lines": 84,
+    "public_symbols": [
+      {
+        "name": "get_thermal_stress_analysis",
+        "kind": "function",
+        "signature": "(transformer_id, range, db)",
+        "purpose": "Function get_thermal_stress_analysis"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.telemetry.models",
+      "app.modules.thermal_stress.service",
+      "app.modules.transformer.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/thermal_stress/service.py",
+    "subsystem": "transformer",
+    "lines": 54,
+    "public_symbols": [
+      {
+        "name": "ThermalStressService",
+        "kind": "class",
+        "signature": "class ThermalStressService",
+        "purpose": "Calculates System Thermal Stress Index and Temperature Rise "
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "math"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/transformer/demo_router.py",
+    "subsystem": "transformer",
+    "lines": 424,
+    "public_symbols": [
+      {
+        "name": "transformer_health",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function transformer_health"
+      },
+      {
+        "name": "transformer_overview",
+        "kind": "function",
+        "signature": "(transformer_id, db)",
+        "purpose": "Function transformer_overview"
+      },
+      {
+        "name": "transformer_assets",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function transformer_assets"
+      },
+      {
+        "name": "transformer_rule_status",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function transformer_rule_status"
+      },
+      {
+        "name": "transformer_model_status",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function transformer_model_status"
+      },
+      {
+        "name": "transformer_incidents",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function transformer_incidents"
+      },
+      {
+        "name": "transformer_incident_detail",
+        "kind": "function",
+        "signature": "(incident_id, db)",
+        "purpose": "Function transformer_incident_detail"
+      },
+      {
+        "name": "transformer_demo_cases",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function transformer_demo_cases"
+      },
+      {
+        "name": "start_transformer_demo",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function start_transformer_demo"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.incidents.models.incident_severity_history",
+      "app.modules.incidents.models.incident_source_link",
+      "app.modules.incidents.models.layer_source_event",
+      "app.modules.incidents.models.unified_incident",
+      "app.modules.telemetry.models",
+      "app.modules.transformer.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "fastapi",
+      "hashlib",
+      "json",
+      "pathlib",
+      "sqlalchemy",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/transformer/models.py",
+    "subsystem": "transformer",
+    "lines": 20,
+    "public_symbols": [
+      {
+        "name": "Transformer",
+        "kind": "class",
+        "signature": "class Transformer",
+        "purpose": "Class Transformer"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy",
+      "uuid"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/transformer/repository.py",
+    "subsystem": "transformer",
+    "lines": 46,
+    "public_symbols": [
+      {
+        "name": "TransformerRepository",
+        "kind": "class",
+        "signature": "class TransformerRepository",
+        "purpose": "Class TransformerRepository"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.transformer.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/transformer/router.py",
+    "subsystem": "transformer",
+    "lines": 48,
+    "public_symbols": [
+      {
+        "name": "get_transformers",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function get_transformers"
+      },
+      {
+        "name": "get_transformer",
+        "kind": "function",
+        "signature": "(transformer_id, db)",
+        "purpose": "Function get_transformer"
+      },
+      {
+        "name": "create_transformer",
+        "kind": "function",
+        "signature": "(tx_in, db)",
+        "purpose": "Function create_transformer"
+      },
+      {
+        "name": "update_transformer",
+        "kind": "function",
+        "signature": "(transformer_id, tx_in, db)",
+        "purpose": "Function update_transformer"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.dependencies",
+      "app.modules.transformer.models",
+      "app.modules.transformer.repository",
+      "app.modules.transformer.schemas"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/transformer/rule_deductions.py",
+    "subsystem": "transformer",
+    "lines": 52,
+    "public_symbols": [
+      {
+        "name": "get_deduction",
+        "kind": "function",
+        "signature": "(rule_id, status, last_valid_deduction)",
+        "purpose": "Return one rule's configured presentation deduction."
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "__future__",
+      "typing"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/app/modules/transformer/schemas.py",
+    "subsystem": "transformer",
+    "lines": 29,
+    "public_symbols": [
+      {
+        "name": "TransformerBase",
+        "kind": "class",
+        "signature": "class TransformerBase",
+        "purpose": "Class TransformerBase"
+      },
+      {
+        "name": "TransformerCreate",
+        "kind": "class",
+        "signature": "class TransformerCreate",
+        "purpose": "Class TransformerCreate"
+      },
+      {
+        "name": "TransformerUpdate",
+        "kind": "class",
+        "signature": "class TransformerUpdate",
+        "purpose": "Class TransformerUpdate"
+      },
+      {
+        "name": "TransformerResponse",
+        "kind": "class",
+        "signature": "class TransformerResponse",
+        "purpose": "Class TransformerResponse"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "pydantic"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/scripts/__init__.py",
+    "subsystem": "other",
+    "lines": 5,
+    "public_symbols": [],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/scripts/seed.py",
+    "subsystem": "other",
+    "lines": 303,
+    "public_symbols": [
+      {
+        "name": "seed_demo_data",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Insert idempotent demonstration records."
+      },
+      {
+        "name": "seed_db",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Backward-compatible alias for older callers."
+      }
+    ],
+    "imports_from_project": [
+      "app.core.security",
+      "app.database.session",
+      "app.modules.alerts.models",
+      "app.modules.anomaly.models",
+      "app.modules.auth.models",
+      "app.modules.dashboard.models",
+      "app.modules.environment.models",
+      "app.modules.maintenance.models",
+      "app.modules.reports.models",
+      "app.modules.telemetry.models",
+      "app.modules.transformer.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "logging",
+      "os",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_baseline_isolation.py",
+    "subsystem": "motor",
+    "lines": 21,
+    "public_symbols": [
+      {
+        "name": "test_live_cold_and_dummy_seeded_are_isolated",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_live_cold_and_dummy_seeded_are_isolated"
+      },
+      {
+        "name": "test_cross_source_baseline_read_is_forbidden",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_cross_source_baseline_read_is_forbidden"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.baseline",
+      "app.modules.motor.config"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_csv_round_trip.py",
+    "subsystem": "motor",
+    "lines": 17,
+    "public_symbols": [
+      {
+        "name": "test_csv_export_column_contract",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_csv_export_column_contract"
+      },
+      {
+        "name": "test_csv_timestamp_milliseconds_format",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_csv_timestamp_milliseconds_format"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.routes.runs"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_data_quality.py",
+    "subsystem": "motor",
+    "lines": 19,
+    "public_symbols": [
+      {
+        "name": "test_data_quality_separate_from_health",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_data_quality_separate_from_health"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.data_quality",
+      "app.modules.motor.health"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_dummy_replay.py",
+    "subsystem": "motor",
+    "lines": 23,
+    "public_symbols": [
+      {
+        "name": "test_dummy_spike_stays_in_range_and_triggers_payload",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_dummy_spike_stays_in_range_and_triggers_payload"
+      },
+      {
+        "name": "test_replay_creates_new_run_and_replay_source",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_replay_creates_new_run_and_replay_source"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.dummy_feed",
+      "app.modules.motor.replay"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_features.py",
+    "subsystem": "motor",
+    "lines": 35,
+    "public_symbols": [
+      {
+        "name": "test_basic_feature_medians_ema_and_power",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_basic_feature_medians_ema_and_power"
+      },
+      {
+        "name": "test_ols_rise_rate",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_ols_rise_rate"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.features"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_health_score.py",
+    "subsystem": "motor",
+    "lines": 52,
+    "public_symbols": [
+      {
+        "name": "result",
+        "kind": "function",
+        "signature": "(rule_id, level, status)",
+        "purpose": "Function result"
+      },
+      {
+        "name": "rules_for",
+        "kind": "function",
+        "signature": "(levels)",
+        "purpose": "Function rules_for"
+      },
+      {
+        "name": "test_health_acceptance_values",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_health_acceptance_values"
+      },
+      {
+        "name": "test_r2_suppresses_r1_health_penalty",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_r2_suppresses_r1_health_penalty"
+      },
+      {
+        "name": "test_unavailable_is_provisional_without_health_penalty",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_unavailable_is_provisional_without_health_penalty"
+      },
+      {
+        "name": "test_protective_trip_forces_zero",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_protective_trip_forces_zero"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.health"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_ingest_api.py",
+    "subsystem": "motor",
+    "lines": 65,
+    "public_symbols": [
+      {
+        "name": "make_session",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function make_session"
+      },
+      {
+        "name": "payload",
+        "kind": "function",
+        "signature": "(ts, run_id)",
+        "purpose": "Function payload"
+      },
+      {
+        "name": "test_happy_path_persists_and_returns_response",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_happy_path_persists_and_returns_response"
+      },
+      {
+        "name": "test_out_of_order_timestamp_rejected",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_out_of_order_timestamp_rejected"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base",
+      "app.modules.motor.models",
+      "app.modules.motor.schemas.ingest",
+      "app.modules.motor.service"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_isolation_from_transformer.py",
+    "subsystem": "motor",
+    "lines": 24,
+    "public_symbols": [
+      {
+        "name": "test_motor_module_never_imports_transformer_models",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_motor_module_never_imports_transformer_models"
+      },
+      {
+        "name": "test_motor_files_do_not_reference_transformer_sensor_table",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_motor_files_do_not_reference_transformer_sensor_table"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "ast",
+      "pathlib"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_phase1_foundation.py",
+    "subsystem": "motor",
+    "lines": 40,
+    "public_symbols": [
+      {
+        "name": "test_motor_config_loads_and_validates",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_motor_config_loads_and_validates"
+      },
+      {
+        "name": "test_motor_starting_watchdog_config_is_valid",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_motor_starting_watchdog_config_is_valid"
+      },
+      {
+        "name": "test_motor_source_isolation_ast",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_motor_source_isolation_ast"
+      },
+      {
+        "name": "test_motor_config_route_is_mounted",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_motor_config_route_is_mounted"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "ast",
+      "pathlib"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_phase5_api.py",
+    "subsystem": "motor",
+    "lines": 78,
+    "public_symbols": [
+      {
+        "name": "motor_session",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function motor_session"
+      },
+      {
+        "name": "test_alert_lifecycle_and_ack_are_separate",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_alert_lifecycle_and_ack_are_separate"
+      },
+      {
+        "name": "test_alert_filters_and_motor_paths",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_alert_filters_and_motor_paths"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base",
+      "app.database.dependencies",
+      "app.main",
+      "app.modules.motor.models",
+      "app.modules.motor.models.motor_alert",
+      "app.modules.motor.models.motor_alert_hit_history"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime",
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_phase8_acceptance.py",
+    "subsystem": "motor",
+    "lines": 224,
+    "public_symbols": [
+      {
+        "name": "motor_session",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function motor_session"
+      },
+      {
+        "name": "seed_reading",
+        "kind": "function",
+        "signature": "(db)",
+        "purpose": "Function seed_reading"
+      },
+      {
+        "name": "test_motor_read_api_surface",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_motor_read_api_surface"
+      },
+      {
+        "name": "test_motor_alert_api_surface",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_motor_alert_api_surface"
+      },
+      {
+        "name": "test_alert_helpers_and_scenario_surface",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_alert_helpers_and_scenario_surface"
+      },
+      {
+        "name": "test_motor_replay_and_websocket_helpers",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_motor_replay_and_websocket_helpers"
+      },
+      {
+        "name": "test_replay_runs_as_background_playback_and_applies_speed",
+        "kind": "function",
+        "signature": "(tmp_path, monkeypatch)",
+        "purpose": "Function test_replay_runs_as_background_playback_and_applies_speed"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base",
+      "app.modules.motor.alerting",
+      "app.modules.motor.models.motor_alert",
+      "app.modules.motor.models.motor_reading",
+      "app.modules.motor.models.motor_run",
+      "app.modules.motor.models.motor_runtime_state",
+      "app.modules.motor.routes",
+      "app.modules.motor.ws"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "asyncio",
+      "datetime",
+      "fastapi",
+      "os",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_physics.py",
+    "subsystem": "motor",
+    "lines": 23,
+    "public_symbols": [
+      {
+        "name": "test_steady_and_transient_physics_use_milliamp_conversion",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_steady_and_transient_physics_use_milliamp_conversion"
+      },
+      {
+        "name": "test_ewma_and_cusum_update",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_ewma_and_cusum_update"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.physics"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_protective.py",
+    "subsystem": "motor",
+    "lines": 22,
+    "public_symbols": [
+      {
+        "name": "test_casing_trip_after_three_samples",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_casing_trip_after_three_samples"
+      },
+      {
+        "name": "test_current_trip_after_two_samples",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_current_trip_after_two_samples"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.protective"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_rules.py",
+    "subsystem": "motor",
+    "lines": 23,
+    "public_symbols": [
+      {
+        "name": "test_r1_critical_during_starting",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_r1_critical_during_starting"
+      },
+      {
+        "name": "test_r2_r4_levels_and_r5_state",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_r2_r4_levels_and_r5_state"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.rules.r1_high_ambient",
+      "app.modules.motor.rules.r2_high_load_high_ambient",
+      "app.modules.motor.rules.r3_rise_rate",
+      "app.modules.motor.rules.r4_excess_temp_normal_load",
+      "app.modules.motor.rules.r5_slow_cooling",
+      "app.modules.motor.rules.r6_abnormal_cycles",
+      "app.modules.motor.rules.r7_cumulative_stress"
+    ],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_simulation_scenarios.py",
+    "subsystem": "motor",
+    "lines": 163,
+    "public_symbols": [
+      {
+        "name": "motor_session",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function motor_session"
+      },
+      {
+        "name": "run_ticks",
+        "kind": "function",
+        "signature": "(db, feed, count)",
+        "purpose": "Function run_ticks"
+      },
+      {
+        "name": "test_normal_scenario_stays_normal",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_normal_scenario_stays_normal"
+      },
+      {
+        "name": "test_very_high_temperature_fires_r1",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_very_high_temperature_fires_r1"
+      },
+      {
+        "name": "test_abnormal_heating_fires_r3",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_abnormal_heating_fires_r3"
+      },
+      {
+        "name": "test_cooling_problem_reaches_cooling_and_r5",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_cooling_problem_reaches_cooling_and_r5"
+      },
+      {
+        "name": "test_high_load_has_load_evidence_and_simulation_isolated",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_high_load_has_load_evidence_and_simulation_isolated"
+      },
+      {
+        "name": "test_simulation_alert_is_tagged_simulation",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_simulation_alert_is_tagged_simulation"
+      },
+      {
+        "name": "test_simulation_source_is_part_of_ingest_contract",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_simulation_source_is_part_of_ingest_contract"
+      },
+      {
+        "name": "test_switching_simulation_stops_previous_run",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_switching_simulation_stops_previous_run"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base",
+      "app.modules.motor.alerting",
+      "app.modules.motor.models.motor_alert",
+      "app.modules.motor.models.motor_reading",
+      "app.modules.motor.service",
+      "app.modules.motor.simulation"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_state_machine.py",
+    "subsystem": "motor",
+    "lines": 37,
+    "public_symbols": [
+      {
+        "name": "test_starting_watchdog_moves_to_sensor_error_once",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_starting_watchdog_moves_to_sensor_error_once"
+      },
+      {
+        "name": "test_sensor_error_recovers_to_running",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_sensor_error_recovers_to_running"
+      },
+      {
+        "name": "test_sensor_error_recovers_to_off",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_sensor_error_recovers_to_off"
+      },
+      {
+        "name": "test_sensor_error_remains_when_current_is_between_thresholds",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_sensor_error_remains_when_current_is_between_thresholds"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.state_machine"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "datetime"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_thresholds_single_source.py",
+    "subsystem": "motor",
+    "lines": 19,
+    "public_symbols": [
+      {
+        "name": "test_motor_py_files_do_not_redeclare_known_threshold_literals",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_motor_py_files_do_not_redeclare_known_threshold_literals"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "ast",
+      "pathlib"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_transformer_regression.py",
+    "subsystem": "motor",
+    "lines": 32,
+    "public_symbols": [
+      {
+        "name": "test_transformer_protected_files_exist",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_transformer_protected_files_exist"
+      },
+      {
+        "name": "test_motor_package_does_not_replace_transformer_models",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_motor_package_does_not_replace_transformer_models"
+      },
+      {
+        "name": "test_simulation_source_remains_outside_transformer_queries",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_simulation_source_remains_outside_transformer_queries"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "pathlib"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_validity.py",
+    "subsystem": "motor",
+    "lines": 49,
+    "public_symbols": [
+      {
+        "name": "test_nan_and_infinite_are_rejected",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_nan_and_infinite_are_rejected"
+      },
+      {
+        "name": "test_out_of_range_and_ds18_markers",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_out_of_range_and_ds18_markers"
+      },
+      {
+        "name": "test_flatline",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_flatline"
+      },
+      {
+        "name": "test_spike_inside_range",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_spike_inside_range"
+      },
+      {
+        "name": "test_valid_passthrough_appends_history",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_valid_passthrough_appends_history"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.motor.config",
+      "app.modules.motor.validity"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "collections",
+      "datetime"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/motor/test_ws_broadcast.py",
+    "subsystem": "motor",
+    "lines": 9,
+    "public_symbols": [
+      {
+        "name": "test_motor_websocket_accepts_source_channel",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_motor_websocket_accepts_source_channel"
+      }
+    ],
+    "imports_from_project": [
+      "app.main"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/transformer/test_rule_deductions.py",
+    "subsystem": "transformer",
+    "lines": 59,
+    "public_symbols": [
+      {
+        "name": "test_21_rule_status_matrix",
+        "kind": "function",
+        "signature": "(rule_id, status)",
+        "purpose": "Function test_21_rule_status_matrix"
+      },
+      {
+        "name": "test_active_rules_remain_separate",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_active_rules_remain_separate"
+      },
+      {
+        "name": "test_stale_retains_last_valid_and_unavailable_has_no_new_deduction",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_stale_retains_last_valid_and_unavailable_has_no_new_deduction"
+      },
+      {
+        "name": "test_unknown_rule_and_status_raise",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_unknown_rule_and_status_raise"
+      },
+      {
+        "name": "test_no_aggregate_deduction_names_in_transformer_and_frontend",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_no_aggregate_deduction_names_in_transformer_and_frontend"
+      }
+    ],
+    "imports_from_project": [
+      "app.modules.transformer.rule_deductions"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "pathlib",
+      "pytest"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "backend/tests/transformer/test_transformer_contract.py",
+    "subsystem": "transformer",
+    "lines": 122,
+    "public_symbols": [
+      {
+        "name": "test_frozen_model_status_matches_configured_artifacts",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_frozen_model_status_matches_configured_artifacts"
+      },
+      {
+        "name": "test_rule_status_uses_configured_layer1_ids_and_discloses_disconnection",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_rule_status_uses_configured_layer1_ids_and_discloses_disconnection"
+      },
+      {
+        "name": "test_replay_does_not_claim_to_process_archived_fixture_as_live_data",
+        "kind": "function",
+        "signature": "()",
+        "purpose": "Function test_replay_does_not_claim_to_process_archived_fixture_as_live_data"
+      },
+      {
+        "name": "test_transformer_overview_exposes_all_persisted_reading_values",
+        "kind": "function",
+        "signature": "(tmp_path)",
+        "purpose": "Function test_transformer_overview_exposes_all_persisted_reading_values"
+      }
+    ],
+    "imports_from_project": [
+      "app.database.base",
+      "app.database.dependencies",
+      "app.main",
+      "app.modules.telemetry.models",
+      "app.modules.transformer.models"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "fastapi",
+      "sqlalchemy"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/App.jsx",
+    "subsystem": "frontend",
+    "lines": 51,
+    "public_symbols": [
+      {
+        "name": "App",
+        "kind": "function",
+        "signature": "App",
+        "purpose": "Exported symbol App"
+      }
+    ],
+    "imports_from_project": [
+      "./components/layout/Layout",
+      "./context/AuthContext",
+      "./context/SampleDataContext",
+      "./context/TransformerContext",
+      "./pages/AIAnomalyDetection",
+      "./pages/AlertsReports",
+      "./pages/Dashboard",
+      "./pages/DataSimulation",
+      "./pages/DevicesSensors",
+      "./pages/Home",
+      "./pages/LiveMonitoring",
+      "./pages/PredictiveMaintenance",
+      "./pages/Settings",
+      "./pages/ThermalStress",
+      "./pages/motor/Monitor",
+      "./pages/motor/Rules"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/alerts/AlertRow.jsx",
+    "subsystem": "frontend",
+    "lines": 69,
+    "public_symbols": [
+      {
+        "name": "AlertRow",
+        "kind": "function",
+        "signature": "AlertRow",
+        "purpose": "Exported symbol AlertRow"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/cards/SensorCard.jsx",
+    "subsystem": "frontend",
+    "lines": 27,
+    "public_symbols": [
+      {
+        "name": "SensorCard",
+        "kind": "function",
+        "signature": "SensorCard",
+        "purpose": "Exported symbol SensorCard"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/cards/StatCard.jsx",
+    "subsystem": "frontend",
+    "lines": 46,
+    "public_symbols": [
+      {
+        "name": "StatCard",
+        "kind": "function",
+        "signature": "StatCard",
+        "purpose": "Exported symbol StatCard"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/charts/HealthTrendChart.jsx",
+    "subsystem": "frontend",
+    "lines": 73,
+    "public_symbols": [
+      {
+        "name": "HealthTrendChart",
+        "kind": "function",
+        "signature": "HealthTrendChart",
+        "purpose": "Exported symbol HealthTrendChart"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "recharts"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/charts/ReconstructionScatterChart.jsx",
+    "subsystem": "frontend",
+    "lines": 51,
+    "public_symbols": [
+      {
+        "name": "ReconstructionScatterChart",
+        "kind": "function",
+        "signature": "ReconstructionScatterChart",
+        "purpose": "Exported symbol ReconstructionScatterChart"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "recharts"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/charts/SeaSurfaceChart.jsx",
+    "subsystem": "frontend",
+    "lines": 50,
+    "public_symbols": [
+      {
+        "name": "SeaSurfaceChart",
+        "kind": "function",
+        "signature": "SeaSurfaceChart",
+        "purpose": "Exported symbol SeaSurfaceChart"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "recharts"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/charts/SensorLineChart.jsx",
+    "subsystem": "frontend",
+    "lines": 39,
+    "public_symbols": [
+      {
+        "name": "SensorLineChart",
+        "kind": "function",
+        "signature": "SensorLineChart",
+        "purpose": "Exported symbol SensorLineChart"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "recharts"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/charts/ThermalTrendChart.jsx",
+    "subsystem": "frontend",
+    "lines": 68,
+    "public_symbols": [
+      {
+        "name": "ThermalTrendChart",
+        "kind": "function",
+        "signature": "ThermalTrendChart",
+        "purpose": "Exported symbol ThermalTrendChart"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "recharts"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/gauges/RiskGauge.jsx",
+    "subsystem": "frontend",
+    "lines": 52,
+    "public_symbols": [
+      {
+        "name": "RiskGauge",
+        "kind": "function",
+        "signature": "RiskGauge",
+        "purpose": "Exported symbol RiskGauge"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/gauges/ThermalGauge.jsx",
+    "subsystem": "frontend",
+    "lines": 68,
+    "public_symbols": [
+      {
+        "name": "ThermalGauge",
+        "kind": "function",
+        "signature": "ThermalGauge",
+        "purpose": "Exported symbol ThermalGauge"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/layout/Header.jsx",
+    "subsystem": "frontend",
+    "lines": 95,
+    "public_symbols": [
+      {
+        "name": "Header",
+        "kind": "function",
+        "signature": "Header",
+        "purpose": "Exported symbol Header"
+      }
+    ],
+    "imports_from_project": [
+      "../../context/TransformerContext",
+      "../../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/layout/Layout.jsx",
+    "subsystem": "frontend",
+    "lines": 36,
+    "public_symbols": [
+      {
+        "name": "Layout",
+        "kind": "function",
+        "signature": "Layout",
+        "purpose": "Exported symbol Layout"
+      }
+    ],
+    "imports_from_project": [
+      "./Sidebar"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/layout/Sidebar.jsx",
+    "subsystem": "frontend",
+    "lines": 127,
+    "public_symbols": [
+      {
+        "name": "Sidebar",
+        "kind": "function",
+        "signature": "Sidebar",
+        "purpose": "Exported symbol Sidebar"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/layout/TopBar.jsx",
+    "subsystem": "frontend",
+    "lines": 76,
+    "public_symbols": [
+      {
+        "name": "TopBar",
+        "kind": "function",
+        "signature": "TopBar",
+        "purpose": "Exported symbol TopBar"
+      }
+    ],
+    "imports_from_project": [
+      "../../context/SampleDataContext"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/visualization/Motor3DView.jsx",
+    "subsystem": "frontend",
+    "lines": 558,
+    "public_symbols": [
+      {
+        "name": "Motor3DView",
+        "kind": "function",
+        "signature": "Motor3DView",
+        "purpose": "Exported symbol Motor3DView"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react",
+      "three"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/components/visualization/Transformer3DView.jsx",
+    "subsystem": "frontend",
+    "lines": 598,
+    "public_symbols": [
+      {
+        "name": "Transformer3DView",
+        "kind": "function",
+        "signature": "Transformer3DView",
+        "purpose": "Exported symbol Transformer3DView"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react",
+      "three"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/context/AuthContext.jsx",
+    "subsystem": "frontend",
+    "lines": 44,
+    "public_symbols": [
+      {
+        "name": "AuthProvider",
+        "kind": "function",
+        "signature": "AuthProvider",
+        "purpose": "Exported symbol AuthProvider"
+      },
+      {
+        "name": "useAuth",
+        "kind": "function",
+        "signature": "useAuth",
+        "purpose": "Exported symbol useAuth"
+      }
+    ],
+    "imports_from_project": [
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/context/SampleDataContext.jsx",
+    "subsystem": "frontend",
+    "lines": 352,
+    "public_symbols": [
+      {
+        "name": "SampleDataProvider",
+        "kind": "function",
+        "signature": "SampleDataProvider",
+        "purpose": "Exported symbol SampleDataProvider"
+      },
+      {
+        "name": "useSampleData",
+        "kind": "function",
+        "signature": "useSampleData",
+        "purpose": "Exported symbol useSampleData"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/context/TransformerContext.jsx",
+    "subsystem": "frontend",
+    "lines": 35,
+    "public_symbols": [
+      {
+        "name": "TransformerProvider",
+        "kind": "function",
+        "signature": "TransformerProvider",
+        "purpose": "Exported symbol TransformerProvider"
+      },
+      {
+        "name": "useTransformer",
+        "kind": "function",
+        "signature": "useTransformer",
+        "purpose": "Exported symbol useTransformer"
+      }
+    ],
+    "imports_from_project": [
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/main.jsx",
+    "subsystem": "frontend",
+    "lines": 10,
+    "public_symbols": [],
+    "imports_from_project": [
+      "./App.jsx"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "react-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/AIAnomalyDetection.jsx",
+    "subsystem": "frontend",
+    "lines": 343,
+    "public_symbols": [
+      {
+        "name": "AIAnomalyDetection",
+        "kind": "function",
+        "signature": "AIAnomalyDetection",
+        "purpose": "Exported symbol AIAnomalyDetection"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/TopBar",
+      "../context/SampleDataContext",
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/AlertsReports.jsx",
+    "subsystem": "frontend",
+    "lines": 257,
+    "public_symbols": [
+      {
+        "name": "AlertsReports",
+        "kind": "function",
+        "signature": "AlertsReports",
+        "purpose": "Exported symbol AlertsReports"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/TopBar",
+      "../context/SampleDataContext",
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/Dashboard.jsx",
+    "subsystem": "frontend",
+    "lines": 234,
+    "public_symbols": [
+      {
+        "name": "Dashboard",
+        "kind": "function",
+        "signature": "Dashboard",
+        "purpose": "Exported symbol Dashboard"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/TopBar",
+      "../context/TransformerContext",
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/DataSimulation.jsx",
+    "subsystem": "frontend",
+    "lines": 306,
+    "public_symbols": [
+      {
+        "name": "DataSimulation",
+        "kind": "function",
+        "signature": "DataSimulation",
+        "purpose": "Exported symbol DataSimulation"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/TopBar",
+      "../context/SampleDataContext",
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/DevicesSensors.jsx",
+    "subsystem": "frontend",
+    "lines": 288,
+    "public_symbols": [
+      {
+        "name": "DevicesSensors",
+        "kind": "function",
+        "signature": "DevicesSensors",
+        "purpose": "Exported symbol DevicesSensors"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/TopBar",
+      "../context/SampleDataContext",
+      "../services/motor_api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/ElNinoMonitor.jsx",
+    "subsystem": "frontend",
+    "lines": 300,
+    "public_symbols": [
+      {
+        "name": "ElNinoMonitor",
+        "kind": "function",
+        "signature": "ElNinoMonitor",
+        "purpose": "Exported symbol ElNinoMonitor"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/Header",
+      "../context/TransformerContext",
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react",
+      "recharts"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/Home.jsx",
+    "subsystem": "frontend",
+    "lines": 106,
+    "public_symbols": [
+      {
+        "name": "Home",
+        "kind": "function",
+        "signature": "Home",
+        "purpose": "Exported symbol Home"
+      }
+    ],
+    "imports_from_project": [
+      "../context/SampleDataContext"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/LiveMonitoring.jsx",
+    "subsystem": "frontend",
+    "lines": 309,
+    "public_symbols": [
+      {
+        "name": "LiveMonitoring",
+        "kind": "function",
+        "signature": "LiveMonitoring",
+        "purpose": "Exported symbol LiveMonitoring"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/TopBar",
+      "../components/visualization/Motor3DView",
+      "../components/visualization/Transformer3DView",
+      "../context/SampleDataContext",
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/PredictiveMaintenance.jsx",
+    "subsystem": "frontend",
+    "lines": 372,
+    "public_symbols": [
+      {
+        "name": "PredictiveMaintenance",
+        "kind": "function",
+        "signature": "PredictiveMaintenance",
+        "purpose": "Exported symbol PredictiveMaintenance"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/TopBar",
+      "../context/SampleDataContext",
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "lucide-react",
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/Settings.jsx",
+    "subsystem": "frontend",
+    "lines": 72,
+    "public_symbols": [
+      {
+        "name": "Settings",
+        "kind": "function",
+        "signature": "Settings",
+        "purpose": "Exported symbol Settings"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/TopBar",
+      "../context/SampleDataContext"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/ThermalStress.jsx",
+    "subsystem": "frontend",
+    "lines": 252,
+    "public_symbols": [
+      {
+        "name": "ThermalStress",
+        "kind": "function",
+        "signature": "ThermalStress",
+        "purpose": "Exported symbol ThermalStress"
+      }
+    ],
+    "imports_from_project": [
+      "../components/layout/TopBar",
+      "../context/SampleDataContext",
+      "../services/api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/motor/Monitor.jsx",
+    "subsystem": "frontend",
+    "lines": 270,
+    "public_symbols": [
+      {
+        "name": "MotorMonitor",
+        "kind": "function",
+        "signature": "MotorMonitor",
+        "purpose": "Exported symbol MotorMonitor"
+      }
+    ],
+    "imports_from_project": [
+      "../../components/layout/Header",
+      "../../services/motor_api",
+      "../../services/motor_ws"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/pages/motor/Rules.jsx",
+    "subsystem": "frontend",
+    "lines": 64,
+    "public_symbols": [
+      {
+        "name": "MotorRules",
+        "kind": "function",
+        "signature": "MotorRules",
+        "purpose": "Exported symbol MotorRules"
+      }
+    ],
+    "imports_from_project": [
+      "../../components/layout/TopBar",
+      "../../services/motor_api"
+    ],
+    "imported_by_project": [],
+    "external_packages": [
+      "react",
+      "react-router-dom"
+    ],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/services/api.js",
+    "subsystem": "frontend",
+    "lines": 109,
+    "public_symbols": [
+      {
+        "name": "api",
+        "kind": "function",
+        "signature": "api",
+        "purpose": "Exported symbol api"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/services/motor_api.js",
+    "subsystem": "frontend",
+    "lines": 51,
+    "public_symbols": [
+      {
+        "name": "motorApi",
+        "kind": "function",
+        "signature": "motorApi",
+        "purpose": "Exported symbol motorApi"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/services/motor_ws.js",
+    "subsystem": "frontend",
+    "lines": 27,
+    "public_symbols": [
+      {
+        "name": "MotorWebSocket",
+        "kind": "function",
+        "signature": "MotorWebSocket",
+        "purpose": "Exported symbol MotorWebSocket"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  },
+  {
+    "path": "frontend/src/services/websocket.js",
+    "subsystem": "frontend",
+    "lines": 59,
+    "public_symbols": [
+      {
+        "name": "TelemetryWebSocket",
+        "kind": "function",
+        "signature": "TelemetryWebSocket",
+        "purpose": "Exported symbol TelemetryWebSocket"
+      }
+    ],
+    "imports_from_project": [],
+    "imported_by_project": [],
+    "external_packages": [],
+    "state": "implemented",
+    "notes": ""
+  }
+]

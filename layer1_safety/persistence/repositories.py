@@ -352,6 +352,14 @@ def build_runtime_from_snapshot(rule_set: RuleSet, snapshot: dict[str, Any]) -> 
             except (KeyError, TypeError, ValueError):
                 pass
             runtime.alerts[alert.alert_id] = alert
+        runtime.alert_sequence = max(
+            (
+                int(alert_id.rsplit("-", 1)[-1])
+                for alert_id in runtime.alerts
+                if alert_id.rsplit("-", 1)[-1].isdigit()
+            ),
+            default=0,
+        )
         for row in data.get("identities", []):
             runtime.duplicate_cache[(row["device_id"], row["ts_utc"])] = row["payload_hash"]
         for state in runtime.rule_states.values():

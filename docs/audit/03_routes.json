@@ -1,0 +1,578 @@
+[
+  {
+    "method": "WEBSOCKET",
+    "full_path": "/api/v1/ws/transformers/{transformer_id}",
+    "handler": "websocket_endpoint",
+    "file": "backend/app/api/v1/ws.py",
+    "line": 50,
+    "subsystem": "shared"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/alerts",
+    "handler": "get_alerts",
+    "file": "backend/app/modules/alerts/router.py",
+    "line": 14,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "PATCH",
+    "full_path": "/api/v1/alerts/{alert_id}/acknowledge",
+    "handler": "acknowledge_alert",
+    "file": "backend/app/modules/alerts/router.py",
+    "line": 32,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/anomaly",
+    "handler": "get_anomaly_detection_status",
+    "file": "backend/app/modules/anomaly/router.py",
+    "line": 20,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/auth/register",
+    "handler": "register",
+    "file": "backend/app/modules/auth/router.py",
+    "line": 19,
+    "subsystem": "other"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/auth/login",
+    "handler": "login",
+    "file": "backend/app/modules/auth/router.py",
+    "line": 29,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/auth/me",
+    "handler": "get_me",
+    "file": "backend/app/modules/auth/router.py",
+    "line": 39,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/dashboard/summary",
+    "handler": "get_dashboard_summary",
+    "file": "backend/app/modules/dashboard/router.py",
+    "line": 20,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/environment/summary",
+    "handler": "get_environment_summary",
+    "file": "backend/app/modules/environment/router.py",
+    "line": 9,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/environment/current",
+    "handler": "get_current_environment",
+    "file": "backend/app/modules/environment/router.py",
+    "line": 30,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/environment/enso",
+    "handler": "get_enso_status",
+    "file": "backend/app/modules/environment/router.py",
+    "line": 34,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/environment/oni",
+    "handler": "get_oni_latest",
+    "file": "backend/app/modules/environment/router.py",
+    "line": 38,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/environment/oni/history",
+    "handler": "get_oni_history",
+    "file": "backend/app/modules/environment/router.py",
+    "line": 42,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/environment/history",
+    "handler": "get_environment_history",
+    "file": "backend/app/modules/environment/router.py",
+    "line": 50,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/maintenance",
+    "handler": "get_predictive_maintenance",
+    "file": "backend/app/modules/maintenance/router.py",
+    "line": 17,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/alerts",
+    "handler": "list_alerts",
+    "file": "backend/app/modules/motor/routes/alerts.py",
+    "line": 14,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/alerts/{alert_id}",
+    "handler": "alert_detail",
+    "file": "backend/app/modules/motor/routes/alerts.py",
+    "line": 42,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/motor/alerts/{alert_id}/ack",
+    "handler": "acknowledge_alert",
+    "file": "backend/app/modules/motor/routes/alerts.py",
+    "line": 83,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/config",
+    "handler": "get_motor_config",
+    "file": "backend/app/modules/motor/routes/config_route.py",
+    "line": 9,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/auth/dev-token",
+    "handler": "dev_token",
+    "file": "backend/app/modules/motor/routes/dev_token.py",
+    "line": 9,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/devices",
+    "handler": "list_motor_devices",
+    "file": "backend/app/modules/motor/routes/devices.py",
+    "line": 12,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/dq",
+    "handler": "data_quality",
+    "file": "backend/app/modules/motor/routes/dq_route.py",
+    "line": 11,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/events",
+    "handler": "rule_events",
+    "file": "backend/app/modules/motor/routes/events.py",
+    "line": 11,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/health",
+    "handler": "health_history",
+    "file": "backend/app/modules/motor/routes/health_route.py",
+    "line": 11,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/motor/ingest",
+    "handler": "ingest_motor",
+    "file": "backend/app/modules/motor/routes/ingest.py",
+    "line": 13,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/overview",
+    "handler": "motor_overview",
+    "file": "backend/app/modules/motor/routes/overview.py",
+    "line": 14,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/readings/latest",
+    "handler": "latest_reading",
+    "file": "backend/app/modules/motor/routes/readings.py",
+    "line": 14,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/readings",
+    "handler": "reading_history",
+    "file": "backend/app/modules/motor/routes/readings.py",
+    "line": 33,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/motor/runs/{run_id}/replay",
+    "handler": "replay_run",
+    "file": "backend/app/modules/motor/routes/replay_route.py",
+    "line": 87,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/rules/status",
+    "handler": "latest_rule_status",
+    "file": "backend/app/modules/motor/routes/rules_status.py",
+    "line": 11,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/motor/runs/import",
+    "handler": "import_motor_csv",
+    "file": "backend/app/modules/motor/routes/runs.py",
+    "line": 26,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/runs/{run_id}/export.csv",
+    "handler": "export_motor_csv",
+    "file": "backend/app/modules/motor/routes/runs.py",
+    "line": 66,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/runs",
+    "handler": "list_runs",
+    "file": "backend/app/modules/motor/routes/runs.py",
+    "line": 104,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/runs/{run_id}/readings",
+    "handler": "run_readings",
+    "file": "backend/app/modules/motor/routes/runs.py",
+    "line": 119,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/runs/{run_id}",
+    "handler": "run_detail",
+    "file": "backend/app/modules/motor/routes/runs.py",
+    "line": 136,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/motor/scenario/start",
+    "handler": "start_scenario",
+    "file": "backend/app/modules/motor/routes/scenario.py",
+    "line": 24,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/motor/scenario/stop",
+    "handler": "stop_scenario",
+    "file": "backend/app/modules/motor/routes/scenario.py",
+    "line": 37,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/scenario/active",
+    "handler": "active_scenarios",
+    "file": "backend/app/modules/motor/routes/scenario.py",
+    "line": 43,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/motor/simulation/start",
+    "handler": "start_simulation",
+    "file": "backend/app/modules/motor/routes/simulation.py",
+    "line": 36,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/motor/simulation/stop",
+    "handler": "stop_simulation",
+    "file": "backend/app/modules/motor/routes/simulation.py",
+    "line": 47,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/simulation/active",
+    "handler": "active_simulations",
+    "file": "backend/app/modules/motor/routes/simulation.py",
+    "line": 55,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/simulation/scenarios",
+    "handler": "simulation_scenarios",
+    "file": "backend/app/modules/motor/routes/simulation.py",
+    "line": 69,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/motor/state",
+    "handler": "motor_state",
+    "file": "backend/app/modules/motor/routes/state.py",
+    "line": 12,
+    "subsystem": "motor"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/motor/state/reset",
+    "handler": "reset_state",
+    "file": "backend/app/modules/motor/routes/state.py",
+    "line": 28,
+    "subsystem": "motor"
+  },
+  {
+    "method": "WEBSOCKET",
+    "full_path": "/api/v1/ws/motor",
+    "handler": "motor_websocket",
+    "file": "backend/app/modules/motor/ws.py",
+    "line": 12,
+    "subsystem": "motor"
+  },
+  {
+    "method": "WEBSOCKET",
+    "full_path": "/api/v1/ws/motor/{motor_id}/state",
+    "handler": "motor_state_websocket",
+    "file": "backend/app/modules/motor/ws.py",
+    "line": 24,
+    "subsystem": "motor"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/reports",
+    "handler": "list_reports",
+    "file": "backend/app/modules/reports/router.py",
+    "line": 16,
+    "subsystem": "other"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/reports",
+    "handler": "create_custom_report",
+    "file": "backend/app/modules/reports/router.py",
+    "line": 26,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/reports/daily/download",
+    "handler": "download_daily_report",
+    "file": "backend/app/modules/reports/router.py",
+    "line": 45,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/reports/weekly/download",
+    "handler": "download_weekly_report",
+    "file": "backend/app/modules/reports/router.py",
+    "line": 55,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/reports/monthly/download",
+    "handler": "download_monthly_report",
+    "file": "backend/app/modules/reports/router.py",
+    "line": 67,
+    "subsystem": "other"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/reports/{report_id}/download",
+    "handler": "download_report_by_id",
+    "file": "backend/app/modules/reports/router.py",
+    "line": 77,
+    "subsystem": "other"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/simulation/inject",
+    "handler": "inject_simulated_telemetry",
+    "file": "backend/app/modules/simulation/router.py",
+    "line": 96,
+    "subsystem": "other"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/simulation/sequence",
+    "handler": "generate_and_evaluate_sequence",
+    "file": "backend/app/modules/simulation/router.py",
+    "line": 231,
+    "subsystem": "other"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/simulation/csv-upload",
+    "handler": "evaluate_csv_sequence",
+    "file": "backend/app/modules/simulation/router.py",
+    "line": 320,
+    "subsystem": "other"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/dev/simulate",
+    "handler": "trigger_simulation_tick",
+    "file": "backend/app/modules/simulation/simulator_router.py",
+    "line": 13,
+    "subsystem": "other"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/telemetry",
+    "handler": "ingest_telemetry",
+    "file": "backend/app/modules/telemetry/router.py",
+    "line": 17,
+    "subsystem": "iot"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformers/{transformer_id}/telemetry",
+    "handler": "get_telemetry_history",
+    "file": "backend/app/modules/telemetry/router.py",
+    "line": 42,
+    "subsystem": "iot"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/thermal-stress",
+    "handler": "get_thermal_stress_analysis",
+    "file": "backend/app/modules/thermal_stress/router.py",
+    "line": 14,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformer/health",
+    "handler": "transformer_health",
+    "file": "backend/app/modules/transformer/demo_router.py",
+    "line": 70,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformer/overview",
+    "handler": "transformer_overview",
+    "file": "backend/app/modules/transformer/demo_router.py",
+    "line": 108,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformer/assets",
+    "handler": "transformer_assets",
+    "file": "backend/app/modules/transformer/demo_router.py",
+    "line": 178,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformer/rules/status",
+    "handler": "transformer_rule_status",
+    "file": "backend/app/modules/transformer/demo_router.py",
+    "line": 196,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformer/model/status",
+    "handler": "transformer_model_status",
+    "file": "backend/app/modules/transformer/demo_router.py",
+    "line": 257,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformer/incidents",
+    "handler": "transformer_incidents",
+    "file": "backend/app/modules/transformer/demo_router.py",
+    "line": 302,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformer/incidents/{incident_id}",
+    "handler": "transformer_incident_detail",
+    "file": "backend/app/modules/transformer/demo_router.py",
+    "line": 342,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformer/demo/cases",
+    "handler": "transformer_demo_cases",
+    "file": "backend/app/modules/transformer/demo_router.py",
+    "line": 395,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/transformer/demo/run",
+    "handler": "start_transformer_demo",
+    "file": "backend/app/modules/transformer/demo_router.py",
+    "line": 420,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformers",
+    "handler": "get_transformers",
+    "file": "backend/app/modules/transformer/router.py",
+    "line": 18,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "GET",
+    "full_path": "/api/v1/transformers/{transformer_id}",
+    "handler": "get_transformer",
+    "file": "backend/app/modules/transformer/router.py",
+    "line": 23,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "POST",
+    "full_path": "/api/v1/transformers",
+    "handler": "create_transformer",
+    "file": "backend/app/modules/transformer/router.py",
+    "line": 31,
+    "subsystem": "transformer"
+  },
+  {
+    "method": "PUT",
+    "full_path": "/api/v1/transformers/{transformer_id}",
+    "handler": "update_transformer",
+    "file": "backend/app/modules/transformer/router.py",
+    "line": 39,
+    "subsystem": "transformer"
+  }
+]

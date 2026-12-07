@@ -17,7 +17,8 @@ class AlertService:
         transformer_id: str,
         sensor_data: dict[str, float],
         thermal_stress: float,
-        is_anomaly: bool
+        is_anomaly: bool,
+        commit: bool = True,
     ) -> Alert | None:
         temp = sensor_data.get("temperature", 68.4)
         vibration = sensor_data.get("vibration", 2.35)
@@ -82,6 +83,7 @@ class AlertService:
             acknowledged=False
         )
         db.add(alert)
-        db.commit()
-        db.refresh(alert)
+        if commit:
+            db.commit()
+            db.refresh(alert)
         return alert

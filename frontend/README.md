@@ -1,55 +1,16 @@
-# GridGuard AI — Frontend
+# React + Vite
 
-React 19 + Vite single-page application for the GridGuard AI platform.
+This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
 
-## Quick start
+Currently, two official plugins are available:
 
-```bash
-npm ci
-npm run dev
-```
+- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
+- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
 
-Vite serves `http://localhost:3000` and proxies `/api` and `/ws` to the backend
-at `http://localhost:8000`.
+## React Compiler
 
-## Scripts
+The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
 
-| Script | Purpose |
-|---|---|
-| `npm run dev` | Development server with HMR |
-| `npm run build` | Production build to `dist/` |
-| `npm run preview` | Preview the production build |
-| `npm run lint` | Oxlint (exits 0 with existing warnings) |
-| `npm test` | Vitest smoke suite |
+## Expanding the Oxlint configuration
 
-## Structure
-
-```
-src/
-├── app/          # App shell, router, providers
-├── components/   # shared cards, charts, gauges, layout, 3D views
-├── contexts/     # Auth, Transformer, SampleData
-├── features/     # dashboard, telemetry, anomaly, maintenance, alerts,
-│                 # simulation, environment, thermal-stress, motor,
-│                 # devices, settings
-└── services/     # shared API and WebSocket clients
-```
-
-Routes and architecture are documented in
-[`../docs/architecture/frontend-architecture.md`](../docs/architecture/frontend-architecture.md).
-
-## Configuration
-
-| Variable | Default | Purpose |
-|---|---|---|
-| `VITE_API_BASE_URL` | `/api/v1` | REST base URL |
-
-The production image builds static assets and serves them with Nginx, which also
-proxies `/api/` and `/ws/` to the backend container.
-
-## Notes
-
-- The production bundle is currently a single chunk (~793 kB minified); route
-  level code splitting is a future improvement, not a behaviour change.
-- Oxlint currently reports pre-existing warnings (unused imports, hook
-  dependencies). The command exits successfully and CI treats it as a gate.
+If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.

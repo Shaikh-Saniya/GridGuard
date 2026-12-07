@@ -22,8 +22,9 @@ def health_history(
     history = (
         db.query(MotorHealthHistory)
         .filter(MotorHealthHistory.motor_id == motor_id, MotorHealthHistory.source == source)
-        .order_by(MotorHealthHistory.ts.asc())
+        .order_by(MotorHealthHistory.ts.desc())
         .limit(100)
         .all()
     )
+    history.reverse()
     return {"latest": latest, "history": history}

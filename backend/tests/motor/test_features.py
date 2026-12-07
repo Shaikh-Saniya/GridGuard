@@ -1,7 +1,12 @@
 from datetime import datetime, timedelta
 
 from app.modules.motor.config import load_motor_config
-from app.modules.motor.features import compute_basic_features, ols_slope
+from app.modules.motor.features import (
+    compute_basic_features,
+    integrate_degree_minutes,
+    ols_slope,
+    update_abnormal_cycle,
+)
 
 
 def test_basic_feature_medians_ema_and_power():
@@ -33,3 +38,33 @@ def test_ols_rise_rate():
     slope = ols_slope(samples)
     assert slope is not None
     assert abs(slope - 3.0) < 0.001
+
+
+def test_degree_minutes_integrates_only_temperature_above_reference():
+    start = datetime(2026, 1, 1)
+    samples = [(start, 50.0), (start + timedelta(minutes=1), 60.0)]
+    assert integrate_degree_minutes(samples, 55.0) == 1.25
+
+
+def test_abnormal_cycle_counts_a_complete_temperature_swing():
+    start = datetime(2026, 1, 1)
+    tracker = None
+    completed = False
+    for offset, temperature in enumerate((30.0, 40.0, 52.0, 40.0, 30.0)):
+        tracker, completed = update_abnormal_cycle(
+            tracker,
+            temperature,
+            start + timedelta(seconds=offset * 30),
+            min_swing_C=20.0,
+            min_gap_s=60.0,
+        )
+    assert completed
+    tracker, completed = update_abnormal_cycle(
+        tracker,
+        52.0,
+        start + timedelta(seconds=150),
+        min_swing_C=20.0,
+        min_gap_s=60.0,
+    )
+    assert not completed
+    assert tracker["phase"] == "seek_peak"

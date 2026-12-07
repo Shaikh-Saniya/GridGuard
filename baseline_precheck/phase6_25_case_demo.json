@@ -1,6 +1,6 @@
 {
   "report_version": "phase6_25_case_demo_v1",
-  "generated_at_utc": "2026-12-06T12:45:10.453140+00:00",
+  "generated_at_utc": "2026-12-07T10:20:20.710557+00:00",
   "demo_version": "phase6_25_case_demo_v1",
   "case_count": 25,
   "cases": [
@@ -415,21 +415,22 @@
     {
       "case_id": "CASE-18",
       "group": "management",
-      "title": "Layer 3 management: critical episode opens on CRITICAL and closes on downgrade",
+      "title": "Layer 3 management: downgrade closes the critical episode and preserves its history count",
       "expected": {
         "critical_episode_count_after_critical": 1,
-        "critical_episode_count_after_downgrade": 0,
-        "severity_after_downgrade": "WARNING"
+        "critical_episode_count_after_downgrade": 1,
+        "severity_after_downgrade": "WARNING",
+        "open_critical_episodes_after_downgrade": 0
       },
       "actual": {
         "critical_episode_count_after_critical": 1,
-        "critical_episode_count_after_downgrade": 0,
+        "critical_episode_count_after_downgrade": 1,
         "severity_after_downgrade": "WARNING",
-        "unified_status_after_downgrade": "ACTIVE"
+        "open_critical_episodes_after_downgrade": 0
       },
       "passed": true,
       "notes": [
-        "same source event escalated/decalibrated; episode lifecycle is idempotent"
+        "episode rows record closed historical episodes; the incident count is cumulative"
       ]
     },
     {

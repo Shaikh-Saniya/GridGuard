@@ -108,10 +108,7 @@ class SafetyEngine:
             restored = build_runtime_from_snapshot(self.rule_set, snapshot)
             # §11.5: uncertain state after restart is never reported as NORMAL.
             for device_id, runtime in restored.items():
-                try:
-                    pending = self.persistence.load_pending_write(device_id)
-                except Exception:  # noqa: BLE001
-                    pending = None
+                pending = self.persistence.load_pending_write(device_id)
                 if pending is not None:
                     runtime.status.pending_write = True
                     runtime.status.monitoring_status = MONITORING_DEGRADED
@@ -122,13 +119,14 @@ class SafetyEngine:
                     "detail": {"devices": sorted(restored)},
                 }
             )
-        except Exception as exc:  # noqa: BLE001 - startup must not claim durable state
+        except Exception as exc:
             self._write_audit(
                 {
                     "event": "persistence_unavailable_at_startup",
                     "reason": f"{type(exc).__name__}: {exc}",
                 }
             )
+            raise RuntimeError("Layer 1 state restoration failed; refusing to process without durable state") from exc
 
     def _persist_reading(
         self, raw: dict[str, Any], reading: ParsedReading, runtime: DeviceRuntime

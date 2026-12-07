@@ -28,11 +28,25 @@ export default function LiveMonitoring({ onMenuClick }) {
   const [viewMode, setViewMode] = useState('single'); // 'single' | 'dual'
   const [appendedPoints, setAppendedPoints] = useState({});
   const [liveReadings, setLiveReadings] = useState(null);
+  const [liveHistory, setLiveHistory] = useState([]);
+  const [liveError, setLiveError] = useState('');
 
   const txAsset = assets.find((a) => a.type === 'Transformer') || assets[0];
   const motorAsset = assets.find((a) => a.type === 'Motor') || assets[1] || assets[0];
 
+  useEffect(() => {
+    if (!sampleMode) setViewMode('single');
+  }, [sampleMode]);
+
   const baseSeries = React.useMemo(() => {
+    if (!sampleMode) {
+      if (selectedAsset.type !== 'Transformer') return [];
+      return [...liveHistory].reverse().map((reading) => ({
+        time: new Date(reading.timestamp).toLocaleTimeString([], { minute: '2-digit', second: '2-digit' }),
+        temp: reading.temperature,
+        vib: reading.vibration,
+      })).filter((point) => point.temp != null || point.vib != null).slice(-12);
+    }
     const baseTemp = selectedAsset.temperature;
     const baseVib = selectedAsset.vibration;
     return Array.from({ length: 12 }, (_, idx) => ({
@@ -40,36 +54,70 @@ export default function LiveMonitoring({ onMenuClick }) {
       temp: Number((baseTemp + Math.sin(idx * 0.6) * 0.8).toFixed(1)),
       vib: Number(Math.max(0.1, baseVib + Math.cos(idx * 0.7) * 0.12).toFixed(2)),
     }));
-  }, [selectedAssetId, selectedAsset.temperature, selectedAsset.vibration]);
+  }, [liveHistory, sampleMode, selectedAsset.type, selectedAssetId, selectedAsset.temperature, selectedAsset.vibration]);
 
-  const streamPoints = [...baseSeries, ...(appendedPoints[selectedAssetId] || [])].slice(-12);
+  const streamPoints = sampleMode
+    ? [...baseSeries, ...(appendedPoints[selectedAssetId] || [])].slice(-12)
+    : baseSeries;
 
   useEffect(() => {
-    if (sampleMode || selectedAsset.type !== 'Transformer') return;
+    if (sampleMode || selectedAsset.type !== 'Transformer') {
+      setLiveReadings(null);
+      setLiveHistory([]);
+      setLiveError('');
+      return undefined;
+    }
     let active = true;
-    api.getDashboardSummary(selectedAssetId)
-      .then((res) => { if (active) setLiveReadings(res); })
-      .catch(() => { if (active) setLiveReadings(null); });
-    return () => { active = false; };
+    const load = async () => {
+      try {
+        const [summary, history] = await Promise.all([
+          api.getDashboardSummary(selectedAssetId),
+          api.getTelemetryHistory(selectedAssetId, '24h'),
+        ]);
+        if (!active) return;
+        setLiveReadings(summary);
+        setLiveHistory(Array.isArray(history) ? history : []);
+        setLiveError('');
+      } catch (err) {
+        if (!active) return;
+        setLiveReadings(null);
+        setLiveHistory([]);
+        setLiveError(err.message || 'Backend telemetry is unavailable.');
+      }
+    };
+    load();
+    const timer = window.setInterval(load, 5000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
   }, [sampleMode, selectedAssetId, selectedAsset.type]);
 
-  const activeLive = sampleMode || selectedAsset.type !== 'Transformer' ? null : liveReadings;
-  const activeTemp = activeLive?.temperature ?? selectedAsset.temperature;
-  const activeVib = activeLive?.vibration ?? selectedAsset.vibration;
-  const activeCurrent = activeLive?.load_current ?? selectedAsset.current;
-  const activeVoltage = activeLive?.voltage ?? selectedAsset.voltage;
-  const activeHumidity = activeLive?.humidity ?? selectedAsset.humidity;
-  const activeStress = activeLive?.thermal_stress_index ?? selectedAsset.thermalStressIndex;
+  const activeLive = sampleMode ? null : liveReadings;
+  const activeTemp = sampleMode ? selectedAsset.temperature : selectedAsset.type === 'Transformer' ? activeLive?.temperature ?? null : null;
+  const activeVib = sampleMode ? selectedAsset.vibration : selectedAsset.type === 'Transformer' ? activeLive?.vibration ?? null : null;
+  const activeCurrent = sampleMode ? selectedAsset.current : selectedAsset.type === 'Transformer' ? activeLive?.load_current ?? null : null;
+  const activeVoltage = sampleMode ? selectedAsset.voltage : selectedAsset.type === 'Transformer' ? activeLive?.voltage ?? null : null;
+  const activeHumidity = sampleMode ? selectedAsset.humidity : selectedAsset.type === 'Transformer' ? activeLive?.humidity ?? null : null;
+  const activeStress = sampleMode ? selectedAsset.thermalStressIndex : selectedAsset.type === 'Transformer' ? activeLive?.thermal_stress_index ?? null : null;
+  const activeAmbient = sampleMode ? selectedAsset.ambientTemp : selectedAsset.type === 'Transformer' ? liveHistory[0]?.ambient_temperature ?? null : null;
 
-  const handleTick = () => {
+  const handleTick = async () => {
+    if (!sampleMode) {
+      if (selectedAsset.type !== 'Transformer') return;
+      try {
+        await api.triggerSimulateTick(selectedAssetId);
+        setLiveError('');
+      } catch (err) {
+        setLiveError(err.message || 'Could not request a backend simulation tick.');
+      }
+      return;
+    }
     simulateTelemetryTick(selectedAssetId);
-    const tStr = new Date().toLocaleTimeString([], { minute: '2-digit', second: '2-digit' });
+    const time = new Date().toLocaleTimeString([], { minute: '2-digit', second: '2-digit' });
     setAppendedPoints((prev) => ({
       ...prev,
-      [selectedAssetId]: [
-        ...(prev[selectedAssetId] || []).slice(-10),
-        { time: tStr, temp: activeTemp, vib: activeVib },
-      ],
+      [selectedAssetId]: [...(prev[selectedAssetId] || []).slice(-10), { time, temp: activeTemp, vib: activeVib }],
     }));
   };
 
@@ -85,10 +133,11 @@ export default function LiveMonitoring({ onMenuClick }) {
         rightContent={
           <button
             onClick={handleTick}
-            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium gg-pill-outline cursor-pointer"
+            disabled={!sampleMode && selectedAsset.type !== 'Transformer'}
+            className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-[12px] font-medium gg-pill-outline cursor-pointer disabled:opacity-40"
           >
             <Zap className="w-3.5 h-3.5 text-[#C8A6DC]" />
-            Simulate tick
+            {sampleMode ? 'Simulate sample tick' : 'Simulate backend tick'}
           </button>
         }
       />
@@ -114,11 +163,13 @@ export default function LiveMonitoring({ onMenuClick }) {
           ))}
           <button
             onClick={() => setViewMode('dual')}
+            disabled={!sampleMode}
             className={`px-4 py-1.5 rounded-full text-[12px] font-medium transition-all cursor-pointer ${
               viewMode === 'dual'
                 ? 'gg-pill-active-soft text-white'
                 : 'gg-pill-outline text-[#A6A0B2]'
-            }`}
+            } disabled:opacity-40`}
+            title={!sampleMode ? 'Side-by-side sample twins are available only in sample mode.' : undefined}
           >
             Side-by-side 3D Twin
           </button>
@@ -126,9 +177,20 @@ export default function LiveMonitoring({ onMenuClick }) {
 
         <div className="inline-flex items-center gap-2 text-[11.5px] text-[#8E8999]">
           <Radio className="w-3.5 h-3.5 text-[#6FCF97]" />
-          <span>{sampleMode ? 'Sample twin stream' : 'Backend live stream'}</span>
+          <span>{sampleMode ? 'Sample twin stream' : selectedAsset.type === 'Transformer' ? 'Backend Transformer stream' : 'Open Motor Monitor for backend stream'}</span>
         </div>
       </div>
+
+      {liveError && !sampleMode && (
+        <div role="alert" className="gg-card border-l-4 border-red-500 p-4 text-sm text-red-200">
+          Backend telemetry unavailable: {liveError}
+        </div>
+      )}
+      {!sampleMode && selectedAsset.type === 'Motor' && (
+        <div className="gg-card p-4 text-sm text-slate-300">
+          The backend Motor twin and sensor stream are available on <a className="text-violet-300 underline" href="/motor/monitor">Motor Monitor</a>.
+        </div>
+      )}
 
       {/* 3D Three.js Stage */}
       {viewMode === 'dual' ? (
@@ -165,8 +227,8 @@ export default function LiveMonitoring({ onMenuClick }) {
               current={activeCurrent}
               voltage={activeVoltage}
               humidity={activeHumidity}
-              motorState="RUNNING"
-              status={selectedAsset.status}
+              motorState={sampleMode ? 'RUNNING' : 'UNKNOWN'}
+              status={sampleMode ? selectedAsset.status : 'UNKNOWN'}
             />
           </div>
           <div className="lg:col-span-4 gg-card p-5 flex flex-col justify-between">
@@ -176,13 +238,13 @@ export default function LiveMonitoring({ onMenuClick }) {
               </h3>
               <div className="divide-y divide-white/[0.06] text-[12.5px]">
                 {[
-                  ['Body temperature', `${activeTemp} °C`, activeTemp > 55 ? 'text-[#E5808A]' : 'text-[#6FCF97]'],
-                  ['Ambient temp', `${selectedAsset.ambientTemp ?? 28.3} °C`, 'text-white'],
-                  ['Supply voltage', `${activeVoltage} V`, 'text-white'],
-                  ['Load current', `${activeCurrent} A`, 'text-[#C8A6DC]'],
-                  ['Vibration', `${activeVib} mm/s`, 'text-white'],
-                  ['Humidity', `${activeHumidity} %`, 'text-white'],
-                  ['Thermal stress index', `${activeStress}`, 'text-white'],
+                  ['Body temperature', activeTemp == null ? '--' : `${activeTemp} °C`, activeTemp != null && activeTemp > 55 ? 'text-[#E5808A]' : 'text-[#6FCF97]'],
+                  ['Ambient temp', activeAmbient == null ? '--' : `${activeAmbient} °C`, 'text-white'],
+                  ['Supply voltage', activeVoltage == null ? '--' : `${activeVoltage} V`, 'text-white'],
+                  ['Load current', activeCurrent == null ? '--' : `${activeCurrent} A`, 'text-[#C8A6DC]'],
+                  ['Vibration', activeVib == null ? '--' : `${activeVib} mm/s`, 'text-white'],
+                  ['Humidity', activeHumidity == null ? '--' : `${activeHumidity} %`, 'text-white'],
+                  ['Thermal stress index', activeStress == null ? '--' : `${activeStress}`, 'text-white'],
                 ].map(([label, val, tone]) => (
                   <div key={label} className="py-3 flex items-center justify-between">
                     <span className="text-[#8E8999]">{label}</span>
@@ -206,7 +268,7 @@ export default function LiveMonitoring({ onMenuClick }) {
               current={activeCurrent}
               voltage={activeVoltage}
               humidity={activeHumidity}
-              status={selectedAsset.status}
+              status={sampleMode ? selectedAsset.status : activeLive?.status || 'UNKNOWN'}
             />
           </div>
           <div className="lg:col-span-4 gg-card p-5 flex flex-col justify-between">
@@ -216,13 +278,13 @@ export default function LiveMonitoring({ onMenuClick }) {
               </h3>
               <div className="divide-y divide-white/[0.06] text-[12.5px]">
                 {[
-                  ['Oil temperature', `${activeTemp} °C`, activeTemp > 60 ? 'text-[#E5808A]' : 'text-[#6FCF97]'],
-                  ['Ambient temp', `${selectedAsset.ambientTemp ?? 36.4} °C`, 'text-white'],
-                  ['Vibration level', `${activeVib} mm/s`, activeVib > 1.8 ? 'text-[#D9A75A]' : 'text-white'],
-                  ['Load current', `${activeCurrent} A`, 'text-[#C8A6DC]'],
-                  ['Line voltage', `${activeVoltage} V`, 'text-white'],
-                  ['Humidity', `${activeHumidity} %`, 'text-white'],
-                  ['Thermal stress index', `${activeStress}`, activeStress > 0.66 ? 'text-[#E5808A]' : 'text-white'],
+                  ['Oil temperature', activeTemp == null ? '--' : `${activeTemp} °C`, activeTemp != null && activeTemp > 60 ? 'text-[#E5808A]' : 'text-[#6FCF97]'],
+                  ['Ambient temp', activeAmbient == null ? '--' : `${activeAmbient} °C`, 'text-white'],
+                  ['Vibration level', activeVib == null ? '--' : `${activeVib} mm/s`, activeVib != null && activeVib > 1.8 ? 'text-[#D9A75A]' : 'text-white'],
+                  ['Load current', activeCurrent == null ? '--' : `${activeCurrent} A`, 'text-[#C8A6DC]'],
+                  ['Line voltage', activeVoltage == null ? '--' : `${activeVoltage} V`, 'text-white'],
+                  ['Humidity', activeHumidity == null ? '--' : `${activeHumidity} %`, 'text-white'],
+                  ['Thermal stress index', activeStress == null ? '--' : `${activeStress}`, activeStress != null && activeStress > 0.66 ? 'text-[#E5808A]' : 'text-white'],
                 ].map(([label, val, tone]) => (
                   <div key={label} className="py-3 flex items-center justify-between">
                     <span className="text-[#8E8999]">{label}</span>
@@ -243,7 +305,7 @@ export default function LiveMonitoring({ onMenuClick }) {
         <div className="gg-card p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[13.5px] font-medium text-[#E9E4F0]">Temperature trend (°C)</span>
-            <span className="text-[12px] text-[#E5808A] font-medium tabular-nums">{activeTemp} °C</span>
+            <span className="text-[12px] text-[#E5808A] font-medium tabular-nums">{activeTemp == null ? '--' : `${activeTemp} °C`}</span>
           </div>
           <div className="h-44 w-full">
             <ResponsiveContainer width="100%" height="100%">
@@ -275,7 +337,7 @@ export default function LiveMonitoring({ onMenuClick }) {
         <div className="gg-card p-5">
           <div className="flex items-center justify-between mb-3">
             <span className="text-[13.5px] font-medium text-[#E9E4F0]">Vibration trend (mm/s)</span>
-            <span className="text-[12px] text-[#C8A6DC] font-medium tabular-nums">{activeVib} mm/s</span>
+            <span className="text-[12px] text-[#C8A6DC] font-medium tabular-nums">{activeVib == null ? '--' : `${activeVib} mm/s`}</span>
           </div>
           <div className="h-44 w-full">
             <ResponsiveContainer width="100%" height="100%">

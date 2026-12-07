@@ -1,0 +1,16 @@
+REPLAY EXPORT SUMMARY
+Timestamp: 2026-12-07T04:04:52.221346+00:00
+Total exported files: 19
+
+Counts by category:
+  replay-backend-motor: 1
+  replay-backend-transformer: 1
+  replay-frontend-motor: 1
+  replay-frontend-transformer: 1
+  replay-report: 1
+  replay-routes-motor: 1
+  replay-routes-transformer: 1
+  replay-test: 2
+  shared-dependency: 10
+
+Verification verdict: PASS

@@ -5,6 +5,8 @@ from fastapi.testclient import TestClient
 from app.database.base import Base, load_models
 from app.database.dependencies import get_db
 from app.main import app
+from app.modules.telemetry.models import SensorReading
+from app.modules.transformer.models import Transformer
 
 
 client = TestClient(app)
@@ -29,10 +31,10 @@ def test_frozen_model_status_matches_configured_artifacts():
     assert data["n_exit"] == 3
     assert data["hashes_match"] is True
     assert data["configuration_matches"] is True
-    assert data["runtime_status"] == "NOT_CONNECTED"
+    assert data["runtime_status"] == "READY"
 
 
-def test_rule_status_uses_configured_layer1_ids_and_discloses_disconnection(tmp_path):
+def test_rule_status_uses_configured_layer1_ids_and_reports_ready_without_readings(tmp_path):
     load_models()
     engine = create_engine(f"sqlite:///{tmp_path}/transformer_contract.db")
     Base.metadata.create_all(bind=engine)
@@ -46,7 +48,7 @@ def test_rule_status_uses_configured_layer1_ids_and_discloses_disconnection(tmp_
         response = client.get("/api/v1/transformer/rules/status")
         assert response.status_code == 200
         data = response.json()
-        assert data["engine_status"] == "NOT_CONNECTED"
+        assert data["engine_status"] == "READY"
         assert {item["rule_id"] for item in data["rule_results"]} == {
             "L1_ATI_HIGH",
             "L1_OTI_WARNING",
@@ -69,9 +71,59 @@ def test_rule_status_uses_configured_layer1_ids_and_discloses_disconnection(tmp_
         engine.dispose()
 
 
-def test_replay_does_not_claim_to_process_archived_fixture_as_live_data():
+def test_transformer_demo_runs_actual_25_case_pipeline():
     cases = client.get("/api/v1/transformer/demo/cases")
     assert cases.status_code == 200
     assert cases.json()["replay_supported"] is False
-    start = client.post("/api/v1/transformer/demo/run", json={"case_id": "CASE-01"})
-    assert start.status_code == 501
+    response = client.post("/api/v1/transformer/demo/run", json={})
+    assert response.status_code == 200
+    report = response.json()
+    assert report["execution_source"] == "ACTUAL_25_CASE_RUNNER"
+    assert report["database_scope"] == "ISOLATED_DEMO_DATABASE"
+    assert report["case_count"] == 25
+    assert report["summary"]["passed_cases"] == 25
+    assert report["summary"]["failed_cases"] == 0
+    assert report["all_passed"] is True
+
+
+def test_transformer_overview_exposes_all_persisted_reading_values(tmp_path):
+    load_models()
+    engine = create_engine(f"sqlite:///{tmp_path}/transformer_overview.db")
+    Base.metadata.create_all(bind=engine)
+    db = sessionmaker(bind=engine)()
+    transformer = Transformer(
+        transformer_code="TX-OVERVIEW",
+        name="Overview Test Transformer",
+        location="Test Substation",
+    )
+    db.add(transformer)
+    db.flush()
+    db.add(
+        SensorReading(
+            transformer_id=transformer.id,
+            temperature=68.0,
+            ambient_temperature=32.0,
+            humidity=55.0,
+            vibration=1.2,
+            current=145.0,
+            voltage=230.0,
+            load=120.0,
+            power_factor=0.96,
+        )
+    )
+    db.commit()
+
+    def override_db():
+        yield db
+
+    app.dependency_overrides[get_db] = override_db
+    try:
+        response = client.get("/api/v1/transformer/overview")
+        assert response.status_code == 200
+        reading = response.json()["assets"][0]["latest_reading"]
+        assert reading["load"] == 120.0
+        assert reading["power_factor"] == 0.96
+    finally:
+        app.dependency_overrides.clear()
+        db.close()
+        engine.dispose()

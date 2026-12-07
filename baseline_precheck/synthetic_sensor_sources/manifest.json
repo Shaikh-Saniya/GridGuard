@@ -1,0 +1,222 @@
+{
+  "manifest_version": "transformer_replay_sources_v1",
+  "schema": {
+    "columns": [
+      "DeviceTimeStamp",
+      "ATI",
+      "OTI",
+      "OTI_ATI_DIFF",
+      "CURRENT_AGG",
+      "VOLTAGE_AGG"
+    ],
+    "timestamp_timezone": "Asia/Kolkata",
+    "units": {
+      "ATI": "degC",
+      "OTI": "degC",
+      "OTI_ATI_DIFF": "degC",
+      "CURRENT_AGG": "A",
+      "VOLTAGE_AGG": "V"
+    },
+    "sampling_interval_minutes": 15
+  },
+  "cases": [
+    {
+      "case_id": "CASE-06",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-06.csv",
+      "source_note": [
+        105,
+        "OTI warning-tier readings; ATI and OTI difference remain below their configured activation thresholds."
+      ],
+      "readings": 105,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-07",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-07.csv",
+      "source_note": [
+        105,
+        "Low-voltage activation at the configured 220 V boundary."
+      ],
+      "readings": 105,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-08",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-08.csv",
+      "source_note": [
+        105,
+        "Combined ATI, OTI-critical, and temperature-difference activation; the interacting rules are intentional."
+      ],
+      "readings": 105,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-09",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-09.csv",
+      "source_note": [
+        105,
+        "High-current activation at the configured 150 A boundary."
+      ],
+      "readings": 105,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-10",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-10.csv",
+      "source_note": [
+        105,
+        "ATI activation at the configured 42 degC boundary."
+      ],
+      "readings": 105,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-13",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-13.csv",
+      "source_note": [
+        104,
+        "Mildly varying valid sensor stream with enough readings for frozen Layer 2 inference."
+      ],
+      "readings": 104,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-14",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-14.csv",
+      "source_note": [
+        128,
+        "Thermal sensor excursion followed by baseline readings; configured rules determine outputs."
+      ],
+      "readings": 128,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-15",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-15.csv",
+      "source_note": [
+        100,
+        "One deliberately missing current value tests input-quality handling."
+      ],
+      "readings": 100,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-16",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-16.csv",
+      "source_note": [
+        120,
+        "Combined high-temperature sensor values for simultaneous safety-rule evaluation."
+      ],
+      "readings": 120,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-17",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-17.csv",
+      "source_note": [
+        144,
+        "Transient thermal sensor excursion followed by baseline readings."
+      ],
+      "readings": 144,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-18",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-18.csv",
+      "source_note": [
+        104,
+        "OTI critical readings followed by values in the warning tier."
+      ],
+      "readings": 104,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-19",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-19.csv",
+      "source_note": [
+        104,
+        "Repeated identical timestamp and sensor payload for duplicate-reading validation."
+      ],
+      "readings": 104,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-20",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-20.csv",
+      "source_note": [
+        120,
+        "Sustained OTI warning readings while other sensor values remain nominal."
+      ],
+      "readings": 120,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-21",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-21.csv",
+      "source_note": [
+        112,
+        "Valid readings with an eight-hour timestamp discontinuity."
+      ],
+      "readings": 112,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-22",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-22.csv",
+      "source_note": [
+        100,
+        "One deliberately invalid current token tests numeric-input validation."
+      ],
+      "readings": 100,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-23",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-23.csv",
+      "source_note": [
+        100,
+        "One deliberately missing voltage value tests missing-feature validation."
+      ],
+      "readings": 100,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-24",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-24.csv",
+      "source_note": [
+        104,
+        "Missing input followed by valid readings."
+      ],
+      "readings": 104,
+      "generation_version": "transformer_replay_sources_v1"
+    },
+    {
+      "case_id": "CASE-25",
+      "source_type": "SYNTHETIC",
+      "path": "baseline_precheck\\synthetic_sensor_sources\\CASE-25.csv",
+      "source_note": [
+        95,
+        "Ninety-five valid readings deliberately remain below the approved 96-reading inference window."
+      ],
+      "readings": 95,
+      "generation_version": "transformer_replay_sources_v1"
+    }
+  ]
+}

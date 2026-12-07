@@ -14,7 +14,6 @@ from zoneinfo import ZoneInfo
 
 from app.modules.incidents.constants import (
     SOURCE_EVENT_CONTRACT_VERSION,
-    SEVERITY_ORIGIN_LAYER1_AUTHORITY,
 )
 from app.modules.incidents.schemas import SourceEventSnapshotIn
 
@@ -34,6 +33,24 @@ _LAYER2_EVENT_STATE_STATUS = {
     "invalid_score": "UNAVAILABLE",
     "confirmation_suspended": "UNRELIABLE",
 }
+
+
+def _json_safe(value: Any) -> Any:
+    if isinstance(value, datetime):
+        return value.isoformat()
+    if isinstance(value, dict):
+        return {str(key): _json_safe(item) for key, item in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_json_safe(item) for item in value]
+    if hasattr(value, "to_pydatetime"):
+        return _json_safe(value.to_pydatetime())
+    if hasattr(value, "tolist"):
+        return _json_safe(value.tolist())
+    if hasattr(value, "item"):
+        return _json_safe(value.item())
+    if value is None or isinstance(value, (str, int, float, bool)):
+        return value
+    raise TypeError(f"Unsupported source-event payload value: {type(value).__name__}")
 
 
 def to_zone(source_timezone: str | ZoneInfo | None) -> ZoneInfo:
@@ -116,7 +133,7 @@ def layer1_alert_to_snapshot(
         ),
         original_timezone_name=tz.key,
         snapshot_at_utc=normalize_utc(snapshot_at_utc) or _utc_now(),
-        payload=dict(alert or {}),
+        payload=_json_safe(dict(alert or {})),
     )
 
 
@@ -135,11 +152,16 @@ def layer2_output_to_snapshot(
     confirmed = detail.get("event_confirmed") or None
     closed = detail.get("event_closed") or None
     event_id = str(detail.get("event_id") or "")
+    inference_status = str(output.get("inference_status") or "").lower()
     endpoint_timestamp = (
         output.get("endpoint_timestamp") or output.get("timestamp") or None
     )
 
     status = _LAYER2_EVENT_STATE_STATUS.get(event_state, "NORMAL")
+    if inference_status in ("unavailable", "invalid_input", "warming_up") or output.get(
+        "layer2_available"
+    ) is False:
+        status = "UNAVAILABLE"
     start_value: str | datetime | None = event_start_at_utc
     end_value: str | datetime | None = None
     close_reason: str | None = None
@@ -201,7 +223,7 @@ def layer2_output_to_snapshot(
             to_zone(source_timezone).key if source_timezone is not None else "UTC"
         ),
         snapshot_at_utc=normalize_utc(endpoint_timestamp, to_zone(source_timezone)) or _utc_now(),
-        payload=dict(output or {}),
+        payload=_json_safe(dict(output or {})),
     )
 
 

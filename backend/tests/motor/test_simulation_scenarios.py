@@ -31,7 +31,7 @@ def test_normal_scenario_stays_normal():
     tmp_path = Path(tempfile.mkdtemp())
     db, engine = motor_session(tmp_path)
     try:
-        feed = SimulationFeed("motor-A", "NORMAL", duration_s=40)
+        feed = SimulationFeed("motor-normal-test", "NORMAL", duration_s=40)
         responses = run_ticks(db, feed, 40)
         assert any(rule["rule_id"] == "R1" for rule in responses[-1]["rules"])
     finally:
@@ -46,7 +46,7 @@ def test_very_high_temperature_fires_r1():
     tmp_path = Path(tempfile.mkdtemp())
     db, engine = motor_session(tmp_path)
     try:
-        feed = SimulationFeed("motor-A", "VERY_HIGH_TEMPERATURE", duration_s=30)
+        feed = SimulationFeed("motor-hot-test", "VERY_HIGH_TEMPERATURE", duration_s=30)
         responses = run_ticks(db, feed, 30)
         r1 = next(rule for rule in responses[-1]["rules"] if rule["rule_id"] == "R1")
         assert r1["level"] in ("Warning", "Critical")
@@ -62,7 +62,7 @@ def test_abnormal_heating_fires_r3():
     tmp_path = Path(tempfile.mkdtemp())
     db, engine = motor_session(tmp_path)
     try:
-        feed = SimulationFeed("motor-A", "ABNORMAL_HEATING", duration_s=60)
+        feed = SimulationFeed("motor-heating-test", "ABNORMAL_HEATING", duration_s=60)
         responses = run_ticks(db, feed, 60)
         r3 = next(rule for rule in responses[-1]["rules"] if rule["rule_id"] == "R3")
         assert r3["level"] in ("Warning", "Critical")
@@ -78,7 +78,7 @@ def test_cooling_problem_reaches_cooling_and_r5():
     tmp_path = Path(tempfile.mkdtemp())
     db, engine = motor_session(tmp_path)
     try:
-        feed = SimulationFeed("motor-A", "COOLING_PROBLEM", duration_s=75)
+        feed = SimulationFeed("motor-cooling-test", "COOLING_PROBLEM", duration_s=75)
         responses = run_ticks(db, feed, 75)
         assert responses[-1]["state"] in ("COOLING", "RUNNING")
         r5 = next(rule for rule in responses[-1]["rules"] if rule["rule_id"] == "R5")
@@ -96,7 +96,7 @@ def test_high_load_has_load_evidence_and_simulation_isolated():
     tmp_path = Path(tempfile.mkdtemp())
     db, engine = motor_session(tmp_path)
     try:
-        feed = SimulationFeed("motor-A", "HIGH_LOAD", duration_s=40)
+        feed = SimulationFeed("motor-load-test", "HIGH_LOAD", duration_s=40)
         responses = run_ticks(db, feed, 40)
         r2 = next(rule for rule in responses[-1]["rules"] if rule["rule_id"] == "R2")
         assert r2["rule_id"] == "R2"

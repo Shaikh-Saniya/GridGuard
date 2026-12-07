@@ -136,9 +136,9 @@ class Layer3DecisionEngine:
         )
         state = self._derive_unified_state(incident, resolved)
         transition_ts = self._naive_utc(
-            resolved.event_start_at_utc
+            resolved.snapshot_at_utc
             or resolved.confirmed_at_utc
-            or resolved.snapshot_at_utc
+            or resolved.event_start_at_utc
             or now
         ) or datetime.now(timezone.utc)
 
@@ -238,28 +238,32 @@ class Layer3DecisionEngine:
     def _resolve_event_identity(
         self, snapshot: SourceEventSnapshotIn
     ) -> SourceEventSnapshotIn:
-        if snapshot.source_event_id is None or snapshot.event_start_at_utc is not None:
+        if not snapshot.source_event_id:
             return snapshot
         prior = repo.find_source_event_by_event_id(
             self.db,
             snapshot.source_layer,
             snapshot.device_id,
             snapshot.source_event_id,
+            snapshot.demo_run_id,
         )
-        if prior is None or prior.event_start_at_utc is None:
+        if prior is None:
             return snapshot
-        return snapshot.model_copy(
-            update={
-                "event_start_at_utc": prior.event_start_at_utc,
-                "confirmed_at_utc": prior.confirmed_at_utc or snapshot.confirmed_at_utc,
-                "event_end_at_utc": prior.event_end_at_utc,
-                "close_reason": prior.close_reason if prior.close_reason else snapshot.close_reason,
-                "source_status": prior.source_status,
-                "source_severity": prior.source_severity,
-                "severity_origin": prior.severity_origin,
-                "snapshot_at_utc": prior.snapshot_at_utc,
-            }
-        )
+        identity_updates: dict[str, Any] = {}
+        if snapshot.event_start_at_utc is None and prior.event_start_at_utc is not None:
+            identity_updates["event_start_at_utc"] = prior.event_start_at_utc
+        if snapshot.confirmed_at_utc is None and prior.confirmed_at_utc is not None:
+            identity_updates["confirmed_at_utc"] = prior.confirmed_at_utc
+        if (
+            snapshot.original_start_timestamp_text is None
+            and prior.original_start_timestamp_text is not None
+        ):
+            identity_updates["original_start_timestamp_text"] = (
+                prior.original_start_timestamp_text
+            )
+        if snapshot.original_timezone_name is None and prior.original_timezone_name is not None:
+            identity_updates["original_timezone_name"] = prior.original_timezone_name
+        return snapshot.model_copy(update=identity_updates) if identity_updates else snapshot
 
     def _resolve_or_create_incident(
         self,

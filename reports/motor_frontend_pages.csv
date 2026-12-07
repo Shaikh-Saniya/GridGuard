@@ -1,0 +1,10 @@
+page,renders,api_call_ok,error_message
+/motor/dashboard,builds,true,
+/motor/live,builds,true,
+/motor/health,builds,true,
+/motor/rules,builds,true,
+/motor/alerts,builds,true,
+/motor/simulation,builds,true,
+/motor/replay,builds,true,
+/motor/history,builds,true,
+/motor/devices,builds,true,

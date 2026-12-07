@@ -42,7 +42,7 @@ class LayerSourceEvent(Base):
 
     id = Column(String, primary_key=True, default=lambda: str(uuid.uuid4()))
 
-    # Composite identity: layer + device + source event id + original start.
+    # Composite identity: layer + device + run + event id + original start.
     # For state-only snapshots this is a deterministic state fingerprint.
     source_fingerprint = Column(String, nullable=False, unique=True)
     demo_run_id = Column(String, nullable=True)

@@ -3,13 +3,14 @@ import random
 import threading
 import time
 import uuid
-from datetime import datetime
+from datetime import datetime, timedelta
 
 from sqlalchemy.orm import Session
 
 from app.database.session import SessionLocal
 from app.modules.motor.baseline import baseline_store
 from app.modules.motor.config import motor_config
+from app.modules.motor.models.motor_runtime_state import MotorRuntimeState
 from app.modules.motor.schemas.ingest import IngestPayload
 from app.modules.motor.service import MotorService
 
@@ -36,13 +37,21 @@ _simulation_lock = threading.Lock()
 
 
 class SimulationFeed:
-    def __init__(self, motor_id: str, scenario: str, duration_s: float = 180.0, speed_multiplier: float = 1.0):
+    def __init__(
+        self,
+        motor_id: str,
+        scenario: str,
+        duration_s: float = 180.0,
+        speed_multiplier: float = 1.0,
+        started_at: datetime | None = None,
+    ):
         self.motor_id = motor_id
         self.scenario = scenario.upper()
         self.duration_s = duration_s
         self.speed_multiplier = max(0.1, min(10.0, speed_multiplier))
         self.run_id = f"sim_{uuid.uuid4().hex}"
         self.elapsed_s = 0.0
+        self.started_at = started_at or datetime.utcnow()
         self.t_amb = 32.0
         self.t_motor = 36.0
         self.current_mA = 1000.0
@@ -66,26 +75,26 @@ class SimulationFeed:
             motor_state = "RUNNING"
         elif self.scenario == "HIGH_TEMPERATURE":
             t_amb = 36.0 + 0.10 * math.sin(elapsed / 12.0)
-            current = 1200.0
+            current = 1200.0 + random.uniform(-5.0, 5.0)
             target_temp = 42.0 + 12.0 * (1.0 - math.exp(-elapsed / 60.0))
             self.t_motor += (target_temp - self.t_motor) * 0.12
             motor_state = "RUNNING"
         elif self.scenario == "VERY_HIGH_TEMPERATURE":
             r1_critical_ambient = motor_config.rules["R1"]["crit_abs_C"]
             t_amb = r1_critical_ambient + 1.0 + 0.10 * math.sin(elapsed / 12.0)
-            current = 1400.0
+            current = 1400.0 + random.uniform(-5.0, 5.0)
             target_temp = 76.0 + 3.0 * (1.0 - math.exp(-elapsed / (motor_config.physics["tau_s"] * 0.26)))
             self.t_motor += (target_temp - self.t_motor) * 0.10
             motor_state = "RUNNING"
         elif self.scenario == "HIGH_LOAD":
             t_amb = 32.0 + (8.0 * (1.0 - math.exp(-elapsed / 20.0)))
-            current = 2600.0
+            current = 2600.0 + random.uniform(-5.0, 5.0)
             target_temp = 38.0 + 5.0 * (1.0 - math.exp(-elapsed / 75.0))
             self.t_motor += (target_temp - self.t_motor) * 0.10
             motor_state = "RUNNING"
         elif self.scenario == "ABNORMAL_HEATING":
             t_amb = 34.0 + 0.10 * math.sin(elapsed / 12.0)
-            current = 1400.0
+            current = 1400.0 + random.uniform(-5.0, 5.0)
             target_temp = 38.0 + 55.0 * (elapsed / max(1.0, 75.0))
             target_temp = min(93.0, target_temp)
             self.t_motor += (target_temp - self.t_motor) * 0.22
@@ -96,7 +105,7 @@ class SimulationFeed:
                 motor_config.dummy_feed["scenarios"]["cooling_problem"]["cooling_start_s"]
             )
             if elapsed < cooling_start_s:
-                current = 1000.0
+                current = 1000.0 + random.uniform(-5.0, 5.0)
                 target_temp = 68.0
                 motor_state = "RUNNING"
             else:
@@ -120,7 +129,7 @@ class SimulationFeed:
         self.elapsed_s += 1.0
 
         return IngestPayload(
-            timestamp=datetime.utcnow(),
+            timestamp=self.started_at + timedelta(seconds=elapsed),
             run_id=self.run_id,
             source="SIMULATION",
             motor_id=self.motor_id,
@@ -150,7 +159,18 @@ def run_scenario(scenario: str, motor_id: str = "motor-A", duration_s: float = 1
                 active["running"] = False
 
     baseline_store.seed_source(motor_id, "SIMULATION", motor_config)
-    feed = SimulationFeed(motor_id, scenario, duration_s, speed_multiplier)
+    started_at = datetime.utcnow()
+    db: Session = SessionLocal()
+    try:
+        runtime = db.query(MotorRuntimeState).filter(
+            MotorRuntimeState.motor_id == motor_id,
+            MotorRuntimeState.source == "SIMULATION",
+        ).first()
+        if runtime is not None and runtime.last_ts is not None and started_at <= runtime.last_ts:
+            started_at = runtime.last_ts + timedelta(seconds=1)
+    finally:
+        db.close()
+    feed = SimulationFeed(motor_id, scenario, duration_s, speed_multiplier, started_at)
     sim_run_id = feed.run_id
 
     def worker():

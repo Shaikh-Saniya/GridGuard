@@ -30,6 +30,83 @@ class FeatureBundle:
     cold_start: bool = True
 
 
+def _positive_excess_area(temp_start: float, temp_end: float, t_ref: float, duration_s: float) -> float:
+    excess_start = temp_start - t_ref
+    excess_end = temp_end - t_ref
+    if excess_start <= 0 and excess_end <= 0:
+        return 0.0
+    if excess_start >= 0 and excess_end >= 0:
+        return (excess_start + excess_end) * 0.5 * duration_s
+    fraction = -excess_start / (excess_end - excess_start)
+    if excess_start > 0:
+        return excess_start * fraction * duration_s * 0.5
+    return excess_end * (1.0 - fraction) * duration_s * 0.5
+
+
+def integrate_degree_minutes(
+    samples: list[tuple[datetime, float]],
+    reference_temp_C: float,
+    start_at: datetime | None = None,
+) -> float:
+    ordered = sorted(samples, key=lambda sample: sample[0])
+    total_degree_seconds = 0.0
+    for (start_ts, start_temp), (end_ts, end_temp) in zip(ordered, ordered[1:]):
+        if start_at is not None and end_ts <= start_at:
+            continue
+        duration_s = (end_ts - start_ts).total_seconds()
+        if duration_s <= 0:
+            continue
+        if start_at is not None and start_ts < start_at:
+            offset_s = (start_at - start_ts).total_seconds()
+            fraction = offset_s / duration_s
+            start_temp += (end_temp - start_temp) * fraction
+            start_ts = start_at
+            duration_s = (end_ts - start_ts).total_seconds()
+        total_degree_seconds += _positive_excess_area(
+            start_temp,
+            end_temp,
+            reference_temp_C,
+            duration_s,
+        )
+    return total_degree_seconds / 60.0
+
+
+def update_abnormal_cycle(
+    tracker: dict | None,
+    temperature_C: float,
+    ts: datetime,
+    min_swing_C: float,
+    min_gap_s: float,
+) -> tuple[dict, bool]:
+    if tracker is None:
+        return {
+            "phase": "seek_peak",
+            "extreme_C": temperature_C,
+            "last_cycle_at": None,
+        }, False
+
+    phase = tracker["phase"]
+    extreme = float(tracker["extreme_C"])
+    next_tracker = dict(tracker)
+    if phase == "seek_peak":
+        if temperature_C > extreme:
+            next_tracker["extreme_C"] = temperature_C
+        elif extreme - temperature_C >= min_swing_C:
+            last_cycle_at = tracker.get("last_cycle_at")
+            if not last_cycle_at or (ts - datetime.fromisoformat(last_cycle_at)).total_seconds() >= min_gap_s:
+                next_tracker["phase"] = "seek_rebound"
+                next_tracker["extreme_C"] = temperature_C
+                next_tracker["last_cycle_at"] = ts.isoformat()
+                return next_tracker, True
+        return next_tracker, False
+
+    next_tracker["extreme_C"] = min(extreme, temperature_C)
+    if temperature_C - float(next_tracker["extreme_C"]) >= min_swing_C:
+        next_tracker["phase"] = "seek_peak"
+        next_tracker["extreme_C"] = temperature_C
+    return next_tracker, False
+
+
 def ema(previous: float | None, value: float, alpha: float) -> float:
     return value if previous is None else alpha * value + (1.0 - alpha) * previous
 

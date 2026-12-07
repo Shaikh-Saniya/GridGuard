@@ -9,6 +9,7 @@ from fastapi import BackgroundTasks
 from app.database.base import Base
 from app.modules.motor.alerting import process_rule_alerts, qualifying_trigger
 from app.modules.motor.models.motor_alert import MotorAlert
+from app.modules.motor.models.motor_health_history import MotorHealthHistory
 from app.modules.motor.models.motor_reading import MotorReading
 from app.modules.motor.models.motor_run import MotorRun
 from app.modules.motor.models.motor_runtime_state import MotorRuntimeState
@@ -91,6 +92,36 @@ def test_motor_read_api_surface(tmp_path):
         assert csv_response.media_type == "text/csv"
         assert isinstance(state.motor_state(db=db), dict)
         assert isinstance(state.reset_state(db=db), dict)
+    finally:
+        db.close()
+        engine.dispose()
+
+
+def test_health_history_returns_latest_100_in_chronological_order(tmp_path):
+    db, engine = motor_session(tmp_path)
+    start = datetime(2026, 1, 1)
+    try:
+        db.add_all([
+            MotorHealthHistory(
+                motor_id="motor-A",
+                source="LIVE",
+                ts=start + timedelta(seconds=index),
+                score=100.0,
+                band="Healthy",
+                status="OK",
+                provisional=False,
+                highest_active_severity=None,
+                breakdown_json={},
+            )
+            for index in range(105)
+        ])
+        db.commit()
+        result = health_route.health_history(motor_id="motor-A", source="LIVE", db=db)
+        history = result["history"]
+        assert len(history) == 100
+        assert history[0].ts == start + timedelta(seconds=5)
+        assert history[-1].ts == start + timedelta(seconds=104)
+        assert result["latest"].ts == history[-1].ts
     finally:
         db.close()
         engine.dispose()

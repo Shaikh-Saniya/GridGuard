@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
 
 async function fetchJson(endpoint, options = {}) {
   const token = localStorage.getItem('gridguard_token');
@@ -17,8 +17,13 @@ async function fetchJson(endpoint, options = {}) {
     let errorMsg = `API call failed: ${response.statusText}`;
     try {
       const errData = await response.json();
-      errorMsg = errData.error?.message || errData.detail || errorMsg;
-    } catch (e) {}
+      const detail = errData.detail;
+      errorMsg = errData.error?.message
+        || (typeof detail === 'string' ? detail : detail?.message)
+        || errorMsg;
+    } catch {
+      // Ignore non-JSON error bodies and keep HTTP status message.
+    }
     throw new Error(errorMsg);
   }
 
@@ -33,14 +38,34 @@ export const api = {
 
   // Dashboard
   getDashboardSummary: (transformerId, range = '7 Days') => 
-    fetchJson(`/dashboard/summary?range=${encodeURIComponent(range)}${transformerId ? `&transformer_id=${transformerId}` : ''}`),
+    fetchJson(`/dashboard/summary?range=${encodeURIComponent(range)}${transformerId ? `&transformer_id=${encodeURIComponent(transformerId)}` : ''}`),
 
   // Transformers
   getTransformers: () => fetchJson('/transformers'),
   getTransformerById: (id) => fetchJson(`/transformers/${id}`),
+  getTransformerOverview: (transformerId) =>
+    fetchJson(`/transformer/overview${transformerId ? `?transformer_id=${encodeURIComponent(transformerId)}` : ''}`),
+  getTransformerAssets: () => fetchJson('/transformer/assets'),
+  getTransformerLayer2History: (transformerId, limit = 96) =>
+    fetchJson(`/transformer/layer2/history?limit=${limit}${transformerId ? `&transformer_id=${encodeURIComponent(transformerId)}` : ''}`),
+
+  // Transformer replay
+  getReplayCases: () => fetchJson('/replay/cases'),
+  startReplay: (payload) => fetchJson('/replay/start', { method: 'POST', body: JSON.stringify(payload) }),
+  getReplayStatus: (runId) => fetchJson(`/replay/${encodeURIComponent(runId)}/status`),
+  getReplayEvents: (runId, afterSeq = 0) =>
+    fetchJson(`/replay/${encodeURIComponent(runId)}/events?after_seq=${afterSeq}`),
+  pauseReplay: (runId) => fetchJson(`/replay/${encodeURIComponent(runId)}/pause`, { method: 'POST' }),
+  resumeReplay: (runId) => fetchJson(`/replay/${encodeURIComponent(runId)}/resume`, { method: 'POST' }),
+  stepReplay: (runId) => fetchJson(`/replay/${encodeURIComponent(runId)}/step`, { method: 'POST' }),
+  stopReplay: (runId) => fetchJson(`/replay/${encodeURIComponent(runId)}/stop`, { method: 'POST' }),
+  resetReplay: (runId) => fetchJson(`/replay/${encodeURIComponent(runId)}/reset`, { method: 'POST' }),
+  setReplaySpeed: (runId, speed) =>
+    fetchJson(`/replay/${encodeURIComponent(runId)}/speed`, { method: 'POST', body: JSON.stringify({ speed }) }),
 
   // Telemetry & History
-  getTelemetryHistory: (id, range) => fetchJson(`/transformers/${id}/telemetry?limit=100`),
+  getTelemetryHistory: (id, _range = '24h', limit = 100) =>
+    fetchJson(`/transformers/${encodeURIComponent(id)}/telemetry?limit=${limit}`),
   postTelemetry: (payload) => fetchJson('/telemetry', { method: 'POST', body: JSON.stringify(payload) }),
 
   // Environmental / El Niño

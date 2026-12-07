@@ -1,0 +1,252 @@
+import React, { useState, useEffect } from 'react';
+import {
+  ResponsiveContainer,
+  AreaChart,
+  Area,
+  XAxis,
+  YAxis,
+  Tooltip,
+  CartesianGrid,
+  ReferenceLine,
+} from 'recharts';
+import TopBar from '../components/layout/TopBar';
+import { useSampleData } from '../context/SampleDataContext';
+import { api } from '../services/api';
+
+const SAMPLE_THERMAL_TREND = [
+  { label: '6 d ago', stress: 0.42 },
+  { label: '5 d ago', stress: 0.48 },
+  { label: '4 d ago', stress: 0.55 },
+  { label: '3 d ago', stress: 0.61 },
+  { label: '2 d ago', stress: 0.69 },
+  { label: '1 d ago', stress: 0.74 },
+  { label: 'today', stress: 0.78 },
+];
+
+const SAMPLE_ONI_TREND = [
+  { period: 'OND 2025', oni: 0.7 },
+  { period: 'NDJ 2025', oni: 1.0 },
+  { period: 'DJF 2026', oni: 1.4 },
+  { period: 'JFM 2026', oni: 1.5 },
+  { period: 'FMA 2026', oni: 1.3 },
+  { period: 'MAM 2026', oni: 1.1 },
+];
+
+export default function ThermalStress({ onMenuClick }) {
+  const { sampleMode, assets, selectedAsset, selectedAssetId, setSelectedAssetId } = useSampleData();
+  const [liveThermal, setLiveThermal] = useState(null);
+  const [liveOni, setLiveOni] = useState(null);
+
+  useEffect(() => {
+    if (sampleMode) return;
+    let active = true;
+    api.getThermalStress(selectedAssetId, '7 Days').then((r) => { if (active) setLiveThermal(r); }).catch(() => { if (active) setLiveThermal(null); });
+    api.getOniHistory().then((res) => { if (active) setLiveOni(res.oni_history); }).catch(() => { if (active) setLiveOni(null); });
+    return () => { active = false; };
+  }, [sampleMode, selectedAssetId]);
+
+  const activeThermal = sampleMode ? null : liveThermal;
+  const activeOni = sampleMode ? null : liveOni;
+  const stressIndex = activeThermal?.stress_index ?? selectedAsset.thermalStressIndex ?? 0.78;
+  const ambientTemp = activeThermal?.summary?.ambient_temperature ?? selectedAsset.ambientTemp ?? 36.4;
+  const assetTemp = activeThermal?.summary?.transformer_temperature ?? selectedAsset.temperature ?? 68.2;
+  const tempRise = Number((assetTemp - ambientTemp).toFixed(1));
+  const level = stressIndex >= 0.67 ? 'High' : stressIndex >= 0.34 ? 'Moderate' : 'Low';
+
+  const trendSeries = activeThermal?.trend?.length
+    ? activeThermal.trend.map((p) => ({ label: p.date_label, stress: p.stress_index }))
+    : SAMPLE_THERMAL_TREND.map((p, idx) =>
+        idx === SAMPLE_THERMAL_TREND.length - 1 ? { ...p, stress: stressIndex } : p
+      );
+
+  const oniSeries = activeOni?.length
+    ? activeOni.map((r) => ({ period: r.period, oni: r.oni }))
+    : SAMPLE_ONI_TREND;
+
+  const stressPct = Math.min(100, Math.max(0, Math.round(stressIndex * 100)));
+
+  return (
+    <div className="space-y-5">
+      <TopBar
+        titleWhite="Thermal &"
+        titleAccent="Climate"
+        subtitle={`Ambient heatwave impact & Oceanic Niño Index context · ${selectedAssetId}`}
+        onMenuClick={onMenuClick}
+        rightContent={
+          <div className="flex items-center gap-2">
+            {assets.slice(0, 3).map((a) => (
+              <button
+                key={a.id}
+                onClick={() => setSelectedAssetId(a.id)}
+                className={`px-3.5 py-1.5 rounded-full text-[12px] font-medium transition-all cursor-pointer ${
+                  selectedAssetId === a.id
+                    ? 'gg-pill-active-soft text-white'
+                    : 'gg-pill-outline text-[#A6A0B2]'
+                }`}
+              >
+                {a.id}
+              </button>
+            ))}
+          </div>
+        }
+      />
+
+      {/* Top Row: Thermal Stress Gauge + Summary + ONI Context */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        {/* Stress Level Card (4 cols) */}
+        <div className="lg:col-span-4 gg-card-glow-plum p-5 flex flex-col justify-between">
+          <div className="flex items-center justify-between">
+            <span className="text-[13.5px] font-medium text-[#E9E4F0]">Thermal stress index</span>
+            <span
+              className={`px-3 py-0.5 rounded-full text-[11px] font-medium ${
+                level === 'High'
+                  ? 'gg-badge-critical'
+                  : level === 'Moderate'
+                  ? 'gg-badge-warning'
+                  : 'gg-badge-normal'
+              }`}
+            >
+              {level}
+            </span>
+          </div>
+
+          <div className="my-4">
+            <span className="text-[40px] font-semibold text-white leading-none tabular-nums">
+              {stressIndex.toFixed(2)}
+            </span>
+            <span className="text-[13px] text-[#8E8999] ml-2">/ 1.00</span>
+          </div>
+
+          <div className="space-y-2">
+            <div className="relative h-2 rounded-full bg-white/[0.06] overflow-hidden">
+              <div
+                className="h-full rounded-full transition-all duration-500"
+                style={{
+                  width: `${stressPct}%`,
+                  background: 'linear-gradient(90deg, #6FCF97 0%, #D9A75A 50%, #E5808A 100%)',
+                }}
+              />
+            </div>
+            <div className="flex justify-between text-[10px] text-[#8E8999]">
+              <span>Low (0–0.33)</span>
+              <span>Moderate (0.34–0.66)</span>
+              <span>High (0.67–1.0)</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Summary Metrics (4 cols) */}
+        <div className="lg:col-span-4 gg-card p-5 flex flex-col justify-between">
+          <h3 className="text-[13.5px] font-medium text-[#E9E4F0] mb-3">Thermal breakdown</h3>
+          <div className="divide-y divide-white/[0.06] text-[12.5px]">
+            <div className="py-2.5 flex items-center justify-between">
+              <span className="text-[#8E8999]">Ambient temperature</span>
+              <span className="text-[#D9A75A] font-medium tabular-nums">{ambientTemp} °C</span>
+            </div>
+            <div className="py-2.5 flex items-center justify-between">
+              <span className="text-[#8E8999]">{selectedAsset.tempLabel}</span>
+              <span className="text-[#E5808A] font-medium tabular-nums">{assetTemp} °C</span>
+            </div>
+            <div className="py-2.5 flex items-center justify-between">
+              <span className="text-[#8E8999]">Temperature rise (ΔT)</span>
+              <span className="text-white font-medium tabular-nums">+{tempRise} °C</span>
+            </div>
+            <div className="py-2.5 flex items-center justify-between">
+              <span className="text-[#8E8999]">El Niño phase</span>
+              <span className="text-[#C8A6DC] font-medium">Moderate (+1.4 °C ONI)</span>
+            </div>
+          </div>
+        </div>
+
+        {/* Climate Context Note (4 cols) */}
+        <div className="lg:col-span-4 gg-card p-5 flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <span className="text-[13.5px] font-medium text-[#E9E4F0]">Oceanic Niño Index</span>
+              <span className="px-2.5 py-0.5 rounded-full text-[11px] gg-badge-warning">
+                El Niño Active
+              </span>
+            </div>
+            <p className="text-[32px] font-semibold text-white leading-none tabular-nums">
+              +1.4 °C
+            </p>
+            <p className="text-[12px] text-[#8E8999] mt-3 leading-relaxed">
+              ONI provides regional climate context for elevated ambient baseline temperatures. It is tracked alongside asset telemetry and does not alter raw sensor thresholds.
+            </p>
+          </div>
+          <div className="pt-3 border-t border-white/[0.06] flex justify-between text-[11.5px] text-[#8E8999]">
+            <span>NOAA CPC 3-mo mean</span>
+            <span className="text-white">Threshold +0.5 °C</span>
+          </div>
+        </div>
+      </div>
+
+      {/* Charts Row */}
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+        <div className="gg-card p-5">
+          <h3 className="text-[14px] font-medium text-[#E9E4F0] mb-4">
+            Thermal stress index trend
+          </h3>
+          <div className="h-56 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={trendSeries} margin={{ top: 10, right: 10, left: -24, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="stressArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#E5808A" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#E5808A" stopOpacity={0.0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
+                <XAxis dataKey="label" stroke="#7B7587" fontSize={11} tickLine={false} />
+                <YAxis domain={[0, 1]} stroke="#7B7587" fontSize={11} tickLine={false} axisLine={false} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#17131D',
+                    borderColor: 'rgba(200,166,220,0.25)',
+                    borderRadius: '10px',
+                    color: '#F3F0F7',
+                    fontSize: '12px',
+                  }}
+                />
+                <ReferenceLine y={0.67} stroke="#E5808A" strokeDasharray="4 4" />
+                <Area type="monotone" dataKey="stress" stroke="#E5808A" strokeWidth={2} fill="url(#stressArea)" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+
+        <div className="gg-card p-5">
+          <h3 className="text-[14px] font-medium text-[#E9E4F0] mb-4">
+            Pacific SST anomaly (ONI dataset)
+          </h3>
+          <div className="h-56 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <AreaChart data={oniSeries} margin={{ top: 10, right: 10, left: -24, bottom: 0 }}>
+                <defs>
+                  <linearGradient id="oniArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="5%" stopColor="#D9A75A" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#D9A75A" stopOpacity={0.0} />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
+                <XAxis dataKey="period" stroke="#7B7587" fontSize={11} tickLine={false} />
+                <YAxis domain={[-0.5, 2.0]} stroke="#7B7587" fontSize={11} tickLine={false} axisLine={false} />
+                <Tooltip
+                  contentStyle={{
+                    backgroundColor: '#17131D',
+                    borderColor: 'rgba(200,166,220,0.25)',
+                    borderRadius: '10px',
+                    color: '#F3F0F7',
+                    fontSize: '12px',
+                  }}
+                />
+                <ReferenceLine y={0.5} stroke="#D9A75A" strokeDasharray="4 4" />
+                <Area type="monotone" dataKey="oni" stroke="#D9A75A" strokeWidth={2} fill="url(#oniArea)" />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

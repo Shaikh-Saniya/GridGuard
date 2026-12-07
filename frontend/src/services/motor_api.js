@@ -1,4 +1,4 @@
-const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api/v1';
+const API_BASE_URL = (import.meta.env.VITE_API_BASE_URL || '/api/v1').replace(/\/$/, '');
 
 async function motorFetch(path, options = {}) {
   const token = localStorage.getItem('gridguard_token');
@@ -33,8 +33,14 @@ export const motorApi = {
     motorFetch(`/motor/runs?motor_id=${encodeURIComponent(motorId)}&source=${encodeURIComponent(source)}&limit=20`),
   getAlerts: (motorId = 'motor-A', source = 'LIVE', status) =>
     motorFetch(`/motor/alerts?motor_id=${encodeURIComponent(motorId)}&source=${encodeURIComponent(source)}${status ? `&status=${status}` : ''}&limit=20`),
-  startScenario: (payload) => motorFetch('/motor/scenario/start', { method: 'POST', body: JSON.stringify(payload) }),
-  stopScenario: (runId) => motorFetch('/motor/scenario/stop', { method: 'POST', body: JSON.stringify({ run_id: runId }) }),
+  startScenario: (payload) => motorFetch('/motor/simulation/start', {
+    method: 'POST',
+    body: JSON.stringify({ duration_s: 180, ...payload }),
+  }),
+  stopScenario: (simRunId) => motorFetch('/motor/simulation/stop', {
+    method: 'POST',
+    body: JSON.stringify({ sim_run_id: simRunId }),
+  }),
   replayRun: (runId, speedMultiplier) =>
     motorFetch(`/motor/runs/${encodeURIComponent(runId)}/replay`, {
       method: 'POST',

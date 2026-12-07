@@ -66,20 +66,20 @@ def _higher_severity(left: str, right: str) -> str:
 def compute_source_fingerprint(snapshot: SourceEventSnapshotIn) -> str:
     """Composite fingerprint for a source snapshot.
 
-    For a real source event: source layer + device id + source event id +
-    original event start timestamp. For a state-only snapshot (no event id),
-    a deterministic state fingerprint of layer + device + status + snapshot
-    time is used so the state is persisted rather than bridged.
+    For a real source event: source layer + device id + demo run + source
+    event id + original event start timestamp (when known). A state-only
+    snapshot (no event id) uses layer + device + status + snapshot time.
     """
 
     start = _to_naive_utc(snapshot.event_start_at_utc)
-    if snapshot.source_event_id and start is not None:
+    if snapshot.source_event_id:
         return _digest(
             "event",
             snapshot.source_layer,
             snapshot.device_id,
+            snapshot.demo_run_id,
             snapshot.source_event_id,
-            start.isoformat(),
+            start.isoformat() if start is not None else None,
         )
     snapshot_at = _to_naive_utc(snapshot.snapshot_at_utc)
     return _digest(
@@ -109,8 +109,9 @@ def find_source_event_by_event_id(
     source_layer: str,
     device_id: str,
     source_event_id: str,
+    demo_run_id: str | None = None,
 ) -> LayerSourceEvent | None:
-    """Look up the most recent source-event snapshot by source event identity."""
+    """Look up the most recent source-event snapshot within its run identity."""
 
     return (
         db.query(LayerSourceEvent)
@@ -118,6 +119,7 @@ def find_source_event_by_event_id(
             LayerSourceEvent.source_layer == source_layer,
             LayerSourceEvent.device_id == device_id,
             LayerSourceEvent.source_event_id == source_event_id,
+            LayerSourceEvent.demo_run_id == demo_run_id,
         )
         .order_by(
             LayerSourceEvent.event_start_at_utc.desc(),
@@ -137,14 +139,38 @@ def upsert_source_event_snapshot(
 
     fingerprint = compute_source_fingerprint(snapshot)
     now = datetime.utcnow()
+    start_utc = _to_naive_utc(snapshot.event_start_at_utc)
     row = (
         db.query(LayerSourceEvent)
         .filter(LayerSourceEvent.source_fingerprint == fingerprint)
         .one_or_none()
     )
+    if row is None and snapshot.source_event_id:
+        candidates = (
+            db.query(LayerSourceEvent)
+            .filter(
+                LayerSourceEvent.source_layer == snapshot.source_layer,
+                LayerSourceEvent.device_id == snapshot.device_id,
+                LayerSourceEvent.demo_run_id == snapshot.demo_run_id,
+                LayerSourceEvent.source_event_id == snapshot.source_event_id,
+            )
+            .all()
+        )
+        matching = [
+            candidate
+            for candidate in candidates
+            if candidate.event_start_at_utc is None
+            or start_utc is None
+            or candidate.event_start_at_utc == start_utc
+        ]
+        if len(matching) > 1:
+            raise RuntimeError(
+                "source event identity is ambiguous across multiple persisted snapshots"
+            )
+        if matching:
+            row = matching[0]
 
-    is_event = snapshot.source_event_id is not None and snapshot.source_status != "CANDIDATE"
-    start_utc = _to_naive_utc(snapshot.event_start_at_utc)
+    is_event = bool(snapshot.source_event_id) and snapshot.source_status != "CANDIDATE"
     confirmed_utc = _to_naive_utc(snapshot.confirmed_at_utc)
     end_utc = _to_naive_utc(snapshot.event_end_at_utc)
     snapshot_at = _to_naive_utc(snapshot.snapshot_at_utc) or now
@@ -177,10 +203,16 @@ def upsert_source_event_snapshot(
         db.add(row)
         created = True
     else:
-        # Refresh mutable fields only; identity stays keyed by the fingerprint.
+        identity_start = start_utc or row.event_start_at_utc
+        canonical_snapshot = snapshot.model_copy(
+            update={"event_start_at_utc": identity_start}
+        )
+        row.source_fingerprint = compute_source_fingerprint(canonical_snapshot)
         row.demo_run_id = snapshot.demo_run_id or row.demo_run_id
         row.is_confirmed_event = row.is_confirmed_event or is_event
         row.source_status = snapshot.source_status
+        if row.event_start_at_utc is None and start_utc is not None:
+            row.event_start_at_utc = start_utc
         if snapshot.source_severity is not None:
             row.source_severity = snapshot.source_severity
         if snapshot.severity_origin is not None:

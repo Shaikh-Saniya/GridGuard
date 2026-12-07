@@ -15,6 +15,7 @@ from app.modules.dashboard.router import router as dashboard_router
 from app.modules.environment.router import router as environment_router
 from app.modules.maintenance.router import router as maintenance_router
 from app.modules.motor.routes import motor_router
+from app.modules.replay.router import router as replay_router
 from app.modules.reports.router import router as reports_router
 from app.modules.simulation.router import router as simulation_router
 from app.modules.simulation.simulator_router import router as simulator_router
@@ -44,3 +45,4 @@ api_router.include_router(reports_router, dependencies=protected)
 api_router.include_router(simulator_router, dependencies=protected)
 api_router.include_router(simulation_router, dependencies=protected)
 api_router.include_router(motor_router, dependencies=protected)
+api_router.include_router(replay_router, dependencies=protected)

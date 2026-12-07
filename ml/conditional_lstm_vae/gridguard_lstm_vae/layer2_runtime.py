@@ -349,6 +349,22 @@ class Layer2Runtime:
             output.detail["reason"] = f"invalid timestamp: {exc}"
             return output
 
+        if buffer.last_timestamp is not None:
+            try:
+                is_out_of_order = current_ts <= buffer.last_timestamp
+            except TypeError:
+                is_out_of_order = True
+                output.detail["reason"] = (
+                    "timestamp ordering cannot compare timezone-aware and timezone-naive values"
+                )
+            if is_out_of_order:
+                buffer.invalid_input_count += 1
+                output.inference_status = INFERENCE_INVALID_INPUT
+                output.detail.setdefault(
+                    "reason", "timestamp is out of order or duplicates the previous reading"
+                )
+                return output
+
         # Gap handling: any break of the 15-minute cadence clears the buffer and
         # resets the event tracker; Layer 1 is unaffected (no interaction).
         if buffer.last_timestamp is not None and (
@@ -360,6 +376,8 @@ class Layer2Runtime:
                 buffer.tracker.reset()
 
         buffer.raw_values.append(parsed)
+        if len(buffer.raw_values) > C.WINDOW_LENGTH:
+            del buffer.raw_values[:-C.WINDOW_LENGTH]
         buffer.last_timestamp = current_ts
 
         if len(buffer.raw_values) < C.WINDOW_LENGTH:

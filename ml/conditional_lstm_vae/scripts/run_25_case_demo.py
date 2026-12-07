@@ -25,6 +25,7 @@ Run from the repository root:
 from __future__ import annotations
 
 import json
+import os
 import sys
 import tempfile
 from dataclasses import dataclass, field
@@ -46,6 +47,9 @@ from sqlalchemy import create_engine  # noqa: E402
 from sqlalchemy.orm import sessionmaker  # noqa: E402
 
 from app.database.base import Base, load_models  # noqa: E402
+from app.modules.incidents.models.incident_critical_episode import (  # noqa: E402
+    IncidentCriticalEpisode,
+)
 from app.modules.incidents.adapters import normalize_utc  # noqa: E402
 from app.modules.incidents.engine import AssociationContext, Layer3DecisionEngine  # noqa: E402
 from app.modules.incidents.schemas import SourceEventSnapshotIn  # noqa: E402
@@ -56,8 +60,16 @@ from precheck_normal_baselines import CONFIG_DIR, SEGMENTS, load_segment, run_la
 
 PHASE6_DEMO_VERSION = "phase6_25_case_demo_v1"
 DEMO_SOURCE_TZ_KEY = "Asia/Kolkata"
-DEMO_OUTPUT_PATH = REPO_ROOT / "baseline_precheck" / "phase6_25_case_demo.json"
-DEMO_DB_URL = "sqlite:///C:/Users/SHAIKH SANIYA/AppData/Local/Temp/opencode/gridguard_l3_demo25.db"
+DEMO_OUTPUT_PATH = Path(
+    os.getenv(
+        "GRIDGUARD_DEMO_OUTPUT_PATH",
+        str(REPO_ROOT / "baseline_precheck" / "phase6_25_case_demo.json"),
+    )
+)
+DEMO_DB_URL = os.getenv(
+    "GRIDGUARD_DEMO_DB_URL",
+    f"sqlite:///{(REPO_ROOT / 'baseline_precheck' / 'gridguard_l3_demo25.db').as_posix()}",
+)
 
 
 @dataclass
@@ -638,7 +650,7 @@ def _run_layer3_management_cases(engine: Layer3DecisionEngine) -> list[DemoCaseR
         )
     )
 
-    # CASE-18: critical episode lifecycle - open CRITICAL then escalate alert to WARNING.
+    # CASE-18: close the critical episode on downgrade while retaining its history count.
     demo_run_id = "demo_unified_case_18"
     device_id = "TX-DEMO-MGMT-18"
     escalation_alert: dict[str, Any] = dict(l1_alert)
@@ -656,28 +668,38 @@ def _run_layer3_management_cases(engine: Layer3DecisionEngine) -> list[DemoCaseR
     downgrade_alert["initial_severity"] = "warning"
     downgrade_alert["critical_episode_count"] = 0
     downgraded = engine.ingest(_l1_alert_snapshot(downgrade_alert, demo_run_id=demo_run_id, source_tz=DEMO_SOURCE_TZ_KEY), association=None)
+    open_episode_count = (
+        engine.db.query(IncidentCriticalEpisode)
+        .filter(
+            IncidentCriticalEpisode.incident_id == downgraded.unified_incident_id,
+            IncidentCriticalEpisode.exited_at_utc.is_(None),
+        )
+        .count()
+    )
     results.append(
         DemoCaseResult(
             case_id="CASE-18",
             group="management",
-            title="Layer 3 management: critical episode opens on CRITICAL and closes on downgrade",
+            title="Layer 3 management: downgrade closes the critical episode and preserves its history count",
             expected={
-                "critical_episode_count_after_critical": escalation.critical_episode_count,
-                "critical_episode_count_after_downgrade": downgraded.critical_episode_count,
+                "critical_episode_count_after_critical": 1,
+                "critical_episode_count_after_downgrade": 1,
                 "severity_after_downgrade": downgraded.unified_severity,
+                "open_critical_episodes_after_downgrade": 0,
             },
             actual={
                 "critical_episode_count_after_critical": escalation.critical_episode_count,
                 "critical_episode_count_after_downgrade": downgraded.critical_episode_count,
                 "severity_after_downgrade": downgraded.unified_severity,
-                "unified_status_after_downgrade": downgraded.unified_status,
+                "open_critical_episodes_after_downgrade": open_episode_count,
             },
             passed=bool(
                 escalation.critical_episode_count == 1
-                and downgraded.critical_episode_count == 0
+                and downgraded.critical_episode_count == 1
                 and downgraded.unified_severity == "WARNING"
+                and open_episode_count == 0
             ),
-            notes=["same source event escalated/decalibrated; episode lifecycle is idempotent"],
+            notes=["episode rows record closed historical episodes; the incident count is cumulative"],
         )
     )
 

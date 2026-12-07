@@ -16,13 +16,13 @@ function getMotorThermalColor(temp) {
 
 export default function Motor3DView({
   assetId = 'MOTOR-01',
-  temperature = 34.9,
-  vibration = 0.42,
-  current = 0.21,
-  voltage = 12.05,
-  humidity = 61,
-  motorState = 'RUNNING',
-  status = 'Normal',
+  temperature = null,
+  vibration = null,
+  current = null,
+  voltage = null,
+  humidity = null,
+  motorState = 'UNKNOWN',
+  status = 'UNKNOWN',
   compact = false,
 }) {
   const mountRef = useRef(null);
@@ -388,9 +388,9 @@ export default function Motor3DView({
       controls.update();
 
       // Rotate rotor + fan if motor is running
-      const isOff = String(state.motorState).toUpperCase() === 'OFF';
-      if (!isOff) {
-        const rpmSpeed = THREE.MathUtils.clamp(4.5 + (state.current || 0.2) * 4, 4.5, 16);
+      const isRunning = String(state.motorState).toUpperCase() === 'RUNNING';
+      if (isRunning) {
+        const rpmSpeed = THREE.MathUtils.clamp(4.5 + (state.current ?? 0) * 4, 4.5, 16);
         rotorGroup.rotation.x += dt * rpmSpeed;
       }
 
@@ -428,7 +428,7 @@ export default function Motor3DView({
       ledMat.emissiveIntensity = 1.0 + 0.8 * Math.abs(Math.sin(elapsed * 3.5));
 
       // Vibration micro-shake
-      const vibAmp = THREE.MathUtils.clamp((state.vibration || 0.3) * 0.004, 0.0005, 0.018);
+      const vibAmp = THREE.MathUtils.clamp((state.vibration ?? 0) * 0.004, 0, 0.018);
       root.position.y = Math.sin(elapsed * 42) * vibAmp * 0.5;
       root.position.z = Math.cos(elapsed * 39) * vibAmp;
 
@@ -448,7 +448,7 @@ export default function Motor3DView({
   }, []);
 
   const activeInfo = hoveredPart || selectedPart;
-  const isCritical = status === 'Critical' || temperature > 58;
+  const isCritical = status === 'Critical' || (temperature != null && temperature > 58);
 
   return (
     <div className="gg-card overflow-hidden flex flex-col">
@@ -529,12 +529,14 @@ export default function Motor3DView({
           <div className="px-3 py-1.5 rounded-xl bg-[#120F16]/85 backdrop-blur-md border border-white/10 text-[11.5px]">
             <span className="text-[#8E8999]">Body temp </span>
             <span className={`font-medium ${temperature > 55 ? 'text-[#E5808A]' : 'text-[#6FCF97]'}`}>
-              {temperature} °C
+              {temperature == null ? '--' : `${temperature} °C`}
             </span>
           </div>
           <div className="px-3 py-1.5 rounded-xl bg-[#120F16]/85 backdrop-blur-md border border-white/10 text-[11.5px]">
             <span className="text-[#8E8999]">Supply </span>
-            <span className="text-white font-medium">{voltage} V · {current} A</span>
+            <span className="text-white font-medium">
+              {voltage == null ? '--' : `${voltage} V`} · {current == null ? '--' : `${current} A`}
+            </span>
           </div>
           <div className="px-3 py-1.5 rounded-xl bg-[#120F16]/85 backdrop-blur-md border border-white/10 text-[11.5px]">
             <span className="text-[#8E8999]">Rotor </span>

@@ -1,0 +1,989 @@
+Root: c:\Grid-Guard-Ai-main (1)\Grid-Guard-Ai-main
+
+├── .github/
+│   └── workflows/
+│       ├── backend-ci.yml (1092 bytes)
+│       ├── frontend-ci.yml (593 bytes)
+│       └── integration-ci.yml (1150 bytes)
+├── backend/
+│   ├── alembic/
+│   │   ├── versions/
+│   │   │   ├── .gitkeep (39 bytes)
+│   │   │   ├── 4c2a1f7e9b10_add_motor_tables.py (15661 bytes)
+│   │   │   ├── b7c1d2e3f4a5_add_motor_simulation_source.py (1766 bytes)
+│   │   │   ├── c3d4e5f6a7b8_add_layer3_incident_tables.py (12509 bytes)
+│   │   │   ├── d4e5f6a7b8c9_add_transformer_source_deductions.py (715 bytes)
+│   │   │   ├── f1a2b3c4d5e6_add_motor_devices_and_trips.py (1550 bytes)
+│   │   │   └── faea4dc1dd55_initial_gridguard_schema.py (9453 bytes)
+│   │   ├── env.py (1640 bytes)
+│   │   └── script.py.mako (646 bytes)
+│   ├── app/
+│   │   ├── api/
+│   │   │   ├── v1/
+│   │   │   │   ├── __init__.py (0 bytes)
+│   │   │   │   ├── router.py (2421 bytes)
+│   │   │   │   └── ws.py (2171 bytes)
+│   │   │   ├── __init__.py (0 bytes)
+│   │   │   └── deps.py (1686 bytes)
+│   │   ├── core/
+│   │   │   ├── __init__.py (0 bytes)
+│   │   │   ├── config.py (2100 bytes)
+│   │   │   ├── exceptions.py (1575 bytes)
+│   │   │   ├── lifespan.py (883 bytes)
+│   │   │   ├── logging.py (761 bytes)
+│   │   │   └── security.py (1461 bytes)
+│   │   ├── database/
+│   │   │   ├── __init__.py (204 bytes)
+│   │   │   ├── base.py (945 bytes)
+│   │   │   ├── dependencies.py (291 bytes)
+│   │   │   └── session.py (461 bytes)
+│   │   ├── integrations/
+│   │   │   ├── weather/
+│   │   │   │   ├── __init__.py (0 bytes)
+│   │   │   │   └── client.py (8091 bytes)
+│   │   │   └── __init__.py (0 bytes)
+│   │   ├── ml/
+│   │   │   ├── __init__.py (0 bytes)
+│   │   │   ├── artifact_registry.py (2257 bytes)
+│   │   │   ├── inference.py (11764 bytes)
+│   │   │   ├── model_loader.py (4084 bytes)
+│   │   │   └── preprocessing.py (1990 bytes)
+│   │   ├── modules/
+│   │   │   ├── alerts/
+│   │   │   │   ├── models.py (868 bytes)
+│   │   │   │   ├── repository.py (1483 bytes)
+│   │   │   │   ├── router.py (1306 bytes)
+│   │   │   │   ├── schemas.py (412 bytes)
+│   │   │   │   └── service.py (2832 bytes)
+│   │   │   ├── anomaly/
+│   │   │   │   ├── models.py (874 bytes)
+│   │   │   │   ├── repository.py (657 bytes)
+│   │   │   │   ├── router.py (2815 bytes)
+│   │   │   │   └── schemas.py (883 bytes)
+│   │   │   ├── auth/
+│   │   │   │   ├── models.py (624 bytes)
+│   │   │   │   ├── repository.py (808 bytes)
+│   │   │   │   ├── router.py (1327 bytes)
+│   │   │   │   ├── schemas.py (534 bytes)
+│   │   │   │   └── service.py (1276 bytes)
+│   │   │   ├── dashboard/
+│   │   │   │   ├── models.py (682 bytes)
+│   │   │   │   ├── repository.py (737 bytes)
+│   │   │   │   ├── router.py (4053 bytes)
+│   │   │   │   ├── schemas.py (778 bytes)
+│   │   │   │   └── service.py (180 bytes)
+│   │   │   ├── environment/
+│   │   │   │   ├── models.py (1092 bytes)
+│   │   │   │   ├── repository.py (548 bytes)
+│   │   │   │   ├── router.py (2293 bytes)
+│   │   │   │   └── schemas.py (1382 bytes)
+│   │   │   ├── incidents/
+│   │   │   │   ├── models/
+│   │   │   │   │   ├── __init__.py (695 bytes)
+│   │   │   │   │   ├── incident_critical_episode.py (1524 bytes)
+│   │   │   │   │   ├── incident_event_history.py (1690 bytes)
+│   │   │   │   │   ├── incident_severity_history.py (1649 bytes)
+│   │   │   │   │   ├── incident_source_link.py (1376 bytes)
+│   │   │   │   │   ├── layer_source_event.py (3964 bytes)
+│   │   │   │   │   └── unified_incident.py (3449 bytes)
+│   │   │   │   ├── __init__.py (1040 bytes)
+│   │   │   │   ├── adapters.py (7234 bytes)
+│   │   │   │   ├── constants.py (3506 bytes)
+│   │   │   │   ├── engine.py (22724 bytes)
+│   │   │   │   ├── repository.py (15343 bytes)
+│   │   │   │   └── schemas.py (7327 bytes)
+│   │   │   ├── maintenance/
+│   │   │   │   ├── models.py (928 bytes)
+│   │   │   │   ├── repository.py (643 bytes)
+│   │   │   │   ├── router.py (2876 bytes)
+│   │   │   │   ├── schemas.py (755 bytes)
+│   │   │   │   └── service.py (4570 bytes)
+│   │   │   ├── motor/
+│   │   │   │   ├── models/
+│   │   │   │   │   ├── __init__.py (1132 bytes)
+│   │   │   │   │   ├── motor_alert.py (2180 bytes)
+│   │   │   │   │   ├── motor_alert_hit_history.py (1233 bytes)
+│   │   │   │   │   ├── motor_baseline.py (1276 bytes)
+│   │   │   │   │   ├── motor_device.py (484 bytes)
+│   │   │   │   │   ├── motor_feature.py (1953 bytes)
+│   │   │   │   │   ├── motor_health_history.py (1430 bytes)
+│   │   │   │   │   ├── motor_protective_trip.py (611 bytes)
+│   │   │   │   │   ├── motor_reading.py (1706 bytes)
+│   │   │   │   │   ├── motor_rule_event.py (1486 bytes)
+│   │   │   │   │   ├── motor_run.py (1199 bytes)
+│   │   │   │   │   ├── motor_runtime_state.py (2256 bytes)
+│   │   │   │   │   └── motor_state_event.py (886 bytes)
+│   │   │   │   ├── routes/
+│   │   │   │   │   ├── __init__.py (1946 bytes)
+│   │   │   │   │   ├── alerts.py (3450 bytes)
+│   │   │   │   │   ├── config_route.py (233 bytes)
+│   │   │   │   │   ├── dev_token.py (436 bytes)
+│   │   │   │   │   ├── devices.py (1225 bytes)
+│   │   │   │   │   ├── dq_route.py (870 bytes)
+│   │   │   │   │   ├── events.py (783 bytes)
+│   │   │   │   │   ├── health_route.py (921 bytes)
+│   │   │   │   │   ├── ingest.py (641 bytes)
+│   │   │   │   │   ├── overview.py (1671 bytes)
+│   │   │   │   │   ├── readings.py (1646 bytes)
+│   │   │   │   │   ├── replay_route.py (4643 bytes)
+│   │   │   │   │   ├── rules_status.py (870 bytes)
+│   │   │   │   │   ├── runs.py (5328 bytes)
+│   │   │   │   │   ├── scenario.py (1222 bytes)
+│   │   │   │   │   ├── simulation.py (2308 bytes)
+│   │   │   │   │   └── state.py (1493 bytes)
+│   │   │   │   ├── rules/
+│   │   │   │   │   ├── overlap.py (219 bytes)
+│   │   │   │   │   ├── r1_high_ambient.py (1277 bytes)
+│   │   │   │   │   ├── r2_high_load_high_ambient.py (1326 bytes)
+│   │   │   │   │   ├── r3_rise_rate.py (935 bytes)
+│   │   │   │   │   ├── r4_excess_temp_normal_load.py (1171 bytes)
+│   │   │   │   │   ├── r5_slow_cooling.py (1246 bytes)
+│   │   │   │   │   ├── r6_abnormal_cycles.py (1042 bytes)
+│   │   │   │   │   ├── r7_cumulative_stress.py (1041 bytes)
+│   │   │   │   │   └── types.py (263 bytes)
+│   │   │   │   ├── schemas/
+│   │   │   │   │   ├── ingest.py (1544 bytes)
+│   │   │   │   │   ├── rule.py (290 bytes)
+│   │   │   │   │   └── run.py (530 bytes)
+│   │   │   │   ├── __init__.py (53 bytes)
+│   │   │   │   ├── alerting.py (2693 bytes)
+│   │   │   │   ├── baseline.py (2922 bytes)
+│   │   │   │   ├── config.py (3478 bytes)
+│   │   │   │   ├── data_quality.py (346 bytes)
+│   │   │   │   ├── dummy_feed.py (2430 bytes)
+│   │   │   │   ├── features.py (4136 bytes)
+│   │   │   │   ├── health.py (2520 bytes)
+│   │   │   │   ├── motor_config.yaml (3866 bytes)
+│   │   │   │   ├── physics.py (1299 bytes)
+│   │   │   │   ├── protective.py (1162 bytes)
+│   │   │   │   ├── replay.py (380 bytes)
+│   │   │   │   ├── service.py (17085 bytes)
+│   │   │   │   ├── simulation.py (7729 bytes)
+│   │   │   │   ├── state_machine.py (2975 bytes)
+│   │   │   │   ├── validity.py (3715 bytes)
+│   │   │   │   └── ws.py (1445 bytes)
+│   │   │   ├── reports/
+│   │   │   │   ├── models.py (669 bytes)
+│   │   │   │   ├── repository.py (793 bytes)
+│   │   │   │   ├── router.py (3011 bytes)
+│   │   │   │   ├── schemas.py (461 bytes)
+│   │   │   │   └── service.py (4872 bytes)
+│   │   │   ├── simulation/
+│   │   │   │   ├── router.py (15601 bytes)
+│   │   │   │   ├── service.py (1910 bytes)
+│   │   │   │   └── simulator_router.py (1398 bytes)
+│   │   │   ├── telemetry/
+│   │   │   │   ├── models.py (1017 bytes)
+│   │   │   │   ├── repository.py (2267 bytes)
+│   │   │   │   ├── router.py (2673 bytes)
+│   │   │   │   ├── schemas.py (1258 bytes)
+│   │   │   │   └── service.py (5829 bytes)
+│   │   │   ├── thermal_stress/
+│   │   │   │   ├── router.py (3189 bytes)
+│   │   │   │   └── service.py (2071 bytes)
+│   │   │   ├── transformer/
+│   │   │   │   ├── demo_router.py (16388 bytes)
+│   │   │   │   ├── models.py (865 bytes)
+│   │   │   │   ├── repository.py (1333 bytes)
+│   │   │   │   ├── router.py (1780 bytes)
+│   │   │   │   ├── rule_deductions.py (1933 bytes)
+│   │   │   │   └── schemas.py (623 bytes)
+│   │   │   └── __init__.py (0 bytes)
+│   │   ├── __init__.py (0 bytes)
+│   │   └── main.py (1730 bytes)
+│   ├── scripts/
+│   │   ├── __init__.py (175 bytes)
+│   │   └── seed.py (9905 bytes)
+│   ├── tests/
+│   │   ├── motor/
+│   │   │   ├── test_baseline_isolation.py (771 bytes)
+│   │   │   ├── test_csv_round_trip.py (602 bytes)
+│   │   │   ├── test_data_quality.py (822 bytes)
+│   │   │   ├── test_dummy_replay.py (903 bytes)
+│   │   │   ├── test_features.py (1152 bytes)
+│   │   │   ├── test_health_score.py (2010 bytes)
+│   │   │   ├── test_ingest_api.py (2003 bytes)
+│   │   │   ├── test_isolation_from_transformer.py (1065 bytes)
+│   │   │   ├── test_phase1_foundation.py (1504 bytes)
+│   │   │   ├── test_phase5_api.py (2647 bytes)
+│   │   │   ├── test_phase8_acceptance.py (7921 bytes)
+│   │   │   ├── test_physics.py (787 bytes)
+│   │   │   ├── test_protective.py (761 bytes)
+│   │   │   ├── test_rules.py (1147 bytes)
+│   │   │   ├── test_simulation_scenarios.py (5373 bytes)
+│   │   │   ├── test_state_machine.py (1395 bytes)
+│   │   │   ├── test_thresholds_single_source.py (881 bytes)
+│   │   │   ├── test_transformer_regression.py (1286 bytes)
+│   │   │   ├── test_validity.py (1748 bytes)
+│   │   │   └── test_ws_broadcast.py (286 bytes)
+│   │   └── transformer/
+│   │       ├── test_rule_deductions.py (2013 bytes)
+│   │       └── test_transformer_contract.py (4027 bytes)
+│   ├── .coverage (69632 bytes)
+│   ├── .dockerignore (135 bytes)
+│   ├── alembic.ini (545 bytes)
+│   ├── audit_migration.db (303104 bytes)
+│   ├── docker-entrypoint.sh (171 bytes)
+│   ├── Dockerfile (602 bytes)
+│   ├── gridguard.db (434176 bytes)
+│   ├── pyproject.toml (475 bytes)
+│   ├── README.md (2288 bytes)
+│   ├── requirements-dev.txt (58 bytes)
+│   └── requirements.txt (339 bytes)
+├── baseline_precheck/
+│   ├── baseline_A_dec_2019.json (18822 bytes)
+│   ├── baseline_A_dec_2019_layer1_readings.csv (624325 bytes)
+│   ├── baseline_A_dec_2019_layer2_windows.csv (178771 bytes)
+│   ├── baseline_B_jan_2020.json (21342 bytes)
+│   ├── baseline_B_jan_2020_layer1_readings.csv (547273 bytes)
+│   ├── baseline_B_jan_2020_layer2_windows.csv (157299 bytes)
+│   ├── baseline_C_feb_2020.json (22549 bytes)
+│   ├── baseline_C_feb_2020_layer1_readings.csv (544210 bytes)
+│   ├── baseline_C_feb_2020_layer2_windows.csv (154481 bytes)
+│   ├── baseline_comparison.csv (980 bytes)
+│   ├── baseline_selection_report.md (7560 bytes)
+│   ├── normal_cases.json (5191 bytes)
+│   └── phase6_25_case_demo.json (17919 bytes)
+├── configs/
+│   └── phase3_thresholds.yaml (245 bytes)
+├── docs/
+│   ├── api/
+│   │   └── api-overview.md (5965 bytes)
+│   ├── architecture/
+│   │   ├── backend-architecture.md (4133 bytes)
+│   │   ├── decisions.md (3616 bytes)
+│   │   ├── frontend-architecture.md (4658 bytes)
+│   │   ├── ml-architecture.md (4707 bytes)
+│   │   └── system-architecture.md (8832 bytes)
+│   ├── archive/
+│   │   ├── GridGuard_AI_Project_Documentation.doc (44025 bytes)
+│   │   ├── GridGuard_AI_Project_Documentation.docx (44025 bytes)
+│   │   ├── project-status.md (14833 bytes)
+│   │   └── README.md (441 bytes)
+│   ├── deployment/
+│   │   ├── docker-deployment.md (3361 bytes)
+│   │   └── environment-configuration.md (3536 bytes)
+│   ├── development/
+│   │   ├── local-setup.md (3377 bytes)
+│   │   ├── simulation-mode.md (802 bytes)
+│   │   └── testing.md (2379 bytes)
+│   ├── hardware/
+│   │   ├── esp32-diagram.html (4694 bytes)
+│   │   └── README.md (1298 bytes)
+│   ├── phases/
+│   │   ├── phase-01.md (2189 bytes)
+│   │   ├── phase-02.md (1754 bytes)
+│   │   ├── phase-03.md (1303 bytes)
+│   │   ├── phase-04.md (1324 bytes)
+│   │   ├── phase-05.md (819 bytes)
+│   │   ├── phase-06.md (1325 bytes)
+│   │   ├── phase-07.md (1328 bytes)
+│   │   ├── phase-08.md (1081 bytes)
+│   │   └── README.md (424 bytes)
+│   ├── project/
+│   │   ├── changelog.md (2840 bytes)
+│   │   ├── implementation-plan.md (25430 bytes)
+│   │   ├── implementation-status.md (2143 bytes)
+│   │   ├── known-issues.md (7570 bytes)
+│   │   ├── overview.md (2541 bytes)
+│   │   ├── project-documentation.md (18074 bytes)
+│   │   └── refactor-report.md (9696 bytes)
+│   ├── screenshots/
+│   │   ├── 01-home.png (262393 bytes)
+│   │   ├── 02-dashboard.png (284840 bytes)
+│   │   ├── 03-live-monitoring.png (345409 bytes)
+│   │   ├── 04-el-nino-monitor.png (336047 bytes)
+│   │   ├── 05-thermal-stress.png (292865 bytes)
+│   │   ├── 06-ai-anomaly-detection.png (324003 bytes)
+│   │   ├── 07-predictive-maintenance.png (309577 bytes)
+│   │   ├── 08-alerts-reports.png (227678 bytes)
+│   │   └── 09-esp32-iot.png (98777 bytes)
+│   ├── session-handoffs/
+│   │   ├── README.md (330 bytes)
+│   │   ├── session-001.md (953 bytes)
+│   │   ├── session-002.md (2406 bytes)
+│   │   ├── session-003.md (563 bytes)
+│   │   ├── session-004.md (459 bytes)
+│   │   ├── session-005.md (695 bytes)
+│   │   ├── session-006.md (380 bytes)
+│   │   ├── session-007.md (579 bytes)
+│   │   ├── session-008.md (304 bytes)
+│   │   ├── session-009.md (879 bytes)
+│   │   ├── session-010.md (826 bytes)
+│   │   └── session-011.md (1047 bytes)
+│   ├── AUTONOMOUS_IMPLEMENTATION_PROGRESS.md (11914 bytes)
+│   ├── FINAL_IMPLEMENTATION_REPORT.md (11196 bytes)
+│   ├── LAYER3_FUTURE_INTEGRATION_CONTRACT.md (6177 bytes)
+│   ├── POWERSENTINEL_LIMITATION_ANALYSIS_AND_IMPROVEMENT_PLAN.md (35129 bytes)
+│   └── README.md (1892 bytes)
+├── frontend/
+│   ├── public/
+│   │   ├── favicon.svg (9522 bytes)
+│   │   └── icons.svg (5031 bytes)
+│   ├── src/
+│   │   ├── assets/
+│   │   │   ├── hero.png (13057 bytes)
+│   │   │   ├── react.svg (4126 bytes)
+│   │   │   └── vite.svg (8709 bytes)
+│   │   ├── components/
+│   │   │   ├── alerts/
+│   │   │   │   └── AlertRow.jsx (2756 bytes)
+│   │   │   ├── cards/
+│   │   │   │   ├── SensorCard.jsx (1095 bytes)
+│   │   │   │   └── StatCard.jsx (1559 bytes)
+│   │   │   ├── charts/
+│   │   │   │   ├── HealthTrendChart.jsx (3009 bytes)
+│   │   │   │   ├── ReconstructionScatterChart.jsx (2047 bytes)
+│   │   │   │   ├── SeaSurfaceChart.jsx (1992 bytes)
+│   │   │   │   ├── SensorLineChart.jsx (1553 bytes)
+│   │   │   │   └── ThermalTrendChart.jsx (2627 bytes)
+│   │   │   ├── gauges/
+│   │   │   │   ├── RiskGauge.jsx (1703 bytes)
+│   │   │   │   └── ThermalGauge.jsx (2285 bytes)
+│   │   │   ├── layout/
+│   │   │   │   ├── Header.jsx (3680 bytes)
+│   │   │   │   ├── Layout.jsx (1243 bytes)
+│   │   │   │   ├── Sidebar.jsx (4816 bytes)
+│   │   │   │   └── TopBar.jsx (2749 bytes)
+│   │   │   └── visualization/
+│   │   │       ├── Motor3DView.jsx (20761 bytes)
+│   │   │       └── Transformer3DView.jsx (22263 bytes)
+│   │   ├── context/
+│   │   │   ├── AuthContext.jsx (1149 bytes)
+│   │   │   ├── SampleDataContext.jsx (10468 bytes)
+│   │   │   └── TransformerContext.jsx (1030 bytes)
+│   │   ├── pages/
+│   │   │   ├── motor/
+│   │   │   │   ├── Monitor.jsx (11841 bytes)
+│   │   │   │   └── Rules.jsx (2929 bytes)
+│   │   │   ├── AIAnomalyDetection.jsx (13975 bytes)
+│   │   │   ├── AlertsReports.jsx (11181 bytes)
+│   │   │   ├── Dashboard.jsx (11091 bytes)
+│   │   │   ├── DataSimulation.jsx (12114 bytes)
+│   │   │   ├── DevicesSensors.jsx (11846 bytes)
+│   │   │   ├── ElNinoMonitor.jsx (15999 bytes)
+│   │   │   ├── Home.jsx (5348 bytes)
+│   │   │   ├── LiveMonitoring.jsx (13355 bytes)
+│   │   │   ├── PredictiveMaintenance.jsx (16155 bytes)
+│   │   │   ├── Settings.jsx (2827 bytes)
+│   │   │   └── ThermalStress.jsx (11093 bytes)
+│   │   ├── services/
+│   │   │   ├── api.js (4497 bytes)
+│   │   │   ├── motor_api.js (2649 bytes)
+│   │   │   ├── motor_ws.js (870 bytes)
+│   │   │   └── websocket.js (1525 bytes)
+│   │   ├── App.css (2891 bytes)
+│   │   ├── App.jsx (2747 bytes)
+│   │   ├── index.css (5350 bytes)
+│   │   └── main.jsx (229 bytes)
+│   ├── .gitignore (253 bytes)
+│   ├── .oxlintrc.json (231 bytes)
+│   ├── Dockerfile (331 bytes)
+│   ├── index.html (684 bytes)
+│   ├── nginx.conf (654 bytes)
+│   ├── package-lock.json (79705 bytes)
+│   ├── package.json (641 bytes)
+│   ├── README.md (1009 bytes)
+│   └── vite.config.js (443 bytes)
+├── frontend_12/
+│   ├── public/
+│   │   ├── favicon.svg (9522 bytes)
+│   │   └── icons.svg (5031 bytes)
+│   ├── src/
+│   │   ├── app/
+│   │   │   ├── App.jsx (299 bytes)
+│   │   │   ├── providers.jsx (446 bytes)
+│   │   │   └── router.jsx (4802 bytes)
+│   │   ├── assets/
+│   │   │   ├── hero.png (13057 bytes)
+│   │   │   ├── react.svg (4126 bytes)
+│   │   │   └── vite.svg (8709 bytes)
+│   │   ├── components/
+│   │   │   ├── alerts/
+│   │   │   │   └── AlertRow.jsx (2756 bytes)
+│   │   │   ├── cards/
+│   │   │   │   ├── SensorCard.jsx (1095 bytes)
+│   │   │   │   └── StatCard.jsx (1559 bytes)
+│   │   │   ├── charts/
+│   │   │   │   ├── HealthTrendChart.jsx (3009 bytes)
+│   │   │   │   ├── ReconstructionScatterChart.jsx (2047 bytes)
+│   │   │   │   ├── SeaSurfaceChart.jsx (1992 bytes)
+│   │   │   │   ├── SensorLineChart.jsx (1553 bytes)
+│   │   │   │   └── ThermalTrendChart.jsx (2627 bytes)
+│   │   │   ├── gauges/
+│   │   │   │   ├── RiskGauge.jsx (1703 bytes)
+│   │   │   │   └── ThermalGauge.jsx (2285 bytes)
+│   │   │   ├── layout/
+│   │   │   │   ├── Header.jsx (3701 bytes)
+│   │   │   │   ├── Layout.jsx (1183 bytes)
+│   │   │   │   ├── Sidebar.jsx (5184 bytes)
+│   │   │   │   ├── TopBar.jsx (3310 bytes)
+│   │   │   │   └── WorkspaceHeader.jsx (3637 bytes)
+│   │   │   └── visualization/
+│   │   │       ├── Motor3DView.jsx (20761 bytes)
+│   │   │       └── Transformer3DView.jsx (3522 bytes)
+│   │   ├── context/
+│   │   │   ├── AuthContext.jsx (1149 bytes)
+│   │   │   ├── SampleDataContext.jsx (10468 bytes)
+│   │   │   └── TransformerContext.jsx (1030 bytes)
+│   │   ├── contexts/
+│   │   │   ├── AuthContext.jsx (1199 bytes)
+│   │   │   ├── SampleDataContext.jsx (10469 bytes)
+│   │   │   └── TransformerContext.jsx (1071 bytes)
+│   │   ├── features/
+│   │   │   ├── alerts/
+│   │   │   │   └── pages/
+│   │   │   │       └── AlertsReports.jsx (6960 bytes)
+│   │   │   ├── anomaly/
+│   │   │   │   └── pages/
+│   │   │   │       └── AIAnomalyDetection.jsx (6041 bytes)
+│   │   │   ├── dashboard/
+│   │   │   │   └── pages/
+│   │   │   │       ├── Dashboard.jsx (9448 bytes)
+│   │   │   │       └── Home.jsx (7186 bytes)
+│   │   │   ├── devices/
+│   │   │   │   └── pages/
+│   │   │   │       └── DevicesSensors.jsx (11867 bytes)
+│   │   │   ├── environment/
+│   │   │   │   └── pages/
+│   │   │   │       └── ElNinoMonitor.jsx (16324 bytes)
+│   │   │   ├── maintenance/
+│   │   │   │   └── pages/
+│   │   │   │       └── PredictiveMaintenance.jsx (7673 bytes)
+│   │   │   ├── motor/
+│   │   │   │   ├── pages/
+│   │   │   │   │   ├── Alerts.jsx (1019 bytes)
+│   │   │   │   │   ├── Dashboard.jsx (1286 bytes)
+│   │   │   │   │   ├── Devices.jsx (1039 bytes)
+│   │   │   │   │   ├── Health.jsx (1144 bytes)
+│   │   │   │   │   ├── History.jsx (1029 bytes)
+│   │   │   │   │   ├── Live.jsx (38 bytes)
+│   │   │   │   │   ├── Monitor.jsx (14115 bytes)
+│   │   │   │   │   ├── Replay.jsx (6033 bytes)
+│   │   │   │   │   ├── Rules.jsx (5703 bytes)
+│   │   │   │   │   └── Simulation.jsx (1490 bytes)
+│   │   │   │   └── services/
+│   │   │   │       ├── motorApi.js (3767 bytes)
+│   │   │   │       └── motorWebSocket.js (897 bytes)
+│   │   │   ├── settings/
+│   │   │   │   └── pages/
+│   │   │   │       └── Settings.jsx (3033 bytes)
+│   │   │   ├── simulation/
+│   │   │   │   └── pages/
+│   │   │   │       └── DataSimulation.jsx (29852 bytes)
+│   │   │   ├── telemetry/
+│   │   │   │   └── pages/
+│   │   │   │       └── LiveMonitoring.jsx (9555 bytes)
+│   │   │   ├── thermal-stress/
+│   │   │   │   └── pages/
+│   │   │   │       └── ThermalStress.jsx (6489 bytes)
+│   │   │   └── transformer/
+│   │   │       └── pages/
+│   │   │           └── TransformerDemo.jsx (8185 bytes)
+│   │   ├── pages/
+│   │   │   ├── motor/
+│   │   │   │   ├── Monitor.jsx (10662 bytes)
+│   │   │   │   └── Rules.jsx (2929 bytes)
+│   │   │   ├── AIAnomalyDetection.jsx (13975 bytes)
+│   │   │   ├── AlertsReports.jsx (11181 bytes)
+│   │   │   ├── Dashboard.jsx (21673 bytes)
+│   │   │   ├── DataSimulation.jsx (12114 bytes)
+│   │   │   ├── DevicesSensors.jsx (11846 bytes)
+│   │   │   ├── ElNinoMonitor.jsx (15999 bytes)
+│   │   │   ├── Home.jsx (5348 bytes)
+│   │   │   ├── LiveMonitoring.jsx (13355 bytes)
+│   │   │   ├── PredictiveMaintenance.jsx (16155 bytes)
+│   │   │   ├── Settings.jsx (2827 bytes)
+│   │   │   └── ThermalStress.jsx (11093 bytes)
+│   │   ├── services/
+│   │   │   ├── api.js (4249 bytes)
+│   │   │   ├── apiClient.js (5915 bytes)
+│   │   │   ├── motor_api.js (2589 bytes)
+│   │   │   ├── motor_ws.js (870 bytes)
+│   │   │   ├── websocket.js (1525 bytes)
+│   │   │   └── websocketClient.js (1587 bytes)
+│   │   ├── App.css (2891 bytes)
+│   │   ├── App.jsx (2339 bytes)
+│   │   ├── index.css (7597 bytes)
+│   │   └── main.jsx (243 bytes)
+│   ├── tests/
+│   │   ├── app/
+│   │   │   └── smoke.test.jsx (1947 bytes)
+│   │   └── setup.js (43 bytes)
+│   ├── .dockerignore (48 bytes)
+│   ├── .env.local (48 bytes)
+│   ├── .gitignore (253 bytes)
+│   ├── .oxlintrc.json (231 bytes)
+│   ├── Dockerfile (331 bytes)
+│   ├── index.html (360 bytes)
+│   ├── nginx.conf (654 bytes)
+│   ├── package-lock.json (112031 bytes)
+│   ├── package.json (799 bytes)
+│   ├── README.md (1710 bytes)
+│   ├── vite.config.js (443 bytes)
+│   └── vitest.config.js (243 bytes)
+├── infrastructure/
+│   ├── docker/
+│   │   └── README.md (215 bytes)
+│   ├── scripts/
+│   │   └── README.md (426 bytes)
+│   └── README.md (652 bytes)
+├── layer1_safety/
+│   ├── api/
+│   │   ├── __init__.py (42 bytes)
+│   │   ├── app.py (3337 bytes)
+│   │   ├── routes.py (3801 bytes)
+│   │   └── schemas.py (749 bytes)
+│   ├── config/
+│   │   ├── __init__.py (200 bytes)
+│   │   ├── rules.json (4545 bytes)
+│   │   └── settings.json (1136 bytes)
+│   ├── engine/
+│   │   ├── __init__.py (186 bytes)
+│   │   ├── alert_manager.py (9496 bytes)
+│   │   ├── rule_evaluator.py (688 bytes)
+│   │   ├── safety_engine.py (31188 bytes)
+│   │   ├── stale_manager.py (6301 bytes)
+│   │   ├── state_machine.py (8715 bytes)
+│   │   └── validator.py (5988 bytes)
+│   ├── models/
+│   │   ├── __init__.py (693 bytes)
+│   │   ├── alert.py (5424 bytes)
+│   │   ├── device_status.py (2282 bytes)
+│   │   ├── reading.py (3378 bytes)
+│   │   ├── rule.py (17830 bytes)
+│   │   └── rule_state.py (3605 bytes)
+│   ├── persistence/
+│   │   ├── __init__.py (463 bytes)
+│   │   ├── database.py (6014 bytes)
+│   │   ├── repositories.py (16279 bytes)
+│   │   └── retry_manager.py (2626 bytes)
+│   ├── replay/
+│   │   ├── __init__.py (45 bytes)
+│   │   └── csv_replay_adapter.py (7591 bytes)
+│   ├── reports/
+│   │   ├── layer1_final_verification.json (423 bytes)
+│   │   └── layer1_replay_report.json (5526 bytes)
+│   ├── scripts/
+│   │   ├── run_historical_replay.py (10024 bytes)
+│   │   └── verify_layer1.py (4157 bytes)
+│   ├── tests/
+│   │   ├── conftest.py (648 bytes)
+│   │   ├── helpers.py (3868 bytes)
+│   │   ├── test_api.py (4897 bytes)
+│   │   ├── test_critical_escalation.py (4739 bytes)
+│   │   ├── test_missing_data.py (4426 bytes)
+│   │   ├── test_multi_device.py (2661 bytes)
+│   │   ├── test_persistence_failure.py (8740 bytes)
+│   │   ├── test_replay.py (3060 bytes)
+│   │   ├── test_rules.py (7894 bytes)
+│   │   ├── test_severity_history.py (8155 bytes)
+│   │   ├── test_stale_timeout.py (7641 bytes)
+│   │   ├── test_state_machine.py (3929 bytes)
+│   │   └── test_timestamps.py (5714 bytes)
+│   ├── __init__.py (649 bytes)
+│   ├── pyproject.toml (198 bytes)
+│   └── README.md (13761 bytes)
+├── ml/
+│   ├── artifacts/
+│   │   ├── motor/
+│   │   ├── transformer/
+│   │   │   ├── legacy_autoencoder/
+│   │   │   │   ├── features.json (136 bytes)
+│   │   │   │   ├── model.keras (2366462 bytes)
+│   │   │   │   ├── model_metadata.json (711 bytes)
+│   │   │   │   ├── sample_prediction.json (143 bytes)
+│   │   │   │   ├── scaler.pkl (618 bytes)
+│   │   │   │   └── threshold.json (105 bytes)
+│   │   │   └── lstm_vae/
+│   │   │       ├── metadata.json (1000 bytes)
+│   │   │       ├── metrics.json (2479 bytes)
+│   │   │       ├── model.keras (811759 bytes)
+│   │   │       ├── scaler.joblib (671 bytes)
+│   │   │       ├── seasonal_temperature_baseline.json (1158 bytes)
+│   │   │       ├── split_manifest.json (4849 bytes)
+│   │   │       └── test_results.csv (282501 bytes)
+│   │   └── README.md (1566 bytes)
+│   ├── conditional_lstm_vae/
+│   │   ├── artifacts/
+│   │   │   ├── evaluation/
+│   │   │   │   ├── baseline_comparison.csv (351 bytes)
+│   │   │   │   ├── calibration_endpoint_states.csv (25388 bytes)
+│   │   │   │   ├── calibration_events.csv (813 bytes)
+│   │   │   │   ├── clean_counterpart_results.csv (1427 bytes)
+│   │   │   │   ├── fault_injection_results.csv (16255 bytes)
+│   │   │   │   ├── fault_injection_summary.csv (245 bytes)
+│   │   │   │   ├── feature_dominance_analysis.csv (900 bytes)
+│   │   │   │   ├── inference_performance.json (840 bytes)
+│   │   │   │   ├── layer_comparison.csv (353 bytes)
+│   │   │   │   ├── layer_injection_comparison.csv (579 bytes)
+│   │   │   │   ├── parameter_sensitivity.csv (345 bytes)
+│   │   │   │   ├── robustness_results.csv (1620 bytes)
+│   │   │   │   ├── segment_score_summary.csv (901 bytes)
+│   │   │   │   ├── selected_threshold.json (2344 bytes)
+│   │   │   │   ├── test_events.csv (2033 bytes)
+│   │   │   │   └── threshold_comparison.csv (1620 bytes)
+│   │   │   ├── logs/
+│   │   │   ├── models/
+│   │   │   │   ├── lstm_vae_A_best.pt (50137 bytes)
+│   │   │   │   ├── lstm_vae_B_best.pt (172249 bytes)
+│   │   │   │   ├── lstm_vae_best.pt (353585 bytes)
+│   │   │   │   ├── lstm_vae_C_best.pt (353625 bytes)
+│   │   │   │   ├── model_config.json (1051 bytes)
+│   │   │   │   ├── model_metadata.json (17572 bytes)
+│   │   │   │   ├── training_history.csv (25494 bytes)
+│   │   │   │   ├── training_history_A.csv (11422 bytes)
+│   │   │   │   ├── training_history_B.csv (6441 bytes)
+│   │   │   │   └── training_history_C.csv (8033 bytes)
+│   │   │   ├── plots/
+│   │   │   ├── reports/
+│   │   │   │   ├── phase1/
+│   │   │   │   │   ├── dataset_verification.json (177663 bytes)
+│   │   │   │   │   └── dataset_verification.md (13217 bytes)
+│   │   │   │   ├── phase2/
+│   │   │   │   │   ├── plots/
+│   │   │   │   │   ├── model_reload_verification.json (4439 bytes)
+│   │   │   │   │   ├── phase2_training_report.json (27586 bytes)
+│   │   │   │   │   └── phase2_training_report.md (3109 bytes)
+│   │   │   │   ├── phase3/
+│   │   │   │   │   ├── plots/
+│   │   │   │   │   ├── feature_dominance_report.json (4158 bytes)
+│   │   │   │   │   ├── phase3_calibration_report.json (47017 bytes)
+│   │   │   │   │   ├── phase3_calibration_report.md (5108 bytes)
+│   │   │   │   │   ├── phase3_event_logic_tests.json (4414 bytes)
+│   │   │   │   │   ├── phase3_investigations.json (16549 bytes)
+│   │   │   │   │   ├── phase3_logic_tests.txt (804 bytes)
+│   │   │   │   │   └── seasonal_investigation.json (17705 bytes)
+│   │   │   │   ├── phase4/
+│   │   │   │   │   ├── plots/
+│   │   │   │   │   ├── phase4_evaluation_report.json (23799 bytes)
+│   │   │   │   │   └── phase4_evaluation_report.md (3599 bytes)
+│   │   │   │   └── phase5/
+│   │   │   │       └── layer2_standalone_verification.json (4097 bytes)
+│   │   │   └── scores/
+│   │   │       ├── baseline_scores.csv (174589 bytes)
+│   │   │       ├── calibration_feature_errors.csv (146990 bytes)
+│   │   │       ├── calibration_scores.csv (64923 bytes)
+│   │   │       ├── feature_error_scores.csv (354574 bytes)
+│   │   │       ├── test_feature_errors.csv (160949 bytes)
+│   │   │       ├── test_scores.csv (64395 bytes)
+│   │   │       └── validation_scores.csv (137724 bytes)
+│   │   ├── configs/
+│   │   │   └── phase2_experiments.json (1547 bytes)
+│   │   ├── contracts/
+│   │   │   ├── common_metadata.schema.json (1218 bytes)
+│   │   │   ├── layer1_output.schema.json (2097 bytes)
+│   │   │   └── layer2_output.schema.json (2133 bytes)
+│   │   ├── experiments/
+│   │   │   └── post_impl_v1/
+│   │   │       ├── cv/
+│   │   │       │   ├── outer_2019-07/
+│   │   │       │   ├── outer_2019-08/
+│   │   │       │   ├── outer_2019-09/
+│   │   │       │   ├── outer_2019-10/
+│   │   │       │   ├── outer_2019-11/
+│   │   │       │   ├── outer_2019-12/
+│   │   │       │   ├── outer_2020-01/
+│   │   │       │   ├── outer_2020-02/
+│   │   │       │   ├── outer_2020-03/
+│   │   │       │   ├── outer_2020-04/
+│   │   │       │   ├── cv_manifest.json (40337 bytes)
+│   │   │       │   └── protocol.json (895 bytes)
+│   │   │       ├── feature_scales/
+│   │   │       │   ├── fold_2019-07_scales.json (972 bytes)
+│   │   │       │   ├── fold_2019-08_scales.json (984 bytes)
+│   │   │       │   ├── fold_2019-09_scales.json (962 bytes)
+│   │   │       │   ├── fold_2019-10_scales.json (978 bytes)
+│   │   │       │   ├── fold_2019-11_scales.json (971 bytes)
+│   │   │       │   ├── fold_2019-12_scales.json (987 bytes)
+│   │   │       │   ├── fold_2020-01_scales.json (987 bytes)
+│   │   │       │   ├── fold_2020-02_scales.json (996 bytes)
+│   │   │       │   ├── fold_2020-03_scales.json (990 bytes)
+│   │   │       │   └── fold_2020-04_scales.json (971 bytes)
+│   │   │       ├── feature_scoring/
+│   │   │       │   ├── folds/
+│   │   │       │   ├── injection/
+│   │   │       │   ├── month_held_out/
+│   │   │       │   └── feature_scoring_summary.json (17129 bytes)
+│   │   │       ├── hashes/
+│   │   │       │   ├── protected_artifact_hash_comparison.json (2337 bytes)
+│   │   │       │   └── protected_baseline_hashes.json (5390 bytes)
+│   │   │       ├── injection_v2/
+│   │   │       │   ├── frozen_model_scales.json (987 bytes)
+│   │   │       │   ├── injection_v2_results.csv (18351 bytes)
+│   │   │       │   └── injection_v2_summary.json (831 bytes)
+│   │   │       ├── month_held_out/
+│   │   │       │   ├── fold_2019-07_outer_evaluation.csv (1373 bytes)
+│   │   │       │   ├── fold_2019-07_reliability_timeline.csv (12169 bytes)
+│   │   │       │   ├── fold_2019-08_outer_evaluation.csv (1599 bytes)
+│   │   │       │   ├── fold_2019-08_reliability_timeline.csv (25399 bytes)
+│   │   │       │   ├── fold_2019-09_outer_evaluation.csv (1453 bytes)
+│   │   │       │   ├── fold_2019-09_reliability_timeline.csv (25675 bytes)
+│   │   │       │   ├── fold_2019-10_outer_evaluation.csv (1278 bytes)
+│   │   │       │   ├── fold_2019-10_reliability_timeline.csv (49237 bytes)
+│   │   │       │   ├── fold_2019-11_outer_evaluation.csv (1303 bytes)
+│   │   │       │   ├── fold_2019-11_reliability_timeline.csv (22408 bytes)
+│   │   │       │   ├── fold_2019-12_outer_evaluation.csv (1450 bytes)
+│   │   │       │   ├── fold_2019-12_reliability_timeline.csv (24046 bytes)
+│   │   │       │   ├── fold_2020-01_outer_evaluation.csv (1415 bytes)
+│   │   │       │   ├── fold_2020-01_reliability_timeline.csv (24920 bytes)
+│   │   │       │   ├── fold_2020-02_outer_evaluation.csv (1416 bytes)
+│   │   │       │   ├── fold_2020-02_reliability_timeline.csv (20922 bytes)
+│   │   │       │   ├── fold_2020-03_outer_evaluation.csv (1399 bytes)
+│   │   │       │   ├── fold_2020-03_reliability_timeline.csv (4912 bytes)
+│   │   │       │   ├── fold_2020-04_outer_evaluation.csv (1474 bytes)
+│   │   │       │   └── fold_2020-04_reliability_timeline.csv (14974 bytes)
+│   │   │       ├── reliability/
+│   │   │       │   ├── fold_2019-07_reliability_rule.json (897 bytes)
+│   │   │       │   ├── fold_2019-08_reliability_rule.json (895 bytes)
+│   │   │       │   ├── fold_2019-09_reliability_rule.json (842 bytes)
+│   │   │       │   ├── fold_2019-10_reliability_rule.json (893 bytes)
+│   │   │       │   ├── fold_2019-11_reliability_rule.json (896 bytes)
+│   │   │       │   ├── fold_2019-12_reliability_rule.json (895 bytes)
+│   │   │       │   ├── fold_2020-01_reliability_rule.json (895 bytes)
+│   │   │       │   ├── fold_2020-02_reliability_rule.json (895 bytes)
+│   │   │       │   ├── fold_2020-03_reliability_rule.json (925 bytes)
+│   │   │       │   └── fold_2020-04_reliability_rule.json (1058 bytes)
+│   │   │       ├── reports/
+│   │   │       │   ├── EVENT_CONFIGURATION_CHANGELOG.md (1859 bytes)
+│   │   │       │   ├── FEATURE_SPECIFIC_ANOMALY_DETECTION_REPORT.md (16937 bytes)
+│   │   │       │   ├── FINAL_IMPLEMENTATION_AND_PERFORMANCE_REPORT.md (11539 bytes)
+│   │   │       │   ├── WORK10_LAYER2_CONTRACT.md (2799 bytes)
+│   │   │       │   ├── WORK1_SEVERITY_HISTORY_FIX.md (1539 bytes)
+│   │   │       │   ├── work2_evaluation_status_correction.json (6411 bytes)
+│   │   │       │   ├── WORK2_EVALUATION_STATUS_CORRECTION.md (2429 bytes)
+│   │   │       │   ├── work6_threshold_evidence.json (53943 bytes)
+│   │   │       │   ├── work8_retrospective_month_held_out_summary.json (10059 bytes)
+│   │   │       │   └── work9_event_configuration_verification.json (13913 bytes)
+│   │   │       ├── thresholds/
+│   │   │       │   ├── fold_2019-07_thresholds.json (4925 bytes)
+│   │   │       │   ├── fold_2019-08_thresholds.json (4938 bytes)
+│   │   │       │   ├── fold_2019-09_thresholds.json (4818 bytes)
+│   │   │       │   ├── fold_2019-10_thresholds.json (4905 bytes)
+│   │   │       │   ├── fold_2019-11_thresholds.json (4909 bytes)
+│   │   │       │   ├── fold_2019-12_thresholds.json (4911 bytes)
+│   │   │       │   ├── fold_2020-01_thresholds.json (4930 bytes)
+│   │   │       │   ├── fold_2020-02_thresholds.json (4954 bytes)
+│   │   │       │   ├── fold_2020-03_thresholds.json (4941 bytes)
+│   │   │       │   └── fold_2020-04_thresholds.json (5006 bytes)
+│   │   │       └── score_version_comparison.json (83744 bytes)
+│   │   ├── gridguard_lstm_vae/
+│   │   │   ├── __init__.py (414 bytes)
+│   │   │   ├── analysis.py (9914 bytes)
+│   │   │   ├── baseline.py (6746 bytes)
+│   │   │   ├── config.py (8465 bytes)
+│   │   │   ├── contracts.py (8202 bytes)
+│   │   │   ├── cv.py (12273 bytes)
+│   │   │   ├── data.py (52270 bytes)
+│   │   │   ├── events.py (16948 bytes)
+│   │   │   ├── feature_scoring.py (22462 bytes)
+│   │   │   ├── injection.py (20367 bytes)
+│   │   │   ├── injection_v2.py (30044 bytes)
+│   │   │   ├── investigations.py (11880 bytes)
+│   │   │   ├── layer2_runtime.py (23334 bytes)
+│   │   │   ├── layer_integration.py (3669 bytes)
+│   │   │   ├── model.py (5560 bytes)
+│   │   │   ├── performance.py (2866 bytes)
+│   │   │   ├── plots.py (18898 bytes)
+│   │   │   ├── reliability.py (7217 bytes)
+│   │   │   ├── robustness.py (8628 bytes)
+│   │   │   ├── scoring.py (5005 bytes)
+│   │   │   ├── scoring_versions.py (5656 bytes)
+│   │   │   ├── thresholds.py (8584 bytes)
+│   │   │   └── training.py (9649 bytes)
+│   │   ├── layer2/
+│   │   │   └── gridguard_layer2/
+│   │   │       ├── backend/
+│   │   │       │   ├── data/
+│   │   │       │   └── reports/
+│   │   │       ├── run_layer2_preprocessing.py (91322 bytes)
+│   │   │       └── run_layer2_raw_cleaning.py (93248 bytes)
+│   │   ├── scripts/
+│   │   │   ├── analyze_cv_results.py (11706 bytes)
+│   │   │   ├── analyze_feature_scoring.py (18294 bytes)
+│   │   │   ├── calibrate_thresholds.py (36922 bytes)
+│   │   │   ├── evaluate_model.py (52122 bytes)
+│   │   │   ├── precheck_normal_baselines.py (59268 bytes)
+│   │   │   ├── replay_layer3.py (8655 bytes)
+│   │   │   ├── report_feature_scoring.py (31061 bytes)
+│   │   │   ├── report_threshold_evidence.py (6389 bytes)
+│   │   │   ├── run_25_case_demo.py (43953 bytes)
+│   │   │   ├── run_feature_injection.py (11861 bytes)
+│   │   │   ├── run_injection_v2.py (4302 bytes)
+│   │   │   ├── run_month_cv.py (11203 bytes)
+│   │   │   ├── test_contracts.py (7804 bytes)
+│   │   │   ├── test_feature_scoring.py (9108 bytes)
+│   │   │   ├── test_phase3_logic.py (10163 bytes)
+│   │   │   ├── test_post_impl_verification.py (15781 bytes)
+│   │   │   ├── train_lstm_vae.py (43657 bytes)
+│   │   │   ├── verify_dataset.py (8935 bytes)
+│   │   │   ├── verify_event_config.py (9828 bytes)
+│   │   │   ├── verify_layer2_runtime.py (10990 bytes)
+│   │   │   ├── verify_phase2_model.py (9949 bytes)
+│   │   │   └── verify_protected_hashes.py (2100 bytes)
+│   │   ├── .gitignore (38 bytes)
+│   │   ├── README.md (5567 bytes)
+│   │   └── requirements.txt (205 bytes)
+│   ├── training/
+│   │   ├── configs/
+│   │   ├── data/
+│   │   │   ├── external/
+│   │   │   ├── interim/
+│   │   │   ├── processed/
+│   │   │   │   └── transformer_3feature_cleaned.csv (677066 bytes)
+│   │   │   ├── raw/
+│   │   │   │   └── high_risk_transformer_96_readings.csv (3760 bytes)
+│   │   │   └── README.md (375 bytes)
+│   │   ├── notebooks/
+│   │   │   └── gridguard_autoencoder_training.ipynb (14767 bytes)
+│   │   ├── reports/
+│   │   ├── scripts/
+│   │   │   └── gridguard_colab_training.py (21232 bytes)
+│   │   ├── src/
+│   │   │   └── gridguard_ml/
+│   │   │       ├── calibration/
+│   │   │       │   ├── __init__.py (38 bytes)
+│   │   │       │   └── threshold.py (467 bytes)
+│   │   │       ├── evaluation/
+│   │   │       │   ├── __init__.py (38 bytes)
+│   │   │       │   ├── inference.py (944 bytes)
+│   │   │       │   └── scoring.py (559 bytes)
+│   │   │       ├── features/
+│   │   │       │   ├── __init__.py (38 bytes)
+│   │   │       │   └── ett.py (627 bytes)
+│   │   │       ├── models/
+│   │   │       │   ├── __init__.py (38 bytes)
+│   │   │       │   └── autoencoder.py (1093 bytes)
+│   │   │       ├── preprocessing/
+│   │   │       │   ├── __init__.py (38 bytes)
+│   │   │       │   └── windowing.py (525 bytes)
+│   │   │       ├── training/
+│   │   │       │   └── __init__.py (70 bytes)
+│   │   │       └── __init__.py (601 bytes)
+│   │   ├── tests/
+│   │   ├── pyproject.toml (471 bytes)
+│   │   └── README.md (2089 bytes)
+│   └── README.md (634 bytes)
+├── motor_export/
+│   ├── _shared/
+│   │   └── backend/
+│   │       └── app/
+│   │           └── config.py (8353 bytes)
+│   ├── backend/
+│   │   └── app/
+│   │       └── motor/
+│   │           ├── models/
+│   │           │   ├── __init__.py (1019 bytes)
+│   │           │   ├── motor_alert.py (2260 bytes)
+│   │           │   ├── motor_alert_hit_history.py (1308 bytes)
+│   │           │   ├── motor_baseline.py (1348 bytes)
+│   │           │   ├── motor_device.py (1411 bytes)
+│   │           │   ├── motor_feature.py (2012 bytes)
+│   │           │   ├── motor_health_history.py (1581 bytes)
+│   │           │   ├── motor_protective_trip.py (1532 bytes)
+│   │           │   ├── motor_reading.py (1806 bytes)
+│   │           │   ├── motor_rule_event.py (1563 bytes)
+│   │           │   ├── motor_run.py (1272 bytes)
+│   │           │   ├── motor_runtime_state.py (2807 bytes)
+│   │           │   └── motor_state_event.py (1063 bytes)
+│   │           ├── routes/
+│   │           │   ├── __init__.py (1670 bytes)
+│   │           │   ├── alerts.py (3478 bytes)
+│   │           │   ├── config_route.py (883 bytes)
+│   │           │   ├── devices.py (3986 bytes)
+│   │           │   ├── dq_route.py (882 bytes)
+│   │           │   ├── events.py (868 bytes)
+│   │           │   ├── health_route.py (889 bytes)
+│   │           │   ├── ingest.py (3318 bytes)
+│   │           │   ├── overview.py (5560 bytes)
+│   │           │   ├── readings.py (2206 bytes)
+│   │           │   ├── replay_route.py (2584 bytes)
+│   │           │   ├── rules_status.py (841 bytes)
+│   │           │   ├── runs.py (6902 bytes)
+│   │           │   ├── scenario.py (2128 bytes)
+│   │           │   ├── simulation.py (3393 bytes)
+│   │           │   └── state.py (4385 bytes)
+│   │           ├── rules/
+│   │           │   ├── overlap.py (239 bytes)
+│   │           │   ├── persistence.py (3491 bytes)
+│   │           │   ├── r1_high_ambient.py (2173 bytes)
+│   │           │   ├── r2_high_load_high_ambient.py (1551 bytes)
+│   │           │   ├── r3_rise_rate.py (1151 bytes)
+│   │           │   ├── r4_excess_temp_normal_load.py (1686 bytes)
+│   │           │   ├── r5_slow_cooling.py (1590 bytes)
+│   │           │   ├── r6_abnormal_cycles.py (1243 bytes)
+│   │           │   ├── r7_cumulative_stress.py (1243 bytes)
+│   │           │   └── types.py (417 bytes)
+│   │           ├── schemas/
+│   │           │   ├── __init__.py (591 bytes)
+│   │           │   ├── device.py (1276 bytes)
+│   │           │   ├── ingest.py (2905 bytes)
+│   │           │   ├── rule.py (275 bytes)
+│   │           │   └── run.py (510 bytes)
+│   │           ├── __init__.py (66 bytes)
+│   │           ├── alerting.py (9952 bytes)
+│   │           ├── baseline.py (10201 bytes)
+│   │           ├── config.py (3123 bytes)
+│   │           ├── data_quality.py (348 bytes)
+│   │           ├── database.py (3627 bytes)
+│   │           ├── dummy_feed.py (8704 bytes)
+│   │           ├── features.py (7501 bytes)
+│   │           ├── health.py (3052 bytes)
+│   │           ├── motor_config.yaml (4774 bytes)
+│   │           ├── physics.py (1345 bytes)
+│   │           ├── protective.py (4587 bytes)
+│   │           ├── replay.py (12217 bytes)
+│   │           ├── service.py (35197 bytes)
+│   │           ├── simulation.py (14290 bytes)
+│   │           ├── state_machine.py (6481 bytes)
+│   │           ├── validity.py (3897 bytes)
+│   │           └── ws.py (3495 bytes)
+│   ├── frontend/
+│   │   └── src/
+│   │       ├── components/
+│   │       │   └── motor/
+│   │       │       └── SourceBanner.tsx (3053 bytes)
+│   │       ├── context/
+│   │       │   └── MotorContext.tsx (7279 bytes)
+│   │       ├── modules/
+│   │       │   └── motor/
+│   │       │       ├── DeviceManagementPage.tsx (8774 bytes)
+│   │       │       ├── MotorAlertsPage.tsx (6717 bytes)
+│   │       │       ├── MotorDashboardPage.tsx (10451 bytes)
+│   │       │       ├── MotorHealthPage.tsx (10226 bytes)
+│   │       │       ├── MotorHistoryPage.tsx (6111 bytes)
+│   │       │       ├── MotorLivePage.tsx (10260 bytes)
+│   │       │       ├── MotorReplayPage.tsx (10805 bytes)
+│   │       │       ├── MotorRulesPage.tsx (6943 bytes)
+│   │       │       └── MotorSimulationPage.tsx (15043 bytes)
+│   │       ├── services/
+│   │       │   └── motorApi.ts (10384 bytes)
+│   │       └── types/
+│   │           └── motor.ts (6045 bytes)
+│   ├── tests/
+│   │   ├── iot/
+│   │   │   └── test_iot_pipeline.py (7175 bytes)
+│   │   └── motor/
+│   │       ├── conftest.py (1875 bytes)
+│   │       ├── test_motor_core.py (16289 bytes)
+│   │       └── test_motor_simulation_replay.py (5132 bytes)
+│   ├── _verification.json (254 bytes)
+│   ├── COPY_INSTRUCTIONS.md (1484 bytes)
+│   ├── MANIFEST.md (12112 bytes)
+│   └── SUMMARY.txt (437 bytes)
+├── reports/
+│   ├── implementation_audit.md (1993 bytes)
+│   ├── motor_backend_wiring.md (356 bytes)
+│   ├── motor_endpoints_check.csv (331 bytes)
+│   ├── motor_frontend_pages.csv (298 bytes)
+│   ├── motor_shared_conflicts.md (407 bytes)
+│   ├── motor_wiring_acceptance.md (2386 bytes)
+│   ├── new_backend_routes.md (734 bytes)
+│   └── project_audit.md (16804 bytes)
+├── .editorconfig (265 bytes)
+├── .env.example (1550 bytes)
+├── .gitignore (844 bytes)
+├── docker-compose.yml (1873 bytes)
+├── gridguard.db (0 bytes)
+├── LICENSE (1082 bytes)
+└── README.md (21776 bytes)

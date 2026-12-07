@@ -1,0 +1,4598 @@
+{
+  "csvs": [
+    {
+      "path": "baseline_precheck/baseline_A_dec_2019_layer1_readings.csv",
+      "rows": 413,
+      "columns": [
+        "timestamp_source",
+        "timestamp_utc",
+        "status",
+        "http_status",
+        "error_code",
+        "duplicate_ignored",
+        "gap_detected",
+        "gap_seconds",
+        "monitoring_status",
+        "timezone_offset_mismatch",
+        "parameter_quality",
+        "evaluations",
+        "alert_events"
+      ],
+      "size_bytes": 624325
+    },
+    {
+      "path": "baseline_precheck/baseline_A_dec_2019_layer2_windows.csv",
+      "rows": 413,
+      "columns": [
+        "timestamp_source",
+        "timestamp_utc",
+        "warmup_status",
+        "inference_status",
+        "inference_validity",
+        "layer2_available",
+        "reliability_state",
+        "reliability_reason",
+        "anomaly_status",
+        "overall_score",
+        "combined_score",
+        "threshold",
+        "feature_errors",
+        "triggered_features",
+        "exceeds_entry"
+      ],
+      "size_bytes": 178771
+    },
+    {
+      "path": "baseline_precheck/baseline_B_jan_2020_layer1_readings.csv",
+      "rows": 362,
+      "columns": [
+        "timestamp_source",
+        "timestamp_utc",
+        "status",
+        "http_status",
+        "error_code",
+        "duplicate_ignored",
+        "gap_detected",
+        "gap_seconds",
+        "monitoring_status",
+        "timezone_offset_mismatch",
+        "parameter_quality",
+        "evaluations",
+        "alert_events"
+      ],
+      "size_bytes": 547273
+    },
+    {
+      "path": "baseline_precheck/baseline_B_jan_2020_layer2_windows.csv",
+      "rows": 362,
+      "columns": [
+        "timestamp_source",
+        "timestamp_utc",
+        "warmup_status",
+        "inference_status",
+        "inference_validity",
+        "layer2_available",
+        "reliability_state",
+        "reliability_reason",
+        "anomaly_status",
+        "overall_score",
+        "combined_score",
+        "threshold",
+        "feature_errors",
+        "triggered_features",
+        "exceeds_entry"
+      ],
+      "size_bytes": 157299
+    },
+    {
+      "path": "baseline_precheck/baseline_comparison.csv",
+      "rows": 3,
+      "columns": [
+        "segment",
+        "label",
+        "partition",
+        "manifest_segment_id",
+        "final_segment_id",
+        "start",
+        "end",
+        "readings",
+        "expected_windows",
+        "layer1_alerts",
+        "layer1_critical_episodes",
+        "layer2_valid_windows",
+        "layer2_warmup_readings",
+        "layer2_score_mean",
+        "layer2_score_max"
+      ],
+      "size_bytes": 980
+    },
+    {
+      "path": "baseline_precheck/baseline_C_feb_2020_layer1_readings.csv",
+      "rows": 360,
+      "columns": [
+        "timestamp_source",
+        "timestamp_utc",
+        "status",
+        "http_status",
+        "error_code",
+        "duplicate_ignored",
+        "gap_detected",
+        "gap_seconds",
+        "monitoring_status",
+        "timezone_offset_mismatch",
+        "parameter_quality",
+        "evaluations",
+        "alert_events"
+      ],
+      "size_bytes": 544210
+    },
+    {
+      "path": "baseline_precheck/baseline_C_feb_2020_layer2_windows.csv",
+      "rows": 360,
+      "columns": [
+        "timestamp_source",
+        "timestamp_utc",
+        "warmup_status",
+        "inference_status",
+        "inference_validity",
+        "layer2_available",
+        "reliability_state",
+        "reliability_reason",
+        "anomaly_status",
+        "overall_score",
+        "combined_score",
+        "threshold",
+        "feature_errors",
+        "triggered_features",
+        "exceeds_entry"
+      ],
+      "size_bytes": 154481
+    },
+    {
+      "path": "ml/artifacts/transformer/lstm_vae/test_results.csv",
+      "rows": 1166,
+      "columns": [
+        "timestamp",
+        "window_start",
+        "window_end",
+        "raw_temperature",
+        "expected_temperature",
+        "temperature_deviation",
+        "current",
+        "voltage",
+        "temperature_error",
+        "current_error",
+        "voltage_error",
+        "reconstruction_error",
+        "anomaly_score",
+        "health_score",
+        "risk_level"
+      ],
+      "size_bytes": 282501
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/baseline_comparison.csv",
+      "rows": 2,
+      "columns": [
+        "detector",
+        "scored_endpoints",
+        "endpoint_hours",
+        "exceedance_endpoints",
+        "confirmed_events",
+        "events_per_endpoint_hour",
+        "mean_event_duration_minutes",
+        "max_event_duration_minutes",
+        "segments_with_events",
+        "peak_baseline_score",
+        "threshold"
+      ],
+      "size_bytes": 351
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/calibration_endpoint_states.csv",
+      "rows": 378,
+      "columns": [
+        "window_index",
+        "endpoint_timestamp",
+        "segment_index",
+        "final_segment_id",
+        "anomaly_score",
+        "score_valid",
+        "exceeds_entry",
+        "below_exit",
+        "entry_pending_count",
+        "exit_run_count",
+        "boundary_reset",
+        "event_id"
+      ],
+      "size_bytes": 25388
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/calibration_events.csv",
+      "rows": 1,
+      "columns": [
+        "event_id",
+        "partition",
+        "segment_index",
+        "final_segment_id",
+        "entry_threshold",
+        "exit_threshold",
+        "exit_ratio",
+        "n_enter",
+        "n_exit",
+        "event_start_timestamp",
+        "confirmation_timestamp",
+        "event_end_timestamp",
+        "close_timestamp",
+        "end_status",
+        "anomalous_endpoints"
+      ],
+      "size_bytes": 813
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/clean_counterpart_results.csv",
+      "rows": 29,
+      "columns": [
+        "scenario_id",
+        "pattern",
+        "clean_mean_score_during",
+        "clean_peak_score",
+        "clean_event_count"
+      ],
+      "size_bytes": 1427
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/fault_injection_results.csv",
+      "rows": 29,
+      "columns": [
+        "scenario_id",
+        "family",
+        "pattern",
+        "affected_features",
+        "level",
+        "duration_endpoints",
+        "duration_minutes",
+        "segment_index",
+        "injection_start_timestamp",
+        "seed",
+        "clean_mean_score_during",
+        "injected_mean_score_during",
+        "clean_peak_score",
+        "injected_peak_score",
+        "score_uplift_during"
+      ],
+      "size_bytes": 16255
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/fault_injection_summary.csv",
+      "rows": 11,
+      "columns": [
+        "dimension",
+        "key",
+        "scenarios",
+        "detection_rate_pct"
+      ],
+      "size_bytes": 245
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/feature_dominance_analysis.csv",
+      "rows": 10,
+      "columns": [
+        "partition",
+        "feature",
+        "mean",
+        "median",
+        "p95",
+        "p99",
+        "share_of_mean_total"
+      ],
+      "size_bytes": 900
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/layer_comparison.csv",
+      "rows": 7,
+      "columns": [
+        "metric",
+        "value",
+        "detail"
+      ],
+      "size_bytes": 353
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/layer_injection_comparison.csv",
+      "rows": 13,
+      "columns": [
+        "scenario_id",
+        "pattern",
+        "family",
+        "layer1_alerts_clean",
+        "layer1_alerts_injected",
+        "layer1_delta"
+      ],
+      "size_bytes": 579
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/parameter_sensitivity.csv",
+      "rows": 11,
+      "columns": [
+        "sweep_parameter",
+        "sweep_value",
+        "confirmed_events",
+        "mean_confirmation_delay_minutes",
+        "mean_event_duration_minutes"
+      ],
+      "size_bytes": 345
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/robustness_results.csv",
+      "rows": 6,
+      "columns": [
+        "test",
+        "status",
+        "details"
+      ],
+      "size_bytes": 1620
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/segment_score_summary.csv",
+      "rows": 5,
+      "columns": [
+        "segment_index",
+        "final_segment_id",
+        "windows",
+        "share_pct",
+        "score_mean",
+        "score_median",
+        "score_p95",
+        "score_max",
+        "mean_feature_mse_ATI",
+        "mean_feature_mse_OTI",
+        "mean_feature_mse_OTI_ATI_DIFF",
+        "mean_feature_mse_CURRENT_AGG",
+        "mean_feature_mse_VOLTAGE_AGG"
+      ],
+      "size_bytes": 901
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/test_events.csv",
+      "rows": 4,
+      "columns": [
+        "event_id",
+        "partition",
+        "segment_index",
+        "final_segment_id",
+        "entry_threshold",
+        "exit_threshold",
+        "exit_ratio",
+        "n_enter",
+        "n_exit",
+        "event_start_timestamp",
+        "confirmation_timestamp",
+        "event_end_timestamp",
+        "close_timestamp",
+        "end_status",
+        "anomalous_endpoints"
+      ],
+      "size_bytes": 2033
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/evaluation/threshold_comparison.csv",
+      "rows": 6,
+      "columns": [
+        "method",
+        "family",
+        "threshold_value",
+        "parameters",
+        "exceedance_endpoints",
+        "exceedance_rate_pct",
+        "confirmed_events",
+        "events_per_endpoint_hour",
+        "mean_event_duration_minutes",
+        "median_event_duration_minutes",
+        "max_event_duration_minutes",
+        "segments_with_events",
+        "isolated_exceedance_runs",
+        "max_exceedance_run_length",
+        "selected"
+      ],
+      "size_bytes": 1620
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/models/training_history.csv",
+      "rows": 171,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch",
+        "hidden_size",
+        "latent_dim"
+      ],
+      "size_bytes": 25494
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/models/training_history_A.csv",
+      "rows": 76,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch",
+        "hidden_size",
+        "latent_dim"
+      ],
+      "size_bytes": 11422
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/models/training_history_B.csv",
+      "rows": 42,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch",
+        "hidden_size",
+        "latent_dim"
+      ],
+      "size_bytes": 6441
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/models/training_history_C.csv",
+      "rows": 53,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch",
+        "hidden_size",
+        "latent_dim"
+      ],
+      "size_bytes": 8033
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/scores/baseline_scores.csv",
+      "rows": 2576,
+      "columns": [
+        "ts",
+        "segment_index",
+        "z_ATI",
+        "z_OTI",
+        "z_OTI_ATI_DIFF",
+        "z_CURRENT_AGG",
+        "z_VOLTAGE_AGG",
+        "baseline_score",
+        "has_history",
+        "endpoint_timestamp"
+      ],
+      "size_bytes": 174589
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/scores/calibration_feature_errors.csv",
+      "rows": 1890,
+      "columns": [
+        "window_index",
+        "partition",
+        "endpoint_timestamp",
+        "segment_index",
+        "final_segment_id",
+        "feature",
+        "feature_mse",
+        "share_of_total_score"
+      ],
+      "size_bytes": 146990
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/scores/calibration_scores.csv",
+      "rows": 378,
+      "columns": [
+        "partition",
+        "window_index",
+        "window_start_timestamp",
+        "endpoint_timestamp",
+        "segment_index",
+        "final_segment_id",
+        "anomaly_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "sum_feature_mse",
+        "exceeds_entry",
+        "below_exit"
+      ],
+      "size_bytes": 64923
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/scores/feature_error_scores.csv",
+      "rows": 4590,
+      "columns": [
+        "window_index",
+        "partition",
+        "endpoint_timestamp",
+        "segment_index",
+        "final_segment_id",
+        "feature",
+        "feature_mse",
+        "share_of_total_score"
+      ],
+      "size_bytes": 354574
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/scores/test_feature_errors.csv",
+      "rows": 2260,
+      "columns": [
+        "window_index",
+        "partition",
+        "endpoint_timestamp",
+        "segment_index",
+        "final_segment_id",
+        "feature",
+        "feature_mse",
+        "share_of_total_score"
+      ],
+      "size_bytes": 160949
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/scores/test_scores.csv",
+      "rows": 452,
+      "columns": [
+        "partition",
+        "window_index",
+        "window_start_timestamp",
+        "endpoint_timestamp",
+        "segment_index",
+        "final_segment_id",
+        "anomaly_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "sum_feature_mse"
+      ],
+      "size_bytes": 64395
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/scores/validation_scores.csv",
+      "rows": 918,
+      "columns": [
+        "partition",
+        "window_index",
+        "window_start_timestamp",
+        "endpoint_timestamp",
+        "segment_index",
+        "final_segment_id",
+        "anomaly_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "sum_feature_mse"
+      ],
+      "size_bytes": 137724
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-08/inner_oof_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52149
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-09/inner_oof_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52978
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-10/inner_oof_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 102744
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-11/inner_oof_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 46881
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-12/inner_oof_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 50102
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2020-01/inner_oof_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 51322
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2020-02/inner_oof_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 44230
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2020-03/inner_oof_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 10183
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2020-04/inner_oof_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42216
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/seed_42/heldout_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 23434
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/seed_42/training_history.csv",
+      "rows": 13,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 2045
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/seed_43/heldout_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 23513
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/seed_43/training_history.csv",
+      "rows": 12,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1906
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/seed_44/heldout_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 23054
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/seed_44/training_history.csv",
+      "rows": 8,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1329
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-07/inner_oof_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 24748
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-09/inner_oof_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52514
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-10/inner_oof_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 102214
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-11/inner_oof_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 46751
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-12/inner_oof_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 50316
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2020-01/inner_oof_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 51307
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2020-02/inner_oof_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42916
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2020-03/inner_oof_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 10062
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2020-04/inner_oof_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 41499
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/seed_42/heldout_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 48552
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/seed_42/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1184
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/seed_43/heldout_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 48575
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/seed_43/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1185
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/seed_44/heldout_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 48634
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/seed_44/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1181
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-07/inner_oof_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 24790
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-08/inner_oof_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52000
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-10/inner_oof_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 102518
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-11/inner_oof_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 46904
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-12/inner_oof_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 50441
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2020-01/inner_oof_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 51323
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2020-02/inner_oof_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42950
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2020-03/inner_oof_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 10064
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2020-04/inner_oof_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42200
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/seed_42/heldout_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 49396
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/seed_42/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1185
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/seed_43/heldout_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 49389
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/seed_43/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1182
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/seed_44/heldout_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 49503
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/seed_44/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1187
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-07/inner_oof_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 24809
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-08/inner_oof_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52161
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-09/inner_oof_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 53130
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-11/inner_oof_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 46976
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-12/inner_oof_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 50411
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2020-01/inner_oof_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 51354
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2020-02/inner_oof_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42949
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2020-03/inner_oof_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 10215
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2020-04/inner_oof_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42109
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/seed_42/heldout_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 95778
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/seed_42/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1184
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/seed_43/heldout_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 95697
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/seed_43/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1185
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/seed_44/heldout_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 95731
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/seed_44/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1182
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-07/inner_oof_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 24839
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-08/inner_oof_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52355
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-09/inner_oof_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 53394
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-10/inner_oof_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 102820
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-12/inner_oof_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 49669
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2020-01/inner_oof_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 51344
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2020-02/inner_oof_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 44390
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2020-03/inner_oof_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 10129
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2020-04/inner_oof_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/seed_42/heldout_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 43744
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/seed_42/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1185
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/seed_43/heldout_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 43728
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/seed_43/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1184
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/seed_44/heldout_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 43737
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/seed_44/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1181
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-07/inner_oof_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 24828
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-08/inner_oof_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52364
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-09/inner_oof_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 53333
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-10/inner_oof_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 102830
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-11/inner_oof_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 46924
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2020-01/inner_oof_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 51314
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2020-02/inner_oof_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42838
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2020-03/inner_oof_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 10067
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2020-04/inner_oof_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42233
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/seed_42/heldout_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 46432
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/seed_42/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1186
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/seed_43/heldout_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 46599
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/seed_43/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1187
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/seed_44/heldout_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 46167
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/seed_44/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1184
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-07/inner_oof_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 24828
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-08/inner_oof_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52420
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-09/inner_oof_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 53389
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-10/inner_oof_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 102799
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-11/inner_oof_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 46856
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-12/inner_oof_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 49298
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2020-02/inner_oof_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42771
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2020-03/inner_oof_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 10179
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2020-04/inner_oof_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 41761
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/seed_42/heldout_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 47709
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/seed_42/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1191
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/seed_43/heldout_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 47653
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/seed_43/training_history.csv",
+      "rows": 7,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1187
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/seed_44/heldout_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 48076
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/seed_44/training_history.csv",
+      "rows": 9,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1470
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-07/inner_oof_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 25240
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-08/inner_oof_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52412
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-09/inner_oof_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 53421
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-10/inner_oof_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 102794
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-11/inner_oof_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 46898
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-12/inner_oof_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 49352
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2020-01/inner_oof_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 51276
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2020-03/inner_oof_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 10183
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2020-04/inner_oof_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 42015
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/seed_42/heldout_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 40280
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/seed_42/training_history.csv",
+      "rows": 9,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1470
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/seed_43/heldout_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 41327
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/seed_43/training_history.csv",
+      "rows": 25,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 3756
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/seed_44/heldout_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 41290
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/seed_44/training_history.csv",
+      "rows": 13,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 2033
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-07/inner_oof_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 25494
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-08/inner_oof_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52694
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-09/inner_oof_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 54108
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-10/inner_oof_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 102861
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-11/inner_oof_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 46725
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-12/inner_oof_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 50918
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2020-01/inner_oof_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52700
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2020-02/inner_oof_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 44336
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2020-04/inner_oof_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 41850
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/seed_42/heldout_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 9483
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/seed_42/training_history.csv",
+      "rows": 25,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 3751
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/seed_43/heldout_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 9379
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/seed_43/training_history.csv",
+      "rows": 12,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1899
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/seed_44/heldout_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 9423
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/seed_44/training_history.csv",
+      "rows": 24,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 3618
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-07/inner_oof_scores.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 25253
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-08/inner_oof_scores.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 53231
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-09/inner_oof_scores.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 54154
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-10/inner_oof_scores.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 102798
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-11/inner_oof_scores.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 46305
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-12/inner_oof_scores.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 51073
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2020-01/inner_oof_scores.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 52212
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2020-02/inner_oof_scores.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 44203
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2020-03/inner_oof_scores.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "outer_fold",
+        "inner_holdout",
+        "seed"
+      ],
+      "size_bytes": 10072
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/seed_42/heldout_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 39331
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/seed_42/training_history.csv",
+      "rows": 25,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 3760
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/seed_43/heldout_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 39267
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/seed_43/training_history.csv",
+      "rows": 25,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 3762
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/seed_44/heldout_scores.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "feature_mse_ATI",
+        "feature_mse_OTI",
+        "feature_mse_OTI_ATI_DIFF",
+        "feature_mse_CURRENT_AGG",
+        "feature_mse_VOLTAGE_AGG",
+        "fold",
+        "seed"
+      ],
+      "size_bytes": 38842
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/seed_44/training_history.csv",
+      "rows": 10,
+      "columns": [
+        "configuration",
+        "epoch",
+        "train_reconstruction_loss",
+        "train_kl_loss",
+        "train_total_loss",
+        "validation_reconstruction_loss",
+        "validation_kl_loss",
+        "validation_total_loss",
+        "epoch_seconds",
+        "is_best_epoch"
+      ],
+      "size_bytes": 1612
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/injection/feature_injection_results.csv",
+      "rows": 24,
+      "columns": [
+        "scenario_id",
+        "category",
+        "family",
+        "pattern",
+        "affected_features",
+        "counts_as_fault",
+        "level",
+        "duration_endpoints",
+        "placement_zone",
+        "segment_index",
+        "seed",
+        "injection_start_timestamp",
+        "reliability_state",
+        "clean_mean_score_during",
+        "injected_mean_score_during"
+      ],
+      "size_bytes": 48163
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/feature_evaluation_rows.csv",
+      "rows": 30,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 15336
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2019-07_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 1982
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2019-08_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 2261
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2019-09_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 1985
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2019-10_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 1985
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2019-11_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 1979
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2019-12_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 1982
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2020-01_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 1985
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2020-02_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 1976
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2020-03_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 1979
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/feature_scoring/month_held_out/fold_2020-04_feature_evaluation.csv",
+      "rows": 3,
+      "columns": [
+        "fold",
+        "seed",
+        "windows",
+        "segments",
+        "endpoint_hours",
+        "feature_exceedance_rate_pct",
+        "feature_exceeding_endpoints",
+        "feature_triggered_endpoints",
+        "feature_event_counts",
+        "union_exceedance_rate_pct",
+        "union_exceeding_endpoints",
+        "union_event_count",
+        "union_events_per_24h",
+        "union_event_mean_duration_minutes",
+        "union_event_max_duration_minutes"
+      ],
+      "size_bytes": 2127
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/injection_v2/injection_v2_results.csv",
+      "rows": 24,
+      "columns": [
+        "scenario_id",
+        "category",
+        "family",
+        "pattern",
+        "affected_features",
+        "counts_as_fault",
+        "level",
+        "duration_endpoints",
+        "placement_zone",
+        "segment_index",
+        "seed",
+        "injection_start_timestamp",
+        "reliability_state",
+        "clean_mean_score_during",
+        "injected_mean_score_during"
+      ],
+      "size_bytes": 18351
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-07_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1373
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-07_reliability_timeline.csv",
+      "rows": 219,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 12169
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-08_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1599
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-08_reliability_timeline.csv",
+      "rows": 460,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 25399
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-09_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1453
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-09_reliability_timeline.csv",
+      "rows": 463,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 25675
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-10_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1278
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-10_reliability_timeline.csv",
+      "rows": 883,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 49237
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-11_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1303
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-11_reliability_timeline.csv",
+      "rows": 400,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 22408
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-12_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1450
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2019-12_reliability_timeline.csv",
+      "rows": 434,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 24046
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2020-01_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1415
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2020-01_reliability_timeline.csv",
+      "rows": 453,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 24920
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2020-02_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1416
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2020-02_reliability_timeline.csv",
+      "rows": 378,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 20922
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2020-03_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1399
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2020-03_reliability_timeline.csv",
+      "rows": 87,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 4912
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2020-04_outer_evaluation.csv",
+      "rows": 15,
+      "columns": [
+        "fold",
+        "seed",
+        "score_version",
+        "windows",
+        "threshold",
+        "mean_score",
+        "median_score",
+        "p95",
+        "exceeding_endpoints",
+        "exceedance_rate_pct",
+        "mean_ati_novelty_z"
+      ],
+      "size_bytes": 1474
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/month_held_out/fold_2020-04_reliability_timeline.csv",
+      "rows": 365,
+      "columns": [
+        "endpoint_timestamp",
+        "overall_score",
+        "reliability_state"
+      ],
+      "size_bytes": 14974
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/transformer_layer2_cleaned.csv",
+      "rows": 17353,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 813181
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/calibration.csv",
+      "rows": 1716,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 122219
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/evaluation_pool.csv",
+      "rows": 189,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG",
+        "exclusion_stage",
+        "exclusion_reason",
+        "current_classification",
+        "original_segment_id",
+        "final_segment_id"
+      ],
+      "size_bytes": 52321
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/segment_manifest.csv",
+      "rows": 380,
+      "columns": [
+        "manifest_segment_id",
+        "partition",
+        "segment_type",
+        "final_segment_id",
+        "start",
+        "end",
+        "observations",
+        "eligible_observations",
+        "excluded_observations",
+        "windows_stride_4",
+        "windows_stride_1",
+        "windows_generated",
+        "stride_used",
+        "too_short_for_96"
+      ],
+      "size_bytes": 38975
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/test.csv",
+      "rows": 2576,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 183225
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/train.csv",
+      "rows": 10298,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 735812
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/training_ready.csv",
+      "rows": 17164,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 1224375
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/validation.csv",
+      "rows": 2574,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 183305
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/scaled/calibration_scaled.csv",
+      "rows": 1716,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 136053
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/scaled/test_scaled.csv",
+      "rows": 2576,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 202750
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/scaled/train_scaled.csv",
+      "rows": 10298,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 810448
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/scaled/validation_scaled.csv",
+      "rows": 2574,
+      "columns": [
+        "DeviceTimeStamp",
+        "ATI",
+        "OTI",
+        "OTI_ATI_DIFF",
+        "CURRENT_AGG",
+        "VOLTAGE_AGG"
+      ],
+      "size_bytes": 204439
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/raw/CurrentVoltage.csv",
+      "rows": 19352,
+      "columns": [
+        "DeviceTimeStamp",
+        "VL1",
+        "VL2",
+        "VL3",
+        "IL1",
+        "IL2",
+        "IL3",
+        "VL12",
+        "VL23",
+        "VL31",
+        "INUT"
+      ],
+      "size_bytes": 1428576
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/raw/Overview.csv",
+      "rows": 20316,
+      "columns": [
+        "DeviceTimeStamp",
+        "OTI",
+        "WTI",
+        "ATI",
+        "OLI",
+        "OTI_A",
+        "OTI_T",
+        "MOG_A"
+      ],
+      "size_bytes": 1003649
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/raw/Power.csv",
+      "rows": 19309,
+      "columns": [
+        "DeviceTimeStamp",
+        "WL1",
+        "WL2",
+        "WL3",
+        "VAL1",
+        "VAL2",
+        "VAL3",
+        "RVAL1",
+        "RVAL2",
+        "RVAL3"
+      ],
+      "size_bytes": 1183477
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/raw/PowerFactor.csv",
+      "rows": 19308,
+      "columns": [
+        "DeviceTimeStamp",
+        "PFL1",
+        "PFL2",
+        "PFL3",
+        "Avg_PF",
+        "Sum_PF",
+        "FRQ",
+        "THDVL1",
+        "THDVL2",
+        "THDVL3",
+        "THDIL1",
+        "THDIL2",
+        "THDIL3",
+        "MDIL1",
+        "MDIL2"
+      ],
+      "size_bytes": 1739626
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/raw/TotalPower.csv",
+      "rows": 19248,
+      "columns": [
+        "DeviceTimeStamp",
+        "KWH",
+        "KWH_I",
+        "KVARH",
+        "KW",
+        "KVA",
+        "KVAR",
+        "MPD",
+        "MKVAD"
+      ],
+      "size_bytes": 1560439
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/reports/preprocessing_anomaly_audit.csv",
+      "rows": 412,
+      "columns": [
+        "DeviceTimeStamp",
+        "stage",
+        "source_file",
+        "measurement",
+        "original_value",
+        "classification",
+        "reason",
+        "action",
+        "corrected_value"
+      ],
+      "size_bytes": 103859
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/reports/preprocessing_excluded_records.csv",
+      "rows": 2671,
+      "columns": [
+        "DeviceTimeStamp",
+        "stage",
+        "affected_features",
+        "reasons",
+        "source_files"
+      ],
+      "size_bytes": 589276
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/reports/model_ready/preprocessing_excluded_records.csv",
+      "rows": 190,
+      "columns": [
+        "DeviceTimeStamp",
+        "stage",
+        "classification",
+        "affected_features",
+        "reason"
+      ],
+      "size_bytes": 44131
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/reports/model_ready/preprocessing_validation.csv",
+      "rows": 34,
+      "columns": [
+        "check",
+        "status",
+        "details",
+        "reason"
+      ],
+      "size_bytes": 12284
+    },
+    {
+      "path": "ml/training/data/processed/transformer_3feature_cleaned.csv",
+      "rows": 18283,
+      "columns": [
+        "DeviceTimeStamp",
+        "temperature",
+        "current",
+        "voltage"
+      ],
+      "size_bytes": 677066
+    },
+    {
+      "path": "ml/training/data/raw/high_risk_transformer_96_readings.csv",
+      "rows": 96,
+      "columns": [
+        "timestamp",
+        "temperature_deviation",
+        "current",
+        "voltage"
+      ],
+      "size_bytes": 3760
+    },
+    {
+      "path": "reports/motor_endpoints_check.csv",
+      "rows": 12,
+      "columns": [
+        "endpoint",
+        "status"
+      ],
+      "size_bytes": 331
+    },
+    {
+      "path": "reports/motor_frontend_pages.csv",
+      "rows": 9,
+      "columns": [
+        "page",
+        "renders",
+        "api_call_ok",
+        "error_message"
+      ],
+      "size_bytes": 298
+    }
+  ],
+  "npys": [],
+  "model_artefacts": [
+    {
+      "path": "ml/artifacts/transformer/legacy_autoencoder/model.keras",
+      "size_bytes": 2366462
+    },
+    {
+      "path": "ml/artifacts/transformer/legacy_autoencoder/scaler.pkl",
+      "size_bytes": 618
+    },
+    {
+      "path": "ml/artifacts/transformer/lstm_vae/model.keras",
+      "size_bytes": 811759
+    },
+    {
+      "path": "ml/artifacts/transformer/lstm_vae/scaler.joblib",
+      "size_bytes": 671
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/models/lstm_vae_A_best.pt",
+      "size_bytes": 50137
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/models/lstm_vae_best.pt",
+      "size_bytes": 353585
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/models/lstm_vae_B_best.pt",
+      "size_bytes": 172249
+    },
+    {
+      "path": "ml/conditional_lstm_vae/artifacts/models/lstm_vae_C_best.pt",
+      "size_bytes": 353625
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-08/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-09/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-10/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-11/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2019-12/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2020-01/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2020-02/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2020-03/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/inner/heldout_2020-04/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-07/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-07/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-09/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-10/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-11/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2019-12/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2020-01/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2020-02/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2020-03/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/inner/heldout_2020-04/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-08/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-07/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-08/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-10/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-11/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2019-12/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2020-01/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2020-02/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2020-03/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/inner/heldout_2020-04/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-09/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-07/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-08/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-09/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-11/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2019-12/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2020-01/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2020-02/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2020-03/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/inner/heldout_2020-04/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-10/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-07/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-08/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-09/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-10/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2019-12/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2020-01/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2020-02/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2020-03/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/inner/heldout_2020-04/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-11/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-07/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-08/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-09/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-10/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2019-11/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2020-01/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2020-02/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2020-03/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/inner/heldout_2020-04/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2019-12/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-07/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-08/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-09/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-10/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-11/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2019-12/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2020-02/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2020-03/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/inner/heldout_2020-04/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-01/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-07/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-08/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-09/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-10/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-11/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2019-12/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2020-01/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2020-03/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/inner/heldout_2020-04/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-02/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-07/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-08/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-09/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-10/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-11/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2019-12/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2020-01/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2020-02/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/inner/heldout_2020-04/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-03/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-07/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-08/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-09/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-10/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-11/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2019-12/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2020-01/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2020-02/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/inner/heldout_2020-03/model.pt",
+      "size_bytes": 352081
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/seed_42/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/seed_43/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/experiments/post_impl_v1/cv/outer_2020-04/seed_44/model.pt",
+      "size_bytes": 352017
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/windows/calibration_windows.npz",
+      "size_bytes": 47033
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/windows/test_windows.npz",
+      "size_bytes": 56798
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/windows/train_windows.npz",
+      "size_bytes": 123068
+    },
+    {
+      "path": "ml/conditional_lstm_vae/layer2/gridguard_layer2/backend/data/processed/model_ready/windows/validation_windows.npz",
+      "size_bytes": 117845
+    }
+  ],
+  "yaml_configs": [
+    {
+      "path": "docker-compose.yml",
+      "size_bytes": 1873
+    },
+    {
+      "path": ".github/workflows/backend-ci.yml",
+      "size_bytes": 1092
+    },
+    {
+      "path": ".github/workflows/frontend-ci.yml",
+      "size_bytes": 593
+    },
+    {
+      "path": ".github/workflows/integration-ci.yml",
+      "size_bytes": 1150
+    },
+    {
+      "path": "backend/app/modules/motor/motor_config.yaml",
+      "size_bytes": 3866
+    },
+    {
+      "path": "configs/phase3_thresholds.yaml",
+      "size_bytes": 245
+    },
+    {
+      "path": "motor_export/backend/app/motor/motor_config.yaml",
+      "size_bytes": 4774
+    }
+  ]
+}

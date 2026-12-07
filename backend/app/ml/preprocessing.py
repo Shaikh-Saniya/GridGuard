@@ -23,6 +23,8 @@ def expected_temperature(
 
 def _feature_value(feature: str, observation: dict[str, Any], expected_temp: float) -> float:
     if feature == "temperature_deviation":
+        if "temperature_deviation" in observation:
+            return float(observation["temperature_deviation"])
         return float(observation.get("temperature", 68.4)) - expected_temp
     defaults = {
         "temperature": 68.4,

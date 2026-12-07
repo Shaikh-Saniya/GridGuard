@@ -6,6 +6,8 @@ from starlette.concurrency import run_in_threadpool
 
 from app.api.v1.ws import broadcast_telemetry
 from app.database.dependencies import get_db
+from app.modules.incidents.models.unified_incident import UnifiedIncident
+from app.modules.incidents.serialization import serialize_incident
 from app.modules.telemetry.repository import SensorReadingRepository
 from app.modules.telemetry.schemas import TelemetryPayload, TelemetryResponse
 from app.modules.telemetry.service import TelemetryService
@@ -36,6 +38,19 @@ async def ingest_telemetry(payload: TelemetryPayload, db: Session = Depends(get_
         "status": result["status"],
         "anomaly": result["anomaly"],
     })
+    for incident_id in dict.fromkeys(result.get("layer3_incident_ids") or []):
+        incident = db.get(UnifiedIncident, incident_id)
+        if incident is None:
+            raise RuntimeError(
+                f"Layer 3 incident {incident_id} was not found after telemetry ingestion"
+            )
+        await broadcast_telemetry(
+            result["transformer_id"],
+            {
+                "event": "incident.updated",
+                "incident": serialize_incident(db, incident),
+            },
+        )
     return {"success": True, "data": result}
 
 @router.get("/transformers/{transformer_id}/telemetry", response_model=list[TelemetryResponse])

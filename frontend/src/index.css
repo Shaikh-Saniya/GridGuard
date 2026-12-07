@@ -2,116 +2,89 @@
 
 @layer base {
   :root {
-    color-scheme: dark;
-    --gg-pink: #ff3fa4;
-    --gg-magenta: #d91378;
+    --gg-bg: #0a080c;
+    --gg-sidebar: #0d0a10;
+    --gg-surface: #120f16;
+    --gg-surface-elevated: #17131d;
+    --gg-surface-subtle: #15111a;
+    --gg-border: rgba(255, 255, 255, 0.08);
+    --gg-border-strong: rgba(255, 255, 255, 0.14);
+    --gg-lavender: #c8a6dc;
+    --gg-lavender-strong: #c09cd4;
+    --gg-lavender-muted: rgba(200, 166, 220, 0.16);
+    --gg-coral: #e5808a;
+    --gg-mint: #6fcf97;
+    --gg-amber: #d9a75a;
+    --gg-text: #f3f0f7;
+    --gg-muted: #8e8999;
   }
 
-  html {
-    min-height: 100%;
-    background: #07050a;
-  }
-
+  html,
   body {
-    min-height: 100vh;
     background:
-      radial-gradient(ellipse at 12% 0%, rgba(255, 31, 145, 0.21), transparent 38%),
-      radial-gradient(ellipse at 88% 16%, rgba(160, 12, 88, 0.18), transparent 34%),
-      radial-gradient(ellipse at 55% 100%, rgba(255, 45, 154, 0.12), transparent 42%),
-      linear-gradient(145deg, #09060b 0%, #100710 48%, #080509 100%);
+      radial-gradient(ellipse at 12% 0%, rgba(128, 78, 168, 0.18), transparent 38%),
+      radial-gradient(ellipse at 88% 16%, rgba(78, 48, 119, 0.14), transparent 34%),
+      linear-gradient(145deg, #09070c 0%, #100c16 48%, #08070b 100%);
     background-attachment: fixed;
-    color: #F8F3F7;
-    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+    color: #f3f0f7;
+    font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
     overflow-x: hidden;
-  }
-
-  body::before {
-    position: fixed;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-    content: "";
-    background-image:
-      radial-gradient(1px 1px at 12% 23%, rgba(255, 174, 218, 0.32) 50%, transparent 100%),
-      radial-gradient(1px 1px at 74% 14%, rgba(255, 174, 218, 0.22) 50%, transparent 100%),
-      radial-gradient(1px 1px at 83% 72%, rgba(255, 174, 218, 0.2) 50%, transparent 100%),
-      radial-gradient(1px 1px at 31% 84%, rgba(255, 174, 218, 0.18) 50%, transparent 100%);
+    min-height: 100%;
   }
 }
 
-/* Custom glowing effects and industrial card design */
-.gridguard-card {
-  background: linear-gradient(145deg, rgba(28, 12, 25, 0.94) 0%, rgba(13, 9, 15, 0.97) 100%);
-  border: 1px solid rgba(255, 90, 172, 0.16);
-  box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.7), 0 0 20px -14px rgba(255, 63, 164, 0.65);
-  border-radius: 0.75rem;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+.app-shell {
+  background:
+    radial-gradient(ellipse at 12% 0%, rgba(128, 78, 168, 0.08), transparent 42%),
+    #09070c;
 }
 
-.gridguard-card:hover {
-  border-color: rgba(255, 83, 169, 0.36);
-  box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.7), 0 0 24px -12px rgba(255, 63, 164, 0.5);
+.theme-motor {
+  background:
+    radial-gradient(ellipse at 90% 8%, rgba(117, 55, 190, 0.11), transparent 34%),
+    #07060a;
 }
 
-.nav-active {
-  background: linear-gradient(90deg, rgba(255, 63, 164, 0.2) 0%, rgba(217, 19, 120, 0.06) 100%);
-  border-left: 3px solid #FF3FA4;
-  color: #FFFFFF;
-  box-shadow: inset 0 0 15px rgba(255, 63, 164, 0.12);
+.theme-motor .gg-card,
+.theme-motor .gridguard-card {
+  background: linear-gradient(145deg, #100d16 0%, #09080d 100%);
+  border-color: rgba(168, 105, 232, 0.2);
+  box-shadow: 0 8px 26px -8px rgba(0, 0, 0, 0.76), 0 0 22px -16px rgba(147, 84, 210, 0.65);
 }
 
-.glow-purple {
-  box-shadow: 0 0 20px rgba(255, 63, 164, 0.28);
+.theme-motor .gg-card:hover,
+.theme-motor .gridguard-card:hover {
+  border-color: rgba(190, 143, 242, 0.4);
 }
 
-.glow-cyan {
-  box-shadow: 0 0 20px rgba(34, 211, 238, 0.35);
+.sidebar-motor {
+  border-right-color: rgba(168, 105, 232, 0.16);
+  background: linear-gradient(180deg, #0d0a12 0%, #08070b 100%);
 }
 
-.glow-red {
-  box-shadow: 0 0 20px rgba(239, 68, 68, 0.35);
+.theme-motor .gg-nav-active {
+  background: linear-gradient(90deg, rgba(160, 96, 220, 0.22), rgba(96, 53, 141, 0.07));
+  border-color: rgba(177, 123, 224, 0.25);
 }
 
-.glow-green {
-  box-shadow: 0 0 20px rgba(34, 197, 94, 0.35);
-}
-
-/* Custom scrollbars */
-::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
-}
-::-webkit-scrollbar-track {
-  background: #0B0F17;
-}
-::-webkit-scrollbar-thumb {
-  background: #1E293B;
-  border-radius: 3px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #334155;
-}
-
-/* ------------------------------------------------------------------
-   Surfaces used by the ported Devices & Sensors and Settings views.
-   These are additive; the rest of the platform keeps its own styling.
-   ------------------------------------------------------------------ */
+/* Core GridGuard AI surfaces matching design mockups */
 .gg-card {
-  background: linear-gradient(145deg, rgba(28, 12, 25, 0.94), rgba(13, 9, 15, 0.97));
-  border: 1px solid rgba(255, 90, 172, 0.16);
+  background: #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-radius: 16px;
   transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .gg-card:hover {
-  border-color: rgba(255, 90, 172, 0.34);
+  border-color: rgba(200, 166, 220, 0.18);
 }
 
 .gg-card-glow-plum {
   background:
-    radial-gradient(120% 85% at 50% -15%, rgba(255, 63, 164, 0.2) 0%, rgba(18, 15, 22, 0) 65%),
-    linear-gradient(145deg, rgba(28, 12, 25, 0.96), rgba(13, 9, 15, 0.98));
-  border: 1px solid rgba(255, 90, 172, 0.18);
+    radial-gradient(120% 85% at 50% -15%, rgba(186, 140, 212, 0.24) 0%, rgba(18, 15, 22, 0) 65%),
+    #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.09);
   border-radius: 16px;
 }
 
@@ -123,15 +96,55 @@
   border-radius: 16px;
 }
 
+.gg-card-glow-bottom {
+  background:
+    radial-gradient(75% 140% at 92% 50%, rgba(186, 140, 212, 0.2) 0%, rgba(18, 15, 22, 0) 70%),
+    #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 16px;
+}
+
 .gg-card-inner {
   background: rgba(255, 255, 255, 0.025);
   border: 1px solid rgba(255, 255, 255, 0.07);
   border-radius: 12px;
 }
 
+/* Legacy alias kept for any remaining views */
+.gridguard-card {
+  background: #120f16;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  transition: border-color 0.2s ease;
+}
+
+.gridguard-card:hover {
+  border-color: rgba(200, 166, 220, 0.2);
+}
+
+/* Sidebar active item pill */
+.gg-nav-active {
+  background: linear-gradient(
+    90deg,
+    rgba(200, 166, 220, 0.22) 0%,
+    rgba(160, 120, 185, 0.1) 55%,
+    rgba(255, 255, 255, 0.02) 100%
+  );
+  border: 1px solid rgba(200, 166, 220, 0.2);
+  color: #ffffff;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+}
+
+/* Pills & Buttons */
+.gg-pill-active {
+  background: linear-gradient(135deg, #c8a6dc 0%, #a986bf 100%);
+  color: #141019;
+  font-weight: 500;
+}
+
 .gg-pill-active-soft {
-  background: linear-gradient(135deg, rgba(255, 63, 164, 0.34) 0%, rgba(217, 19, 120, 0.24) 100%);
-  border: 1px solid rgba(255, 90, 172, 0.4);
+  background: linear-gradient(135deg, rgba(200, 166, 220, 0.38) 0%, rgba(145, 110, 168, 0.28) 100%);
+  border: 1px solid rgba(200, 166, 220, 0.35);
   color: #f5effa;
 }
 
@@ -144,10 +157,26 @@
 
 .gg-pill-outline:hover {
   background: rgba(255, 255, 255, 0.06);
-  border-color: rgba(255, 90, 172, 0.4);
+  border-color: rgba(200, 166, 220, 0.35);
   color: #ffffff;
 }
 
+.gg-btn-primary {
+  background: linear-gradient(135deg, #d1b2e3 0%, #b18cc7 100%);
+  color: #130f18;
+  font-weight: 500;
+  transition: filter 0.18s ease, transform 0.15s ease;
+}
+
+.gg-btn-primary:hover {
+  filter: brightness(1.06);
+}
+
+.gg-btn-primary:active {
+  transform: scale(0.99);
+}
+
+/* Status badges */
 .gg-badge-critical {
   background: rgba(229, 128, 138, 0.14);
   border: 1px solid rgba(229, 128, 138, 0.32);
@@ -170,4 +199,20 @@
   background: rgba(255, 255, 255, 0.05);
   border: 1px solid rgba(255, 255, 255, 0.1);
   color: #b7b2c2;
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0a080c;
+}
+::-webkit-scrollbar-thumb {
+  background: #241e2c;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #382f44;
 }

@@ -1,0 +1,11 @@
+{
+  "python_syntax_ok": true,
+  "syntax_errors": [],
+  "byte_identical_copies": true,
+  "byte_mismatches": [],
+  "file_count_matches_manifest": true,
+  "manifest_file_count": 19,
+  "missing_files": [],
+  "extra_files": [],
+  "verdict": "PASS"
+}
