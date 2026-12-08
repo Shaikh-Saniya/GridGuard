@@ -10,7 +10,7 @@ export default function Layout({ children }) {
   return (
     <div
       data-theme={isMotor ? 'motor' : 'transformer'}
-      className={`app-shell min-h-screen text-[#F3F0F7] flex ${isMotor ? 'theme-motor' : 'theme-transformer'}`}
+      className={`app-shell text-[#F3F0F7] flex ${isMotor ? 'theme-motor' : 'theme-transformer'}`}
     >
       {/* Persistent Left Sidebar */}
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />

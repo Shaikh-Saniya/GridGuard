@@ -32,9 +32,9 @@ export default function Home() {
   const openAlerts = sampleMode ? alerts.filter((a) => !a.acknowledged).length : (liveOpenAlerts ?? 0);
 
   return (
-    <div className="min-h-screen bg-[#09070B] text-[#F3F0F7] flex flex-col justify-between p-6 sm:p-10 relative overflow-hidden">
+    <div className="home-shell text-[#F3F0F7] flex flex-col justify-between p-6 sm:p-10 relative overflow-hidden">
       {/* Ambient plum glow */}
-      <div className="absolute -top-32 left-1/2 -translate-x-1/2 w-[540px] h-[360px] bg-[#C8A6DC]/15 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute -top-32 right-[-8rem] w-[540px] h-[360px] bg-[#C99BC7]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <header className="flex items-center justify-between z-10 max-w-6xl w-full mx-auto">
         <div className="flex items-center gap-2.5">
@@ -60,7 +60,7 @@ export default function Home() {
 
           <h1 className="text-3xl sm:text-5xl font-normal tracking-tight text-white leading-[1.15]">
             AI Predictive Maintenance under{' '}
-            <span className="text-[#C8A6DC]">El Niño Thermal Stress</span>
+            <span className="text-[#C99BC7]">El Niño Thermal Stress</span>
           </h1>
 
           <p className="text-[14.5px] text-[#8E8999] leading-relaxed max-w-2xl">
