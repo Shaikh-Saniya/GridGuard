@@ -1,466 +1,339 @@
 # GridGuard AI
-## AI-Based Predictive Maintenance for Power Grid Infrastructure Under El Niño-Induced Thermal Stress
 
-**Project:** GridGuard AI  
-**System:** Transformer and Motor Predictive Maintenance  
-**Architecture:** Three-Layer Detection and Incident Management  
-**Backend:** FastAPI  
-**Frontend:** React + Vite  
-**Hardware:** ESP32-based motor telemetry  
-**Status:** In Progress — implementation and integration verification required
+### AI-Based Predictive Maintenance for Electrical Infrastructure Under El Niño-Induced Thermal Stress
+
+GridGuard AI is an intelligent predictive maintenance platform designed to monitor electrical infrastructure, identify abnormal operating conditions, and detect potential equipment failures before they occur.
+
+The platform combines deterministic engineering rules, machine learning-based anomaly detection, and intelligent incident management to provide a unified monitoring solution for transformers and motors.
 
 ---
 
-# 1. Project Overview
+## 1. Project Overview
 
-GridGuard AI is an intelligent predictive maintenance platform designed to monitor electrical infrastructure and identify abnormal operating conditions before they develop into equipment failures.
+GridGuard AI follows a modular three-layer architecture that processes real-time sensor telemetry and converts it into actionable maintenance insights.
 
-The platform combines:
+### Core Capabilities
 
-- Rule-based monitoring for engineering safety limits.
-- Machine-learning-based anomaly detection.
-- Incident correlation and lifecycle management.
-- Live sensor telemetry.
-- Historical data and replay-based verification.
-- A centralized dashboard for monitoring equipment health.
+- Real-time transformer and motor monitoring.
+- Engineering-based safety and threshold detection.
+- LSTM-VAE-based anomaly detection.
+- Intelligent event correlation and incident management.
+- Equipment health and risk monitoring.
+- ESP32-based IoT telemetry integration.
+- Historical monitoring and replay-based verification.
+- Centralized React dashboard.
 
-The system follows a three-layer architecture:
+## 2. Technology Stack
 
-| Layer | Name | Primary Responsibility |
-|---|---|---|
-| Layer 1 | Rule-Based Detection | Detect engineering limit violations and safety conditions. |
-| Layer 2 | AI Anomaly Detection | Detect abnormal patterns using the frozen ML model. |
-| Layer 3 | Incident Intelligence | Combine detection events and manage incident lifecycle. |
-
-The three layers must remain logically independent. Layer 3 coordinates their outputs; it must not silently suppress a valid Layer 1 safety event.
+| Category | Technology |
+|---|---|
+| Frontend | React, Vite |
+| Backend | Python, FastAPI |
+| Machine Learning | PyTorch, LSTM-VAE |
+| Hardware Controller | ESP32 |
+| Temperature Sensors | DHT22, DS18B20 |
+| Electrical Monitoring | INA219 |
+| Vibration Monitoring | SW-420 |
+| Communication | REST API |
+| Testing | Pytest, Replay Testing |
 
 ---
 
-# 2. System Architecture
+## 3. System Architecture
+
+GridGuard AI processes telemetry through three independent detection and management layers.
+
+### Architecture Overview
 
 ```text
-                    SENSOR / TELEMETRY INPUT
-                              |
-               +--------------+--------------+
-               |                             |
-        Transformer Data                Motor Data
-               |                             |
-               +--------------+--------------+
-                              |
-                       FASTAPI BACKEND
-                              |
-                   TELEMETRY VALIDATION
-                              |
-                 +------------+------------+
-                 |                         |
-              LAYER 1                   LAYER 2
-          RULE-BASED ENGINE          AI DETECTION ENGINE
-                 |                         |
-          Safety Events              Anomaly Scores
-                 |                         |
-                 +------------+------------+
-                              |
-                           LAYER 3
-                     INCIDENT INTELLIGENCE
-                              |
-               +--------------+--------------+
-               |              |              |
-           Correlation     Severity       Lifecycle
-               |              |              |
-               +--------------+--------------+
-                              |
-                     DATABASE / API
-                              |
-                      REACT DASHBOARD
-                              |
-              Alerts / Health / Trends / Replay
+              SENSOR / TELEMETRY INPUT
+                         |
+                 FASTAPI BACKEND
+                         |
+               TELEMETRY VALIDATION
+                         |
+              +----------+----------+
+              |                     |
+           LAYER 1               LAYER 2
+        RULE-BASED ENGINE      AI DETECTION ENGINE
+              |                     |
+         Safety Events          Anomaly Scores
+              |                     |
+              +----------+----------+
+                         |
+                      LAYER 3
+               INCIDENT INTELLIGENCE
+                         |
+              +----------+----------+
+              |          |          |
+          Correlation  Severity  Lifecycle
+              |          |          |
+              +----------+----------+
+                         |
+                   DATABASE / API
+                         |
+                  REACT DASHBOARD
+                         |
+             Health / Alerts / Trends
 ```
 
-## 2.1 Data flow
+### Data Processing Flow
 
-1. Sensors or replay data produce telemetry.
-2. The backend validates the incoming data.
-3. Layer 1 evaluates configured engineering rules.
-4. Layer 2 evaluates the model's anomaly score.
-5. Layer 3 processes detection events and manages incidents.
-6. Results are persisted and exposed through API endpoints.
-7. The frontend displays the backend's actual results.
-
-**Important:** The frontend must not independently invent anomaly classifications, health scores, incident severity, or equipment status.
+1. Sensors or replay datasets generate telemetry.
+2. FastAPI validates incoming data.
+3. Layer 1 evaluates engineering safety rules.
+4. Layer 2 evaluates telemetry using the approved ML model.
+5. Layer 3 correlates detection events and manages incidents.
+6. Results are stored and exposed through API endpoints.
+7. The frontend displays backend-authoritative information.
 
 ---
 
-# 3. Layer 1 — Rule-Based Detection
+## 4. Layer 1 — Rule-Based Detection
 
-## 3.1 Purpose
+### Purpose
 
-Layer 1 is responsible for detecting known engineering and operational safety conditions using deterministic rules.
+Layer 1 identifies known engineering and operational safety conditions using deterministic threshold-based rules.
 
-It must work independently of the AI model.
+It operates independently of the machine learning system, ensuring that safety monitoring remains functional even if Layer 2 becomes unavailable.
 
-A model failure, missing model, or Layer 2 timeout must not disable Layer 1 safety detection.
-
-## 3.2 Monitored parameters
-
-The Transformer rules include:
+### Monitored Parameters
 
 - ATI — Ambient Temperature Indicator.
 - OTI — Oil Temperature Indicator.
-- Temperature difference (DIFF).
+- DIFF — Temperature Difference.
 - Current.
 - Voltage.
 
-The exact mapping between telemetry field names and ATI/OTI must follow the backend's actual sensor schema.
+### Configured Thresholds
 
-## 3.3 Configured thresholds
-
-The following threshold configuration was established in the project audit.
-
-| Rule | Entry threshold | Exit threshold |
+| Parameter | Entry Threshold | Exit Threshold |
 |---|---:|---:|
 | ATI | 42 | 39 |
 | OTI | 45 | 42 |
 | DIFF | 8 | 6 |
 | CURRENT | 150 | 135 |
-| VOLTAGE_LOW | Below 220 | Recovery at 223 |
-| VOLTAGE_HIGH | Above 260 | Recovery at 257 |
+| VOLTAGE_LOW | Below 220 | 223 |
+| VOLTAGE_HIGH | Above 260 | 257 |
 
-Additional OTI critical handling:
+**Critical OTI handling:** Entry at 50 and downgrade at 47.
 
-| Condition | Threshold |
-|---|---:|
-| OTI critical entry | 50 |
-| OTI critical downgrade | 47 |
+### Temperature Difference
 
-These values must be treated as the configured project thresholds, not universal electrical engineering standards.
-
-## 3.4 Temperature difference formula
-
-The temperature difference is:
+The temperature difference is calculated as:
 
 \[
 DIFF = OTI - ATI
 \]
 
-For example:
-
-- ATI = 35
-- OTI = 46
+For example, if ATI is 35 and OTI is 46:
 
 \[
 DIFF = 46 - 35 = 11
 \]
 
-The configured DIFF entry threshold is 8.
+This exceeds the configured entry threshold of 8.
 
-Therefore, this value crosses the configured entry threshold.
+### Persistence and Hysteresis
 
-The actual event transition and persistence behavior must still be applied by the Layer 1 rule engine.
-
-## 3.5 Persistence and hysteresis
-
-Layer 1 uses persistence and hysteresis to prevent alerts from rapidly switching on and off.
-
-Configured values:
-
-| Parameter | Value |
+| Configuration | Value |
 |---|---:|
 | Consecutive samples to enter | 3 |
 | Consecutive samples to exit | 2 |
 | Stale-data timeout | 21,600 seconds |
 
-The persistence configuration means:
-
-- A rule requires three consecutive qualifying samples to enter its active state.
-- An active rule requires two consecutive recovery samples to exit.
-- The entry and exit thresholds are different to prevent threshold oscillation.
-- Data older than the configured stale timeout must not be treated as fresh telemetry.
-
-Do not replace these rules with a single threshold comparison in the frontend.
-
-## 3.6 Layer 1 requirements
-
-- Evaluate every configured rule independently.
-- Preserve rule-specific thresholds.
-- Preserve consecutive-sample counters.
-- Apply entry and exit hysteresis.
-- Handle missing and stale data explicitly.
-- Preserve critical OTI handling.
-- Generate deterministic events.
-- Continue operating if Layer 2 is unavailable.
-- Do not let Layer 3 erase a valid safety event.
+These mechanisms prevent unnecessary alert switching and ensure that detections are based on persistent conditions.
 
 ---
 
-# 4. Layer 2 — AI Anomaly Detection
+## 5. Layer 2 — AI Anomaly Detection
 
-## 4.1 Purpose
+### Purpose
 
-Layer 2 identifies unusual operating patterns that may not be captured by fixed engineering thresholds.
+Layer 2 identifies unusual operating patterns that may not be captured by conventional threshold-based monitoring.
 
-It uses the project's frozen PyTorch LSTM-VAE model for the replay inference path.
+It uses a frozen LSTM Variational Autoencoder (LSTM-VAE) model to evaluate sequential telemetry and identify abnormal behavior through reconstruction error.
 
-The model must be treated as a fixed artifact during integration and verification.
+### Model Configuration
 
-## 4.2 Model configuration
-
-| Parameter | Configured value |
+| Parameter | Configuration |
 |---|---|
-| Model family | LSTM-VAE |
-| Runtime used by replay | PyTorch |
-| Input window | 96 observations |
-| Feature count | 5 |
-| Threshold | 1.2131887987199024 |
+| Model Architecture | LSTM-VAE |
+| Runtime | PyTorch (replay inference) |
+| Input Window | 96 observations |
+| Feature Count | 5 |
+| Replay Threshold | 1.2131887987199024 |
 
-The exact five-feature order, scaler parameters, model weights, and preprocessing configuration must be loaded from the project's authoritative model artifacts.
+### Model Processing
 
-They must not be recreated or guessed in this README or in application code.
-
-## 4.3 Input window
-
-The model evaluates a sequence of 96 observations.
-
-Conceptually:
+The model evaluates a sequence of 96 observations containing five ordered features.
 
 \[
 X \in \mathbb{R}^{96 \times 5}
 \]
 
-Where:
-
-- 96 represents the observation window.
-- 5 represents the ordered model features.
-
-The exact feature order must remain identical to training.
-
-Changing feature order changes the meaning of the model input and can invalidate inference.
-
-## 4.4 Reconstruction error
-
-The reconstruction error is calculated from the difference between the input and reconstructed values.
-
-A general mean squared reconstruction error is:
+The model reconstructs the input sequence and calculates reconstruction error.
 
 \[
-MSE =
-\frac{1}{N}
-\sum_{i=1}^{N}
-(x_i-\hat{x}_i)^2
+MSE = \frac{1}{N}\sum_{i=1}^{N}(x_i-\hat{x}_i)^2
 \]
 
-Where:
+An anomaly is identified when the reconstruction score exceeds the configured threshold, subject to the authoritative inference implementation.
 
-- \(x_i\) is the original input.
-- \(\hat{x}_i\) is the reconstructed output.
-- \(N\) is the number of evaluated elements.
+### Model Integrity
 
-The production implementation must use the exact scoring procedure defined by the frozen model.
+The following must remain consistent with the approved model artifacts:
 
-## 4.5 Anomaly decision
-
-The configured replay threshold is:
-
-\[
-Threshold = 1.2131887987199024
-\]
-
-The general decision is:
-
-\[
-Anomaly =
-\begin{cases}
-True, & Score > Threshold\\
-False, & Score \leq Threshold
-\end{cases}
-\]
-
-The actual comparison operator and any additional persistence logic must match the authoritative inference implementation.
-
-## 4.6 Model integrity requirements
-
-The following must remain unchanged unless a separately approved model-training task is undertaken:
-
-- Model architecture.
-- Model weights.
-- Feature order.
-- Feature preprocessing.
-- Scaler.
-- Input window size.
+- Model architecture and weights.
+- Feature ordering.
+- Input preprocessing.
+- Scaler parameters.
+- Observation window.
+- Reconstruction scoring method.
 - Anomaly threshold.
-- Scoring method.
 
-Do not silently substitute a different model runtime or model artifact.
-
-**Important integration warning:** The project audit identified inconsistent outputs between the live TensorFlow model path and the replay PyTorch model path.
-
-The replay PyTorch threshold is 1.2131887987199024. A separate live TensorFlow path was observed using threshold 0.2432.
-
-These are not interchangeable configurations. The live and replay paths must be reconciled against the approved model before claiming that both use the same production inference behavior.
-
-## 4.7 Layer 2 requirements
-
-- Use the approved frozen model.
-- Use the correct feature order.
-- Apply the correct scaler.
-- Build the correct 96-observation window.
-- Use the approved anomaly threshold.
-- Handle insufficient data.
-- Handle missing and invalid input values.
-- Avoid generating fake scores.
-- Preserve the actual model output.
-- Expose model errors rather than silently substituting mock predictions.
+The live TensorFlow and replay PyTorch paths have previously shown different configurations. Their compatibility must be verified before claiming identical inference behavior.
 
 ---
 
-# 5. Layer 3 — Incident Intelligence
+## 6. Layer 3 — Incident Intelligence
 
-## 5.1 Purpose
+### Purpose
 
-Layer 3 receives detection events from Layer 1 and Layer 2 and coordinates the incident-management process.
+Layer 3 converts detection events from Layer 1 and Layer 2 into structured operational incidents.
 
-It is responsible for converting detection outputs into meaningful operational incidents.
+### Primary Responsibilities
 
-Layer 3 must not replace the underlying detection logic.
+**Event Correlation**
+- Receives events from both detection layers.
+- Associates related events with the correct equipment.
+- Preserves event source information.
 
-## 5.2 Responsibilities
+**Deduplication**
+- Prevents repeated detections from generating unlimited duplicate incidents.
+- Preserves historical event records.
+- Maintains event-to-incident relationships.
 
-### A. Event correlation
-
-- Receive events from Layer 1.
-- Receive anomaly events from Layer 2.
-- Associate related events with the same equipment.
-- Preserve the source of every event.
-- Avoid combining unrelated equipment events.
-
-### B. Deduplication
-
-- Prevent repeated identical detections from generating unlimited duplicate incidents.
-- Preserve event history.
-- Avoid deleting valid recurring events.
-- Maintain the relationship between events and incidents.
-
-### C. Severity authority
+**Severity Management**
 
 The established severity precedence is:
 
-\[
-TRIP > ALARM > WARNING > NORMAL
-\]
+`TRIP > ALARM > WARNING > NORMAL`
 
-This is the precedence order, not a complete numerical severity formula.
-
-The authoritative severity assignment rules must remain in the backend incident engine.
-
-### D. Incident lifecycle
-
-The incident engine must support:
+**Incident Lifecycle**
 
 1. Detection.
 2. Event association.
 3. Incident creation.
 4. Severity assignment.
-5. Active incident tracking.
+5. Active incident monitoring.
 6. Recovery evaluation.
 7. Incident closure.
 
-Recovery must be based on actual recovery conditions, not simply on the disappearance of one incoming event.
-
-## 5.3 Layer 3 requirements
-
-- Preserve Layer 1 safety events.
-- Preserve Layer 2 anomaly events.
-- Maintain source attribution.
-- Prevent duplicate active incidents.
-- Apply severity precedence consistently.
-- Track recovery and closure.
-- Preserve incident history.
-- Avoid frontend-side incident generation.
-
-The exact correlation window, deduplication key, severity mapping, and closure timers must be taken from the authoritative Layer 3 implementation. They should not be invented or independently redefined.
+Recovery must be determined using actual recovery conditions rather than simply the disappearance of an incoming event.
 
 ---
 
-# 6. How the Three Layers Work Together
+## 7. Transformer and Motor Monitoring
 
-Example: Transformer temperature increases.
+GridGuard AI supports two equipment monitoring workflows.
 
-| Stage | Expected responsibility |
+### Transformer Monitoring
+
+The transformer monitoring pipeline evaluates:
+
+- Ambient temperature.
+- Oil temperature.
+- Temperature difference.
+- Current.
+- Voltage.
+- AI-based operating anomalies.
+
+The three detection layers work together to identify safety violations, abnormal patterns, and operational incidents.
+
+### Motor Monitoring
+
+The motor monitoring system collects real-time telemetry through an ESP32 controller.
+
+**Hardware Components**
+
+| Component | Purpose |
 |---|---|
-| Telemetry | Receive temperature readings. |
-| Layer 1 | Evaluate ATI, OTI, and DIFF thresholds. |
-| Layer 2 | Evaluate the 96-observation model window. |
-| Layer 3 | Associate valid detection events and manage the incident. |
-| Backend | Persist the authoritative result. |
-| Frontend | Display the returned status, score, severity, and incident. |
+| ESP32 | Main controller |
+| DHT22 | Ambient temperature and humidity |
+| DS18B20 | Motor surface temperature |
+| INA219 | Voltage, current, and power |
+| SW-420 | Vibration detection |
+| JGB37-3530 | 12V DC geared motor |
 
-Possible outcomes:
+### GPIO Configuration
 
-- Layer 1 detects a safety violation while Layer 2 remains normal.
-- Layer 2 detects an unusual pattern while Layer 1 remains within configured limits.
-- Both layers detect an abnormal condition.
-- Neither layer detects an abnormal condition.
-- One layer is unavailable while the other continues operating.
+| Component | GPIO |
+|---|---:|
+| DHT22 | 27 |
+| DS18B20 | 4 |
+| INA219 SDA | 21 |
+| INA219 SCL | 22 |
+| SW-420 | 26 |
+| Green LED | 25 |
+| Red LED | 33 |
 
-The architecture must preserve these distinctions.
+### Telemetry Measurements
+
+- Ambient temperature and humidity.
+- Motor surface temperature.
+- Voltage and current.
+- Electrical power.
+- Vibration pulse count.
+
+Electrical power is calculated using:
+
+\[
+P = V \times I
+\]
+
+When current is measured in milliamperes:
+
+\[
+P(W)=V(V)\times\frac{I(mA)}{1000}
+\]
+
+The current hardware does not have independent motor-running feedback. Therefore, motor state must remain `UNKNOWN` unless a verified feedback source is available.
+
+### Hardware Communication
+
+The motor telemetry endpoint is:
+
+```http
+POST /api/v1/motor/ingest
+```
+
+The ESP32 communicates with the backend using its LAN IPv4 address and the configured backend port.
 
 ---
 
-# 7. Replay System — 25 Predefined Cases
+## 8. Replay Testing and Validation
 
-## 7.1 Purpose
+The project includes 25 predefined replay scenarios to validate the detection pipeline and incident-management behavior.
 
-The replay system is used to verify the complete processing pipeline using a fixed set of 25 predefined cases.
+### Scenario Classification
 
-The replay data must remain deterministic.
+| Case Range | Category | Objective |
+|---|---|---|
+| CASE-01 – CASE-05 | Normal | Validate normal operation |
+| CASE-06 – CASE-10 | Safety | Validate rule-based detections |
+| CASE-11 – CASE-15 | AI | Validate anomaly detection |
+| CASE-16 – CASE-20 | Management | Validate incident handling |
+| CASE-21 – CASE-25 | Data Quality | Validate missing and invalid data |
 
-The replay process must not modify:
-
-- Original case values.
-- Scenario definitions.
-- Timestamps.
-- Case ordering.
-- Model weights.
-- Model scaler.
-- Model threshold.
-- Layer 1 rules.
-- Layer 3 rules.
-
-## 7.2 Dataset location
+### Replay Dataset
 
 ```text
 baseline_precheck/
     phase6_25_case_demo.json
 ```
 
-## 7.3 Case grouping
-
-| Case range | Category | Purpose |
-|---|---|---|
-| CASE-01 to CASE-05 | Normal | Verify normal operation. |
-| CASE-06 to CASE-10 | Safety | Verify rule-based safety detections. |
-| CASE-11 to CASE-15 | AI | Verify AI anomaly detection. |
-| CASE-16 to CASE-20 | Management | Verify incident and management behavior. |
-| CASE-21 to CASE-25 | Data Quality | Verify invalid, missing, or poor-quality data handling. |
-
-## 7.4 Replay acceptance criteria
-
-For every case, verify:
-
-- Correct input case.
-- Correct timestamp.
-- Correct equipment identity.
-- Correct Layer 1 evaluation.
-- Correct Layer 2 inference.
-- Correct Layer 3 processing.
-- Correct incident state.
-- Correct severity.
-- Correct health and risk outputs.
-- Correct API response.
-- Correct frontend representation.
-
-The expected result must be independently asserted. A replay script completing without an exception does not prove that the results are correct.
-
-## 7.5 Replay command
+### Execute Replay
 
 From the backend directory:
 
@@ -468,534 +341,246 @@ From the backend directory:
 python ml/conditional_lstm_vae/scripts/run_25_case_demo.py
 ```
 
-The runner must use the approved 25-case dataset.
-
-Do not introduce a second competing replay generator. All replay consumers must reference the same replay session and case sequence.
-
-## 7.6 Replay API
-
-The established event retrieval endpoint is:
+### Replay API
 
 ```http
 GET /api/v1/replay/{run_id}/events?after_seq=N
 ```
 
-Example:
+Replay validation includes:
 
-```http
-GET /api/v1/replay/demo-run-001/events?after_seq=0
-```
+- Input and timestamp integrity.
+- Equipment identification.
+- Layer 1 rule evaluation.
+- Layer 2 model inference.
+- Layer 3 incident processing.
+- Severity and recovery.
+- API response validation.
+- Frontend consistency.
 
-Do not substitute this with:
-
-```http
-/replay/events/{run_id}
-```
-
-That is not the established route.
-
----
-
-# 8. Motor Monitoring and ESP32 Integration
-
-## 8.1 Hardware
-
-The motor monitoring setup uses:
-
-| Component | GPIO / Interface |
-|---|---|
-| ESP32 | Main controller |
-| DHT22 | GPIO 27 |
-| DS18B20 | GPIO 4 |
-| INA219 SDA | GPIO 21 |
-| INA219 SCL | GPIO 22 |
-| SW-420 | GPIO 26 |
-| Normal LED | GPIO 25 |
-| Anomaly LED | GPIO 33 |
-| Motor | JGB37-3530 12V DC geared motor |
-
-## 8.2 Sensor measurements
-
-The ESP32 collects:
-
-- Ambient temperature.
-- Ambient humidity.
-- Motor surface temperature.
-- Voltage.
-- Current.
-- Power.
-- Vibration pulse count.
-
-Sampling intervals:
-
-| Measurement | Interval |
-|---|---:|
-| INA219 | 1 second |
-| SW-420 | 1 second |
-| Backend telemetry | 1 second |
-| DHT22 | 2 seconds |
-| DS18B20 | 2 seconds |
-
-## 8.3 Power calculation
-
-Electrical power is:
-
-\[
-P = V \times I
-\]
-
-Where:
-
-- \(P\) = power in watts.
-- \(V\) = voltage in volts.
-- \(I\) = current in amperes.
-
-For current measured in milliamperes:
-
-\[
-P(W) = V(V)\times\frac{I(mA)}{1000}
-\]
-
-The INA219 library also provides measured power. Use the approved backend/hardware measurement path consistently.
-
-## 8.4 Motor state
-
-The current hardware does not have an independent motor-running feedback sensor.
-
-Therefore:
-
-```json
-{
-  "motor_state": "UNKNOWN"
-}
-```
-
-Do not report ON or OFF without an actual source of motor-state feedback.
-
-## 8.5 LED behavior
-
-| LED | GPIO | Meaning |
-|---|---:|---|
-| Green | 25 | Backend reports normal. |
-| Red | 33 | Backend reports anomaly. |
-
-The ESP32 must follow the backend's returned classification.
-
-It must not independently invent the GridGuard AI anomaly classification.
-
-If the backend response does not contain a recognized classification, both LEDs should remain off.
-
-## 8.6 Arduino libraries
-
-Install these libraries through Arduino IDE Library Manager:
-
-| Library | Author |
-|---|---|
-| DHT sensor library | Adafruit |
-| Adafruit Unified Sensor | Adafruit |
-| OneWire | Paul Stoffregen |
-| DallasTemperature | Miles Burton |
-| Adafruit INA219 | Adafruit |
-| ArduinoJson | Benoit Blanchon |
-
-The ESP32 board package is installed separately through Boards Manager.
-
-Required board platform:
-
-```text
-esp32 by Espressif Systems
-```
-
-Board selection:
-
-```text
-DOIT ESP32 DEVKIT V1
-```
-
-## 8.7 ESP32 API configuration
-
-The motor ingestion endpoint is:
-
-```http
-POST /api/v1/motor/ingest
-```
-
-The ESP32 API URL must use the backend computer's LAN IPv4 address and the actual backend port.
-
-Example:
-
-```cpp
-const char* API_URL =
-  "http://192.168.1.5:8010/api/v1/motor/ingest";
-```
-
-The port must match the backend process actually running.
-
-Do not use `127.0.0.1` or `localhost` as the ESP32 destination.
-
-The backend must listen on:
-
-```text
-0.0.0.0
-```
-
-The device-key authentication requirement must be checked against the actual backend authentication dependency. Do not invent an API key.
+All 25 predefined cases must retain their original values, timestamps, and ordering.
 
 ---
 
-# 9. API Documentation
+## 9. API Documentation
 
-FastAPI automatically exposes its OpenAPI documentation when enabled.
+The backend uses FastAPI to expose application endpoints and API documentation.
 
-Typical local URLs:
+| Endpoint | Method | Purpose |
+|---|---|---|
+| `/api/v1/motor/ingest` | POST | Receive motor telemetry |
+| `/api/v1/replay/{run_id}/events?after_seq=N` | GET | Retrieve replay events |
+| `/docs` | GET | Interactive API documentation |
+| `/openapi.json` | GET | OpenAPI specification |
+
+Local documentation:
 
 ```text
 http://127.0.0.1:8010/docs
 http://127.0.0.1:8010/openapi.json
 ```
 
-The motor telemetry route:
-
-```http
-POST /api/v1/motor/ingest
-```
-
-The replay events route:
-
-```http
-GET /api/v1/replay/{run_id}/events?after_seq=N
-```
-
-The project also contains authentication endpoints. Use the actual OpenAPI specification to verify request and response models before integrating new clients.
-
-Do not assume a successful HTTP response contains an `is_anomaly` or `status` field unless the actual response schema confirms it.
+Refer to the actual OpenAPI specification for authentication requirements, request models, and response schemas.
 
 ---
 
-# 10. Installation and Environment Setup
+## 10. Project Setup
 
-## 10.1 Requirements
+### Prerequisites
 
-- Python.
-- Node.js and npm.
-- Git.
-- Arduino IDE.
-- ESP32 board package.
-- Required Python dependencies.
-- Required frontend dependencies.
+- Python
+- Node.js and npm
+- Git
+- Arduino IDE
+- ESP32 board package
 
-## 10.2 Clone the repository
+### Clone Repository
 
 ```bash
 git clone <YOUR_REPOSITORY_URL>
-```
-
-Open the project directory:
-
-```bash
 cd Grid-Guard-Ai-main
 ```
 
-If the repository is already downloaded, open its existing root directory instead.
-
-## 10.3 Backend environment
-
-Open a terminal in the backend directory:
+### Backend Setup
 
 ```bash
 cd backend
-```
 
-Create a virtual environment:
-
-```bash
 python -m venv .venv
-```
 
-Activate it on Windows:
-
-```bash
+# Windows
 .venv\Scripts\activate
-```
 
-Upgrade pip:
-
-```bash
 python -m pip install --upgrade pip
-```
-
-Install dependencies:
-
-```bash
 pip install -r requirements.txt
 ```
 
-The actual dependency file in the repository is authoritative.
+### Start Backend
 
-## 10.4 Backend startup
-
-The project has previously used port 8010 as its active backend port.
-
-Start the backend using the repository's actual FastAPI application import path.
-
-Example, if the application entry point is `app.main:app`:
+Using the configured FastAPI application entry point:
 
 ```bash
 uvicorn app.main:app --host 0.0.0.0 --port 8010 --reload
 ```
 
-If the repository uses another application entry point, use that entry point instead.
-
-Verify:
-
-```text
-http://127.0.0.1:8010/docs
-```
-
-Do not run against an old backend process on port 8000 while expecting results from the current port 8010 process.
-
-## 10.5 Frontend installation
+### Frontend Setup
 
 Open another terminal:
 
 ```bash
 cd frontend
-```
-
-Install dependencies:
-
-```bash
 npm install
-```
-
-Start the frontend:
-
-```bash
 npm run dev
 ```
 
-Open the URL printed by Vite, commonly:
+Open the local URL provided by Vite, commonly:
 
 ```text
 http://localhost:5173
 ```
 
-Use the actual frontend directory and scripts defined by the repository's package.json.
+Use the actual application entry point and package scripts defined in the repository.
 
 ---
 
-# 11. Testing and Verification
+## 11. Testing and Verification
 
-## 11.1 Focused backend tests
-
-From the backend environment:
-
-```bash
-python -m pytest tests/motor tests/iot -v
-```
-
-## 11.2 Complete backend tests
+### Backend Tests
 
 ```bash
 python -m pytest tests -v
 ```
 
-## 11.3 Frontend build
+### Focused Motor Tests
 
-From the frontend directory:
+```bash
+python -m pytest tests/motor tests/iot -v
+```
+
+### Frontend Build
 
 ```bash
 npm run build
 ```
 
-## 11.4 Frontend tests
-
-If the repository defines a test script:
-
-```bash
-npm test
-```
-
-Use the exact scripts from `package.json`.
-
-## 11.5 Replay verification
-
-From the backend directory:
+### Replay Verification
 
 ```bash
 python ml/conditional_lstm_vae/scripts/run_25_case_demo.py
 ```
 
-## 11.6 Verification checklist
+### Verification Checklist
 
-### Layer 1
+**Layer 1**
+- [ ] Rule thresholds and recovery thresholds.
+- [ ] Persistence and hysteresis.
+- [ ] Critical OTI handling.
+- [ ] Missing and stale data handling.
+- [ ] Independent operation.
 
-- [ ] All configured rules execute.
-- [ ] Entry thresholds are correct.
-- [ ] Exit thresholds are correct.
-- [ ] Persistence counters work.
-- [ ] Hysteresis works.
-- [ ] Critical OTI behavior works.
-- [ ] Stale data is handled correctly.
-- [ ] Layer 1 operates independently.
+**Layer 2**
+- [ ] Approved model artifacts.
+- [ ] Correct feature order and scaler.
+- [ ] 96-observation input window.
+- [ ] Correct reconstruction scoring.
+- [ ] Approved anomaly threshold.
 
-### Layer 2
+**Layer 3**
+- [ ] Event correlation and deduplication.
+- [ ] Severity precedence.
+- [ ] Recovery and incident closure.
+- [ ] Historical event preservation.
 
-- [ ] Correct frozen model is loaded.
-- [ ] Correct model runtime is used.
-- [ ] Five-feature order is verified.
-- [ ] Scaler is verified.
-- [ ] 96-observation window is correct.
-- [ ] Threshold is correct.
-- [ ] Reconstruction score is correct.
-- [ ] Missing data is handled.
-- [ ] No mock output silently replaces inference.
-
-### Layer 3
-
-- [ ] Layer 1 events are received.
-- [ ] Layer 2 events are received.
-- [ ] Correlation works.
-- [ ] Deduplication works.
-- [ ] Severity precedence works.
-- [ ] Recovery works.
-- [ ] Incident closure works.
-- [ ] History is preserved.
-
-### Replay
-
-- [ ] Exactly 25 predefined cases are used.
-- [ ] Case order is preserved.
-- [ ] Timestamps are preserved.
-- [ ] No duplicate replay worker creates competing results.
-- [ ] All modules use the same replay session.
-- [ ] Expected results are asserted independently.
-
-### Hardware
-
-- [ ] ESP32 connects to Wi-Fi.
-- [ ] DHT22 readings are valid.
-- [ ] DS18B20 readings are valid.
-- [ ] INA219 readings are valid.
-- [ ] SW-420 pulse counting works.
-- [ ] UTC timestamp is valid.
-- [ ] Telemetry reaches the correct backend.
-- [ ] Backend response is parsed correctly.
-- [ ] LEDs follow backend classification.
+**Hardware**
+- [ ] ESP32 Wi-Fi connectivity.
+- [ ] Sensor readings.
+- [ ] Telemetry transmission.
+- [ ] Backend response parsing.
+- [ ] LED classification behavior.
 
 ---
 
-# 12. Important Engineering Rules
+## 12. Engineering Principles
 
-The following rules are mandatory for project maintenance.
+The following principles guide system development and integration:
 
-1. **Backend authority:** The backend is the source of truth for anomaly classification, equipment health, severity, and incidents.
-
-2. **Layer independence:** Layer 1 must operate independently of Layer 2.
-
-3. **Safety preservation:** Layer 3 must not suppress valid Layer 1 safety events.
-
-4. **Frozen model:** Do not change the approved Layer 2 model, weights, scaler, feature order, window, or threshold during integration fixes.
-
-5. **No fabricated values:** Do not replace missing sensor readings or failed model outputs with invented values.
-
-6. **No silent fallback:** Do not silently switch between mock and production inference.
-
-7. **Replay integrity:** Preserve all 25 predefined replay cases and their original sequence and values.
-
-8. **Single replay session:** All replay-dependent modules must consume the same session.
-
-9. **Incident integrity:** Do not generate duplicate active incidents for the same underlying condition.
-
-10. **Frontend consistency:** All frontend pages must display the same backend-authoritative state.
-
-11. **Data quality:** Missing, stale, invalid, and disconnected sensor readings must remain distinguishable.
-
-12. **Verification:** A successful build is not proof of correct detection logic. Validate actual Layer 1, Layer 2, and Layer 3 outputs.
+1. **Backend Authority:** The backend remains the single source of truth for anomaly classification, health, severity, and incidents.
+2. **Layer Independence:** Layer 1 must operate independently of Layer 2.
+3. **Safety Preservation:** Layer 3 must never suppress valid Layer 1 safety events.
+4. **Model Integrity:** Approved model artifacts and configurations must remain unchanged during integration fixes.
+5. **Data Integrity:** Missing, stale, and invalid readings must be handled explicitly.
+6. **Replay Consistency:** All replay consumers must use the same authoritative replay session.
+7. **Incident Integrity:** Maintain event history and prevent duplicate active incidents.
+8. **Frontend Consistency:** Display actual backend results without independently generating classifications.
+9. **Verification:** Successful compilation alone does not establish correct system behavior.
 
 ---
 
-# 13. Known Integration Risks
+## 13. Current Project Status
 
-The project audit identified areas requiring verification before declaring the system production-ready.
+**Status: In Progress — Integration and Verification**
 
-| Area | Known concern | Required action |
-|---|---|---|
-| Transformer live pipeline | Layer 1–3 runtime integration was partially disconnected. | Verify actual end-to-end execution. |
-| Layer 2 | Different live and replay model configurations were observed. | Reconcile approved model artifacts and runtime. |
-| Replay | Replay runner was isolated from the live telemetry path. | Verify one authoritative replay session. |
-| Frontend | Multiple dashboard paths need consistent replay state. | Verify shared ActiveReplayContext. |
-| Motor | Some baseline and health calculations remained incomplete. | Verify against actual motor implementation. |
-| Hardware | API and sensor integration require physical testing. | Verify on ESP32 hardware. |
+The following areas require continued verification:
 
-These are verification requirements, not claims that the issues have already been fixed.
+| Area | Verification Required |
+|---|---|
+| Transformer | End-to-end Layer 1, Layer 2, and Layer 3 integration |
+| AI Model | Consistency between live and replay inference |
+| Replay | Shared replay state and deterministic execution |
+| Frontend | Consistent backend-authoritative dashboard data |
+| Motor | Health calculations and telemetry processing |
+| Hardware | Physical ESP32 and sensor integration |
+
+These items represent outstanding verification areas, not confirmed completed functionality.
 
 ---
 
-# 14. Development Workflow
+## 14. Development Roadmap
 
-Recommended order for implementation and debugging:
+### Phase 1 — Transformer Integration
+- Verify rule-based detection.
+- Validate frozen AI model inference.
+- Integrate incident intelligence.
+- Validate all 25 replay scenarios.
+- Verify dashboard consistency.
 
-### Part 1 — Transformer
-
-- Verify Layer 1 rules.
-- Verify the frozen Layer 2 model.
-- Verify Layer 3 incident handling.
-- Verify telemetry integration.
-- Verify all 25 replay cases.
-- Verify frontend consistency.
-
-### Part 2 — Motor
-
-- Verify motor telemetry.
-- Verify Layer 1 motor rules.
+### Phase 2 — Motor Integration
+- Validate ESP32 telemetry.
+- Integrate motor safety rules.
 - Verify motor AI inference.
-- Verify health calculations.
-- Verify incident integration.
-- Verify motor dashboard consistency.
+- Validate health calculations.
+- Integrate incident management.
 
-### Part 3 — Complete System Verification
-
-- Verify Transformer and Motor independently.
-- Verify shared backend behavior.
-- Verify replay and live telemetry separation.
-- Verify API contracts.
-- Verify database persistence.
-- Verify frontend pages.
-- Run regression tests.
-- Verify ESP32 hardware communication.
+### Phase 3 — System Verification
+- Validate Transformer and Motor independently.
+- Verify API contracts and database persistence.
+- Test live telemetry and replay separation.
+- Perform frontend regression testing.
+- Complete physical hardware testing.
 
 ---
 
-# 15. Project Completion Criteria
+## 15. Project Completion Criteria
 
-GridGuard AI should only be considered fully verified when:
+GridGuard AI will be considered fully verified when:
 
-- All three layers execute in the actual runtime.
-- Layer 1 independently evaluates engineering rules.
-- Layer 2 uses the approved frozen model.
-- Layer 3 correctly manages incidents.
-- All 25 replay cases produce verified outputs.
-- Replay state remains consistent across modules.
-- Live telemetry reaches the backend.
-- Transformer and Motor processing are independently verified.
-- Frontend values match backend responses.
+- All three detection layers operate correctly.
+- The approved AI model is integrated and validated.
+- All 25 replay scenarios produce independently verified results.
+- Transformer and Motor monitoring work independently.
+- Incident management and recovery function correctly.
+- Live hardware telemetry reaches the backend.
+- Frontend information matches backend responses.
 - Backend and frontend tests pass.
-- Hardware integration has been physically tested.
-- No unresolved critical integration errors remain.
+- Physical hardware integration is verified.
+- No unresolved critical integration issues remain.
 
 ---
 
-# 16. Final Project Principle
+## 16. Project Vision
 
-GridGuard AI is not just a dashboard displaying sensor values.
+GridGuard AI aims to improve the reliability and safety of electrical infrastructure through intelligent monitoring and predictive maintenance.
 
-It is a three-layer predictive maintenance system in which:
+By combining engineering-based safety detection, machine learning, and automated incident intelligence, the platform moves beyond conventional monitoring toward proactive equipment failure prevention.
 
-- **Layer 1 protects against known engineering limit violations.**
-- **Layer 2 identifies unusual patterns using machine learning.**
-- **Layer 3 converts detection events into managed operational incidents.**
-
-The correctness of the system depends on preserving the independence of these layers, using the approved model artifacts, maintaining deterministic replay, and ensuring that the backend remains the single source of truth.
-
-**Never declare a layer complete based only on successful compilation or a passing isolated test. Verify the actual end-to-end behavior.**
+**Detect abnormal conditions. Predict potential failures. Improve infrastructure reliability.**
