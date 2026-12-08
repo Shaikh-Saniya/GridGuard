@@ -36,32 +36,65 @@ export default function ThermalStress({ onMenuClick }) {
   const { sampleMode, assets, selectedAsset, selectedAssetId, setSelectedAssetId } = useSampleData();
   const [liveThermal, setLiveThermal] = useState(null);
   const [liveOni, setLiveOni] = useState(null);
+  const [liveError, setLiveError] = useState('');
 
   useEffect(() => {
-    if (sampleMode) return;
+    if (sampleMode) {
+      setLiveError('');
+      return;
+    }
+    if (selectedAsset.type !== 'Transformer') {
+      setLiveThermal(null);
+      setLiveError('Thermal stress backend endpoint only evaluates Transformer assets.');
+      return;
+    }
     let active = true;
-    api.getThermalStress(selectedAssetId, '7 Days').then((r) => { if (active) setLiveThermal(r); }).catch(() => { if (active) setLiveThermal(null); });
-    api.getOniHistory().then((res) => { if (active) setLiveOni(res.oni_history); }).catch(() => { if (active) setLiveOni(null); });
+    api.getThermalStress(selectedAssetId, '7 Days')
+      .then((r) => {
+        if (active) {
+          setLiveThermal(r);
+          setLiveError('');
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setLiveThermal(null);
+          setLiveError(err.message || 'Thermal stress data unavailable from backend.');
+        }
+      });
+    api.getOniHistory()
+      .then((res) => { if (active) setLiveOni(res.oni_history); })
+      .catch(() => { if (active) setLiveOni(null); });
     return () => { active = false; };
-  }, [sampleMode, selectedAssetId]);
+  }, [sampleMode, selectedAsset.type, selectedAssetId]);
 
   const activeThermal = sampleMode ? null : liveThermal;
   const activeOni = sampleMode ? null : liveOni;
-  const stressIndex = activeThermal?.stress_index ?? selectedAsset.thermalStressIndex ?? 0.78;
-  const ambientTemp = activeThermal?.summary?.ambient_temperature ?? selectedAsset.ambientTemp ?? 36.4;
-  const assetTemp = activeThermal?.summary?.transformer_temperature ?? selectedAsset.temperature ?? 68.2;
+  const stressIndex = sampleMode
+    ? (selectedAsset.thermalStressIndex ?? 0.78)
+    : (activeThermal?.stress_index ?? 0);
+  const ambientTemp = sampleMode
+    ? (selectedAsset.ambientTemp ?? 36.4)
+    : (activeThermal?.summary?.ambient_temperature ?? 0);
+  const assetTemp = sampleMode
+    ? (selectedAsset.temperature ?? 68.2)
+    : (activeThermal?.summary?.transformer_temperature ?? 0);
   const tempRise = Number((assetTemp - ambientTemp).toFixed(1));
   const level = stressIndex >= 0.67 ? 'High' : stressIndex >= 0.34 ? 'Moderate' : 'Low';
 
-  const trendSeries = activeThermal?.trend?.length
-    ? activeThermal.trend.map((p) => ({ label: p.date_label, stress: p.stress_index }))
-    : SAMPLE_THERMAL_TREND.map((p, idx) =>
+  const trendSeries = sampleMode
+    ? SAMPLE_THERMAL_TREND.map((p, idx) =>
         idx === SAMPLE_THERMAL_TREND.length - 1 ? { ...p, stress: stressIndex } : p
-      );
+      )
+    : (activeThermal?.trend?.length
+        ? activeThermal.trend.map((p) => ({ label: p.date_label, stress: p.stress_index }))
+        : []);
 
-  const oniSeries = activeOni?.length
-    ? activeOni.map((r) => ({ period: r.period, oni: r.oni }))
-    : SAMPLE_ONI_TREND;
+  const oniSeries = sampleMode
+    ? SAMPLE_ONI_TREND
+    : (activeOni?.length
+        ? activeOni.map((r) => ({ period: r.period, oni: r.oni }))
+        : []);
 
   const stressPct = Math.min(100, Math.max(0, Math.round(stressIndex * 100)));
 
@@ -92,6 +125,11 @@ export default function ThermalStress({ onMenuClick }) {
       />
 
       {/* Top Row: Thermal Stress Gauge + Summary + ONI Context */}
+      {!sampleMode && liveError && (
+        <div role="alert" className="gg-card border-l-4 border-amber-400 p-4 text-sm text-amber-200">
+          {liveError}
+        </div>
+      )}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
         {/* Stress Level Card (4 cols) */}
         <div className="lg:col-span-4 gg-card-glow-plum p-5 flex flex-col justify-between">

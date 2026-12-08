@@ -31,7 +31,7 @@ class WeatherService:
         url = "https://www.cpc.ncep.noaa.gov/data/indices/sstoi.indices"
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 GridGuardAI/1.0"})
-            with urllib.request.urlopen(req, timeout=4.0) as resp:
+            with urllib.request.urlopen(req, timeout=1.5) as resp:
                 text = resp.read().decode("utf-8")
             
             lines = text.strip().split("\n")
@@ -80,8 +80,8 @@ class WeatherService:
         if _ONI_CACHE["records"]:
             return _ONI_CACHE["records"]
 
-        # Fallback baseline matching NOAA structure
-        return [
+        # Fallback baseline matching NOAA structure (cached briefly to avoid repeated network timeouts)
+        fallback = [
             {"period": "2023-01 (Jan)", "year": 2023, "month": "Jan", "oni": -0.8, "condition": "La Niña (Moderate)", "sst_anomaly": "-0.8°C"},
             {"period": "2023-05 (May)", "year": 2023, "month": "May", "oni": 0.1, "condition": "Neutral", "sst_anomaly": "+0.1°C"},
             {"period": "2023-09 (Sep)", "year": 2023, "month": "Sep", "oni": 1.3, "condition": "El Niño (Moderate)", "sst_anomaly": "+1.3°C"},
@@ -93,6 +93,9 @@ class WeatherService:
             {"period": "2025-09 (Sep)", "year": 2025, "month": "Sep", "oni": 1.2, "condition": "El Niño (Moderate)", "sst_anomaly": "+1.2°C"},
             {"period": "2026-01 (Jan)", "year": 2026, "month": "Jan", "oni": 1.4, "condition": "El Niño (Moderate)", "sst_anomaly": "+1.4°C"}
         ]
+        _ONI_CACHE["records"] = fallback
+        _ONI_CACHE["last_fetched"] = now
+        return fallback
 
     @staticmethod
     async def get_current_environment() -> dict[str, Any]:

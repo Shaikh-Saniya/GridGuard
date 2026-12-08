@@ -1,12 +1,35 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { ArrowRight, ShieldCheck, Activity, Cpu, Wrench } from 'lucide-react';
 import { useSampleData } from '../context/SampleDataContext';
+import { api } from '../services/api';
+import { motorApi } from '../services/motor_api';
 
 export default function Home() {
   const navigate = useNavigate();
-  const { assets, alerts } = useSampleData();
-  const openAlerts = alerts.filter((a) => !a.acknowledged).length;
+  const { sampleMode, assets, alerts } = useSampleData();
+  const [liveAssetCount, setLiveAssetCount] = useState(null);
+  const [liveOpenAlerts, setLiveOpenAlerts] = useState(null);
+
+  useEffect(() => {
+    if (sampleMode) return;
+    let active = true;
+    Promise.all([
+      api.getTransformerAssets().catch(() => null),
+      motorApi.getDevices().catch(() => null),
+      api.getAlerts(undefined, false).catch(() => null),
+    ]).then(([txRes, motorRes, alertsRes]) => {
+      if (!active) return;
+      const txCount = Array.isArray(txRes?.assets) ? txRes.assets.length : 0;
+      const motorCount = Array.isArray(motorRes) ? motorRes.length : 0;
+      if (txRes || motorRes) setLiveAssetCount(txCount + motorCount);
+      if (Array.isArray(alertsRes)) setLiveOpenAlerts(alertsRes.length);
+    });
+    return () => { active = false; };
+  }, [sampleMode]);
+
+  const assetCount = sampleMode ? assets.length : (liveAssetCount ?? 0);
+  const openAlerts = sampleMode ? alerts.filter((a) => !a.acknowledged).length : (liveOpenAlerts ?? 0);
 
   return (
     <div className="min-h-screen bg-[#09070B] text-[#F3F0F7] flex flex-col justify-between p-6 sm:p-10 relative overflow-hidden">
@@ -96,7 +119,7 @@ export default function Home() {
 
       <footer className="max-w-6xl w-full mx-auto pt-6 border-t border-white/[0.07] flex flex-col sm:flex-row items-center justify-between gap-3 text-[12px] text-[#8E8999] z-10">
         <div className="flex items-center gap-5">
-          <span>Assets monitored: <strong className="text-white font-medium">{assets.length}</strong></span>
+          <span>Assets monitored: <strong className="text-white font-medium">{assetCount}</strong></span>
           <span>Open alerts: <strong className="text-[#E5808A] font-medium">{openAlerts}</strong></span>
         </div>
         <span>GridGuard AI</span>

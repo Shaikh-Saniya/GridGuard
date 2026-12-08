@@ -76,6 +76,16 @@ def get_sensor_history(motor_id: str, sensor: str) -> deque[tuple[datetime, floa
     return _history((motor_id, sensor))
 
 
+def clear_sensor_histories(motor_id: str, source: str | None = None) -> None:
+    with _history_lock:
+        keys = [
+            k for k in _histories
+            if k[0] == motor_id or (source is not None and k[0] == f"{motor_id}:{source}")
+        ]
+        for k in keys:
+            _histories.pop(k, None)
+
+
 def tick_timeouts(
     motor_id: str,
     now: datetime,

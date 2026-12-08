@@ -14,6 +14,7 @@ import Transformer3DView from '../components/visualization/Transformer3DView';
 import Motor3DView from '../components/visualization/Motor3DView';
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
+import { motorApi } from '../services/motor_api';
 
 export default function LiveMonitoring({ onMenuClick }) {
   const {
@@ -40,7 +41,6 @@ export default function LiveMonitoring({ onMenuClick }) {
 
   const baseSeries = React.useMemo(() => {
     if (!sampleMode) {
-      if (selectedAsset.type !== 'Transformer') return [];
       return [...liveHistory].reverse().map((reading) => ({
         time: new Date(reading.timestamp).toLocaleTimeString([], { minute: '2-digit', second: '2-digit' }),
         temp: reading.temperature,
@@ -61,7 +61,7 @@ export default function LiveMonitoring({ onMenuClick }) {
     : baseSeries;
 
   useEffect(() => {
-    if (sampleMode || selectedAsset.type !== 'Transformer') {
+    if (sampleMode) {
       setLiveReadings(null);
       setLiveHistory([]);
       setLiveError('');
@@ -70,14 +70,42 @@ export default function LiveMonitoring({ onMenuClick }) {
     let active = true;
     const load = async () => {
       try {
-        const [summary, history] = await Promise.all([
-          api.getDashboardSummary(selectedAssetId),
-          api.getTelemetryHistory(selectedAssetId, '24h'),
-        ]);
-        if (!active) return;
-        setLiveReadings(summary);
-        setLiveHistory(Array.isArray(history) ? history : []);
-        setLiveError('');
+        if (selectedAsset.type === 'Transformer') {
+          const [summary, history] = await Promise.all([
+            api.getDashboardSummary(selectedAssetId),
+            api.getTelemetryHistory(selectedAssetId, '24h'),
+          ]);
+          if (!active) return;
+          setLiveReadings(summary);
+          setLiveHistory(Array.isArray(history) ? history : []);
+          setLiveError('');
+        } else {
+          const [latestMotor, healthMotor] = await Promise.all([
+            motorApi.getLatest('motor-A', 'LIVE'),
+            motorApi.getHealth('motor-A', 'LIVE').catch(() => null),
+          ]);
+          if (!active) return;
+          const r = latestMotor?.reading;
+          setLiveReadings(
+            r
+              ? {
+                  temperature: r.t_motor,
+                  vibration: r.vibration_count,
+                  load_current: r.current_mA != null ? Number((r.current_mA / 1000).toFixed(2)) : null,
+                  voltage: r.voltage_V,
+                  humidity: r.humidity,
+                  ambient_temperature: r.t_amb,
+                  thermal_stress_index: healthMotor?.latest?.score != null ? Number((1 - healthMotor.latest.score / 100).toFixed(2)) : null,
+                }
+              : null
+          );
+          setLiveHistory(
+            r
+              ? [{ timestamp: r.ts, temperature: r.t_motor, vibration: r.vibration_count, ambient_temperature: r.t_amb }]
+              : []
+          );
+          setLiveError('');
+        }
       } catch (err) {
         if (!active) return;
         setLiveReadings(null);
@@ -94,13 +122,13 @@ export default function LiveMonitoring({ onMenuClick }) {
   }, [sampleMode, selectedAssetId, selectedAsset.type]);
 
   const activeLive = sampleMode ? null : liveReadings;
-  const activeTemp = sampleMode ? selectedAsset.temperature : selectedAsset.type === 'Transformer' ? activeLive?.temperature ?? null : null;
-  const activeVib = sampleMode ? selectedAsset.vibration : selectedAsset.type === 'Transformer' ? activeLive?.vibration ?? null : null;
-  const activeCurrent = sampleMode ? selectedAsset.current : selectedAsset.type === 'Transformer' ? activeLive?.load_current ?? null : null;
-  const activeVoltage = sampleMode ? selectedAsset.voltage : selectedAsset.type === 'Transformer' ? activeLive?.voltage ?? null : null;
-  const activeHumidity = sampleMode ? selectedAsset.humidity : selectedAsset.type === 'Transformer' ? activeLive?.humidity ?? null : null;
-  const activeStress = sampleMode ? selectedAsset.thermalStressIndex : selectedAsset.type === 'Transformer' ? activeLive?.thermal_stress_index ?? null : null;
-  const activeAmbient = sampleMode ? selectedAsset.ambientTemp : selectedAsset.type === 'Transformer' ? liveHistory[0]?.ambient_temperature ?? null : null;
+  const activeTemp = sampleMode ? selectedAsset.temperature : activeLive?.temperature ?? null;
+  const activeVib = sampleMode ? selectedAsset.vibration : activeLive?.vibration ?? null;
+  const activeCurrent = sampleMode ? selectedAsset.current : activeLive?.load_current ?? null;
+  const activeVoltage = sampleMode ? selectedAsset.voltage : activeLive?.voltage ?? null;
+  const activeHumidity = sampleMode ? selectedAsset.humidity : activeLive?.humidity ?? null;
+  const activeStress = sampleMode ? selectedAsset.thermalStressIndex : activeLive?.thermal_stress_index ?? null;
+  const activeAmbient = sampleMode ? selectedAsset.ambientTemp : (activeLive?.ambient_temperature ?? liveHistory[0]?.ambient_temperature ?? null);
 
   const handleTick = async () => {
     if (!sampleMode) {

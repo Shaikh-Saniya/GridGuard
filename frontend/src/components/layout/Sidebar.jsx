@@ -19,15 +19,22 @@ const transformerItems = [
   { name: 'Live Monitoring', path: '/live-monitoring', icon: Activity },
   { name: 'Thermal & Climate', path: '/thermal-stress', icon: Thermometer },
   { name: 'AI Anomaly', path: '/ai-anomaly-detection', icon: Cpu },
+  { name: 'Three-Layer Analysis', path: '/transformer/demo', icon: ShieldCheck },
   { name: 'Predictive Maintenance', path: '/predictive-maintenance', icon: Wrench },
-  { name: 'Simulation', path: '/simulation', icon: FlaskConical },
+  { name: 'Simulation & Replay', path: '/simulation', icon: FlaskConical },
   { name: 'Alerts & Reports', path: '/alerts-reports', icon: Bell },
 ];
 
 const motorItems = [
-  { name: 'Motor Monitor', path: '/motor/monitor', icon: LayoutDashboard },
-  { name: 'Devices & Sensors', path: '/motor/devices', icon: Monitor },
+  { name: 'Motor Dashboard', path: '/motor/dashboard', icon: LayoutDashboard },
+  { name: 'Motor Monitor', path: '/motor/monitor', icon: Activity },
+  { name: 'Health', path: '/motor/health', icon: ShieldCheck },
   { name: 'Motor Rules', path: '/motor/rules', icon: ShieldCheck },
+  { name: 'Motor Alerts', path: '/motor/alerts', icon: Bell },
+  { name: 'Motor Simulation', path: '/motor/simulation', icon: FlaskConical },
+  { name: 'Motor Replay', path: '/motor/replay', icon: Activity },
+  { name: 'Motor History', path: '/motor/history', icon: Monitor },
+  { name: 'Devices & Sensors', path: '/motor/devices', icon: Monitor },
 ];
 
 function NavigationLink({ item, onClose }) {

@@ -13,6 +13,8 @@ from app.modules.motor.config import motor_config
 from app.modules.motor.models.motor_runtime_state import MotorRuntimeState
 from app.modules.motor.schemas.ingest import IngestPayload
 from app.modules.motor.service import MotorService
+from app.modules.motor.validity import clear_sensor_histories
+from app.modules.motor.ws import schedule_broadcast
 
 SCENARIO_NAMES = (
     "NORMAL",
@@ -48,7 +50,7 @@ class SimulationFeed:
         self.motor_id = motor_id
         self.scenario = scenario.upper()
         self.duration_s = duration_s
-        self.speed_multiplier = max(0.1, min(10.0, speed_multiplier))
+        self.speed_multiplier = max(0.1, min(20.0, speed_multiplier))
         self.run_id = f"sim_{uuid.uuid4().hex}"
         self.elapsed_s = 0.0
         self.started_at = started_at or datetime.utcnow()
@@ -148,6 +150,20 @@ class SimulationFeed:
         )
 
 
+def _reset_simulation_runtime(motor_id: str) -> None:
+    clear_sensor_histories(motor_id, "SIMULATION")
+    baseline_store.clear_source(motor_id, "SIMULATION")
+    db: Session = SessionLocal()
+    try:
+        db.query(MotorRuntimeState).filter(
+            MotorRuntimeState.motor_id == motor_id,
+            MotorRuntimeState.source == "SIMULATION",
+        ).delete()
+        db.commit()
+    finally:
+        db.close()
+
+
 def run_scenario(scenario: str, motor_id: str = "motor-A", duration_s: float = 180.0, speed_multiplier: float = 1.0) -> str:
     scenario = scenario.upper()
     if scenario not in SCENARIO_NAMES:
@@ -158,23 +174,13 @@ def run_scenario(scenario: str, motor_id: str = "motor-A", duration_s: float = 1
             if active["motor_id"] == motor_id:
                 active["running"] = False
 
+    _reset_simulation_runtime(motor_id)
     baseline_store.seed_source(motor_id, "SIMULATION", motor_config)
     started_at = datetime.utcnow()
-    db: Session = SessionLocal()
-    try:
-        runtime = db.query(MotorRuntimeState).filter(
-            MotorRuntimeState.motor_id == motor_id,
-            MotorRuntimeState.source == "SIMULATION",
-        ).first()
-        if runtime is not None and runtime.last_ts is not None and started_at <= runtime.last_ts:
-            started_at = runtime.last_ts + timedelta(seconds=1)
-    finally:
-        db.close()
     feed = SimulationFeed(motor_id, scenario, duration_s, speed_multiplier, started_at)
     sim_run_id = feed.run_id
 
     def worker():
-        started = time.monotonic()
         while True:
             with _simulation_lock:
                 active = ACTIVE_SIMULATION_RUNS.get(sim_run_id)
@@ -185,10 +191,25 @@ def run_scenario(scenario: str, motor_id: str = "motor-A", duration_s: float = 1
             payload = feed.tick()
             db: Session = SessionLocal()
             try:
-                MotorService.process_ingest(payload, db)
+                result = MotorService.process_ingest(payload, db)
             finally:
                 db.close()
-            time.sleep(1.0 / feed.speed_multiplier)
+            schedule_broadcast(
+                f"motor:{motor_id}:source:SIMULATION",
+                {"type": "motor_simulation_tick", "sim_run_id": sim_run_id, **(result if isinstance(result, dict) else {})},
+                state_motor_id=motor_id if isinstance(result, dict) and result.get("state_transitioned") else None,
+                state_payload=(
+                    {
+                        "type": "motor_state",
+                        "motor_id": motor_id,
+                        "source": "SIMULATION",
+                        "state": result.get("state"),
+                    }
+                    if isinstance(result, dict)
+                    else None
+                ),
+            )
+            time.sleep(max(0.02, 1.0 / feed.speed_multiplier))
         with _simulation_lock:
             ACTIVE_SIMULATION_RUNS.pop(sim_run_id, None)
 

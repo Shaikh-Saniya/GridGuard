@@ -70,5 +70,46 @@ class BaselineStore:
             })()
             self.put(motor_id, source, metric, baseline)
 
+    def clear_source(self, motor_id: str, source: str) -> None:
+        with self._lock:
+            keys = [k for k in self._baselines if k[0] == motor_id and k[1] == source]
+            for k in keys:
+                self._baselines.pop(k, None)
+
+    def snapshot(self, motor_id: str, source: str, db=None) -> dict:
+        snap = {}
+        with self._lock:
+            for (m_id, src, metric), b in self._baselines.items():
+                if m_id == motor_id and src == source:
+                    snap[metric] = {
+                        "mean": getattr(b, "mean", 0.0),
+                        "std": getattr(b, "std", 1.0),
+                        "min": getattr(b, "min", 0.0),
+                        "max": getattr(b, "max", 0.0),
+                        "p50": getattr(b, "p50", 0.0),
+                        "p95": getattr(b, "p95", 0.0),
+                        "sample_count": getattr(b, "sample_count", 0),
+                        "seeded": getattr(b, "seeded", False),
+                        "source": source,
+                    }
+        return snap
+
+    def restore_snapshot(self, motor_id: str, source: str, snap: dict, db=None) -> None:
+        if not snap:
+            return
+        for metric, data in snap.items():
+            baseline = type("Baseline", (), {
+                "mean": data.get("mean", 0.0),
+                "std": data.get("std", 1.0),
+                "min": data.get("min", 0.0),
+                "max": data.get("max", 0.0),
+                "p50": data.get("p50", 0.0),
+                "p95": data.get("p95", 0.0),
+                "sample_count": data.get("sample_count", 0),
+                "seeded": data.get("seeded", True),
+                "source": source,
+            })()
+            self.put(motor_id, source, metric, baseline)
+
 
 baseline_store = BaselineStore()

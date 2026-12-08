@@ -27,11 +27,16 @@ class MaintenanceRecommendationService:
 
         recommended_actions = []
         reasons = []
+        has_reconstruction = reconstruction_error is not None and threshold is not None
+        exceeded_threshold = has_reconstruction and reconstruction_error >= threshold
+        severe_reconstruction = has_reconstruction and reconstruction_error >= threshold * 2.0
 
         # 1. Evaluate Anomaly Rationale
-        if is_anomaly or reconstruction_error >= threshold:
-            reasons.append(f"Backend reconstruction error ({reconstruction_error:.4f}) exceeded configured threshold ({threshold:.4f}).")
-            reasons.append(f"Dominant reconstruction anomaly detected in: {dominant_signal}.")
+        if is_anomaly or exceeded_threshold:
+            if has_reconstruction:
+                reasons.append(f"Backend reconstruction error ({reconstruction_error:.4f}) exceeded configured threshold ({threshold:.4f}).")
+            if dominant_signal:
+                reasons.append(f"Dominant reconstruction anomaly detected in: {dominant_signal}.")
         
         if temp >= 65.0 or thermal_stress >= 0.67:
             reasons.append(f"Elevated transformer operating temperature ({temp}°C) causing high thermal stress index ({thermal_stress:.2f}).")
@@ -49,20 +54,20 @@ class MaintenanceRecommendationService:
             reasons.append("Environmental Context: Active El Niño heatwave conditions elevate ambient temperature baseline.")
 
         # Determine Risk Category
-        if health_score < 30.0 or reconstruction_error >= threshold * 2.0:
+        if (health_score is not None and health_score < 30.0) or severe_reconstruction:
             risk_category = "CRITICAL"
             risk_level = "Critical Risk"
             timeframe = "Immediate (Within 24 Hours)"
             if not recommended_actions:
                 recommended_actions.append("Escalate for immediate engineering assessment and thermal inspection.")
             recommended_actions.append("Follow established grid safety and emergency load-shedding procedures if required.")
-        elif is_anomaly or health_score < 60.0 or thermal_stress >= 0.70:
+        elif is_anomaly or (health_score is not None and health_score < 60.0) or thermal_stress >= 0.70:
             risk_category = "HIGH"
             risk_level = "High Risk"
             timeframe = "Within 3 Days"
             recommended_actions.append("Schedule preventive physical inspection of cooling system and transformer oil condition.")
             recommended_actions.append("Check for persistent thermal and electrical pattern abnormalities.")
-        elif health_score < 80.0 or thermal_stress >= 0.40:
+        elif (health_score is not None and health_score < 80.0) or thermal_stress >= 0.40:
             risk_category = "MEDIUM"
             risk_level = "Medium Risk"
             timeframe = "Within 7 Days"
@@ -78,7 +83,11 @@ class MaintenanceRecommendationService:
             ]
             reasons = ["Transformer parameters and backend anomaly metrics remain within nominal baseline limits."]
 
-        risk_score = round(min(100.0, max(0.0, 100.0 - health_score)), 0)
+        risk_score = (
+            round(min(100.0, max(0.0, 100.0 - health_score)), 0)
+            if health_score is not None
+            else None
+        )
 
         return {
             "risk_category": risk_category,

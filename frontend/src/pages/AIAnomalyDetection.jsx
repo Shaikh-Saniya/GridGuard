@@ -9,6 +9,7 @@ export default function AIAnomalyDetection({ onMenuClick }) {
   const { assets, selectedAsset, selectedAssetId, setSelectedAssetId, sampleMode } = useSampleData();
   const [model, setModel] = useState(null);
   const [events, setEvents] = useState([]);
+  const [anomalyData, setAnomalyData] = useState(null);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
 
@@ -17,6 +18,7 @@ export default function AIAnomalyDetection({ onMenuClick }) {
       setLoading(false);
       setModel(null);
       setEvents([]);
+      setAnomalyData(null);
       setError('');
       return undefined;
     }
@@ -24,13 +26,15 @@ export default function AIAnomalyDetection({ onMenuClick }) {
     let active = true;
     const load = async () => {
       try {
-        const [modelStatus, history] = await Promise.all([
+        const [modelStatus, history, anomalyStatus] = await Promise.all([
           api.getTransformerModelStatus(),
           api.getTransformerLayer2History(selectedAssetId, 96),
+          api.getAnomalyStatus(selectedAssetId).catch(() => null),
         ]);
         if (!active) return;
         setModel(modelStatus);
         setEvents(history.events || []);
+        setAnomalyData(anomalyStatus);
         setError('');
       } catch (err) {
         if (active) setError(err.message || 'Layer 2 data is unavailable from the backend.');
@@ -50,10 +54,19 @@ export default function AIAnomalyDetection({ onMenuClick }) {
 
   const latest = events.length ? events[events.length - 1] : null;
   const latestPayload = latest?.payload || {};
-  const threshold = latestPayload.threshold ?? model?.threshold;
-  const score = latestPayload.overall_score;
+  const fallbackResult = anomalyData?.current_result;
+  const threshold = latestPayload.threshold ?? (events.length ? model?.threshold : fallbackResult?.threshold ?? model?.threshold);
+  const score = latestPayload.overall_score ?? fallbackResult?.reconstruction_error;
   const scoreNumber = score == null ? null : Number(score);
-  const eventState = latestPayload.detail?.event_state || latest?.source_status || 'NO_DATA';
+  const eventState = latestPayload.detail?.event_state || latest?.source_status || fallbackResult?.status || 'NO_DATA';
+  const chartEvents = events.length > 0
+    ? events
+    : (anomalyData?.reconstruction_history || []).map((pt) => ({
+        timestamp: null,
+        source_event_id: pt.timestamp || pt.x,
+        source_status: pt.is_anomaly ? 'ANOMALY' : 'NORMAL',
+        payload: { overall_score: pt.value, detail: { event_state: pt.is_anomaly ? 'ANOMALY' : 'NORMAL' } },
+      }));
   const eventTone = ['ACTIVE', 'RECOVERING', 'CONFIRMED'].includes(latest?.source_status)
     ? 'text-red-300'
     : latest?.source_status === 'NORMAL'
@@ -183,7 +196,7 @@ export default function AIAnomalyDetection({ onMenuClick }) {
               </div>
               <span className="text-xs text-slate-500">Auto-refreshes every 5 seconds</span>
             </div>
-            <Layer2HistoryChart events={events} threshold={threshold} />
+            <Layer2HistoryChart events={chartEvents} threshold={threshold} />
           </section>
 
           <section className="gg-card p-5">

@@ -1,123 +1,90 @@
-import logging
-import time
-from typing import Literal
+from __future__ import annotations
 
-from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
 
 from app.database.dependencies import get_db
-from app.database.session import SessionLocal
-from app.modules.motor.models.motor_reading import MotorReading
-from app.modules.motor.models.motor_run import MotorRun
-from app.modules.motor.replay import create_replay_run_id
-from app.modules.motor.schemas.ingest import IngestPayload
-from app.modules.motor.service import MotorService
+from app.modules.motor.replay import (
+    get_replay_statuses,
+    pause_motor_replay,
+    reset_motor_replay,
+    resume_motor_replay,
+    set_motor_replay_speed,
+    start_motor_replay,
+    stop_motor_replay,
+)
 
-router = APIRouter(prefix="/motor/runs", tags=["Motor"])
-logger = logging.getLogger(__name__)
+router = APIRouter(prefix="/motor", tags=["Motor"])
 
 
 class ReplayRequest(BaseModel):
-    speed_multiplier: float = Field(default=1.0, ge=0.1, le=10.0)
-    target_source: Literal["REPLAY"] = "REPLAY"
+    speed_multiplier: float = Field(default=1.0, ge=0.1, le=20.0)
+    target_source: str = "REPLAY"
+    sync: bool = False
 
 
-def process_replay(replay_run_id: str, original_run_id: str, speed_multiplier: float) -> None:
-    db = SessionLocal()
+class ReplayControlRef(BaseModel):
+    replay_run_id: str
+
+
+class ReplaySpeedRequest(BaseModel):
+    replay_run_id: str
+    speed_multiplier: float = Field(..., ge=0.1, le=20.0)
+
+
+@router.post("/runs/{run_id}/replay")
+def replay_run(run_id: str, request: ReplayRequest, db: Session = Depends(get_db)):
     try:
-        replay = db.query(MotorRun).filter(MotorRun.run_id == replay_run_id).first()
-        original = db.query(MotorRun).filter(MotorRun.run_id == original_run_id).first()
-        if replay is None or original is None:
-            raise RuntimeError("Replay or source run disappeared before playback")
-        readings = (
-            db.query(MotorReading)
-            .filter(
-                MotorReading.run_id == original_run_id,
-                MotorReading.source == original.source,
-            )
-            .order_by(MotorReading.ts.asc())
-            .all()
+        return start_motor_replay(
+            run_id=run_id,
+            speed_multiplier=request.speed_multiplier,
+            sync=request.sync,
+            db=db,
         )
-        if not readings:
-            raise RuntimeError("Source run has no readings to replay")
-        previous_ts = None
-        for reading in readings:
-            if previous_ts is not None:
-                delay_s = max(0.0, (reading.ts - previous_ts).total_seconds() / speed_multiplier)
-                if delay_s:
-                    time.sleep(delay_s)
-            payload = IngestPayload(
-                timestamp=reading.ts,
-                run_id=replay_run_id,
-                source="REPLAY",
-                motor_id=reading.motor_id,
-                t_amb=reading.t_amb,
-                humidity=reading.humidity,
-                t_motor=reading.t_motor,
-                current_mA=reading.current_mA,
-                voltage_V=reading.voltage_V,
-                power_W=reading.power_W,
-                vibration_count=reading.vibration_count,
-                pwm_setting=reading.pwm_setting,
-                motor_state=reading.motor_state,
-                sensor_ok=reading.sensor_ok,
-                reason_code=reading.reason_code,
-                label=reading.label,
-            )
-            MotorService.process_ingest(payload, db)
-            previous_ts = reading.ts
-
-        replay = db.query(MotorRun).filter(MotorRun.run_id == replay_run_id).first()
-        replay.status = "COMPLETED"
-        replay.ended_at = readings[-1].ts
-        db.commit()
-    except Exception:
-        db.rollback()
-        replay = db.query(MotorRun).filter(MotorRun.run_id == replay_run_id).first()
-        if replay is not None:
-            replay.status = "FAILED"
-            db.commit()
-        logger.exception("Motor replay %s failed", replay_run_id)
-    finally:
-        db.close()
+    except ValueError as exc:
+        raise HTTPException(status_code=422, detail=str(exc)) from exc
+    except LookupError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
 
 
-@router.post("/{run_id}/replay")
-def replay_run(
-    run_id: str,
-    request: ReplayRequest,
-    background_tasks: BackgroundTasks,
-    db: Session = Depends(get_db),
-):
-    original = db.query(MotorRun).filter(MotorRun.run_id == run_id).first()
-    if original is None:
-        raise HTTPException(status_code=404, detail="Replay source run not found")
-    first_reading = (
-        db.query(MotorReading)
-        .filter(MotorReading.run_id == run_id, MotorReading.source == original.source)
-        .order_by(MotorReading.ts.asc())
-        .first()
-    )
-    if first_reading is None:
-        raise HTTPException(status_code=404, detail="Replay source run not found")
+@router.post("/replay/pause")
+def pause_replay(payload: ReplayControlRef):
+    res = pause_motor_replay(payload.replay_run_id)
+    if res is None:
+        raise HTTPException(status_code=404, detail="Replay run not found")
+    return res
 
-    replay_run_id = create_replay_run_id()
-    replay = MotorRun(
-        run_id=replay_run_id,
-        original_run_id=run_id,
-        motor_id=original.motor_id,
-        source="REPLAY",
-        started_at=first_reading.ts,
-        speed_multiplier=request.speed_multiplier,
-        status="RUNNING",
-    )
-    db.add(replay)
-    db.commit()
-    background_tasks.add_task(process_replay, replay_run_id, run_id, request.speed_multiplier)
-    return {
-        "replay_run_id": replay_run_id,
-        "source_run_id": run_id,
-        "speed_multiplier": request.speed_multiplier,
-        "status": "RUNNING",
-    }
+
+@router.post("/replay/resume")
+def resume_replay(payload: ReplayControlRef):
+    res = resume_motor_replay(payload.replay_run_id)
+    if res is None:
+        raise HTTPException(status_code=404, detail="Replay run not found or stopped")
+    return res
+
+
+@router.post("/replay/stop")
+def stop_replay(payload: ReplayControlRef):
+    res = stop_motor_replay(payload.replay_run_id)
+    if res is None:
+        raise HTTPException(status_code=404, detail="Replay run not found")
+    return res
+
+
+@router.post("/replay/speed")
+def speed_replay(payload: ReplaySpeedRequest):
+    res = set_motor_replay_speed(payload.replay_run_id, payload.speed_multiplier)
+    if res is None:
+        raise HTTPException(status_code=404, detail="Replay run not found")
+    return res
+
+
+@router.post("/replay/reset")
+def reset_replay(motor_id: str = "motor-A"):
+    return reset_motor_replay(motor_id=motor_id)
+
+
+@router.get("/replay/status")
+def replay_status(motor_id: str | None = None):
+    return {"replays": get_replay_statuses(motor_id=motor_id)}

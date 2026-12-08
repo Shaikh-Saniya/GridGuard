@@ -141,6 +141,26 @@ def _record_replay_event(
             payload=jsonable_encoder(payload),
         )
     )
+    try:
+        from app.api.v1.ws import schedule_replay_broadcast
+
+        schedule_replay_broadcast(
+            {
+                "type": "replay_tick",
+                "run_id": run.run_id,
+                "seq": run.last_seq,
+                "case_id": run.case_id,
+                "device_id": device_id,
+                "status": run.status,
+                "processed_readings": run.processed_readings,
+                "total_readings": run.total_readings,
+                "valid_readings": run.valid_readings,
+                "source_timestamp": source_timestamp,
+                "payload": jsonable_encoder(payload),
+            }
+        )
+    except Exception:
+        pass
 
 
 def _process_row(
@@ -243,8 +263,7 @@ def _process_row(
                 derive_difference=False,
             )
             if not layer2.get("layer2_available") and layer2.get("inference_status") == "unavailable":
-                run.error_code = "layer2_unavailable"
-                run.error_message = str(layer2.get("error") or "Frozen Layer 2 artifacts or inference are unavailable")
+                run.error_message = str(layer2.get("error") or "Frozen Layer 2 artifacts or inference are unavailable; continuing Layer 1 and Layer 3 replay.")
 
         if not duplicate:
             engine = Layer3DecisionEngine(db)
@@ -303,7 +322,7 @@ def _process_row(
             "duplicate_ignored": duplicate,
         },
     )
-    return run.error_code != "layer2_unavailable"
+    return True
 
 
 def _restore_layer2_state(

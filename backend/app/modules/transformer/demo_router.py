@@ -368,14 +368,20 @@ def transformer_model_status(
         if runtime_available
         else "UNAVAILABLE"
     )
+    resolved_threshold = getattr(runtime, "threshold_value", None)
+    if resolved_threshold is None:
+        resolved_threshold = threshold_payload.get("threshold_value")
+    resolved_version = getattr(runtime, "threshold_version", None)
+    if not resolved_version:
+        resolved_version = threshold_payload.get("configuration_version", "unavailable")
     return {
         "features": expected_features,
         "window": 96,
-        "threshold": getattr(runtime, "threshold_value", None),
-        "threshold_version": getattr(runtime, "threshold_version", "unavailable"),
+        "threshold": resolved_threshold,
+        "threshold_version": resolved_version,
         "recovery_threshold": (
-            getattr(runtime, "threshold_value", None) * event_policy.get("exit_ratio", 0.8)
-            if getattr(runtime, "threshold_value", None) is not None
+            resolved_threshold * event_policy.get("exit_ratio", 0.8)
+            if resolved_threshold is not None
             else None
         ),
         "n_enter": event_policy.get("n_enter"),

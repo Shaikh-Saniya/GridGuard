@@ -46,6 +46,52 @@ Set `ML_MODE=production` (artifacts are mounted read-only) for real inference.
 
 ---
 
+## 🔧 Frontend–Backend Integration Fixes & Run Guide
+
+### What Was Fixed
+1. **Defaulted Frontend to Live Backend API Mode (`sampleMode = false`)**
+   * `frontend/src/context/SampleDataContext.jsx` previously defaulted `sampleMode` to `true`, causing most pages (`LiveMonitoring`, `ThermalStress`, `AIAnomalyDetection`, `PredictiveMaintenance`, `AlertsReports`, `DevicesSensors`, `DataSimulation`) to display hardcoded sample numbers while `Dashboard` displayed live backend DB values.
+   * Removed silent sample fallbacks in Live API mode across `Home.jsx`, `AlertsReports.jsx`, `ThermalStress.jsx`, `PredictiveMaintenance.jsx`, and `DevicesSensors.jsx`, surfacing real backend state and errors instead.
+2. **Completed API & WebSocket Wiring**
+   * Added missing `getTransformerModelStatus`, `getTransformerHealth`, `getTransformerRules`, and `getTransformerIncidents` methods to `frontend/src/services/api.js`, and `getDevices` to `frontend/src/services/motor_api.js`.
+   * Wired `Home.jsx` footer metrics (`Assets monitored`, `Open alerts`) to `/api/v1/transformer/assets`, `/api/v1/motor/devices`, and `/api/v1/alerts?acknowledged=false`.
+   * Fixed `Monitor.jsx` initial motor simulation scenario (`'normal'` → `'NORMAL'`) to match backend Pydantic validation.
+3. **Live-Updating Replay Graphs & Isolated Motor/Transformer Replay**
+   * Added `/ws/replay` WebSocket endpoint (`backend/app/api/v1/ws.py`) and live `replay_tick` broadcasts (`backend/app/modules/replay/worker.py`).
+   * Updated `frontend/src/components/ReplayControlPanel.jsx` to subscribe to `/ws/replay` and render 4 live-updating charts (`Ambient Temperature & Temperature Deviation`, `Load Current`, `Line Voltage`, and `LSTM Autoencoder Reconstruction Error vs Frozen Threshold` with `X/96` warmup progress).
+   * Implemented isolated `start_motor_replay`, `ACTIVE_REPLAYS`, baseline snapshot restore, `_compute_rule_match_pct`, and `schedule_broadcast` (`backend/app/modules/motor/replay.py`, `routes/replay_route.py`, `ws.py`, `simulation.py`, `baseline.py`, `validity.py`).
+4. **Backend Stability & Timeout Fixes**
+   * Guarded `None` values for `reconstruction_error`, `threshold`, and `health_score` in `backend/app/modules/maintenance/service.py` to prevent `500` errors on `/api/v1/simulation/inject`, `/sequence`, and `/csv-upload`.
+   * Added `1.5s` timeout + fallback caching in `backend/app/integrations/weather/client.py` so `/api/v1/environment/summary` responds immediately when offline.
+   * Added shutdown cleanup for active motor simulation/replay workers in `backend/app/core/lifespan.py`.
+
+### Quick Run Commands (x86_64 Local)
+> **Note:** On **x86_64** (Python 3.11/3.12 or Docker), `torch` installs normally so the frozen Layer 2 LSTM-VAE (`lstm_vae_best.pt`) runs with `ML_MODE=auto`.
+
+**1. Backend (port `8000`)**
+```powershell
+cd backend
+pip install -r requirements.txt
+alembic upgrade head
+$env:SEED_DEMO_DATA="true"
+$env:ML_MODE="auto"
+python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+**2. Frontend (port `3000`, proxies `/api` and `/ws` to `8000`)**
+```powershell
+cd frontend
+npm ci
+npm run dev
+```
+
+**Or via Docker Compose:**
+```bash
+docker compose up --build
+```
+
+---
+
 ## 📸 Platform Screenshots
 
 ### 1. Home Landing Page

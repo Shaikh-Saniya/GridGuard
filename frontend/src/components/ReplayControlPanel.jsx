@@ -1,5 +1,16 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Gauge, Pause, Play, RotateCcw, SkipForward, Square } from 'lucide-react';
+import {
+  CartesianGrid,
+  Legend,
+  Line,
+  LineChart,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
 import { api } from '../services/api';
 
 const SPEED_FALLBACK = ['0.5x', '1x', '2x', '5x', 'fast'];
@@ -97,6 +108,95 @@ export default function ReplayControlPanel() {
       window.clearInterval(timer);
     };
   }, [refreshRun, runId]);
+
+  useEffect(() => {
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
+    const wsUrl = `${protocol}//${window.location.host}/ws/replay`;
+    let ws;
+    let closed = false;
+
+    const connect = () => {
+      if (closed) return;
+      try {
+        ws = new WebSocket(wsUrl);
+        ws.onmessage = (msgEvent) => {
+          try {
+            const msg = JSON.parse(msgEvent.data);
+            if (msg.type === 'replay_tick') {
+              setRun((prev) => ({
+                ...(prev || {}),
+                run_id: msg.run_id,
+                case_id: msg.case_id,
+                status: msg.status,
+                processed_readings: msg.processed_readings,
+                total_readings: msg.total_readings,
+                valid_readings: msg.valid_readings,
+              }));
+              setEvents((current) => {
+                if (current.some((e) => e.seq === msg.seq && (!msg.run_id || e.run_id === msg.run_id))) {
+                  return current;
+                }
+                return [
+                  ...current,
+                  {
+                    run_id: msg.run_id,
+                    seq: msg.seq,
+                    event_type: 'REPLAY_TICK',
+                    source_timestamp: msg.source_timestamp,
+                    layer_source: 'LAYER1,LAYER2,LAYER3',
+                    payload: msg.payload,
+                  },
+                ].sort((a, b) => a.seq - b.seq);
+              });
+            }
+          } catch {
+            // Ignore malformed WS payloads.
+          }
+        };
+      } catch {
+        // Fallback to REST polling.
+      }
+    };
+
+    connect();
+    return () => {
+      closed = true;
+      if (ws) ws.close();
+    };
+  }, []);
+
+  const chartPoints = useMemo(() => {
+    return events.slice(-120).map((event) => {
+      const values = event.payload?.source_values || {};
+      const layer2 = event.payload?.layer2 || {};
+      const rawTs = event.source_timestamp || event.processed_at || '';
+      const shortTime = rawTs ? rawTs.slice(5, 16).replace('T', ' ') : `#${event.seq}`;
+      const ati = values.ATI != null ? Number(values.ATI) : null;
+      const oti = values.OTI != null ? Number(values.OTI) : null;
+      const diff =
+        values.OTI_ATI_DIFF != null
+          ? Number(values.OTI_ATI_DIFF)
+          : oti != null && ati != null
+            ? Number((oti - ati).toFixed(2))
+            : null;
+      return {
+        seq: event.seq,
+        time: shortTime,
+        ambient: ati,
+        tempDev: diff,
+        current: values.CURRENT_AGG != null ? Number(values.CURRENT_AGG) : null,
+        voltage: values.VOLTAGE_AGG != null ? Number(values.VOLTAGE_AGG) : null,
+        score: layer2.overall_score != null ? Number(layer2.overall_score) : null,
+        threshold: layer2.threshold != null ? Number(layer2.threshold) : null,
+      };
+    });
+  }, [events]);
+
+  const scoredPoints = useMemo(() => chartPoints.filter((p) => p.score != null), [chartPoints]);
+  const activeThreshold = useMemo(() => {
+    const lastWithThreshold = [...chartPoints].reverse().find((p) => p.threshold != null);
+    return lastWithThreshold?.threshold ?? 1.2132;
+  }, [chartPoints]);
 
   const perform = async (action) => {
     if (!runId || working) return;
@@ -257,7 +357,95 @@ export default function ReplayControlPanel() {
           <div className="mt-2 h-2 overflow-hidden rounded-full bg-slate-800">
             <div className="h-full bg-violet-500 transition-all" style={{ width: `${progress}%` }} />
           </div>
-          {run.error_message && <p className="mt-2 text-xs text-red-300">{run.error_code}: {run.error_message}</p>}
+          {run.error_message && <p className="mt-2 text-xs text-red-300">{run.error_code ? `${run.error_code}: ` : ''}{run.error_message}</p>}
+        </div>
+      )}
+
+      {/* 4 Live-Updating Replay Charts */}
+      {chartPoints.length > 0 && (
+        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
+          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+            <div className="mb-2 flex items-center justify-between">
+              <h4 className="text-xs font-semibold text-white">Ambient Temperature &amp; Temperature Deviation (°C)</h4>
+              <span className="text-[11px] text-slate-400">{chartPoints.length} pts</span>
+            </div>
+            <div className="h-48">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartPoints}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 10 }} minTickGap={24} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 10 }} width={36} />
+                  <Tooltip contentStyle={{ backgroundColor: '#0f0c14', border: '1px solid rgba(255,255,255,0.1)', fontSize: 11 }} />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Line type="monotone" dataKey="ambient" name="Ambient (°C)" stroke="#f59e0b" dot={false} strokeWidth={2} isAnimationActive={false} />
+                  <Line type="monotone" dataKey="tempDev" name="Temp Deviation (°C)" stroke="#2dd4bf" dot={false} strokeWidth={2} isAnimationActive={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+            <div className="mb-2 flex items-center justify-between">
+              <h4 className="text-xs font-semibold text-white">Load Current (A)</h4>
+              <span className="text-[11px] text-slate-400">Warn 145 A · Crit 175 A</span>
+            </div>
+            <div className="h-48">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartPoints}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 10 }} minTickGap={24} />
+                  <YAxis tick={{ fill: '#94a3b8', fontSize: 10 }} width={36} />
+                  <Tooltip contentStyle={{ backgroundColor: '#0f0c14', border: '1px solid rgba(255,255,255,0.1)', fontSize: 11 }} />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Line type="monotone" dataKey="current" name="Current (A)" stroke="#60a5fa" dot={false} strokeWidth={2} isAnimationActive={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+            <div className="mb-2 flex items-center justify-between">
+              <h4 className="text-xs font-semibold text-white">Line Voltage (V)</h4>
+              <span className="text-[11px] text-slate-400">Band 220–255 V</span>
+            </div>
+            <div className="h-48">
+              <ResponsiveContainer width="100%" height="100%">
+                <LineChart data={chartPoints}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                  <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 10 }} minTickGap={24} />
+                  <YAxis domain={['auto', 'auto']} tick={{ fill: '#94a3b8', fontSize: 10 }} width={36} />
+                  <Tooltip contentStyle={{ backgroundColor: '#0f0c14', border: '1px solid rgba(255,255,255,0.1)', fontSize: 11 }} />
+                  <Legend wrapperStyle={{ fontSize: 11 }} />
+                  <Line type="monotone" dataKey="voltage" name="Voltage (V)" stroke="#a78bfa" dot={false} strokeWidth={2} isAnimationActive={false} />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+
+          <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
+            <div className="mb-2 flex items-center justify-between">
+              <h4 className="text-xs font-semibold text-white">LSTM Autoencoder Reconstruction Error vs Frozen Threshold</h4>
+              <span className="text-[11px] text-slate-400">Threshold {activeThreshold.toFixed(4)}</span>
+            </div>
+            <div className="h-48">
+              {scoredPoints.length > 0 ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <LineChart data={scoredPoints}>
+                    <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" />
+                    <XAxis dataKey="time" tick={{ fill: '#94a3b8', fontSize: 10 }} minTickGap={24} />
+                    <YAxis tick={{ fill: '#94a3b8', fontSize: 10 }} width={40} />
+                    <Tooltip contentStyle={{ backgroundColor: '#0f0c14', border: '1px solid rgba(255,255,255,0.1)', fontSize: 11 }} />
+                    <ReferenceLine y={activeThreshold} stroke="#f87171" strokeDasharray="4 4" />
+                    <Line type="monotone" dataKey="score" name="Reconstruction Error" stroke="#e879f9" dot={false} strokeWidth={2} isAnimationActive={false} />
+                  </LineChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="flex h-full items-center justify-center rounded-lg border border-dashed border-slate-700 px-4 text-center text-xs text-amber-300">
+                  Collecting valid history: {Math.min(96, run?.valid_readings || 0)}/96 observations required for first AI window
+                </div>
+              )}
+            </div>
+          </div>
         </div>
       )}
 

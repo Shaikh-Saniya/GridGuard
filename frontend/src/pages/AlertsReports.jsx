@@ -11,18 +11,32 @@ export default function AlertsReports({ onMenuClick }) {
   const [fromDate, setFromDate] = useState('');
   const [toDate, setToDate] = useState('');
   const [liveAlerts, setLiveAlerts] = useState(null);
+  const [alertsError, setAlertsError] = useState('');
   const [reportNotice, setReportNotice] = useState('');
 
   useEffect(() => {
-    if (sampleMode) return;
+    if (sampleMode) {
+      setAlertsError('');
+      return;
+    }
     let active = true;
-    api.getAlerts('TX-101')
-      .then((res) => { if (active) setLiveAlerts(Array.isArray(res) ? res : null); })
-      .catch(() => { if (active) setLiveAlerts(null); });
+    api.getAlerts()
+      .then((res) => {
+        if (active) {
+          setLiveAlerts(Array.isArray(res) ? res : []);
+          setAlertsError('');
+        }
+      })
+      .catch((err) => {
+        if (active) {
+          setLiveAlerts([]);
+          setAlertsError(err.message || 'Failed to load alerts from backend.');
+        }
+      });
     return () => { active = false; };
   }, [sampleMode]);
 
-  const activeAlertsList = (!sampleMode && liveAlerts) ? liveAlerts : alerts;
+  const activeAlertsList = sampleMode ? alerts : (liveAlerts ?? []);
   const openCount = activeAlertsList.filter((a) => !a.acknowledged).length;
 
   const filteredAlerts = activeAlertsList.filter((a) => {
@@ -74,13 +88,18 @@ export default function AlertsReports({ onMenuClick }) {
         titleAccent="Reports"
         subtitle="Every alert, with a 15-minute cooldown so the same alert never floods the list"
         onMenuClick={onMenuClick}
-        showSampleToggle={false}
         rightContent={
           <span className="px-3.5 py-1 rounded-full text-[12px] bg-white/[0.04] border border-white/15 text-[#E5E0EE] tabular-nums">
             {openCount} open
           </span>
         }
       />
+
+      {!sampleMode && alertsError && (
+        <div role="alert" className="gg-card border-l-4 border-red-500 p-4 text-sm text-red-200">
+          Backend alerts unavailable: {alertsError}
+        </div>
+      )}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
         {/* Left Column: Filterable Alerts List (8 cols) */}
