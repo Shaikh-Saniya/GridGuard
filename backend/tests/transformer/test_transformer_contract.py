@@ -71,19 +71,21 @@ def test_rule_status_uses_configured_layer1_ids_and_reports_ready_without_readin
         engine.dispose()
 
 
-def test_transformer_demo_runs_actual_25_case_pipeline():
+def test_transformer_demo_cases_come_from_archived_report_and_point_to_live_replay():
     cases = client.get("/api/v1/transformer/demo/cases")
     assert cases.status_code == 200
-    assert cases.json()["replay_supported"] is False
+    body = cases.json()
+    assert body["replay_supported"] is True
+    assert body["source"] == "ARCHIVED_DEMO_REPORT"
+    assert len(body["cases"]) == 25
+    assert {
+        item["case_id"] for item in body["cases"]
+    } == {f"CASE-{n:02d}" for n in range(1, 26)}
+
+    # The duplicate in-process 25-case runner endpoint must not exist; live CSV
+    # execution is served only by the authoritative /replay API.
     response = client.post("/api/v1/transformer/demo/run", json={})
-    assert response.status_code == 200
-    report = response.json()
-    assert report["execution_source"] == "ACTUAL_25_CASE_RUNNER"
-    assert report["database_scope"] == "ISOLATED_DEMO_DATABASE"
-    assert report["case_count"] == 25
-    assert report["summary"]["passed_cases"] == 25
-    assert report["summary"]["failed_cases"] == 0
-    assert report["all_passed"] is True
+    assert response.status_code in (404, 405)
 
 
 def test_transformer_overview_exposes_all_persisted_reading_values(tmp_path):

@@ -1,13 +1,15 @@
 import React, { useEffect, useState } from 'react';
 import { Activity, AlertTriangle, Clock3, Gauge, Thermometer, Zap } from 'lucide-react';
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import TopBar from '../components/layout/TopBar';
+import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useTransformer } from '../context/TransformerContext';
 import { api } from '../services/api';
 
 const formatValue = (value, digits = 1) => (
   value !== null && value !== undefined && value !== '' && Number.isFinite(Number(value))
     ? Number(value).toFixed(digits)
-    : 'N/A'
+    : 'Unavailable'
 );
 
 function Metric({ icon: Icon, label, value, detail, tone = 'purple' }) {
@@ -32,25 +34,64 @@ function Metric({ icon: Icon, label, value, detail, tone = 'purple' }) {
 
 export default function Dashboard({ onMenuClick }) {
   const { selectedTransformer, setSelectedTransformer } = useTransformer();
+  const replay = useActiveReplay();
   const [overview, setOverview] = useState(null);
   const [assets, setAssets] = useState([]);
+  const [summary, setSummary] = useState(null);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    if (replay?.activeRunId) {
+      setLoading(false);
+      setError(null);
+      return undefined;
+    }
     let active = true;
     let pending = false;
     const refresh = async () => {
       if (pending) return;
       pending = true;
       try {
-        const [overviewData, assetData] = await Promise.all([
+        const [overviewResult, assetResult, summaryResult] = await Promise.allSettled([
           api.getTransformerOverview(),
           api.getTransformerAssets(),
+          api.getDashboardSummary(selectedTransformer),
         ]);
         if (!active) return;
+        const overviewData = overviewResult.status === 'fulfilled' ? overviewResult.value : null;
+        const assetData = assetResult.status === 'fulfilled' ? assetResult.value : null;
+        const summaryData = summaryResult.status === 'fulfilled' ? summaryResult.value : null;
         setOverview(overviewData);
-        setAssets(assetData.assets || []);
+        setAssets(assetData?.assets || overviewData?.assets || []);
+        setSummary(summaryData);
+        if (!overviewData && summaryData) {
+          setOverview({
+            asset_count: 1,
+            active_incident_count: summaryData.active_alerts_count || 0,
+            source: 'Dashboard summary',
+            assets: [{
+              asset_id: summaryData.transformer_id,
+              name: summaryData.transformer_name,
+              status: summaryData.status,
+              health_score: summaryData.health_score,
+              risk_score: null,
+              thermal_stress_index: summaryData.thermal_stress_index,
+              thermal_stress_level: summaryData.thermal_stress_level,
+              latest_reading: {
+                timestamp: summaryData.last_updated,
+                temperature: summaryData.temperature,
+                ambient_temperature: null,
+                vibration: summaryData.vibration,
+                humidity: summaryData.humidity,
+                current: summaryData.load_current,
+                voltage: summaryData.voltage,
+                source: 'Backend dashboard summary',
+              },
+              active_incidents: [],
+            }],
+          });
+        }
         setError(null);
       } catch (err) {
         if (active) setError(err.message || 'Backend unavailable');
@@ -67,16 +108,62 @@ export default function Dashboard({ onMenuClick }) {
       active = false;
       window.clearInterval(timer);
     };
-  }, []);
+  }, [replay?.activeRunId, selectedTransformer]);
 
-  const asset = overview?.assets?.find((item) => item.asset_id === selectedTransformer)
+  const replayAsset = replay?.activeRunId && replay?.derived
+    ? {
+        asset_id: 'TX-101',
+        name: 'Main Substation Transformer',
+        location: 'North Substation - Bay 4',
+        status: replay.derived.status,
+        health_score: replay.derived.healthScore,
+        risk_score: replay.derived.riskScore,
+        thermal_stress_index: replay.derived.thermalStressIndex,
+        thermal_stress_level: replay.derived.thermalStressLevel,
+        layer2_score: replay.derived.l2Score,
+        layer2_threshold: replay.derived.l2Thresh,
+        case_id: replay.activeCaseId,
+        replay_status: replay.status,
+        latest_reading: {
+          timestamp: replay.derived.validPoints[replay.derived.validPoints.length - 1]?.timestamp,
+          temperature: replay.derived.oti,
+          ambient_temperature: replay.derived.ati,
+          current: replay.derived.current,
+          voltage: replay.derived.voltage,
+          load: replay.derived.current,
+          power_factor: 0.95,
+          source: `REPLAY · ${replay.activeCaseId}`,
+        },
+        active_incidents: replay.derived.activeIncidents.map((inc) => ({
+          incident_id: inc.unified_incident_id,
+          status: inc.status,
+          severity: inc.severity,
+          updated_at: new Date().toISOString(),
+        })),
+      }
+    : null;
+
+  const asset = replayAsset
+    || overview?.assets?.find((item) => item.asset_id === selectedTransformer)
     || overview?.assets?.[0];
+  const displayAssets = replayAsset
+    ? [replayAsset, ...assets.filter((item) => item.asset_id !== replayAsset.asset_id)]
+    : assets;
   const reading = asset?.latest_reading;
   const incidents = asset?.active_incidents || [];
   const counts = {
     critical: incidents.filter((item) => item.severity === 'CRITICAL').length,
     warning: incidents.filter((item) => item.severity === 'WARNING').length,
   };
+  const healthTrend = replayAsset
+    ? replay.derived?.validPoints?.slice(-40).map((pt) => ({
+        time: pt.timestamp ? new Date(pt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '',
+        health: replay.derived.healthScore ?? asset.health_score,
+      })) || []
+    : (summary?.health_trend || []).map((pt) => ({
+        time: pt.date_label || new Date(pt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+        health: Number(pt.health_score),
+      }));
 
   return (
     <div className="space-y-6">
@@ -110,16 +197,22 @@ export default function Dashboard({ onMenuClick }) {
       ) : (
         <>
           <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-            <Metric icon={Gauge} label="Transformer assets" value={overview.asset_count} detail="Persisted asset records" />
+            <Metric
+              icon={Gauge}
+              label="Health score"
+              value={asset.health_score != null ? `${formatValue(asset.health_score)} / 100` : `${overview?.asset_count ?? 'N/A'} assets`}
+              detail={asset.case_id ? `Replay ${asset.case_id} · ${asset.replay_status}` : 'Persisted asset records'}
+              tone={asset.health_score != null && asset.health_score < 60 ? 'red' : asset.health_score != null && asset.health_score < 80 ? 'amber' : 'green'}
+            />
             <Metric
               icon={Activity}
-              label="Active incidents"
-              value={overview.active_incident_count}
-              detail="Persisted Layer 3 incidents"
-              tone={overview.active_incident_count ? 'amber' : 'green'}
+              label="Thermal stress"
+              value={asset.thermal_stress_index != null ? `${formatValue(asset.thermal_stress_index, 2)} · ${asset.thermal_stress_level}` : `${overview?.active_incident_count ?? 0} incidents`}
+              detail={asset.layer2_score != null ? `Layer 2 error ${formatValue(asset.layer2_score, 4)} / ${formatValue(asset.layer2_threshold, 4)}` : 'Persisted Layer 3 incidents'}
+              tone={asset.thermal_stress_index >= 0.67 ? 'red' : asset.thermal_stress_index >= 0.34 ? 'amber' : 'green'}
             />
-            <Metric icon={AlertTriangle} label="Critical incidents" value={counts.critical} detail="Current incident severity" tone="red" />
-            <Metric icon={Clock3} label="Warning incidents" value={counts.warning} detail="Current incident severity" tone="amber" />
+            <Metric icon={AlertTriangle} label="Critical incidents" value={counts.critical} detail="Active Layer 3 severity" tone="red" />
+            <Metric icon={Clock3} label="Warning incidents" value={counts.warning} detail="Active Layer 3 severity" tone="amber" />
           </div>
 
           <section className="grid grid-cols-1 gap-4 xl:grid-cols-[1.4fr_1fr]">
@@ -136,16 +229,14 @@ export default function Dashboard({ onMenuClick }) {
                   onChange={(event) => setSelectedTransformer(event.target.value)}
                   className="rounded-lg border border-violet-400/20 bg-black/50 px-3 py-2 text-xs text-white"
                 >
-                  {assets.map((item) => (
+                  {displayAssets.map((item) => (
                     <option key={item.asset_id} value={item.asset_id}>{item.asset_id}</option>
                   ))}
                 </select>
               </div>
-              <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-8">
+              <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
                 <Metric icon={Thermometer} label="Temperature" value={`${formatValue(reading?.temperature)} °C`} detail="Latest reading" />
                 <Metric icon={Thermometer} label="Ambient" value={`${formatValue(reading?.ambient_temperature)} °C`} detail="Latest reading" />
-                <Metric icon={Activity} label="Humidity" value={`${formatValue(reading?.humidity)} %`} detail="Latest reading" />
-                <Metric icon={Activity} label="Vibration" value={`${formatValue(reading?.vibration, 2)} mm/s`} detail="Latest reading" />
                 <Metric icon={Zap} label="Current" value={`${formatValue(reading?.current)} A`} detail="Latest reading" />
                 <Metric icon={Zap} label="Voltage" value={`${formatValue(reading?.voltage)} V`} detail="Latest reading" />
                 <Metric icon={Zap} label="Load" value={formatValue(reading?.load)} detail="As received" />
@@ -192,15 +283,51 @@ export default function Dashboard({ onMenuClick }) {
           </section>
 
           <section className="gg-card p-5">
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <p className="text-sm font-medium text-white">Health score trend</p>
+                <p className="mt-1 text-[11px] text-slate-500">Backend health history for the selected replay or transformer</p>
+              </div>
+              <span className="text-[11px] text-slate-500">Live updates</span>
+            </div>
+            <div className="h-64 w-full">
+              {healthTrend.length ? (
+                <ResponsiveContainer width="100%" height="100%">
+                  <AreaChart data={healthTrend} margin={{ top: 8, right: 12, left: -24, bottom: 0 }}>
+                    <defs>
+                      <linearGradient id="dashboardHealthArea" x1="0" y1="0" x2="0" y2="1">
+                        <stop offset="5%" stopColor="#C8A6DC" stopOpacity={0.38} />
+                        <stop offset="95%" stopColor="#C8A6DC" stopOpacity={0.02} />
+                      </linearGradient>
+                    </defs>
+                    <CartesianGrid stroke="rgba(255,255,255,0.06)" vertical={false} />
+                    <XAxis dataKey="time" stroke="#7B7587" fontSize={10} tickLine={false} minTickGap={28} />
+                    <YAxis domain={[0, 100]} stroke="#7B7587" fontSize={10} tickLine={false} axisLine={false} />
+                    <Tooltip
+                      contentStyle={{ background: '#17131D', border: '1px solid rgba(200,166,220,.25)', borderRadius: 10, fontSize: 12 }}
+                      formatter={(value) => [`${Number(value).toFixed(1)}%`, 'Health']}
+                    />
+                    <Area type="monotone" dataKey="health" stroke="#C8A6DC" strokeWidth={2.5} fill="url(#dashboardHealthArea)" />
+                  </AreaChart>
+                </ResponsiveContainer>
+              ) : (
+                <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-white/[0.08] text-sm text-slate-500">
+                  Health trend is unavailable from the backend.
+                </div>
+              )}
+            </div>
+          </section>
+
+          <section className="gg-card p-5">
             <div className="flex flex-wrap items-end justify-between gap-2">
               <div>
                 <h2 className="font-bold text-white">Transformer assets</h2>
                 <p className="mt-1 text-xs text-slate-500">Backend asset metadata and latest reading availability</p>
               </div>
-              <span className="text-[11px] text-slate-500">Backend source: {overview.source}</span>
+              <span className="text-[11px] text-slate-500">Backend source: {overview?.source || (replay?.activeRunId ? 'Replay snapshot' : 'Backend')}</span>
             </div>
             <div className="mt-4 grid grid-cols-1 gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {assets.map((item) => (
+              {displayAssets.map((item) => (
                 <button
                   key={item.asset_id}
                   onClick={() => setSelectedTransformer(item.asset_id)}
@@ -213,7 +340,7 @@ export default function Dashboard({ onMenuClick }) {
                   <div className="flex justify-between gap-3">
                     <span className="font-semibold text-white">{item.asset_id}</span>
                     <span className="text-xs text-slate-400">
-                      {overview.assets.find((entry) => entry.asset_id === item.asset_id)?.latest_reading
+                      {overview?.assets?.find((entry) => entry.asset_id === item.asset_id)?.latest_reading
                         ? 'Telemetry present'
                         : 'No telemetry'}
                     </span>

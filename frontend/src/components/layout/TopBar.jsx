@@ -1,6 +1,7 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Bell, Menu } from 'lucide-react';
+import { Bell, Menu, Square } from 'lucide-react';
+import { useActiveReplay } from '../../context/ActiveReplayContext';
 import { useSampleData } from '../../context/SampleDataContext';
 
 export default function TopBar({
@@ -14,10 +15,31 @@ export default function TopBar({
 }) {
   const navigate = useNavigate();
   const { sampleMode, setSampleMode, alerts } = useSampleData();
+  const replay = useActiveReplay();
   const openAlertsCount = alerts.filter((a) => !a.acknowledged).length;
 
   return (
-    <header className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+    <header className="space-y-3 mb-6">
+      {replay?.activeRunId && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-violet-400/35 bg-violet-500/15 px-4 py-2 text-xs text-violet-100">
+          <span>
+            Replay: <strong>{replay.activeCaseId}</strong> — {replay.currentIndex}/{replay.totalReadings}
+            {['COMPLETED', 'STOPPED', 'FAILED', 'FAILED(worker_lost)'].includes(String(replay.status || '').toUpperCase()) && (
+              <span className="ml-2 text-violet-300/80">last completed results retained</span>
+            )}
+          </span>
+          {!['COMPLETED', 'STOPPED', 'FAILED', 'FAILED(worker_lost)'].includes(String(replay.status || '').toUpperCase()) && (
+            <button
+              type="button"
+              onClick={() => replay.stopActiveRun()}
+              className="inline-flex items-center gap-1.5 rounded-full border border-red-400/40 bg-red-500/20 px-3 py-1 text-[11px] font-medium text-red-200 hover:bg-red-500/30 cursor-pointer"
+            >
+              <Square className="h-3 w-3" /> Stop
+            </button>
+          )}
+        </div>
+      )}
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
       <div className="flex items-start gap-3">
         {onMenuClick && (
           <button
@@ -70,6 +92,7 @@ export default function TopBar({
             )}
           </button>
         )}
+      </div>
       </div>
     </header>
   );

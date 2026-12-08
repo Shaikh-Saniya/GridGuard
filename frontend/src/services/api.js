@@ -53,12 +53,13 @@ export const api = {
   getTransformerIncidents: () => fetchJson('/transformer/incidents'),
   getTransformerIncident: (incidentId) => fetchJson(`/transformer/incidents/${encodeURIComponent(incidentId)}`),
   getTransformerDemoCases: () => fetchJson('/transformer/demo/cases'),
-  startTransformerDemo: (payload) => fetchJson('/transformer/demo/run', { method: 'POST', body: JSON.stringify(payload || {}) }),
   getTransformerLayer2History: (transformerId, limit = 96) =>
     fetchJson(`/transformer/layer2/history?limit=${limit}${transformerId ? `&transformer_id=${encodeURIComponent(transformerId)}` : ''}`),
 
   // Transformer replay
   getReplayCases: () => fetchJson('/replay/cases'),
+  getActiveReplay: (deviceId = 'T1') =>
+    fetchJson(`/replay/active?device_id=${encodeURIComponent(deviceId)}`),
   startReplay: (payload) => fetchJson('/replay/start', { method: 'POST', body: JSON.stringify(payload) }),
   getReplayStatus: (runId) => fetchJson(`/replay/${encodeURIComponent(runId)}/status`),
   getReplayEvents: (runId, afterSeq = 0) =>

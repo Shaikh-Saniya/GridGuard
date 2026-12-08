@@ -72,3 +72,109 @@ def reset_frozen_layer2_device(device_id: str) -> None:
     with _RUNTIME_LOCK:
         runtime = get_frozen_layer2_runtime()
         runtime.buffers.pop(device_id, None)
+
+
+@lru_cache(maxsize=1)
+def _reference_window():
+    """Last 95 readings of the approved normal baseline (cold-start context)."""
+    import csv
+    import json
+
+    import numpy as np
+
+    from gridguard_lstm_vae import config as C
+
+    normal_cases_path = _REPO_ROOT / "baseline_precheck" / "normal_cases.json"
+    payload = json.loads(normal_cases_path.read_text(encoding="utf-8"))
+    cases = payload.get("cases") or []
+    case = next((item for item in cases if item.get("case_id") == "CASE-01"), cases[0])
+    partition = str(case["source_partition"])
+    model_ready = (
+        _ML_PKG_ROOT
+        / "layer2"
+        / "gridguard_layer2"
+        / "backend"
+        / "data"
+        / "processed"
+        / "model_ready"
+    )
+    start = str(case["source_start"])
+    end = str(case["source_end"])
+    rows: list[list[float]] = []
+    with open(model_ready / f"{partition}.csv", "r", encoding="utf-8-sig", newline="") as handle:
+        for row in csv.DictReader(handle):
+            timestamp = str(row.get("DeviceTimeStamp") or "")
+            if start <= timestamp <= end:
+                rows.append([float(row[column]) for column in C.FEATURE_COLUMNS])
+    return np.asarray(rows[-95:], dtype=np.float32)
+
+
+def evaluate_frozen_layer2_bootstrap(
+    *,
+    ati: float | None,
+    oti: float | None,
+    current_agg: float | None,
+    voltage_agg: float | None,
+    oti_ati_diff: float | None = None,
+) -> dict[str, Any]:
+    """Score one reading with the frozen model using the approved normal window as context.
+
+    This is a cold-start estimate only. It never changes the frozen checkpoint,
+    scaler or threshold, and it is used solely while the stateful runtime is
+    still warming up (fewer than 96 readings for the device).
+    """
+    try:
+        import numpy as np
+        import torch
+
+        from gridguard_lstm_vae import config as C
+
+        runtime = get_frozen_layer2_runtime()
+        if not runtime.ready:
+            return {"overall_score": None, "inference_status": "unavailable", "layer2_available": False}
+
+        difference = (
+            float(oti) - float(ati)
+            if oti is not None and ati is not None
+            else oti_ati_diff
+        )
+        current = np.asarray(
+            [ati, oti, difference, current_agg, voltage_agg], dtype=np.float32
+        )
+        reference = _reference_window()
+        window = np.vstack([reference, current[None, :]])
+        means = np.asarray(runtime.scaler["mean"], dtype=np.float32)
+        stds = np.asarray(runtime.scaler["scale"], dtype=np.float32)
+        scaled = ((window - means) / stds).astype(np.float32)
+        with _RUNTIME_LOCK:
+            tensor = torch.from_numpy(np.ascontiguousarray(scaled)).unsqueeze(0).to(runtime.device)
+            with torch.no_grad():
+                reconstructed, _, _ = runtime.model(tensor, sample=False)
+        reconstructed = reconstructed.cpu().numpy()[0]
+        squared_error = (scaled.astype(np.float64) - reconstructed.astype(np.float64)) ** 2
+        score = float(squared_error.mean())
+        feature_errors = {
+            feature: float(squared_error[:, index].mean())
+            for index, feature in enumerate(C.FEATURE_COLUMNS)
+        }
+        threshold = float(runtime.threshold_value)
+        return {
+            "overall_score": score,
+            "feature_errors": feature_errors,
+            "threshold": threshold,
+            "inference_status": "ok",
+            "anomaly_status": (
+                "exceedance_pending_confirmation" if score > threshold else "normal"
+            ),
+            "layer2_available": True,
+            "model_version": runtime.model_version,
+            "threshold_version": runtime.threshold_version,
+            "detail": {"bootstrap": True, "reference_rows": int(reference.shape[0])},
+        }
+    except Exception as exc:  # noqa: BLE001
+        return {
+            "overall_score": None,
+            "inference_status": "unavailable",
+            "layer2_available": False,
+            "error": str(exc),
+        }

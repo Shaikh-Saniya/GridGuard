@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Check, X } from 'lucide-react';
 import TopBar from '../components/layout/TopBar';
+import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
 
@@ -16,6 +17,7 @@ export default function PredictiveMaintenance({ onMenuClick }) {
     scheduledInspection,
     setScheduledInspection,
   } = useSampleData();
+  const replay = useActiveReplay();
 
   const [liveData, setLiveData] = useState(null);
   const [liveError, setLiveError] = useState('');
@@ -35,27 +37,60 @@ export default function PredictiveMaintenance({ onMenuClick }) {
       setLiveError('Predictive maintenance API currently evaluates Transformer assets.');
       return;
     }
+    if (replay?.activeRunId) {
+      setLiveError('');
+      return undefined;
+    }
     let active = true;
-    api.getMaintenanceRecommendations(selectedAssetId)
-      .then((res) => {
-        if (active) {
-          setLiveData(res);
-          setLiveError('');
-        }
-      })
-      .catch((err) => {
-        if (active) {
-          setLiveData(null);
-          setLiveError(err.message || 'Maintenance data unavailable from backend.');
-        }
-      });
-    return () => { active = false; };
-  }, [sampleMode, selectedAsset.type, selectedAssetId]);
+    const load = () => {
+      api.getMaintenanceRecommendations(selectedAssetId)
+        .then((res) => {
+          if (active) {
+            setLiveData(res);
+            setLiveError('');
+          }
+        })
+        .catch((err) => {
+          if (active) {
+            setLiveData(null);
+            setLiveError(err.message || 'Maintenance data unavailable from backend.');
+          }
+        });
+    };
+    load();
+    const timer = window.setInterval(load, 5000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [replay?.activeRunId, sampleMode, selectedAsset.type, selectedAssetId]);
 
-  const activeLive = sampleMode ? null : liveData;
+  const replayMaintenance = !sampleMode && replay?.activeRunId && replay?.derived && selectedAsset.type === 'Transformer'
+    ? {
+        risk_score: replay.derived.riskScore,
+        health_score: replay.derived.healthScore,
+        risk_category: replay.derived.riskCategory,
+        reasons: replay.derived.activeAlerts.length
+          ? replay.derived.activeAlerts.map((a) => a.message)
+          : [`Replay ${replay.activeCaseId}: parameters within nominal limits.`],
+        recommended_actions: replay.derived.riskCategory === 'CRITICAL' || replay.derived.riskCategory === 'HIGH'
+          ? ['Inspect transformer thermal and cooling conditions.', 'Review active replay alerts and Layer 3 incidents.']
+          : ['Continue standard routine telemetry monitoring.'],
+        suggested_timeframe: replay.derived.riskCategory === 'CRITICAL'
+          ? 'Immediate (Within 24 Hours)'
+          : replay.derived.riskCategory === 'HIGH'
+            ? 'Within 3 Days'
+            : replay.derived.riskCategory === 'MEDIUM'
+              ? 'Within 7 Days'
+              : 'Routine (Next 30 Days)',
+      }
+    : null;
+  const activeLive = sampleMode ? null : (replayMaintenance || liveData);
   const riskPct = sampleMode ? (selectedAsset.risk ?? 80) : (activeLive?.risk_score ?? 0);
   const healthScore = sampleMode ? (selectedAsset.healthScore ?? 20) : (activeLive?.health_score ?? 0);
-  const statusLabel = riskPct >= 70 ? 'Critical' : riskPct >= 40 ? 'High' : riskPct >= 20 ? 'Medium' : 'Low';
+  const statusLabel = activeLive?.risk_category
+    ? activeLive.risk_category.charAt(0) + activeLive.risk_category.slice(1).toLowerCase()
+    : (riskPct >= 70 ? 'Critical' : riskPct >= 40 ? 'High' : riskPct >= 20 ? 'Medium' : 'Low');
   const displayedActions = sampleMode
     ? maintenanceActions
     : (activeLive?.recommended_actions || []).map((label, idx) => {

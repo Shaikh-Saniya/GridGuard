@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import TopBar from '../components/layout/TopBar';
-import ReplayControlPanel from '../components/ReplayControlPanel';
+import { useActiveReplay } from '../context/ActiveReplayContext';
 import { api } from '../services/api';
 
 const severityStyle = {
@@ -12,13 +12,12 @@ const severityStyle = {
 };
 
 export default function TransformerDemo({ onMenuClick }) {
+  const replay = useActiveReplay();
   const [cases, setCases] = useState([]);
   const [health, setHealth] = useState(null);
   const [rules, setRules] = useState([]);
   const [model, setModel] = useState(null);
   const [incidents, setIncidents] = useState([]);
-  const [runReport, setRunReport] = useState(null);
-  const [running, setRunning] = useState(false);
   const [error, setError] = useState(null);
 
   const loadSnapshot = async () => {
@@ -44,35 +43,37 @@ export default function TransformerDemo({ onMenuClick }) {
       .then((data) => setCases(data.cases || []))
       .catch((err) => setError(err.message || 'Backend unavailable'));
     loadSnapshot();
+    const timer = window.setInterval(loadSnapshot, 4000);
+    return () => window.clearInterval(timer);
   }, []);
 
-  const runDemo = async () => {
-    setRunning(true);
-    setError(null);
-    try {
-      const report = await api.startTransformerDemo({});
-      setRunReport(report);
-    } catch (err) {
-      setError(err.message || 'Transformer demo failed');
-    } finally {
-      setRunning(false);
-    }
-  };
-
   const status = health?.transformer_status || 'NOT_CONNECTED';
-  const displayedCases = runReport?.cases || cases;
+  const displayedCases = cases;
 
   return (
     <div className="space-y-5">
       <TopBar
         titleWhite="Three-Layer"
         titleAccent="Analysis"
-        subtitle="Layer 1 rules, frozen Layer 2 LSTM-VAE status, Layer 3 incidents, and 25-case runner"
+        subtitle="Layer 1 rules, frozen Layer 2 LSTM-VAE status, and Layer 3 incidents from active Simulation & Replay"
         onMenuClick={onMenuClick}
         showSampleToggle={false}
       />
 
-      <ReplayControlPanel />
+      {(replay?.activeRunId || health?.case_id) && (
+        <section className="gg-card border border-violet-500/25 p-4 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-300">
+          <span>
+            Active replay source: <strong className="text-white">{replay?.activeCaseId || health?.case_id}</strong>
+            {' '}· Run <span className="text-slate-400">{replay?.activeRunId || health?.run_id}</span>
+            {' '}· Status <span className="text-violet-300">{replay?.status || health?.replay_status}</span>
+          </span>
+          {replay?.activeRunId && (
+            <span className="text-slate-400 tabular-nums">
+              {replay.currentIndex} / {replay.totalReadings} readings
+            </span>
+          )}
+        </section>
+      )}
 
       {error && (
         <div role="alert" className="gg-card border-l-4 border-red-500 p-4 text-sm text-red-300">
@@ -81,21 +82,14 @@ export default function TransformerDemo({ onMenuClick }) {
       )}
 
       <section className="gg-card border border-amber-500/25 p-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <div>
-            <h3 className="font-semibold text-amber-300">Transformer 25-case demonstration</h3>
-            <p className="mt-1 text-xs text-[#8E8999]">
-              Runs Layer 1, frozen Layer 2, and Layer 3 against an isolated database.
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={runDemo}
-            disabled={running}
-            className="rounded-full px-4 py-2 text-xs font-semibold gg-btn-primary cursor-pointer disabled:opacity-50"
-          >
-            {running ? 'Running 25 cases…' : 'Run all 25 cases'}
-          </button>
+        <div>
+          <h3 className="font-semibold text-amber-300">25-case verification matrix (archived scenario results)</h3>
+          <p className="mt-1 text-xs text-[#8E8999]">
+            These results were produced by the offline 25-case scenario runner and stored in
+            <code className="mx-1 rounded bg-black/40 px-1">baseline_precheck/phase6_25_case_demo.json</code>.
+            The values below are therefore read-only reference evidence. To execute a case against the
+            live pipeline, open <strong className="text-white">Simulation &amp; Replay</strong> and start a replay.
+          </p>
         </div>
       </section>
 

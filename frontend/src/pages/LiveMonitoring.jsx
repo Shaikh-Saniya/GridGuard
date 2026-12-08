@@ -12,6 +12,7 @@ import { Radio, Zap } from 'lucide-react';
 import TopBar from '../components/layout/TopBar';
 import Transformer3DView from '../components/visualization/Transformer3DView';
 import Motor3DView from '../components/visualization/Motor3DView';
+import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
 import { motorApi } from '../services/motor_api';
@@ -25,6 +26,7 @@ export default function LiveMonitoring({ onMenuClick }) {
     setSelectedAssetId,
     simulateTelemetryTick,
   } = useSampleData();
+  const replay = useActiveReplay();
 
   const [viewMode, setViewMode] = useState('single'); // 'single' | 'dual'
   const [appendedPoints, setAppendedPoints] = useState({});
@@ -39,7 +41,32 @@ export default function LiveMonitoring({ onMenuClick }) {
     if (!sampleMode) setViewMode('single');
   }, [sampleMode]);
 
+  useEffect(() => {
+    const handleSimulationResult = (event) => {
+      const result = event.detail;
+      if (!result || (result.transformerId && result.transformerId !== selectedAssetId)) return;
+      setLiveReadings((previous) => ({
+        ...(previous || {}),
+        temperature: result.temperature,
+        load_current: result.current,
+        voltage: result.voltage,
+        health_score: result.healthScore,
+        status: result.healthStatus,
+        thermal_stress_index: result.thermalStressIndex,
+      }));
+    };
+    window.addEventListener('gridguard:simulation-result', handleSimulationResult);
+    return () => window.removeEventListener('gridguard:simulation-result', handleSimulationResult);
+  }, [selectedAssetId]);
+
   const baseSeries = React.useMemo(() => {
+    if (!sampleMode && replay?.activeRunId && replay?.derived && selectedAsset.type === 'Transformer') {
+      return replay.derived.validPoints.slice(-12).map((pt) => ({
+        time: new Date(pt.timestamp).toLocaleTimeString([], { minute: '2-digit', second: '2-digit' }),
+        temp: pt.oti,
+        vib: 0,
+      }));
+    }
     if (!sampleMode) {
       return [...liveHistory].reverse().map((reading) => ({
         time: new Date(reading.timestamp).toLocaleTimeString([], { minute: '2-digit', second: '2-digit' }),
@@ -54,7 +81,7 @@ export default function LiveMonitoring({ onMenuClick }) {
       temp: Number((baseTemp + Math.sin(idx * 0.6) * 0.8).toFixed(1)),
       vib: Number(Math.max(0.1, baseVib + Math.cos(idx * 0.7) * 0.12).toFixed(2)),
     }));
-  }, [liveHistory, sampleMode, selectedAsset.type, selectedAssetId, selectedAsset.temperature, selectedAsset.vibration]);
+  }, [liveHistory, replay?.activeRunId, replay?.derived, sampleMode, selectedAsset.type, selectedAssetId, selectedAsset.temperature, selectedAsset.vibration]);
 
   const streamPoints = sampleMode
     ? [...baseSeries, ...(appendedPoints[selectedAssetId] || [])].slice(-12)
@@ -64,6 +91,21 @@ export default function LiveMonitoring({ onMenuClick }) {
     if (sampleMode) {
       setLiveReadings(null);
       setLiveHistory([]);
+      setLiveError('');
+      return undefined;
+    }
+    if (replay?.activeRunId && selectedAsset.type === 'Transformer') {
+      if (replay.derived) {
+        setLiveReadings({
+          temperature: replay.derived.oti,
+          ambient_temperature: replay.derived.ati,
+          load_current: replay.derived.current,
+          voltage: replay.derived.voltage,
+          thermal_stress_index: replay.derived.thermalStressIndex,
+          health_score: replay.derived.healthScore,
+          status: replay.derived.status,
+        });
+      }
       setLiveError('');
       return undefined;
     }
@@ -119,7 +161,7 @@ export default function LiveMonitoring({ onMenuClick }) {
       active = false;
       window.clearInterval(timer);
     };
-  }, [sampleMode, selectedAssetId, selectedAsset.type]);
+  }, [replay?.activeRunId, replay?.derived, sampleMode, selectedAssetId, selectedAsset.type]);
 
   const activeLive = sampleMode ? null : liveReadings;
   const activeTemp = sampleMode ? selectedAsset.temperature : activeLive?.temperature ?? null;
@@ -297,6 +339,8 @@ export default function LiveMonitoring({ onMenuClick }) {
               voltage={activeVoltage}
               humidity={activeHumidity}
               status={sampleMode ? selectedAsset.status : activeLive?.status || 'UNKNOWN'}
+              healthScore={sampleMode ? null : activeLive?.health_score ?? null}
+              thermalStressIndex={activeStress}
             />
           </div>
           <div className="lg:col-span-4 gg-card p-5 flex flex-col justify-between">

@@ -12,6 +12,14 @@ function getThermalColor(temp) {
   } else {
     c.lerpColors(new THREE.Color('#d9a75a'), new THREE.Color('#e5808a'), (t - 0.45) / 0.55);
   }
+
+  function getThermalColorFromStress(stress) {
+    const c = new THREE.Color();
+    if (stress == null) return new THREE.Color('#9C96A8');
+    if (stress < 0.34) return c.set('#6fcf97');
+    if (stress < 0.67) return c.set('#d9a75a');
+    return c.set('#e5808a');
+  }
   return c;
 }
 
@@ -23,6 +31,8 @@ export default function Transformer3DView({
   voltage = null,
   humidity = null,
   status = 'UNKNOWN',
+  healthScore = null,
+  thermalStressIndex = null,
   compact = false,
 }) {
   const mountRef = useRef(null);
@@ -40,6 +50,10 @@ export default function Transformer3DView({
     voltage,
     humidity,
     status,
+    healthScore,
+    thermalStressIndex,
+    healthScore,
+    thermalStressIndex,
     thermalMode,
     cutaway,
     exploded,
@@ -54,12 +68,14 @@ export default function Transformer3DView({
       voltage,
       humidity,
       status,
+      healthScore,
+      thermalStressIndex,
       thermalMode,
       cutaway,
       exploded,
       autoRotate,
     };
-  }, [temperature, vibration, current, voltage, humidity, status, thermalMode, cutaway, exploded, autoRotate]);
+  }, [temperature, vibration, current, voltage, humidity, status, healthScore, thermalStressIndex, thermalMode, cutaway, exploded, autoRotate]);
 
   const cameraResetRef = useRef(null);
 
@@ -410,7 +426,9 @@ export default function Transformer3DView({
       controls.update();
 
       // Thermal color mapping
-      const thermCol = getThermalColor(state.temperature);
+      const thermCol = state.thermalStressIndex != null
+        ? getThermalColorFromStress(Number(state.thermalStressIndex))
+        : getThermalColor(state.temperature);
       if (state.thermalMode) {
         tankMat.emissive.copy(thermCol);
         tankMat.emissiveIntensity = THREE.MathUtils.clamp((state.temperature - 35) / 55, 0.06, 0.42);
@@ -440,7 +458,10 @@ export default function Transformer3DView({
       conservatorGroup.position.y = THREE.MathUtils.lerp(conservatorGroup.position.y, 0.72 * exp, 0.08);
 
       // Phase beacons
-      const isCrit = state.status === 'Critical' || state.temperature > 60;
+      const isCrit =
+        String(state.status || '').toUpperCase() === 'CRITICAL'
+        || Number(state.healthScore) < 60
+        || Number(state.thermalStressIndex) >= 0.67;
       beaconMats.forEach((bm, idx) => {
         if (isCrit && idx !== 1) {
           bm.color.set('#e5808a');
@@ -490,7 +511,11 @@ export default function Transformer3DView({
   }, []);
 
   const activeInfo = hoveredPart || selectedPart;
-  const isCritical = status === 'Critical' || (temperature != null && temperature > 60);
+  const normalizedStatus = String(status || '').toUpperCase();
+  const isCritical =
+    normalizedStatus === 'CRITICAL'
+    || (healthScore != null && Number(healthScore) < 60)
+    || (thermalStressIndex != null && Number(thermalStressIndex) >= 0.67);
 
   return (
     <div className="gg-card overflow-hidden flex flex-col">
@@ -582,6 +607,16 @@ export default function Transformer3DView({
             <span className="text-[#8E8999]">Load </span>
             <span className="text-[#C8A6DC] font-medium">
               {current == null ? '--' : `${current} A`} · {voltage == null ? '--' : `${voltage} V`}
+            </span>
+          </div>
+          <div className="px-3 py-1.5 rounded-xl bg-[#120F16]/85 backdrop-blur-md border border-white/10 text-[11.5px]">
+            <span className="text-[#8E8999]">Health </span>
+            <span className="text-white font-medium">{healthScore == null ? '--' : `${healthScore}%`}</span>
+          </div>
+          <div className="px-3 py-1.5 rounded-xl bg-[#120F16]/85 backdrop-blur-md border border-white/10 text-[11.5px]">
+            <span className="text-[#8E8999]">Thermal stress </span>
+            <span className="font-medium" style={{ color: thermalStressIndex >= 0.67 ? '#E5808A' : thermalStressIndex >= 0.34 ? '#D9A75A' : '#6FCF97' }}>
+              {thermalStressIndex == null ? '--' : Number(thermalStressIndex).toFixed(2)}
             </span>
           </div>
         </div>

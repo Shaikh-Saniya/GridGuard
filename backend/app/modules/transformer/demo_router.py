@@ -5,11 +5,6 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
-import os
-import subprocess
-import sys
-import tempfile
-import uuid
 from pathlib import Path
 from typing import Any
 
@@ -21,6 +16,11 @@ from app.modules.incidents.models.incident_source_link import IncidentSourceLink
 from app.modules.incidents.models.layer_source_event import LayerSourceEvent
 from app.modules.incidents.models.unified_incident import UnifiedIncident
 from app.modules.incidents.serialization import serialize_incident
+from app.modules.replay.active_state import (
+    build_replay_snapshot,
+    get_active_replay_run,
+    is_primary_replay_target,
+)
 from app.modules.telemetry.models import SensorReading
 from app.modules.transformer.models import Transformer
 from app.ml.frozen_layer2 import get_frozen_layer2_runtime
@@ -52,7 +52,6 @@ THRESHOLD_PATH = (
     / "selected_threshold.json"
 )
 DEMO_REPORT_PATH = REPO_ROOT / "baseline_precheck" / "phase6_25_case_demo.json"
-DEMO_RUNNER_TIMEOUT_SECONDS = 600
 
 def _sha256(path: Path) -> str | None:
     if not path.is_file():
@@ -121,6 +120,52 @@ def transformer_health(
     transformer_id: str | None = None,
     db: Session = Depends(get_db),
 ):
+    if is_primary_replay_target(db, transformer_id):
+        replay_run = get_active_replay_run(db)
+        if replay_run is not None:
+            snap = build_replay_snapshot(db, replay_run)
+            active = snap["active_incidents"]
+            ranks = {"NORMAL": 0, "WARNING": 1, "CRITICAL": 2}
+            severity = (
+                max((item.get("current_severity") or "NORMAL" for item in active), key=lambda value: ranks.get(value, 0))
+                if active
+                else "NORMAL"
+            )
+            l2_status = snap["layer2_status"]
+            pipeline_status = (
+                l2_status
+                if l2_status in ("UNAVAILABLE", "UNRELIABLE")
+                else "CONNECTED"
+            )
+            return {
+                "transformer_status": severity,
+                "detection_pipeline_status": pipeline_status,
+                "case_id": snap["case_id"],
+                "run_id": snap["run_id"],
+                "replay_status": snap["replay_status"],
+                "layer_2": {
+                    "reconstruction_error": snap["layer2_score"],
+                    "threshold": snap["layer2_threshold"],
+                    "threshold_version": snap["layer2_payload"].get("threshold_version"),
+                    "event_status": l2_status,
+                    "inference_status": snap["layer2_payload"].get("inference_status", "not_evaluated"),
+                    "source_timestamp": snap["timestamp"].isoformat(),
+                    "deduction": 0,
+                },
+                "layer_3": {
+                    "active_incidents": [
+                        {
+                            "incident_id": item["incident_id"],
+                            "status": item["status"],
+                            "current_severity": item.get("current_severity"),
+                            "max_severity": item.get("max_severity"),
+                        }
+                        for item in active
+                    ],
+                    "severity_history": [],
+                },
+            }
+
     active_query = db.query(UnifiedIncident).filter(
         UnifiedIncident.status.in_(("ACTIVE", "RECOVERING", "STALE"))
     )
@@ -189,8 +234,55 @@ def transformer_overview(
             for item in assets
             if item.transformer_code == transformer_id or item.id == transformer_id
         ]
+    replay_run = get_active_replay_run(db)
+    replay_snap = build_replay_snapshot(db, replay_run) if replay_run is not None else None
     output = []
     for asset in assets:
+        if replay_snap is not None and asset.transformer_code in ("TX-101", "T1"):
+            output.append(
+                {
+                    "asset_id": asset.transformer_code,
+                    "name": asset.name,
+                    "location": asset.location,
+                    "status": replay_snap["status"],
+                    "health_score": replay_snap["health_score"],
+                    "risk_score": replay_snap["risk_score"],
+                    "risk_category": replay_snap["risk_category"],
+                    "thermal_stress_index": replay_snap["thermal_stress_index"],
+                    "thermal_stress_level": replay_snap["thermal_stress_level"],
+                    "layer2_score": replay_snap["layer2_score"],
+                    "layer2_threshold": replay_snap["layer2_threshold"],
+                    "layer2_status": replay_snap["layer2_status"],
+                    "case_id": replay_snap["case_id"],
+                    "run_id": replay_snap["run_id"],
+                    "replay_status": replay_snap["replay_status"],
+                    "processed_readings": replay_snap["processed_readings"],
+                    "total_readings": replay_snap["total_readings"],
+                    "latest_reading": {
+                        "timestamp": replay_snap["timestamp"].isoformat(),
+                        "temperature": replay_snap["oti"],
+                        "ambient_temperature": replay_snap["ati"],
+                        "oti_ati_diff": replay_snap["diff"],
+                        "humidity": None,
+                        "vibration": None,
+                        "current": replay_snap["current"],
+                        "voltage": replay_snap["voltage"],
+                        "load": replay_snap["current"],
+                        "power_factor": 0.95,
+                        "source": f"REPLAY · {replay_snap['case_id']}",
+                    },
+                    "active_incidents": [
+                        {
+                            "incident_id": incident["incident_id"],
+                            "status": incident["status"],
+                            "severity": incident.get("current_severity"),
+                            "updated_at": incident.get("last_updated"),
+                        }
+                        for incident in replay_snap["active_incidents"]
+                    ],
+                }
+            )
+            continue
         reading = (
             db.query(SensorReading)
             .filter(SensorReading.transformer_id == asset.id)
@@ -267,6 +359,61 @@ def transformer_assets(db: Session = Depends(get_db)):
 
 @router.get("/rules/status")
 def transformer_rule_status(db: Session = Depends(get_db)):
+    rule_config_path = REPO_ROOT / "layer1_safety" / "config" / "rules.json"
+    if not rule_config_path.is_file():
+        return {"engine_status": "UNAVAILABLE", "rule_results": []}
+    try:
+        configured = json.loads(rule_config_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return {"engine_status": "UNAVAILABLE", "rule_results": []}
+
+    replay_run = get_active_replay_run(db)
+    if replay_run is not None:
+        snap = build_replay_snapshot(db, replay_run)
+        latest_evals = snap["latest_l1_evaluations"]
+        results = []
+        for rule in configured.get("rules", []):
+            rule_id = str(rule["rule_id"])
+            ev = latest_evals.get(rule_id)
+            if ev is not None:
+                active_sev = ev.get("active_severity")
+                state = str(ev.get("state") or "NORMAL").upper()
+                status = (
+                    str(active_sev).upper()
+                    if active_sev
+                    else ("RECOVERING" if "RECOVER" in state else "NORMAL")
+                )
+                severity = str(active_sev).upper() if active_sev else None
+            else:
+                status = "NOT_EVALUATED"
+                severity = None
+            results.append(
+                {
+                    "rule_id": rule_id,
+                    "rule_name": rule["rule_name"],
+                    "status": status,
+                    "severity": severity,
+                    "physical_predicate": {
+                        "parameter": rule["input_parameter"],
+                        "type": rule["rule_type"],
+                        "activation_threshold": rule["activation_threshold"],
+                        "recovery_threshold": rule["recovery_threshold"],
+                        "unit": rule["unit"],
+                        "critical_tier": rule.get("critical_tier"),
+                    },
+                    "source_event_id": f"{snap['run_id']}:{rule_id}" if ev is not None else None,
+                    "source_timestamp": snap["latest_l1_timestamp"],
+                    "source_layer": "LAYER_1",
+                    "deduction": 0,
+                }
+            )
+        return {
+            "engine_status": "CONNECTED" if latest_evals else "READY",
+            "case_id": snap["case_id"],
+            "run_id": snap["run_id"],
+            "rule_results": results,
+        }
+
     active_sources = (
         db.query(LayerSourceEvent)
         .join(
@@ -354,11 +501,21 @@ def transformer_model_status(
         and event_policy.get("n_exit") == 3
     )
     runtime_health, runtime = _layer2_runtime_status()
-    latest_layer2 = _latest_live_layer2_source(db, transformer_id)
-    last_output = dict(latest_layer2.payload or {}) if latest_layer2 else None
+    replay_snap = None
+    if is_primary_replay_target(db, transformer_id):
+        replay_run = get_active_replay_run(db)
+        if replay_run is not None:
+            replay_snap = build_replay_snapshot(db, replay_run)
+
+    latest_layer2 = None if replay_snap is not None else _latest_live_layer2_source(db, transformer_id)
+    last_output = (
+        replay_snap["layer2_payload"]
+        if replay_snap is not None
+        else (dict(latest_layer2.payload or {}) if latest_layer2 else None)
+    )
     hashes_match = (
         model_hash == "FDC80189587C6620940DD962E20AFAD207FBE96630AECBFBDB2A48076CBFA05D"
-        and scaler_hash == "345D14EAA1E67C1EAC7C917EAC984D5EC053DD385856AC926DA9710052F727EF"
+        and scaler_hash == "3ECBBBFFFC3BC8CB5DD844CDCF49A4AABFD44CFEA7CAB46A411D11F7D2C07940"
     )
     runtime_available = bool(runtime_health.get("layer2_available"))
     artifact_status = (
@@ -395,13 +552,23 @@ def transformer_model_status(
         "runtime_status": runtime_health.get("status", "UNAVAILABLE"),
         "runtime_errors": runtime_health.get("artifact_errors", []),
         "event_status": (
-            (last_output.get("detail") or {}).get("event_state")
-            or latest_layer2.source_status
-            if latest_layer2 and last_output
-            else "NO_INFERENCE"
+            replay_snap["layer2_status"]
+            if replay_snap is not None
+            else (
+                (last_output.get("detail") or {}).get("event_state")
+                or latest_layer2.source_status
+                if latest_layer2 and last_output
+                else "NO_INFERENCE"
+            )
         ),
         "last_inference": last_output,
-        "last_inference_timestamp": latest_layer2.snapshot_at_utc.isoformat() if latest_layer2 else None,
+        "last_inference_timestamp": (
+            replay_snap["timestamp"].isoformat()
+            if replay_snap is not None
+            else (latest_layer2.snapshot_at_utc.isoformat() if latest_layer2 else None)
+        ),
+        "case_id": replay_snap["case_id"] if replay_snap is not None else None,
+        "run_id": replay_snap["run_id"] if replay_snap is not None else None,
         "threshold_status": threshold_payload.get("threshold_status", "unknown"),
         "deduction": 0,
     }
@@ -413,6 +580,32 @@ def transformer_layer2_history(
     limit: int = Query(96, ge=1, le=500),
     db: Session = Depends(get_db),
 ):
+    if is_primary_replay_target(db, transformer_id):
+        replay_run = get_active_replay_run(db)
+        if replay_run is not None:
+            snap = build_replay_snapshot(db, replay_run)
+            pts = snap["scored_l2_points"][-limit:]
+            return {
+                "transformer_id": transformer_id or "TX-101",
+                "case_id": snap["case_id"],
+                "run_id": snap["run_id"],
+                "source": f"REPLAY_LAYER2 ({snap['case_id']})",
+                "events": [
+                    {
+                        "device_id": transformer_id or "TX-101",
+                        "source_status": (
+                            "ACTIVE"
+                            if pt["layer2_is_anomaly"]
+                            else "NORMAL"
+                        ),
+                        "source_event_id": f"{snap['run_id']}:seq:{pt['seq']}",
+                        "timestamp": pt["timestamp"].isoformat(),
+                        "payload": pt["layer2"],
+                    }
+                    for pt in pts
+                ],
+            }
+
     query = db.query(LayerSourceEvent).filter(
         LayerSourceEvent.source_layer == "LAYER2",
         LayerSourceEvent.demo_run_id == "live",
@@ -444,6 +637,15 @@ def transformer_layer2_history(
 
 @router.get("/incidents")
 def transformer_incidents(db: Session = Depends(get_db)):
+    replay_run = get_active_replay_run(db)
+    if replay_run is not None:
+        snap = build_replay_snapshot(db, replay_run)
+        return {
+            "active_incidents": snap["active_incidents"],
+            "recent_incidents": snap["recent_incidents"],
+            "case_id": snap["case_id"],
+            "run_id": snap["run_id"],
+        }
     incidents = db.query(UnifiedIncident).order_by(UnifiedIncident.first_detected_at_utc.desc()).all()
     output = [serialize_incident(db, incident) for incident in incidents]
     return {"active_incidents": [item for item in output if item["status"] != "CLOSED"], "recent_incidents": output}
@@ -472,85 +674,16 @@ def transformer_demo_cases():
         for item in report.get("cases", [])
     ]
     if not cases:
-        return {"cases": [], "available": False, "replay_supported": False}
+        return {"cases": [], "available": False, "replay_supported": True}
     return {
         "cases": cases,
         "available": True,
-        "replay_supported": False,
+        "replay_supported": True,
         "source": "ARCHIVED_DEMO_REPORT",
-        "message": "These are archived results, not replay inputs. Live CSV replay is not connected.",
-    }
-
-
-@router.post("/demo/run")
-def start_transformer_demo():
-    runner_path = (
-        REPO_ROOT
-        / "ml"
-        / "conditional_lstm_vae"
-        / "scripts"
-        / "run_25_case_demo.py"
-    )
-    if not runner_path.is_file():
-        raise HTTPException(
-            status_code=503,
-            detail=f"Transformer 25-case runner is unavailable: {runner_path}",
-        )
-
-    with tempfile.TemporaryDirectory(prefix="gridguard-transformer-demo-") as temp_dir:
-        temp_path = Path(temp_dir)
-        report_path = temp_path / "phase6_25_case_demo.json"
-        database_path = temp_path / "demo.sqlite"
-        environment = os.environ.copy()
-        environment["GRIDGUARD_DEMO_DB_URL"] = f"sqlite:///{database_path}"
-        environment["GRIDGUARD_DEMO_OUTPUT_PATH"] = str(report_path)
-
-        try:
-            completed = subprocess.run(
-                [sys.executable, str(runner_path)],
-                cwd=REPO_ROOT,
-                env=environment,
-                capture_output=True,
-                text=True,
-                timeout=DEMO_RUNNER_TIMEOUT_SECONDS,
-                check=False,
-            )
-        except subprocess.TimeoutExpired as exc:
-            raise HTTPException(
-                status_code=504,
-                detail=(
-                    "Transformer 25-case demo exceeded the "
-                    f"{DEMO_RUNNER_TIMEOUT_SECONDS}-second limit."
-                ),
-            ) from exc
-
-        if not report_path.is_file():
-            diagnostic = (completed.stderr or completed.stdout or "").strip()
-            raise HTTPException(
-                status_code=500,
-                detail={
-                    "message": "Transformer demo runner failed before producing results.",
-                    "return_code": completed.returncode,
-                    "diagnostic": diagnostic[-4000:],
-                },
-            )
-
-        try:
-            report = json.loads(report_path.read_text(encoding="utf-8"))
-        except (OSError, json.JSONDecodeError) as exc:
-            raise HTTPException(
-                status_code=500,
-                detail="Transformer demo runner produced an unreadable report.",
-            ) from exc
-
-    summary = report.get("summary", {})
-    return {
-        "run_id": str(uuid.uuid4()),
-        "execution_source": "ACTUAL_25_CASE_RUNNER",
-        "database_scope": "ISOLATED_DEMO_DATABASE",
-        "all_passed": (
-            summary.get("total_cases") == 25
-            and summary.get("failed_cases") == 0
+        "message": (
+            "Archived scenario results for reference. Live CSV replay is "
+            "available through POST /api/v1/replay/start and is shown on the "
+            "Simulation & Replay page."
         ),
-        **report,
     }
+

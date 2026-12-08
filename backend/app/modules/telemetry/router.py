@@ -8,6 +8,11 @@ from app.api.v1.ws import broadcast_telemetry
 from app.database.dependencies import get_db
 from app.modules.incidents.models.unified_incident import UnifiedIncident
 from app.modules.incidents.serialization import serialize_incident
+from app.modules.replay.active_state import (
+    build_replay_snapshot,
+    get_active_replay_run,
+    is_primary_replay_target,
+)
 from app.modules.telemetry.repository import SensorReadingRepository
 from app.modules.telemetry.schemas import TelemetryPayload, TelemetryResponse
 from app.modules.telemetry.service import TelemetryService
@@ -65,6 +70,34 @@ def get_telemetry_history(
     tx = TransformerRepository(db).get(transformer_id)
     if not tx:
         return []
+
+    if is_primary_replay_target(db, transformer_id):
+        replay_run = get_active_replay_run(db)
+        if replay_run is not None:
+            snap = build_replay_snapshot(db, replay_run)
+            points = snap["valid_points"]
+            if from_date:
+                points = [p for p in points if p["timestamp"] >= from_date]
+            if to_date:
+                points = [p for p in points if p["timestamp"] <= to_date]
+            points = list(reversed(points))
+            sliced = points[offset : offset + limit]
+            return [
+                TelemetryResponse(
+                    id=f"{replay_run.run_id}-seq-{p['seq']}",
+                    transformer_id=tx.transformer_code,
+                    timestamp=p["timestamp"],
+                    temperature=p["oti"],
+                    ambient_temperature=p["ati"],
+                    humidity=0.0,
+                    vibration=0.0,
+                    current=p["current"],
+                    voltage=p["voltage"],
+                    load=p["current"],
+                    power_factor=0.95,
+                )
+                for p in sliced
+            ]
 
     readings = SensorReadingRepository(db).list_for_transformer(
         tx.id,

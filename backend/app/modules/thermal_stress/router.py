@@ -4,6 +4,11 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from app.database.dependencies import get_db
+from app.modules.replay.active_state import (
+    build_replay_snapshot,
+    get_active_replay_run,
+    is_primary_replay_target,
+)
 from app.modules.telemetry.models import SensorReading
 from app.modules.thermal_stress.service import ThermalStressService
 from app.modules.transformer.models import Transformer
@@ -27,6 +32,50 @@ def get_thermal_stress_analysis(
         tx = db.query(Transformer).first()
     if not tx:
         raise HTTPException(status_code=404, detail="No transformer is available")
+
+    days = 7 if range == "7 Days" else (1 if range == "24 Hours" else 30)
+
+    if is_primary_replay_target(db, transformer_id):
+        replay_run = get_active_replay_run(db)
+        if replay_run is not None:
+            snap = build_replay_snapshot(db, replay_run)
+            trend_points = [
+                {
+                    "timestamp": pt["timestamp"].isoformat(),
+                    "date_label": pt["timestamp"].strftime("%b %d" if days > 1 else "%H:%M"),
+                    "stress_index": pt["thermal_stress_index"],
+                }
+                for pt in snap["valid_points"][-48:]
+            ]
+            temperature_trend = [
+                {
+                    "timestamp": pt["timestamp"].isoformat(),
+                    "date_label": pt["timestamp"].strftime("%b %d" if days > 1 else "%H:%M"),
+                    "ambient_temperature": pt["ati"],
+                    "transformer_temperature": pt["oti"],
+                }
+                for pt in snap["valid_points"][-48:]
+            ]
+            return {
+                "transformer_id": tx.transformer_code,
+                "case_id": snap["case_id"],
+                "run_id": snap["run_id"],
+                "thermal_stress_level": snap["thermal_stress_level"],
+                "stress_index": snap["thermal_stress_index"],
+                "summary": {
+                    "ambient_temperature": snap["ati"],
+                    "transformer_temperature": snap["oti"],
+                    "temperature_rise": snap["temperature_rise"],
+                    "thermal_stress_index": snap["thermal_stress_index"],
+                },
+                "trend": trend_points,
+                "temperature_trend": temperature_trend,
+                "guide": {
+                    "low": "0 - 0.33",
+                    "moderate": "0.34 - 0.66",
+                    "high": "0.67 - 1.00",
+                },
+            }
 
     latest = None
     if tx:
@@ -65,6 +114,16 @@ def get_thermal_stress_analysis(
         label = h.timestamp.strftime("%b %d" if days > 1 else "%H:%M")
         trend_points.append({"timestamp": h.timestamp.isoformat(), "date_label": label, "stress_index": idx})
 
+    temperature_trend = [
+        {
+            "timestamp": h.timestamp.isoformat(),
+            "date_label": h.timestamp.strftime("%b %d" if days > 1 else "%H:%M"),
+            "ambient_temperature": h.ambient_temperature if h.ambient_temperature is not None else 32.7,
+            "transformer_temperature": h.temperature,
+        }
+        for h in history
+    ]
+
     return {
         "transformer_id": tx.transformer_code,
         "thermal_stress_level": stress_level,
@@ -76,6 +135,7 @@ def get_thermal_stress_analysis(
             "thermal_stress_index": stress_index
         },
         "trend": trend_points,
+        "temperature_trend": temperature_trend,
         "guide": {
             "low": "0 - 0.33",
             "moderate": "0.34 - 0.66",

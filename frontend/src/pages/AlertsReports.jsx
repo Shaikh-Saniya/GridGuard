@@ -1,11 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { AlertTriangle, Check, Download } from 'lucide-react';
 import TopBar from '../components/layout/TopBar';
+import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
 
 export default function AlertsReports({ onMenuClick }) {
   const { sampleMode, alerts, acknowledgeAlert, assets } = useSampleData();
+  const replay = useActiveReplay();
   const [filter, setFilter] = useState('All');
   const [format, setFormat] = useState('PDF');
   const [fromDate, setFromDate] = useState('');
@@ -19,24 +21,37 @@ export default function AlertsReports({ onMenuClick }) {
       setAlertsError('');
       return;
     }
+    if (replay?.activeRunId) {
+      setAlertsError('');
+      return undefined;
+    }
     let active = true;
-    api.getAlerts()
-      .then((res) => {
-        if (active) {
-          setLiveAlerts(Array.isArray(res) ? res : []);
-          setAlertsError('');
-        }
-      })
-      .catch((err) => {
-        if (active) {
-          setLiveAlerts([]);
-          setAlertsError(err.message || 'Failed to load alerts from backend.');
-        }
-      });
-    return () => { active = false; };
-  }, [sampleMode]);
+    const load = () => {
+      api.getAlerts()
+        .then((res) => {
+          if (active) {
+            setLiveAlerts(Array.isArray(res) ? res : []);
+            setAlertsError('');
+          }
+        })
+        .catch((err) => {
+          if (active) {
+            setLiveAlerts([]);
+            setAlertsError(err.message || 'Failed to load alerts from backend.');
+          }
+        });
+    };
+    load();
+    const timer = window.setInterval(load, 5000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [replay?.activeRunId, sampleMode]);
 
-  const activeAlertsList = sampleMode ? alerts : (liveAlerts ?? []);
+  const activeAlertsList = sampleMode
+    ? alerts
+    : (replay?.activeRunId && replay?.derived ? replay.derived.allAlerts : (liveAlerts ?? []));
   const openCount = activeAlertsList.filter((a) => !a.acknowledged).length;
 
   const filteredAlerts = activeAlertsList.filter((a) => {

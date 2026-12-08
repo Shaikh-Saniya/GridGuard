@@ -11,13 +11,15 @@ import {
   XAxis,
   YAxis,
 } from 'recharts';
+import { useActiveReplay } from '../context/ActiveReplayContext';
 import { api } from '../services/api';
 
 const SPEED_FALLBACK = ['0.5x', '1x', '2x', '5x', 'fast'];
 const STORAGE_KEY = 'gridguard_transformer_replay_run';
 const TERMINAL_STATUSES = ['COMPLETED', 'STOPPED', 'FAILED', 'FAILED(worker_lost)'];
 
-export default function ReplayControlPanel() {
+export default function ReplayControlPanel({ onReplayChange }) {
+  const replayCtx = useActiveReplay();
   const [cases, setCases] = useState([]);
   const [speeds, setSpeeds] = useState(SPEED_FALLBACK);
   const [caseId, setCaseId] = useState('');
@@ -53,26 +55,37 @@ export default function ReplayControlPanel() {
       );
       localStorage.setItem(`${STORAGE_KEY}:${id}:seq`, String(lastSeq));
     }
+    onReplayChange?.(status);
     return status;
-  }, []);
+  }, [onReplayChange]);
 
   useEffect(() => {
     let active = true;
     const loadInitial = async () => {
       try {
-        const [inventory, savedRunId] = await Promise.all([
+        const [inventory, activeInfo, savedRunId] = await Promise.all([
           api.getReplayCases(),
+          api.getActiveReplay('T1').catch(() => null),
           Promise.resolve(localStorage.getItem(STORAGE_KEY)),
         ]);
         if (!active) return;
         const loadedCases = inventory.cases || [];
         setCases(loadedCases);
         setSpeeds(inventory.speed_options?.length ? inventory.speed_options : SPEED_FALLBACK);
-        setCaseId(loadedCases.find((item) => item.replayable)?.case_id || '');
-        if (savedRunId) {
-          const lastSeq = Number(localStorage.getItem(`${STORAGE_KEY}:${savedRunId}:seq`) || 0);
-          setRunId(savedRunId);
-          await refreshRun(savedRunId, lastSeq);
+        const backendRun = activeInfo?.run;
+        const targetRunId = backendRun?.run_id || savedRunId;
+        setCaseId(
+          backendRun?.case_id
+          || loadedCases.find((item) => item.replayable)?.case_id
+          || '',
+        );
+        if (targetRunId) {
+          localStorage.setItem(STORAGE_KEY, targetRunId);
+          const lastSeq = targetRunId === savedRunId
+            ? Number(localStorage.getItem(`${STORAGE_KEY}:${targetRunId}:seq`) || 0)
+            : 0;
+          setRunId(targetRunId);
+          await refreshRun(targetRunId, lastSeq);
         }
         setError('');
       } catch (err) {
@@ -218,9 +231,15 @@ export default function ReplayControlPanel() {
     setWorking(true);
     setError('');
     try {
-      const started = await api.startReplay({ case_id: caseId, device_id: 'T1', speed });
+      const started = await api.startReplay({
+        case_id: caseId,
+        device_id: 'T1',
+        speed,
+        replace_active: true,
+      });
       localStorage.setItem(STORAGE_KEY, started.run_id);
       localStorage.setItem(`${STORAGE_KEY}:${started.run_id}:seq`, '0');
+      replayCtx?.setActiveRun?.(started.run_id, caseId, started.total_readings || 0, 'T1');
       setEvents([]);
       setRunId(started.run_id);
       setRun(started);
@@ -234,6 +253,7 @@ export default function ReplayControlPanel() {
 
   const reset = async () => {
     await perform(api.resetReplay);
+    replayCtx?.clearActiveRun?.();
     setEvents([]);
     if (runId) localStorage.setItem(`${STORAGE_KEY}:${runId}:seq`, '0');
   };
@@ -361,9 +381,8 @@ export default function ReplayControlPanel() {
         </div>
       )}
 
-      {/* 4 Live-Updating Replay Charts */}
-      {chartPoints.length > 0 && (
-        <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
+      {/* 4 Live-Updating Replay Charts (always visible) */}
+      <div className="mt-5 grid grid-cols-1 gap-4 lg:grid-cols-2">
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
             <div className="mb-2 flex items-center justify-between">
               <h4 className="text-xs font-semibold text-white">Ambient Temperature &amp; Temperature Deviation (°C)</h4>
@@ -387,7 +406,7 @@ export default function ReplayControlPanel() {
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
             <div className="mb-2 flex items-center justify-between">
               <h4 className="text-xs font-semibold text-white">Load Current (A)</h4>
-              <span className="text-[11px] text-slate-400">Warn 145 A · Crit 175 A</span>
+              <span className="text-[11px] text-slate-400">Warn 150 A · Rec 135 A</span>
             </div>
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
@@ -406,7 +425,7 @@ export default function ReplayControlPanel() {
           <div className="rounded-xl border border-slate-800 bg-slate-950/60 p-4">
             <div className="mb-2 flex items-center justify-between">
               <h4 className="text-xs font-semibold text-white">Line Voltage (V)</h4>
-              <span className="text-[11px] text-slate-400">Band 220–255 V</span>
+              <span className="text-[11px] text-slate-400">Band 220–260 V</span>
             </div>
             <div className="h-48">
               <ResponsiveContainer width="100%" height="100%">
@@ -447,7 +466,6 @@ export default function ReplayControlPanel() {
             </div>
           </div>
         </div>
-      )}
 
       <div className="mt-5">
         <div className="mb-2 flex items-center justify-between">

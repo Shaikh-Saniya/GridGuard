@@ -12,9 +12,7 @@ from app.database.session import SessionLocal, engine
 from app.main import app
 from app.ml import frozen_layer2
 from app.ml.frozen_layer2 import evaluate_frozen_layer2, get_frozen_layer2_runtime
-from app.ml.inference import MockMLInferenceService
 from app.modules.incidents.models.layer_source_event import LayerSourceEvent
-from app.modules.telemetry import service as telemetry_service
 from app.modules.telemetry.models import SensorReading
 from app.modules.telemetry.schemas import TelemetryPayload
 from app.modules.telemetry.service import TelemetryService
@@ -126,12 +124,7 @@ def test_layer1_backend_duplicate_identity_is_ignored():
         db.close()
 
 
-def test_live_telemetry_persists_real_layer1_and_skips_duplicate(monkeypatch):
-    monkeypatch.setattr(
-        telemetry_service,
-        "get_ml_service",
-        lambda: MockMLInferenceService(),
-    )
+def test_live_telemetry_persists_real_layer1_and_skips_duplicate():
     device_id = f"T_LIVE_L1_{uuid4().hex[:8]}"
     start = datetime(2026, 2, 1, 0, 0, tzinfo=timezone.utc)
     db = SessionLocal()

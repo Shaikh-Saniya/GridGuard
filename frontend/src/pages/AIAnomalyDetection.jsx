@@ -2,11 +2,13 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, BrainCircuit, Radio } from 'lucide-react';
 import TopBar from '../components/layout/TopBar';
 import Layer2HistoryChart from '../components/Layer2HistoryChart';
+import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
 
 export default function AIAnomalyDetection({ onMenuClick }) {
   const { assets, selectedAsset, selectedAssetId, setSelectedAssetId, sampleMode } = useSampleData();
+  const replay = useActiveReplay();
   const [model, setModel] = useState(null);
   const [events, setEvents] = useState([]);
   const [anomalyData, setAnomalyData] = useState(null);
@@ -20,6 +22,21 @@ export default function AIAnomalyDetection({ onMenuClick }) {
       setEvents([]);
       setAnomalyData(null);
       setError('');
+      return undefined;
+    }
+    if (replay?.activeRunId) {
+      setLoading(false);
+      setError('');
+      if (replay.derived) {
+        setEvents(
+          replay.derived.scoredPoints.slice(-96).map((pt) => ({
+            timestamp: pt.timestamp,
+            source_event_id: `${replay.activeRunId}:${pt.seq}`,
+            source_status: pt.l2Score > pt.l2Thresh ? 'ACTIVE' : 'NORMAL',
+            payload: pt.layer2,
+          })),
+        );
+      }
       return undefined;
     }
 
@@ -50,7 +67,7 @@ export default function AIAnomalyDetection({ onMenuClick }) {
       active = false;
       window.clearInterval(timer);
     };
-  }, [sampleMode, selectedAsset.type, selectedAssetId]);
+  }, [replay?.activeRunId, replay?.derived, sampleMode, selectedAsset.type, selectedAssetId]);
 
   const latest = events.length ? events[events.length - 1] : null;
   const latestPayload = latest?.payload || {};
@@ -73,6 +90,9 @@ export default function AIAnomalyDetection({ onMenuClick }) {
       ? 'text-emerald-300'
       : 'text-amber-300';
   const featureOrder = useMemo(() => model?.features || [], [model?.features]);
+  const runtimeStatus = replay?.activeRunId
+    ? (String(replay.derived?.l2Status || 'REPLAY').toUpperCase())
+    : (model?.runtime_status || (loading ? 'CHECKING' : 'UNAVAILABLE'));
 
   return (
     <div className="space-y-5">
@@ -122,6 +142,65 @@ export default function AIAnomalyDetection({ onMenuClick }) {
         </section>
       ) : (
         <>
+          <section className="grid gap-4 lg:grid-cols-[1fr_1.6fr]">
+            <article className="gg-card-glow-plum p-5">
+              <div className="flex items-start justify-between">
+                <div>
+                  <p className="text-[12px] text-[#AAA3B5]">Anomaly score</p>
+                  <p className="mt-3 text-5xl font-semibold text-white tabular-nums">
+                    {scoreNumber == null ? 'N/A' : scoreNumber.toFixed(2)}
+                  </p>
+                  <p className="mt-1 text-sm text-[#D5A5CB]">
+                    {scoreNumber != null && threshold != null && scoreNumber > Number(threshold) ? 'High anomaly' : 'Normal behavior'}
+                  </p>
+                </div>
+                <span className={`rounded-full px-3 py-1 text-[10px] ${
+                  scoreNumber != null && threshold != null && scoreNumber > Number(threshold)
+                    ? 'gg-badge-critical'
+                    : 'gg-badge-normal'
+                }`}>
+                  {scoreNumber != null && threshold != null && scoreNumber > Number(threshold) ? 'ANOMALY' : 'NORMAL'}
+                </span>
+              </div>
+              <div className="mt-5 h-1.5 overflow-hidden rounded-full bg-white/[0.07]">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-violet-300 via-amber-300 to-rose-400"
+                  style={{ width: `${scoreNumber == null ? 0 : Math.min(100, (scoreNumber / Math.max(Number(threshold) || 1, scoreNumber)) * 100)}%` }}
+                />
+              </div>
+              <p className="mt-2 text-[11px] text-[#8E8999]">
+                Threshold {threshold ?? 'Unavailable'}
+              </p>
+            </article>
+
+            <article className="gg-card p-5">
+              <div className="flex items-center justify-between">
+                <div>
+                  <p className="text-[12px] text-[#AAA3B5]">Input features</p>
+                  <p className="mt-1 text-sm font-medium text-white">Frozen model contract</p>
+                </div>
+                <span className="text-[11px] text-violet-200">{runtimeStatus}</span>
+              </div>
+              {featureOrder.length > 0 ? (
+                <div className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-5">
+                  {featureOrder.map((feature) => (
+                    <div key={feature} className="rounded-xl border border-white/[0.08] bg-black/20 p-3">
+                      <p className="text-[9px] uppercase tracking-wider text-[#918A9E]">{feature.replaceAll('_', ' ')}</p>
+                      <p className="mt-2 text-sm font-semibold text-white">
+                        {latestPayload.feature_errors?.[feature] != null
+                          ? Number(latestPayload.feature_errors[feature]).toFixed(4)
+                          : 'N/A'}
+                      </p>
+                      <p className="mt-1 text-[9px] text-[#716B7C]">feature error</p>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <p className="mt-4 text-sm text-slate-500">Feature contract unavailable.</p>
+              )}
+            </article>
+          </section>
+
           <section className="grid gap-4 lg:grid-cols-3">
             <article className="gg-card p-5 lg:col-span-2">
               <div className="flex flex-wrap items-start justify-between gap-3">
@@ -133,7 +212,7 @@ export default function AIAnomalyDetection({ onMenuClick }) {
                   <p className="mt-1 text-xs text-slate-500">Values below come from the backend model contract and persisted source events.</p>
                 </div>
                 <span className="rounded-full border border-violet-400/30 px-3 py-1 text-xs text-violet-200">
-                  {model?.runtime_status || (loading ? 'CHECKING' : 'UNAVAILABLE')}
+                  {runtimeStatus}
                 </span>
               </div>
               <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3">

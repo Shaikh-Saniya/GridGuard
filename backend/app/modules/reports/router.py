@@ -35,9 +35,6 @@ def create_custom_report(req: ReportCreate, db: Session = Depends(get_db)):
 
 
 def _get_or_generate(db: Session, report_type: str, title: str, date_range: str) -> Report:
-    existing = ReportRepository(db).latest_of_type(report_type)
-    if existing and existing.file_path:
-        return existing
     return ReportService.generate_report(db, report_type, title, date_range, "pdf")
 
 

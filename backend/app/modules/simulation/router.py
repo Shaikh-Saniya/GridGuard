@@ -17,6 +17,8 @@ from app.modules.maintenance.service import MaintenanceRecommendationService
 from app.modules.telemetry.models import SensorReading
 from app.modules.thermal_stress.service import ThermalStressService
 from app.modules.transformer.models import Transformer
+from app.modules.telemetry.schemas import TelemetryPayload
+from app.modules.telemetry.service import TelemetryService
 
 router = APIRouter(prefix="/simulation", tags=["Data Simulation & Scenario Testing"])
 
@@ -208,6 +210,22 @@ def _evaluate_frozen_sequence(
     }.get(dominant_signal, dominant_signal)
 
     latest = sequence[-1]
+    latest_temperature = float(latest.get("OTI", latest.get("temperature")) or 0.0)
+    latest_ambient = float(latest.get("ATI", latest.get("ambient_temperature")) or 32.7)
+    thermal_stress_index = ThermalStressService.calculate_stress_index(
+        latest_temperature,
+        latest_ambient,
+    )
+    thermal_stress_level = ThermalStressService.get_stress_level(thermal_stress_index)
+    if health_score is not None:
+        if health_score >= 75:
+            health_status = "Healthy"
+        elif health_score >= 50:
+            health_status = "Warning"
+        else:
+            health_status = "Critical"
+    else:
+        health_status = "Unavailable"
     return {
         "anomaly_score": round(anomaly_score, 6),
         "reconstruction_error": overall_score,
@@ -216,6 +234,9 @@ def _evaluate_frozen_sequence(
         "is_anomaly": is_anomaly,
         "status": "ANOMALY DETECTED" if is_anomaly else ("NORMAL" if is_available else "INFERENCE UNAVAILABLE"),
         "health_score": health_score,
+        "health_status": health_status,
+        "thermal_stress_index": thermal_stress_index,
+        "thermal_stress_level": thermal_stress_level,
         "risk_category": risk_category,
         "dominant_signal": dominant_signal,
         "observation_count": len(sequence),
@@ -264,6 +285,19 @@ def inject_simulated_telemetry(payload: SimulationInjectPayload, db: Session = D
         db.refresh(tx)
 
     ts = payload.timestamp or datetime.utcnow()
+    latest_db_reading = (
+        db.query(SensorReading)
+        .filter(SensorReading.transformer_id == tx.id)
+        .order_by(SensorReading.timestamp.desc())
+        .first()
+    )
+    if payload.timestamp is None and latest_db_reading is not None:
+        latest_ts = latest_db_reading.timestamp
+        if latest_ts.tzinfo is not None:
+            latest_ts = latest_ts.replace(tzinfo=None)
+        minimum_ts = latest_ts + timedelta(minutes=15)
+        if ts < minimum_ts:
+            ts = minimum_ts
     import random
 
     # Fetch existing readings for this transformer
@@ -293,21 +327,23 @@ def inject_simulated_telemetry(payload: SimulationInjectPayload, db: Session = D
             db.add(synth_reading)
         db.commit()
 
-    # Save the explicitly injected reading as the latest reading
-    reading = SensorReading(
-        transformer_id=tx.id,
-        timestamp=ts,
-        temperature=payload.temperature,
-        ambient_temperature=payload.ambient_temperature,
-        humidity=payload.humidity,
-        vibration=payload.vibration,
-        current=payload.current,
-        voltage=payload.voltage,
-        load=payload.current,
-        power_factor=0.95
+    # Process the explicitly injected reading through the live telemetry pipeline:
+    # Layer 1 -> Layer 2 -> Layer 3 -> health -> anomaly -> alert persistence.
+    live_result = TelemetryService.process_telemetry(
+        db,
+        TelemetryPayload(
+            transformer_id=payload.transformer_id,
+            timestamp=ts,
+            temperature=payload.temperature,
+            ambient_temperature=payload.ambient_temperature,
+            humidity=payload.humidity,
+            vibration=payload.vibration,
+            current=payload.current,
+            voltage=payload.voltage,
+            load=payload.current,
+            power_factor=0.95,
+        ),
     )
-    db.add(reading)
-    db.commit()
 
     # Fetch the latest 96 sensor readings to form the 24-hour sequence.
     # Order descending + limit selects the most recent window; reverse to
@@ -343,6 +379,14 @@ def inject_simulated_telemetry(payload: SimulationInjectPayload, db: Session = D
         sequence=obs_list,
         current_time=ts,
     )
+    if live_result.get("anomaly"):
+        ml_result = {
+            **ml_result,
+            **live_result["anomaly"],
+        }
+    ml_result["thermal_stress_index"] = live_result["thermal_stress_index"]
+    ml_result["thermal_stress_level"] = live_result["thermal_stress_level"]
+    ml_result["health_status"] = live_result["status"]
     ml_result["is_complete_sequence"] = is_complete_sequence
     notice = (
         "24-Hour (96-observation) sequence evaluated successfully."
@@ -367,6 +411,10 @@ def inject_simulated_telemetry(payload: SimulationInjectPayload, db: Session = D
         "observation_count": obs_count,
         "required_count": 96,
         "missing_count": missing_count,
+        "health_score": live_result["health_score"],
+        "health_status": live_result["status"],
+        "thermal_stress_index": live_result["thermal_stress_index"],
+        "thermal_stress_level": live_result["thermal_stress_level"],
         "latest_injected": {
             "temperature": payload.temperature,
             "current": payload.current,
@@ -476,6 +524,10 @@ def generate_and_evaluate_sequence(req: ScenarioRequest):
         "observation_count": len(sequence),
         "required_count": 96,
         "missing_count": 0,
+        "health_score": ml_result["health_score"],
+        "health_status": ml_result["health_status"],
+        "thermal_stress_index": ml_result["thermal_stress_index"],
+        "thermal_stress_level": ml_result["thermal_stress_level"],
         "window_start": sequence[0].get("full_timestamp", start_time.isoformat()),
         "window_end": sequence[-1].get("full_timestamp", now.isoformat()),
         "sequence": sequence,

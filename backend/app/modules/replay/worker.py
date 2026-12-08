@@ -398,11 +398,36 @@ def _wait_for_control(run_id: str, delay: float) -> None:
     _run_signal(run_id).clear()
 
 
+def _heartbeat_loop(run_id: str, stop_event: threading.Event, interval_seconds: float = 5.0) -> None:
+    """Periodically update last_heartbeat_at independent of the reading loop."""
+    while not stop_event.wait(interval_seconds):
+        hb_db = SessionLocal()
+        try:
+            with replay_database_write_lock(hb_db):
+                run = hb_db.query(ReplayRun).filter(ReplayRun.run_id == run_id).first()
+                if run is None or run.status not in ("RUNNING", "PAUSED", "STEPPING"):
+                    break
+                run.last_heartbeat_at = datetime.now(timezone.utc)
+                hb_db.commit()
+        except Exception:
+            hb_db.rollback()
+        finally:
+            hb_db.close()
+
+
 def _run_worker(run_id: str, case_id: str, device_id: str) -> None:
     lock = _run_lock(run_id)
     if not lock.acquire(blocking=False):
         return
     worker_id = f"worker_{uuid.uuid4().hex}"
+    hb_stop = threading.Event()
+    hb_thread = threading.Thread(
+        target=_heartbeat_loop,
+        args=(run_id, hb_stop, 5.0),
+        name=f"replay-hb-{run_id}",
+        daemon=True,
+    )
+    hb_thread.start()
     db = SessionLocal()
     try:
         source = resolve_case_source(case_id)
@@ -484,6 +509,8 @@ def _run_worker(run_id: str, case_id: str, device_id: str) -> None:
             with replay_database_write_lock(db):
                 db.commit()
     finally:
+        hb_stop.set()
+        hb_thread.join(timeout=2.0)
         db.close()
         lock.release()
         with _LOCKS_GUARD:

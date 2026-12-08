@@ -12,6 +12,7 @@ from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
 from app.database.dependencies import get_db
+from app.modules.replay.active_state import build_replay_snapshot, get_active_replay_run
 from app.modules.replay.cases import (
     CaseSourceError,
     case_inventory_with_sources,
@@ -30,13 +31,14 @@ router = APIRouter(prefix="/replay", tags=["Replay"])
 
 SPEED_OPTIONS = ("0.5x", "1x", "2x", "5x", "fast")
 _ACTIVE_STATUSES = ("RUNNING", "PAUSED", "STEPPING")
-_WORKER_STALE_SECONDS = 30
+_WORKER_STALE_SECONDS = 180
 
 
 class ReplayStartRequest(BaseModel):
     case_id: str
     device_id: str = "T1"
     speed: Literal["0.5x", "1x", "2x", "5x", "fast"] = "1x"
+    replace_active: bool = False
 
 
 class ReplaySpeedRequest(BaseModel):
@@ -102,6 +104,57 @@ def list_replay_cases():
         ) from exc
 
 
+@router.get("/active")
+def get_active_replay(
+    device_id: str = Query(default="T1"),
+    db: Session = Depends(get_db),
+):
+    """Return the active or most recent replay run and its summary snapshot."""
+    run = get_active_replay_run(db, device_id=device_id)
+    if run is None:
+        return {"active": False, "run": None, "snapshot": None}
+    _mark_worker_lost_if_needed(db, run)
+    snap = build_replay_snapshot(db, run)
+    return {
+        "active": run.status in _ACTIVE_STATUSES,
+        "run": {
+            "run_id": run.run_id,
+            "case_id": run.case_id,
+            "device_id": run.device_id,
+            "status": run.status,
+            "speed": run.speed,
+            "current_index": run.current_index,
+            "total_readings": run.total_readings,
+            "processed_readings": run.processed_readings,
+            "valid_readings": run.valid_readings,
+            "invalid_readings": run.invalid_readings,
+            "last_seq": run.last_seq,
+            "source_file": run.source_file,
+            "current_source_timestamp": run.current_source_timestamp,
+            "attempt": run.attempt,
+        },
+        "snapshot": {
+            "case_id": snap["case_id"],
+            "run_id": snap["run_id"],
+            "replay_status": snap["replay_status"],
+            "health_score": snap["health_score"],
+            "risk_score": snap["risk_score"],
+            "risk_category": snap["risk_category"],
+            "status": snap["status"],
+            "thermal_stress_index": snap["thermal_stress_index"],
+            "thermal_stress_level": snap["thermal_stress_level"],
+            "layer2_score": snap["layer2_score"],
+            "layer2_threshold": snap["layer2_threshold"],
+            "layer2_status": snap["layer2_status"],
+            "oti": snap["oti"],
+            "ati": snap["ati"],
+            "current": snap["current"],
+            "voltage": snap["voltage"],
+            "timestamp": snap["timestamp"].isoformat(),
+        },
+    }
+
+
 @router.post("/start")
 def start_replay(req: ReplayStartRequest, db: Session = Depends(get_db)):
     try:
@@ -121,10 +174,16 @@ def start_replay(req: ReplayStartRequest, db: Session = Depends(get_db)):
     if active is not None:
         _mark_worker_lost_if_needed(db, active)
         if active.status in ("RUNNING", "PAUSED", "STEPPING"):
-            raise HTTPException(
-                status_code=409,
-                detail=f"Active replay already exists for device {req.device_id} (run_id={active.run_id})",
-            )
+            if req.replace_active:
+                active.status = "STOPPED"
+                active.completed_at = datetime.now(timezone.utc)
+                _commit(db)
+                wake_replay_worker(active.run_id)
+            else:
+                raise HTTPException(
+                    status_code=409,
+                    detail=f"Active replay already exists for device {req.device_id} (run_id={active.run_id})",
+                )
 
     run = ReplayRun(
         run_id=f"tr_replay_{uuid.uuid4().hex[:12]}",

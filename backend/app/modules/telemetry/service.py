@@ -3,8 +3,11 @@ from typing import Any
 
 from sqlalchemy.orm import Session
 
-from app.ml.frozen_layer2 import evaluate_frozen_layer2
-from app.ml.inference import get_ml_service
+from app.ml.frozen_layer2 import (
+    evaluate_frozen_layer2,
+    evaluate_frozen_layer2_bootstrap,
+)
+from app.ml.frozen_summary import summarize_frozen_layer2
 from app.modules.alerts.service import AlertService
 from app.modules.anomaly.models import AnomalyResult
 from app.modules.anomaly.repository import AnomalyResultRepository
@@ -123,7 +126,11 @@ class TelemetryService:
         )
         stress_level = ThermalStressService.get_stress_level(stress_index)
 
-        # 4. Inference (frozen 5-feature Layer 2 + legacy/mock summary).
+        # 4. Frozen Layer 2 inference is the single authoritative AI model.
+        #    While the device is warming up, a cold-start estimate is produced
+        #    from the approved normal reference window so a single extreme
+        #    reading is not silently reported as normal. The frozen checkpoint,
+        #    scaler and threshold are used unchanged in both paths.
         layer2_result = evaluate_frozen_layer2(
             device_id=transformer.transformer_code,
             timestamp=timestamp,
@@ -132,6 +139,27 @@ class TelemetryService:
             current_agg=payload.current,
             voltage_agg=layer1_voltage,
         )
+        layer2_summary_input = layer2_result
+        if layer2_result.get("inference_status") == "warming_up":
+            bootstrap = evaluate_frozen_layer2_bootstrap(
+                ati=layer1_ati,
+                oti=payload.temperature,
+                current_agg=payload.current,
+                voltage_agg=layer1_voltage,
+                oti_ati_diff=(payload.temperature - layer1_ati)
+                if layer1_ati is not None
+                else None,
+            )
+            if bootstrap.get("overall_score") is not None:
+                layer2_summary_input = {
+                    **layer2_result,
+                    "overall_score": bootstrap["overall_score"],
+                    "feature_errors": bootstrap.get("feature_errors"),
+                    "inference_status": "ok",
+                    "anomaly_status": bootstrap.get("anomaly_status"),
+                    "layer2_available": True,
+                    "detail": {**layer2_result.get("detail", {}), "bootstrap": True},
+                }
         sensor_dict = {
             "temperature": payload.temperature,
             "ambient_temperature": ambient_temp,
@@ -140,7 +168,11 @@ class TelemetryService:
             "current": payload.current,
             "voltage": voltage,
         }
-        ml_result = get_ml_service().predict(sensor_dict)
+        ml_result = summarize_frozen_layer2(
+            layer2_summary_input,
+            thermal_stress=stress_index,
+            sensor_data=sensor_dict,
+        )
 
         anomalies.add(
             AnomalyResult(

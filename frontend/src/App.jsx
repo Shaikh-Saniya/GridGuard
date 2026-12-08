@@ -1,6 +1,7 @@
 import React from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { AuthProvider } from './context/AuthContext';
+import { ActiveReplayProvider } from './context/ActiveReplayContext';
 import { TransformerProvider } from './context/TransformerContext';
 import { SampleDataProvider } from './context/SampleDataContext';
 import Layout from './components/layout/Layout';
@@ -31,8 +32,9 @@ export default function App() {
   return (
     <BrowserRouter>
       <AuthProvider>
-        <TransformerProvider>
-          <SampleDataProvider>
+        <ActiveReplayProvider>
+          <TransformerProvider>
+            <SampleDataProvider>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/dashboard" element={<Layout><Dashboard /></Layout>} />
@@ -70,8 +72,9 @@ export default function App() {
               <Route path="/monitor/rules" element={<Layout><MotorRules /></Layout>} />
               <Route path="/settings" element={<Layout><Settings /></Layout>} />
             </Routes>
-          </SampleDataProvider>
-        </TransformerProvider>
+            </SampleDataProvider>
+          </TransformerProvider>
+        </ActiveReplayProvider>
       </AuthProvider>
     </BrowserRouter>
   );

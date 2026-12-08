@@ -116,6 +116,19 @@ export default function DataSimulation({ onMenuClick }) {
         });
         setBackendResult({ response, scenarioType: backendScenario, transformerId: selectedAssetId });
         setFeedback(`Backend evaluated "${preset.title}" for ${selectedAssetId}`);
+        window.dispatchEvent(new CustomEvent('gridguard:simulation-result', {
+          detail: {
+            transformerId: selectedAssetId,
+            temperature: payload.temperature,
+            current: payload.current,
+            voltage: payload.voltage,
+            healthScore: response.ml_result?.health_score ?? null,
+            healthStatus: response.ml_result?.status ?? null,
+            thermalStressIndex: response.thermal_stress_index
+              ?? response.ml_result?.thermal_stress_index
+              ?? null,
+          },
+        }));
       } catch (err) {
         setSimulationError(err.message || 'Backend scenario evaluation failed.');
       } finally {
@@ -154,6 +167,19 @@ export default function DataSimulation({ onMenuClick }) {
         });
         setBackendResult({ response, scenarioType: 'manual', transformerId: selectedAssetId });
         setFeedback(`Backend evaluated manual telemetry for ${selectedAssetId}`);
+        window.dispatchEvent(new CustomEvent('gridguard:simulation-result', {
+          detail: {
+            transformerId: selectedAssetId,
+            temperature: t,
+            current: c,
+            voltage: volt,
+            healthScore: response.ml_result?.health_score ?? null,
+            healthStatus: response.ml_result?.status ?? null,
+            thermalStressIndex: response.thermal_stress_index
+              ?? response.ml_result?.thermal_stress_index
+              ?? null,
+          },
+        }));
       } catch (err) {
         setSimulationError(err.message || 'Backend telemetry injection failed.');
       } finally {
@@ -196,6 +222,19 @@ export default function DataSimulation({ onMenuClick }) {
       const response = await api.uploadSimulationCsv(file);
       setBackendResult({ response, scenarioType: 'csv', transformerId: selectedAssetId, filename: file.name });
       setFeedback(`Backend evaluated the CSV sequence "${file.name}"`);
+      window.dispatchEvent(new CustomEvent('gridguard:simulation-result', {
+        detail: {
+          transformerId: selectedAssetId,
+          temperature: response.ml_result?.raw_features?.temperature ?? null,
+          current: response.ml_result?.raw_features?.current ?? null,
+          voltage: response.ml_result?.raw_features?.voltage ?? null,
+          healthScore: response.ml_result?.health_score ?? null,
+          healthStatus: response.ml_result?.status ?? null,
+          thermalStressIndex: response.thermal_stress_index
+            ?? response.ml_result?.thermal_stress_index
+            ?? null,
+        },
+      }));
     } catch (err) {
       setSimulationError(err.message || 'Backend CSV evaluation failed.');
     } finally {

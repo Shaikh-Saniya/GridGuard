@@ -8,8 +8,11 @@ import {
   Tooltip,
   CartesianGrid,
   ReferenceLine,
+  LineChart,
+  Line,
 } from 'recharts';
 import TopBar from '../components/layout/TopBar';
+import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
 
@@ -34,6 +37,7 @@ const SAMPLE_ONI_TREND = [
 
 export default function ThermalStress({ onMenuClick }) {
   const { sampleMode, assets, selectedAsset, selectedAssetId, setSelectedAssetId } = useSampleData();
+  const replay = useActiveReplay();
   const [liveThermal, setLiveThermal] = useState(null);
   const [liveOni, setLiveOni] = useState(null);
   const [liveError, setLiveError] = useState('');
@@ -43,36 +47,65 @@ export default function ThermalStress({ onMenuClick }) {
       setLiveError('');
       return;
     }
+    if (replay?.activeRunId && selectedAsset.type === 'Transformer') {
+      setLiveError('');
+      return undefined;
+    }
     if (selectedAsset.type !== 'Transformer') {
       setLiveThermal(null);
       setLiveError('Thermal stress backend endpoint only evaluates Transformer assets.');
       return;
     }
     let active = true;
-    api.getThermalStress(selectedAssetId, '7 Days')
-      .then((r) => {
-        if (active) {
-          setLiveThermal(r);
-          setLiveError('');
-        }
-      })
-      .catch((err) => {
-        if (active) {
-          setLiveThermal(null);
-          setLiveError(err.message || 'Thermal stress data unavailable from backend.');
-        }
-      });
+    const load = () => {
+      api.getThermalStress(selectedAssetId, '7 Days')
+        .then((r) => {
+          if (active) {
+            setLiveThermal(r);
+            setLiveError('');
+          }
+        })
+        .catch((err) => {
+          if (active) {
+            setLiveThermal(null);
+            setLiveError(err.message || 'Thermal stress data unavailable from backend.');
+          }
+        });
+    };
+    load();
     api.getOniHistory()
       .then((res) => { if (active) setLiveOni(res.oni_history); })
       .catch(() => { if (active) setLiveOni(null); });
-    return () => { active = false; };
-  }, [sampleMode, selectedAsset.type, selectedAssetId]);
+    const timer = window.setInterval(load, 5000);
+    return () => {
+      active = false;
+      window.clearInterval(timer);
+    };
+  }, [replay?.activeRunId, sampleMode, selectedAsset.type, selectedAssetId]);
 
-  const activeThermal = sampleMode ? null : liveThermal;
+  const replayThermal = !sampleMode && replay?.activeRunId && replay?.derived && selectedAsset.type === 'Transformer'
+    ? {
+        stress_index: replay.derived.thermalStressIndex,
+        summary: {
+          ambient_temperature: replay.derived.ati,
+          transformer_temperature: replay.derived.oti,
+        },
+        trend: replay.derived.validPoints.slice(-48).map((pt) => ({
+          date_label: new Date(pt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          stress_index: pt.thermalStressIndex,
+        })),
+        temperature_trend: replay.derived.validPoints.slice(-48).map((pt) => ({
+          date_label: new Date(pt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+          ambient_temperature: pt.ati,
+          transformer_temperature: pt.oti,
+        })),
+      }
+    : null;
+  const activeThermal = sampleMode ? null : (replayThermal || liveThermal);
   const activeOni = sampleMode ? null : liveOni;
   const stressIndex = sampleMode
     ? (selectedAsset.thermalStressIndex ?? 0.78)
-    : (activeThermal?.stress_index ?? 0);
+    : (activeThermal?.stress_index != null ? Number(activeThermal.stress_index) : null);
   const ambientTemp = sampleMode
     ? (selectedAsset.ambientTemp ?? 36.4)
     : (activeThermal?.summary?.ambient_temperature ?? 0);
@@ -80,23 +113,34 @@ export default function ThermalStress({ onMenuClick }) {
     ? (selectedAsset.temperature ?? 68.2)
     : (activeThermal?.summary?.transformer_temperature ?? 0);
   const tempRise = Number((assetTemp - ambientTemp).toFixed(1));
-  const level = stressIndex >= 0.67 ? 'High' : stressIndex >= 0.34 ? 'Moderate' : 'Low';
+  const level = stressIndex == null ? 'No data' : stressIndex >= 0.67 ? 'High' : stressIndex >= 0.34 ? 'Moderate' : 'Low';
 
   const trendSeries = sampleMode
     ? SAMPLE_THERMAL_TREND.map((p, idx) =>
         idx === SAMPLE_THERMAL_TREND.length - 1 ? { ...p, stress: stressIndex } : p
       )
     : (activeThermal?.trend?.length
-        ? activeThermal.trend.map((p) => ({ label: p.date_label, stress: p.stress_index }))
-        : []);
+        ? activeThermal.trend
+            .filter((p) => p.stress_index != null)
+            .map((p) => ({ label: p.date_label, stress: Number(p.stress_index) }))
+        : (stressIndex != null ? [{ label: 'Current', stress: stressIndex }] : []));
 
   const oniSeries = sampleMode
     ? SAMPLE_ONI_TREND
     : (activeOni?.length
         ? activeOni.map((r) => ({ period: r.period, oni: r.oni }))
         : []);
+  const latestOni = oniSeries.length ? Number(oniSeries[oniSeries.length - 1].oni) : 1.4;
+  const oniPhase = latestOni >= 0.5 ? `El Niño Active (+${latestOni.toFixed(1)} °C)` : latestOni <= -0.5 ? `La Niña (${latestOni.toFixed(1)} °C)` : 'Neutral';
+  const temperatureTrend = activeThermal?.temperature_trend?.length
+    ? activeThermal.temperature_trend.map((pt) => ({
+        label: pt.date_label,
+        ambient: pt.ambient_temperature,
+        transformer: pt.transformer_temperature,
+      }))
+    : [];
 
-  const stressPct = Math.min(100, Math.max(0, Math.round(stressIndex * 100)));
+  const stressPct = stressIndex == null ? 0 : Math.min(100, Math.max(0, Math.round(stressIndex * 100)));
 
   return (
     <div className="space-y-5">
@@ -150,7 +194,7 @@ export default function ThermalStress({ onMenuClick }) {
 
           <div className="my-4">
             <span className="text-[40px] font-semibold text-white leading-none tabular-nums">
-              {stressIndex.toFixed(2)}
+              {stressIndex == null ? '--' : stressIndex.toFixed(2)}
             </span>
             <span className="text-[13px] text-[#8E8999] ml-2">/ 1.00</span>
           </div>
@@ -191,7 +235,7 @@ export default function ThermalStress({ onMenuClick }) {
             </div>
             <div className="py-2.5 flex items-center justify-between">
               <span className="text-[#8E8999]">El Niño phase</span>
-              <span className="text-[#C8A6DC] font-medium">Moderate (+1.4 °C ONI)</span>
+              <span className="text-[#C8A6DC] font-medium">{oniPhase}</span>
             </div>
           </div>
         </div>
@@ -202,11 +246,11 @@ export default function ThermalStress({ onMenuClick }) {
             <div className="flex items-center justify-between mb-3">
               <span className="text-[13.5px] font-medium text-[#E9E4F0]">Oceanic Niño Index</span>
               <span className="px-2.5 py-0.5 rounded-full text-[11px] gg-badge-warning">
-                El Niño Active
+                {latestOni >= 0.5 ? 'El Niño Active' : latestOni <= -0.5 ? 'La Niña Active' : 'ENSO Neutral'}
               </span>
             </div>
             <p className="text-[32px] font-semibold text-white leading-none tabular-nums">
-              +1.4 °C
+              {latestOni >= 0 ? '+' : ''}{latestOni.toFixed(1)} °C
             </p>
             <p className="text-[12px] text-[#8E8999] mt-3 leading-relaxed">
               ONI provides regional climate context for elevated ambient baseline temperatures. It is tracked alongside asset telemetry and does not alter raw sensor thresholds.
@@ -226,6 +270,7 @@ export default function ThermalStress({ onMenuClick }) {
             Thermal stress index trend
           </h3>
           <div className="h-56 w-full">
+            {trendSeries.length ? (
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={trendSeries} margin={{ top: 10, right: 10, left: -24, bottom: 0 }}>
                 <defs>
@@ -250,25 +295,25 @@ export default function ThermalStress({ onMenuClick }) {
                 <Area type="monotone" dataKey="stress" stroke="#E5808A" strokeWidth={2} fill="url(#stressArea)" />
               </AreaChart>
             </ResponsiveContainer>
+            ) : (
+              <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-white/[0.08] text-sm text-[#777181]">
+                No valid thermal stress data is available
+              </div>
+            )}
           </div>
         </div>
 
         <div className="gg-card p-5">
           <h3 className="text-[14px] font-medium text-[#E9E4F0] mb-4">
-            Pacific SST anomaly (ONI dataset)
+            Ambient vs transformer temperature
           </h3>
           <div className="h-56 w-full">
-            <ResponsiveContainer width="100%" height="100%">
-              <AreaChart data={oniSeries} margin={{ top: 10, right: 10, left: -24, bottom: 0 }}>
-                <defs>
-                  <linearGradient id="oniArea" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#D9A75A" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#D9A75A" stopOpacity={0.0} />
-                  </linearGradient>
-                </defs>
+            {temperatureTrend.length ? (
+              <ResponsiveContainer width="100%" height="100%">
+              <LineChart data={temperatureTrend} margin={{ top: 10, right: 10, left: -24, bottom: 0 }}>
                 <CartesianGrid stroke="rgba(255,255,255,0.05)" vertical={false} />
-                <XAxis dataKey="period" stroke="#7B7587" fontSize={11} tickLine={false} />
-                <YAxis domain={[-0.5, 2.0]} stroke="#7B7587" fontSize={11} tickLine={false} axisLine={false} />
+                <XAxis dataKey="label" stroke="#7B7587" fontSize={11} tickLine={false} minTickGap={24} />
+                <YAxis stroke="#7B7587" fontSize={11} tickLine={false} axisLine={false} />
                 <Tooltip
                   contentStyle={{
                     backgroundColor: '#17131D',
@@ -277,11 +322,17 @@ export default function ThermalStress({ onMenuClick }) {
                     color: '#F3F0F7',
                     fontSize: '12px',
                   }}
+                  formatter={(value, name) => [`${Number(value).toFixed(1)} °C`, name === 'ambient' ? 'Ambient' : 'Transformer']}
                 />
-                <ReferenceLine y={0.5} stroke="#D9A75A" strokeDasharray="4 4" />
-                <Area type="monotone" dataKey="oni" stroke="#D9A75A" strokeWidth={2} fill="url(#oniArea)" />
-              </AreaChart>
-            </ResponsiveContainer>
+                <Line type="monotone" dataKey="ambient" name="ambient" stroke="#D9A75A" strokeWidth={2} dot={false} />
+                <Line type="monotone" dataKey="transformer" name="transformer" stroke="#E5808A" strokeWidth={2} dot={false} />
+              </LineChart>
+              </ResponsiveContainer>
+            ) : (
+              <div className="flex h-full items-center justify-center rounded-xl border border-dashed border-white/[0.08] text-sm text-[#777181]">
+                Temperature history unavailable from backend
+              </div>
+            )}
           </div>
         </div>
       </div>

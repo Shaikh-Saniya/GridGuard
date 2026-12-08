@@ -22,3 +22,11 @@ class AnomalyResultRepository:
             .limit(limit)
             .all()
         )
+
+    def latest_for(self, transformer_id: str) -> AnomalyResult | None:
+        return (
+            self.db.query(AnomalyResult)
+            .filter(AnomalyResult.transformer_id == transformer_id)
+            .order_by(AnomalyResult.timestamp.desc())
+            .first()
+        )

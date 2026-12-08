@@ -14,13 +14,13 @@ class MaintenanceRecommendationService:
         thermal_stress: float,
         is_anomaly: bool,
         health_score: float,
-        reconstruction_error: float = 0.08,
-        threshold: float = 0.2432,
+        reconstruction_error: float | None = None,
+        threshold: float | None = 1.2132,
         dominant_signal: str = "Temperature Deviation",
-        enso_active: bool = True
+        enso_active: bool = False,
     ) -> dict[str, Any]:
         temp = sensor_data.get("temperature", 68.4)
-        vibration = sensor_data.get("vibration", 2.35)
+        vibration = sensor_data.get("vibration", 0.0)
         current = sensor_data.get("current", 156.8)
         voltage = sensor_data.get("voltage", 230.0)
         ambient = sensor_data.get("ambient_temperature", 32.7)
@@ -28,15 +28,23 @@ class MaintenanceRecommendationService:
         recommended_actions = []
         reasons = []
         has_reconstruction = reconstruction_error is not None and threshold is not None
-        exceeded_threshold = has_reconstruction and reconstruction_error >= threshold
-        severe_reconstruction = has_reconstruction and reconstruction_error >= threshold * 2.0
+        exceeded_threshold = has_reconstruction and reconstruction_error > threshold
+        severe_reconstruction = has_reconstruction and reconstruction_error >= threshold * 1.6
 
         # 1. Evaluate Anomaly Rationale
-        if is_anomaly or exceeded_threshold:
-            if has_reconstruction:
-                reasons.append(f"Backend reconstruction error ({reconstruction_error:.4f}) exceeded configured threshold ({threshold:.4f}).")
+        if exceeded_threshold:
+            reasons.append(
+                f"Backend reconstruction error ({reconstruction_error:.4f}) exceeded configured threshold ({threshold:.4f})."
+            )
             if dominant_signal:
                 reasons.append(f"Dominant reconstruction anomaly detected in: {dominant_signal}.")
+        elif is_anomaly:
+            if has_reconstruction:
+                reasons.append(
+                    f"Persistent anomaly state active (reconstruction error {reconstruction_error:.4f}, threshold {threshold:.4f})."
+                )
+            if dominant_signal:
+                reasons.append(f"Dominant reconstruction signal: {dominant_signal}.")
         
         if temp >= 65.0 or thermal_stress >= 0.67:
             reasons.append(f"Elevated transformer operating temperature ({temp}°C) causing high thermal stress index ({thermal_stress:.2f}).")
@@ -50,8 +58,8 @@ class MaintenanceRecommendationService:
             reasons.append(f"Voltage fluctuation ({voltage} V) deviating from nominal 230V reference.")
             recommended_actions.append("Verify tap-changer operation and busbar voltage stability.")
 
-        if enso_active:
-            reasons.append("Environmental Context: Active El Niño heatwave conditions elevate ambient temperature baseline.")
+        if enso_active and ambient >= 35.0:
+            reasons.append("Environmental Context: Elevated ambient heatwave conditions increase thermal baseline.")
 
         # Determine Risk Category
         if (health_score is not None and health_score < 30.0) or severe_reconstruction:
@@ -61,13 +69,13 @@ class MaintenanceRecommendationService:
             if not recommended_actions:
                 recommended_actions.append("Escalate for immediate engineering assessment and thermal inspection.")
             recommended_actions.append("Follow established grid safety and emergency load-shedding procedures if required.")
-        elif is_anomaly or (health_score is not None and health_score < 60.0) or thermal_stress >= 0.70:
+        elif is_anomaly or (health_score is not None and health_score < 60.0) or thermal_stress >= 0.67:
             risk_category = "HIGH"
             risk_level = "High Risk"
             timeframe = "Within 3 Days"
             recommended_actions.append("Schedule preventive physical inspection of cooling system and transformer oil condition.")
             recommended_actions.append("Check for persistent thermal and electrical pattern abnormalities.")
-        elif (health_score is not None and health_score < 80.0) or thermal_stress >= 0.40:
+        elif (health_score is not None and health_score < 75.0) or thermal_stress >= 0.34:
             risk_category = "MEDIUM"
             risk_level = "Medium Risk"
             timeframe = "Within 7 Days"
@@ -81,7 +89,8 @@ class MaintenanceRecommendationService:
                 "Continue standard routine telemetry monitoring.",
                 "Maintain scheduled periodic maintenance checklist."
             ]
-            reasons = ["Transformer parameters and backend anomaly metrics remain within nominal baseline limits."]
+            if not reasons:
+                reasons = ["Transformer parameters and backend anomaly metrics remain within nominal baseline limits."]
 
         risk_score = (
             round(min(100.0, max(0.0, 100.0 - health_score)), 0)
