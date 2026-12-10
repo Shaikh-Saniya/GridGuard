@@ -75,8 +75,13 @@ pip install -r requirements.txt
 alembic upgrade head
 $env:SEED_DEMO_DATA="true"
 $env:ML_MODE="auto"
-python -m uvicorn app.main:app --host 127.0.0.1 --port 8000
+python -m uvicorn app.main:app --host 0.0.0.0 --port 8000
 ```
+
+For ESP32 motor telemetry, use the computer's LAN IPv4 address (not
+`localhost`) with `POST /api/v1/motor/ingest`, `motor_id="motor-A"`, and
+`source="LIVE"`. Keep the backend port allowed only on the trusted local
+network.
 
 **2. Frontend (port `3000`, proxies `/api` and `/ws` to `8000`)**
 ```powershell
@@ -416,7 +421,7 @@ npm ci
 npm run dev
 ```
 - **Frontend Dashboard**: `http://localhost:3000`
-- Vite proxies `/api` and `/ws` to `http://localhost:8000`.
+- Vite proxies `/api` and `/ws` to `VITE_BACKEND_URL` (defaults to `http://localhost:8000`). Set it in `frontend/.env.local` if the backend uses another port.
 
 ---
 
