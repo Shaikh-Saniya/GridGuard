@@ -1,33 +1,26 @@
 # GridGuard AI
 
-> **AI-Based Predictive Maintenance for Power Grid Infrastructure under El Niño-Induced Thermal Stress using IoT Sensor Data**
+### AI-Based Predictive Maintenance for Electrical Infrastructure
 
-[![Python 3.11+](https://img.shields.io/badge/python-3.11+-blue.svg)](https://www.python.org/)
-[![FastAPI](https://img.shields.io/badge/FastAPI-0.110.0-009688.svg)](https://fastapi.tiangolo.com/)
-[![React 19](https://img.shields.io/badge/React-19.0.0-61DAFB.svg)](https://react.dev/)
-[![TensorFlow](https://img.shields.io/badge/TensorFlow-2.18-FF6F00.svg)](https://www.tensorflow.org/)
-[![Vite](https://img.shields.io/badge/Vite-6.2.0-646CFF.svg)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-4.0-38BDF8.svg)](https://tailwindcss.com/)
-[![Docker](https://img.shields.io/badge/Docker-Supported-2496ED.svg)](https://www.docker.com/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+GridGuard AI is an intelligent predictive maintenance platform designed to monitor transformers and motors, detect abnormal operating conditions, and identify potential equipment failures before they occur.
 
----
+The system combines rule-based monitoring, machine learning, and incident intelligence to improve electrical infrastructure reliability and safety.
 
-## 📌 Project Overview
+## Key Features
 
-**GridGuard AI** is an IoT + machine-learning predictive-maintenance platform for
-power-grid transformers and motors. It ingests telemetry, computes thermal
-stress, runs the deployed LSTM autoencoder when artifacts are available (or a
-clearly labelled heuristic otherwise), and turns the results into maintenance
-recommendations, alerts and PDF/CSV reports.
+- Real-time transformer and motor monitoring.
+- Rule-based safety and threshold detection.
+- LSTM-VAE-based AI anomaly detection.
+- Automated incident correlation and severity management.
+- ESP32-based IoT sensor integration.
+- Equipment health monitoring and alert visualization.
+- Replay-based testing with 25 predefined scenarios.
 
-- **Documentation index:** [`docs/README.md`](docs/README.md)
-- **Architecture:** [`docs/architecture/system-architecture.md`](docs/architecture/system-architecture.md)
-- **API reference:** [`docs/api/api-overview.md`](docs/api/api-overview.md)
-- **Local setup:** [`docs/development/local-setup.md`](docs/development/local-setup.md)
+## System Architecture
 
-### ML runtime modes
+GridGuard AI follows a three-layer detection architecture.
 
+<<<<<<< HEAD
 | `ML_MODE` | Behaviour |
 |---|---|
 | `mock` | Deterministic heuristic; the response is labelled `mock` |
@@ -231,292 +224,186 @@ $$\text{Input Features} = \begin{bmatrix} \text{temperature\_deviation} \\ \text
 ### Thermal Stress Rule
 
 The existing backend rule calculates temperature rise as transformer temperature minus ambient temperature, then clamps the index to `[0, 1]`:
+=======
+| Layer | Module | Responsibility |
+|---|---|---|
+| Layer 1 | Rule-Based Detection | Detects engineering threshold violations. |
+| Layer 2 | AI Anomaly Detection | Identifies unusual operating patterns using LSTM-VAE. |
+| Layer 3 | Incident Intelligence | Correlates events and manages incident lifecycles. |
+>>>>>>> 7d35e7751049b03a67242c1147d76269ed52b1e0
 
 ```text
-index = clamp(0.65 * max(temperature_rise, 0) / 45
-            + 0.35 * max(ambient_temperature, 0) / 40, 0, 1)
+       SENSOR / TELEMETRY INPUT
+                  |
+             FASTAPI
+                  |
+          +-------+-------+
+          |               |
+       LAYER 1          LAYER 2
+      Rule Engine      AI Engine
+          |               |
+          +-------+-------+
+                  |
+               LAYER 3
+        Incident Intelligence
+                  |
+             DATABASE / API
+                  |
+           REACT DASHBOARD
 ```
 
-The backend labels index values below `0.34` Low, below `0.67` Moderate, and otherwise High. This documents the application rule; it is not a claim that the formula is an independently validated physical transformer model.
+## Technology Stack
 
----
+| Component | Technology |
+|---|---|
+| Frontend | React, Vite |
+| Backend | Python, FastAPI |
+| Machine Learning | PyTorch, LSTM-VAE |
+| Hardware | ESP32 |
+| Sensors | DHT22, DS18B20, INA219, SW-420 |
+| Testing | Pytest, Replay Testing |
 
-## 🔩 ESP32 IoT Prototype Architecture
+## AI Model Configuration
 
-![GridGuard AI ESP32 IoT Prototype Architecture](docs/screenshots/09-esp32-iot.png)
+| Parameter | Value |
+|---|---|
+| Model | LSTM-VAE |
+| Input Window | 96 observations |
+| Features | 5 |
+| Replay Threshold | 1.2131887987199024 |
+| Runtime | PyTorch |
 
-The ESP32 microcontroller serves as the edge telemetry acquisition device. It samples digital and analog sensors at configured intervals, formats the observations into a JSON payload, and transmits them over Wi-Fi to the FastAPI ingestion endpoint.
+The model uses reconstruction error to identify abnormal operating patterns. Approved model weights, preprocessing, feature order, and threshold must remain consistent.
 
-### Sensor Hardware Mapping
-| Sensor Component | Physical Variable | Microcontroller Interface | Operating Range |
-| :--- | :--- | :--- | :--- |
-| **DS18B20** | Transformer Temperature | GPIO 4 (OneWire) | -55°C to +125°C |
-| **DHT22** | Ambient Humidity & Temp | GPIO 15 (Digital) | 0–100% RH / -40°C to +80°C |
-| **SW-420** | Mechanical Vibration | GPIO 14 (Digital Interrupt) | Digital Motion / Vibration |
-| **ACS712 (30A)** | Transformer Load Current | ADC GPIO 34 (Analog) | 0 to 30A AC/DC |
-| **AC Voltage Module** | Grid Voltage | ADC GPIO 35 (Analog) | 0 to 250V AC |
+## Hardware Integration
 
----
+The ESP32-based motor monitoring system collects:
 
-## Stored LSTM Artifact Specification (Active with `ML_MODE=auto` or `production`)
+- Ambient temperature and humidity.
+- Motor surface temperature.
+- Voltage and current.
+- Electrical power.
+- Vibration measurements.
 
-The transformer model is stored under `ml/artifacts/transformer/lstm_vae/` and
-loaded when a single configured `ML_ARTIFACT_DIR` contains the model, scaler and
-metadata. `ML_MODE=mock` deliberately bypasses it with a labelled heuristic.
+**Hardware Configuration**
 
-## 📊 Verified Model Performance Metrics
+| Component | GPIO |
+|---|---:|
+| DHT22 | 27 |
+| DS18B20 | 4 |
+| INA219 SDA/SCL | 21 / 22 |
+| SW-420 | 26 |
+| Green LED | 25 |
+| Red LED | 33 |
 
-The model was evaluated using a **month-stratified blocked temporal holdout** strategy:
+**Motor Telemetry API:**
 
-| Metric | Verified Value |
-| :--- | :--- |
-| **Total Dataset Rows** | 18,283 |
-| **Total Window Sequences** | 14,156 |
-| **Normal Training Windows** | 11,836 |
-| **Validation Windows** | 1,032 |
-| **Test Windows** | 1,166 |
-| **Best Training Loss (MSE)** | `0.066674` |
-| **Best Validation Loss (MSE)** | `0.082504` |
-| **Saved Decision Threshold** | `0.243166` (95th percentile of normal validation error) |
-| **Test Set Anomaly Count** | 21 windows |
-| **Test Set Anomaly Rate** | **1.80%** |
+`POST /api/v1/motor/ingest`
 
-### Test Set Risk Category Distribution
-- **LOW Risk**: 1,097 windows (94.08%)
-- **MEDIUM Risk**: 33 windows (2.83%)
-- **HIGH Risk**: 36 windows (3.09%)
-- **CRITICAL Risk**: 0 windows (0.00%)
+## Replay Testing
 
----
+The project includes 25 predefined test scenarios:
 
-## 🌡️ Temperature Normalization & Feature Engineering
+| Cases | Category |
+|---|---|
+| 01–05 | Normal Operation |
+| 06–10 | Safety Detection |
+| 11–15 | AI Anomaly Detection |
+| 16–20 | Incident Management |
+| 21–25 | Data Quality |
 
-Under El Niño conditions, ambient temperatures increase dramatically, causing transformer temperatures to rise naturally. To prevent the model from misclassifying ordinary summer heat as a structural hardware failure, the system applies **Seasonal Baseline Subtraction**:
+Run the replay system:
 
-$$\text{temperature\_deviation} = T_{\text{measured}} - T_{\text{baseline}}(m)$$
-
-Where $T_{\text{baseline}}(m)$ is the historical median temperature for month $m$ derived exclusively from normal training data:
-
-| Month | Jan | Feb | Mar | Apr | Jun | Jul | Aug | Sep | Oct | Nov | Dec |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Baseline (°C)** | 19.0 | 21.0 | 27.0 | 29.0 | 33.4 | 29.0 | 29.0 | 29.0 | 27.0 | 25.0 | 22.0 |
-
----
-
-## 🧮 Health & Risk Scoring Formulas
-
-1. **Reconstruction Error Standard Normalization ($z$-score)**:
-   $$z = \frac{\text{reconstruction\_error} - \mu_{\text{val}}}{\sigma_{\text{val}}}$$
-   *(where $\mu_{\text{val}} = 0.082504$ and $\sigma_{\text{val}} = 0.060983$)*
-
-2. **Anomaly Score**:
-   $$\text{anomaly\_score} = \text{clip}\left( \frac{z}{5.0}, \, 0.0, \, 1.0 \right)$$
-
-3. **Health Score**:
-   $$\text{health\_score} = 100.0 \times (1.0 - \text{anomaly\_score})$$
-
-4. **Risk Classification**:
-   - **LOW**: $\text{anomaly\_score} < 0.20$ ($\text{Health} \ge 80\%$)
-   - **MEDIUM**: $0.20 \le \text{anomaly\_score} < 0.40$ ($60\% \le \text{Health} < 80\%$)
-   - **HIGH**: $0.40 \le \text{anomaly\_score} < 0.70$ ($30\% \le \text{Health} < 60\%$)
-   - **CRITICAL**: $\text{anomaly\_score} \ge 0.70$ ($\text{Health} < 30\%$)
-
----
-
-## 🚀 Key Features
-
-- ⚡ **Real-Time Telemetry Ingestion**: High-throughput FastAPI endpoints receiving multi-sensor IoT payloads.
-- 🔄 **WebSocket Live Streaming**: Low-latency bidirectional updates pushing live telemetry to frontend cards and sparklines.
-- 🧠 **LSTM Autoencoder Anomaly Detection**: Deep-learning reconstruction error analysis for early anomaly detection.
-- 🌡️ **Thermal Stress Engine**: Real-time evaluation of transformer heat rise under El Niño weather patterns.
-- 🛠️ **Predictive Maintenance Recommendations**: Automated maintenance advice, cause diagnosis, and inspection timeframes.
-- 🔔 **Alert Management**: Deduplicated alerts with 15-minute cooldown windows and active acknowledgement workflows.
-- 📄 **PDF & CSV Report Generation**: Automated ReportLab PDF summary reports for Daily, Weekly, and Monthly logs.
-- 🎛️ **Multi-Transformer Switching**: Instant selection between grid transformers (`TX-101`, `TX-102`) updating all metrics.
-- 🧪 **Development Simulator**: Integrated background telemetry generator for demonstration and offline testing.
-
----
-
-## 📡 API Endpoint Reference
-
-Full reference, including motor routes and WebSockets: [`docs/api/api-overview.md`](docs/api/api-overview.md).
-
-
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `POST` | `/api/v1/telemetry` | Ingest IoT sensor payload from ESP32 or simulator |
-| `GET` | `/api/v1/dashboard/summary` | Fetch dashboard summary, key metrics, and health trends |
-| `GET` | `/api/v1/anomaly` | Get latest LSTM Autoencoder anomaly status & reconstruction history |
-| `GET` | `/api/v1/maintenance` | Get predictive maintenance risk, reasons, and recommendations |
-| `GET` | `/api/v1/transformers` | List registered grid transformers |
-| `GET` | `/api/v1/transformers/{id}/telemetry` | Retrieve historical sensor readings for a transformer |
-| `GET` | `/api/v1/thermal-stress` | Fetch thermal stress index, ambient temperature, and rise trend |
-| `GET` | `/api/v1/environment/summary` | Get El Niño ENSO status, sea surface temperature, and weather |
-| `GET` | `/api/v1/alerts` | Retrieve active or historical system alerts |
-| `PATCH`| `/api/v1/alerts/{id}/acknowledge` | Acknowledge an active alert |
-| `GET` | `/api/v1/reports` | List generated reports |
-| `GET` | `/api/v1/reports/{type}/download` | Download PDF or CSV report for daily/weekly/monthly periods |
-| `POST` | `/api/v1/dev/simulate` | Manually trigger a simulated IoT telemetry tick |
-| `WS`   | `/ws/transformers/{id}` | Real-time WebSocket telemetry stream |
-
-### Sample Telemetry Ingestion Payload
-`POST /api/v1/telemetry`
-```json
-{
-  "transformer_id": "TX-101",
-  "timestamp": "2026-09-26T20:30:00Z",
-  "temperature": 68.4,
-  "ambient_temperature": 32.7,
-  "humidity": 54.0,
-  "vibration": 2.35,
-  "current": 156.8,
-  "voltage": 230.0,
-  "power_factor": 0.95
-}
+```bash
+python ml/conditional_lstm_vae/scripts/run_25_case_demo.py
 ```
 
----
+## Installation and Setup
 
-## 🛠️ Local Setup & Installation
+**Prerequisites:** Python, Node.js, npm, Git.
 
-Full instructions: [`docs/development/local-setup.md`](docs/development/local-setup.md).
+### 1. Clone Repository
 
-### Prerequisites
-- **Python**: `3.11`
-- **Node.js**: `20` LTS (18+ should work)
-- **npm**: `9+`
-- **Docker**: optional, for the Compose stack
+```bash
+git clone <YOUR_REPOSITORY_URL>
+cd Grid-Guard-Ai-main
+```
 
-### 1. Backend Setup
+### 2. Backend Setup
+
 ```bash
 cd backend
+python -m venv .venv
 
-python -m venv venv
-# Windows:
-.\venv\Scripts\activate
-# Linux/macOS:
-source venv/bin/activate
+# Windows
+.venv\Scripts\activate
 
-pip install -r requirements-dev.txt
-
-# Alembic owns the schema; startup never creates tables.
-alembic upgrade head
-
-# Optional demo data (or set SEED_DEMO_DATA=true)
-python -m scripts.seed
-
-# Start FastAPI
-uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload
+pip install -r requirements.txt
 ```
-- **Backend API**: `http://localhost:8000`
-- **Interactive Swagger Docs**: `http://localhost:8000/docs`
-- **Health probe**: `http://localhost:8000/health`
 
----
+Start the backend using the configured FastAPI entry point:
 
-### 2. Frontend Setup
+```bash
+uvicorn app.main:app --host 0.0.0.0 --port 8010 --reload
+```
+
+API Documentation: `http://127.0.0.1:8010/docs`
+
+### 3. Frontend Setup
+
 ```bash
 cd frontend
-npm ci
+npm install
 npm run dev
 ```
+<<<<<<< HEAD
 - **Frontend Dashboard**: `http://localhost:3000`
 - Vite proxies `/api` and `/ws` to `VITE_BACKEND_URL` (defaults to `http://localhost:8000`). Set it in `frontend/.env.local` if the backend uses another port.
+=======
+>>>>>>> 7d35e7751049b03a67242c1147d76269ed52b1e0
 
----
+Open the local URL provided by Vite.
 
-## 🐳 Docker Deployment
+## Testing
 
-The repository includes a complete multi-container Compose stack. Full
-instructions: [`docs/deployment/docker-deployment.md`](docs/deployment/docker-deployment.md).
-
+**Backend:**
 ```bash
-cp .env.example .env
-# set DB_PASSWORD and JWT_SECRET in .env
-
-docker compose up --build -d
-docker compose ps
-docker compose logs -f backend
+python -m pytest tests -v
 ```
 
-- **Frontend**: `http://localhost:3002`
-- **Backend**: `http://localhost:8003`
-- **Swagger**: `http://localhost:8003/docs`
-
-The backend entrypoint applies `alembic upgrade head` before Uvicorn starts, and
-the ML artifacts are mounted read-only at `/app/ml/artifacts`.
-
----
-
-## 📁 Repository Directory Structure
-
-```
-gridguard-ai/
-├── backend/                       # FastAPI modular monolith
-│   ├── app/
-│   │   ├── api/v1/                # router composition + WebSocket routes
-│   │   ├── core/                  # config, logging, exceptions, lifespan
-│   │   ├── database/              # declarative Base, session, get_db
-│   │   ├── integrations/          # weather / NOAA ONI client
-│   │   ├── ml/                    # artifact registry, loader, preprocessing, inference
-│   │   └── modules/               # auth, transformer, telemetry, dashboard, anomaly,
-│   │                              # maintenance, alerts, reports, environment,
-│   │                              # thermal_stress, simulation, motor
-│   ├── alembic/                   # migration history
-│   ├── scripts/                   # seed and operational scripts
-│   ├── tests/                     # pytest suites
-│   └── Dockerfile
-├── frontend/                      # React 19 + Vite SPA
-│   └── src/
-│       ├── app/                   # App, router, providers
-│       ├── components/            # shared cards, charts, gauges, layout
-│       ├── contexts/              # Auth, Transformer, SampleData
-│       ├── features/              # feature folders (pages + feature services)
-│       └── services/              # shared API and WebSocket clients
-├── ml/
-│   ├── artifacts/                 # deployed and legacy model artifacts
-│   └── training/                  # notebooks, scripts, gridguard_ml helpers, data
-├── docs/                          # architecture, api, deployment, development,
-│                                  # project, hardware, archive
-├── infrastructure/                # shared deployment assets and scripts
-├── .github/workflows/             # backend, frontend and integration CI
-├── docker-compose.yml
-└── README.md
+**Frontend Build:**
+```bash
+npm run build
 ```
 
-The previous duplicate frontend under `docs/frontend`, the old
-`backend/app/{models,schemas,services,api/routes,motor}` packages, `ml_training/`
-and `backend/models/` were migrated into the layout above. See
-[`docs/project/changelog.md`](docs/project/changelog.md) for the full record.
+**Replay Verification:**
+```bash
+python ml/conditional_lstm_vae/scripts/run_25_case_demo.py
+```
 
----
+## Engineering Principles
 
-## ⚠️ Known Limitations
+- Backend remains the single source of truth.
+- Layer 1 operates independently of Layer 2.
+- Valid safety events must never be suppressed.
+- Approved AI model configurations must be preserved.
+- Missing and invalid sensor data must be handled explicitly.
+- Replay scenarios must remain deterministic.
+- Frontend classifications must reflect actual backend responses.
 
-1. **No Ground-Truth Fault Labels**: The training dataset does not contain labeled hardware fault classes. The model detects statistical reconstruction deviations from normal operating patterns.
-2. **Anomaly Score $\neq$ Failure Probability**: An anomaly score represents the distance of current sensor patterns from learned normal operation. It does not calculate exact component Remaining Useful Life (RUL).
-3. **Sequence History Requirement**: Live ML inference requires a rolling sequence of 96 observations (24 hours of consecutive 15-minute sensor data).
-4. **3 AI Model Input Features**: Humidity and vibration are monitored on the dashboard for environmental visibility, but are excluded from the current 3-feature Autoencoder inference input vector.
+## Project Status
 
----
+**In Progress — Integration and Verification**
 
-## 🔒 Security Best Practices
+Current focus:
+- Three-layer system integration.
+- AI model consistency between live and replay pipelines.
+- Transformer and motor monitoring.
+- ESP32 hardware integration.
+- End-to-end backend and frontend validation.
 
-- Development secret keys and JWT tokens should be replaced with strong random strings in production environments.
-- Environment configurations should be managed via `.env` files and never committed to public repositories.
-- Cross-Origin Resource Sharing (CORS) origins must be explicitly specified when exposing API endpoints.
+## Project Vision
 
----
+GridGuard AI aims to transform conventional electrical monitoring into proactive predictive maintenance through engineering intelligence, machine learning, and automated incident management.
 
-## 🔮 Future Work
-
-- [ ] Incorporate labeled fault datasets to support multi-class defect classification (e.g., winding short circuit, oil degradation).
-- [ ] Train multi-variate Autoencoder including humidity and vibration when long-term correlated training data is available.
-- [ ] Integrate native MQTT broker listener for low-bandwidth cellular IoT deployments.
-- [ ] Implement cloud-native automated retraining pipeline with continuous MLflow tracking.
-
----
-
-## 📜 License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+**Detect early. Predict failures. Improve reliability.**

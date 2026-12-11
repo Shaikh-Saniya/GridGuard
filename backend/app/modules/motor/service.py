@@ -123,12 +123,13 @@ def _canonical_health(
     if protective_trip:
         return {
             "score": 0.0,
-            "band": "Critical",
-            "status": "PROTECTIVE_TRIP",
+            "band": "TRIPPED",
+            "status": "TRIPPED",
             "provisional": False,
             "highest_active_severity": "Critical",
             "breakdown": {},
             "total_deduction": 100.0,
+            "critical_count": None,
         }
     score = plan_health.get("health")
     provisional = score is None or bool(plan_health.get("partial"))
@@ -169,11 +170,12 @@ def _canonical_health(
     return {
         "score": round(float(score), 2) if score is not None else None,
         "band": category,
-        "status": "PROVISIONAL" if provisional else "OK",
+        "status": "TRIPPED" if score == 0.0 else ("PROVISIONAL" if provisional else "OK"),
         "provisional": provisional,
         "highest_active_severity": highest,
         "breakdown": breakdown,
         "total_deduction": total_deduction,
+        "critical_count": plan_health.get("critical_count", 0),
     }
 
 def _json_safe(value):
@@ -1021,6 +1023,23 @@ class MotorService:
             .count()
         )
 
+        # Determine monitoring failed sensor
+        failed_sensor = None
+        for sensor, item in validity_status.items():
+            if item.get("reason") != "OK" and sensor in ("ds18b20", "dht22_temperature", "dht22_humidity"):
+                failed_sensor = sensor
+                break
+
+        # Primary reason: highest-weight counted Critical, else highest-weight Warning
+        primary_reason = None
+        if plan_health.get("health") is not None:
+            critical_rules = [(r.rule_id, r.level, ENGINE_CONFIG["weights"][r.rule_id]) for r in rule_results if r.level == "Critical"]
+            warning_rules = [(r.rule_id, r.level, ENGINE_CONFIG["weights"][r.rule_id]) for r in rule_results if r.level == "Warning"]
+            if critical_rules:
+                primary_reason = max(critical_rules, key=lambda x: x[2])[0]
+            elif warning_rules:
+                primary_reason = max(warning_rules, key=lambda x: x[2])[0]
+
         return {
             "reading_id": reading.id,
             "motor_id": reading.motor_id,
@@ -1087,10 +1106,13 @@ class MotorService:
             "stale_after_s": motor_engine["stale_after_s"],
             "age_s": motor_engine["age_s"],
             "monitoring_ok": motor_engine["monitoring_ok"],
+            "monitoring_failed_sensor": failed_sensor,
             "partial": motor_engine["partial"],
             "temp_trip": motor_engine["temp_trip"],
             "current_trip": motor_engine["current_trip"],
             "active_alerts": active_alerts_count,
             "trip_active": bool(protective.latched or motor_engine["trip_overall"]),
             "evaluation_complete": not bool(motor_engine["partial"]),
+            "primary_reason": primary_reason,
+            "critical_count": plan_health.get("critical_count", 0),
         }
