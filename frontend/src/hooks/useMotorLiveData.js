@@ -296,6 +296,27 @@ function getConnection(motorId, source) {
   return connection;
 }
 
+export function resetConnectionOrdering(motorId, source) {
+  const key = `${motorId}:${source}`;
+  const connection = connections.get(key);
+  if (connection) {
+    connection.reading = {
+      motor_id: motorId,
+      source,
+      timestamp: null,
+      display_values: Object.fromEntries(
+        Object.keys(SENSOR_FIELDS).map((field) => [field, 'DEMO']),
+      ),
+      is_demo: true,
+      ...Object.fromEntries(
+        Object.entries(SENSOR_FIELDS).map(([field, { initial }]) => [field, initial]),
+      ),
+    };
+    connection.pendingReading = null;
+    connection.lastNumericValues = {};
+  }
+}
+
 function activateConnection(connection) {
   clearTimer(connection.disposeTimer);
   connection.disposeTimer = null;

@@ -30,7 +30,7 @@ export default function MotorMonitor({ onMenuClick }) {
   const [activeRunId, setActiveRunId] = useState(null);
   const [speed, setSpeed] = useState(1);
   const [error, setError] = useState(null);
-  const { reading: liveReading, status, lastUpdatedAt, pendingUpdate } = useMotorLive(motorId, source);
+  const { reading: liveReading, status, lastUpdatedAt, pendingUpdate, isSimulationOrReplay, monitoringFailedSensor, monitoringOk } = useMotorLive(motorId, source);
   const reading = liveReading;
   const health = reading?.health;
   const dq = reading?.data_quality;
@@ -44,7 +44,7 @@ export default function MotorMonitor({ onMenuClick }) {
     ? formatMotorNumber(health.score)
     : stale && reading ? 'STALE' : 'UNAVAILABLE';
   const motorState = stale ? 'UNAVAILABLE' : reading?.state ?? 'UNKNOWN';
-  const highestSeverity = stale || health?.status === 'PROVISIONAL'
+  const highestSeverity = stale || health?.status === 'PROVISIONAL' || health?.status === 'TRIPPED'
     ? 'Unavailable'
     : health?.highest_active_severity || (health?.status === 'OK' ? 'None reported' : 'Unavailable');
   const anomalyStatus = getMotorAnomalyStatus(reading, rules);
@@ -93,6 +93,12 @@ export default function MotorMonitor({ onMenuClick }) {
 
   return (
     <div className="space-y-6">
+      {isSimulationOrReplay && (
+        <div className="gg-card border-amber-500/40 bg-amber-950/20 p-3 flex items-center justify-between">
+          <p className="text-sm font-semibold text-amber-200">SIMULATION: NOT LIVE DATA — {source}</p>
+          <span className="gg-pill-outline rounded-full px-3 py-1 text-[10px] text-amber-300">Source: {source}</span>
+        </div>
+      )}
       <div className={`sticky top-0 z-20 border rounded-lg px-4 py-2 text-sm font-bold ${sourceStyles[source]}`}>
         <div className="flex items-center justify-between">
           <span>{reading?.is_demo ? 'DEMO VALUES · waiting for first reading' : pendingUpdate ? `${source} · UPDATE PENDING` : `${source} · ${stale ? (reading ? 'STALE' : 'UNAVAILABLE') : 'RECEIVING'}`}</span>
@@ -101,6 +107,11 @@ export default function MotorMonitor({ onMenuClick }) {
           <span className="text-[11px]">Last successful update: {formatMotorTimestamp(lastUpdatedAt)}</span>
         </div>
       </div>
+      {!monitoringOk && monitoringFailedSensor && (
+        <div className="gg-card border-amber-500/40 bg-amber-950/20 p-2 flex items-center gap-2">
+          <span className="text-xs text-amber-200">MONITORING: {monitoringFailedSensor} unavailable</span>
+        </div>
+      )}
 
       <Header title="Motor Monitor" subtitle={`Motor ${motorId} predictive maintenance`} onMenuClick={onMenuClick} />
 

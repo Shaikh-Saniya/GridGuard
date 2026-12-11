@@ -88,6 +88,7 @@ def latest_reading(motor_id: str = "motor-A", source: str = "LIVE", db: Session 
             sum(float(item.get("deduction") or 0.0) for item in (health.breakdown_json or {}).values()),
             2,
         ),
+        "critical_count": engine.get("critical_count", 0),
     } if health else (
         {
             "score": (engine.get("health") or {}).get("health"),
@@ -97,6 +98,7 @@ def latest_reading(motor_id: str = "motor-A", source: str = "LIVE", db: Session 
             "highest_active_severity": None,
             "breakdown": {},
             "total_deduction": (engine.get("health") or {}).get("deduction"),
+            "critical_count": engine.get("critical_count", 0),
         }
         if engine.get("health")
         else None

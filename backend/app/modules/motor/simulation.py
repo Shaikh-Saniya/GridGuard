@@ -129,13 +129,14 @@ class SimulationFeed:
         self.vibration_count = round(3.0 + random.uniform(-1.8, 1.8))
         self.voltage_V = 230.0 + random.uniform(-1.0, 1.0)
         power_W = round(self.voltage_V * current / 1000.0, 3)
-        self.elapsed_s += 1.0
+        self.elapsed_s += 15.0  # match interval_s
 
         return IngestPayload(
             timestamp=self.started_at + timedelta(seconds=elapsed),
             run_id=self.run_id,
             source="SIMULATION",
             motor_id=self.motor_id,
+            interval_s=15.0,  # demo mode interval
             t_amb=round(t_amb, 3),
             humidity=round(54.0 + random.uniform(-0.4, 0.4), 3),
             t_motor=round(self.t_motor, 3),

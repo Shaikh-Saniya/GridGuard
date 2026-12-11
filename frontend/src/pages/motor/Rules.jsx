@@ -6,7 +6,7 @@ import { formatMotorRuleDisplay } from '../../utils/motorFallback';
 
 export default function MotorRules({ onMenuClick }) {
   const navigate = useNavigate();
-  const { reading, status, isDemo, rules } = useMotorContext();
+  const { reading, status, isDemo, rules, isSimulationOrReplay, source, monitoringFailedSensor, monitoringOk } = useMotorContext();
   const breakdown = reading?.health?.breakdown && typeof reading.health.breakdown === 'object'
     ? reading.health.breakdown
     : {};
@@ -16,7 +16,7 @@ export default function MotorRules({ onMenuClick }) {
       <TopBar
         titleWhite="Motor"
         titleAccent="Rules"
-        subtitle="Current backend R1–R7 rule results · LIVE"
+        subtitle={`Current backend R1–R7 rule results · ${source}`}
         onMenuClick={onMenuClick}
         showSampleToggle={false}
         rightContent={
@@ -29,6 +29,17 @@ export default function MotorRules({ onMenuClick }) {
         }
       />
 
+      {isSimulationOrReplay && (
+        <div className="gg-card border-amber-500/40 bg-amber-950/20 p-3 flex items-center justify-between">
+          <p className="text-sm font-semibold text-amber-200">SIMULATION: NOT LIVE DATA — {source}</p>
+          <span className="gg-pill-outline rounded-full px-3 py-1 text-[10px] text-amber-300">Source: {source}</span>
+        </div>
+      )}
+      {!monitoringOk && monitoringFailedSensor && (
+        <div className="gg-card border-amber-500/40 bg-amber-950/20 p-2 flex items-center gap-2">
+          <span className="text-xs text-amber-200">MONITORING: {monitoringFailedSensor} unavailable</span>
+        </div>
+      )}
       {status !== 'live' && (
         <div role="status" className="gg-card border-l-4 border-amber-500 p-4 text-sm text-amber-200">
           {isDemo ? 'DEMO RULE fallback active — waiting for LIVE backend reading.' : `Live rule data is ${status}; waiting for a current backend reading.`}

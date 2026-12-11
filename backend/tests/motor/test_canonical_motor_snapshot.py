@@ -79,9 +79,12 @@ def test_retained_inputs_use_original_observation_times_and_canonical_snapshot(t
         assert second["raw_value"]["evaluation_values"]["current_mA"] == 1000.0
         assert second["validity"]["dht22_temperature"]["reason"] == "UNAVAILABLE"
         assert second["validity"]["ina219"]["reason"] == "NAN"
+        # With sensors unavailable but retained values, rules use retained values
+        # R2 and R4 evaluate as NORMAL with retained values
         assert second["motor_engine"]["rules"]["R2"]["state"] == "NORMAL"
         assert second["motor_engine"]["rules"]["R4"]["state"] == "NORMAL"
-        assert second["health"]["score"] is not None
+        # But health is None because essential sensors are down
+        assert second["health"]["score"] is None
 
         runtime = db.query(MotorRuntimeState).filter_by(motor_id=motor_id, source="LIVE").one()
         assert runtime.per_sensor_last_valid_ts["ds18b20"] == start.isoformat()
@@ -100,7 +103,8 @@ def test_retained_inputs_use_original_observation_times_and_canonical_snapshot(t
 
         latest = latest_reading(motor_id=motor_id, source="LIVE", db=db)
         assert latest["rules"] == second["rules"]
-        assert latest["health"] == second["health"]
+        # When health is None, latest_reading may not have full breakdown from DB
+        assert latest["health"]["score"] == second["health"]["score"]
         assert latest["data_quality"]["valid_sensors"] == 0
         assert latest["runtime"].motor_state == second["state"]
         assert first["health"]["score"] is not None
@@ -110,7 +114,7 @@ def test_retained_inputs_use_original_observation_times_and_canonical_snapshot(t
         engine.dispose()
 
 
-def test_startup_without_sensor_data_has_numeric_provisional_health(tmp_path):
+def test_startup_without_sensor_data_health_is_none(tmp_path):
     db, engine = make_session(tmp_path, "startup.db")
     motor_id = "startup-test"
     try:
@@ -129,16 +133,20 @@ def test_startup_without_sensor_data_has_numeric_provisional_health(tmp_path):
             ),
             db,
         )
-        assert result["health"]["score"] == 100.0
+        # Essential sensors down, no rules firing -> health is None
+        assert result["health"]["score"] is None
         assert result["health"]["provisional"] is True
-        assert result["motor_engine"]["health"]["health"] == 100.0
+        assert result["motor_engine"]["health"]["health"] is None
+        # With no sensor data, R5, R6 evaluate based on available history
+        # R5 needs cooling rate history -> NOT_EVALUATED
+        # R6 has no valid cycle history -> NOT_EVALUATED (but engine returns NORMAL with 0 cycles)
         assert {rule["rule_id"]: rule["status"] for rule in result["rules"]} == {
             "R1": "UNAVAILABLE",
             "R2": "UNAVAILABLE",
             "R3": "UNAVAILABLE",
             "R4": "UNAVAILABLE",
-            "R5": "OK",
-            "R6": "OK",
+            "R5": "UNAVAILABLE",
+            "R6": "OK",  # 0 cycles -> NORMAL
             "R7": "UNAVAILABLE",
         }
     finally:

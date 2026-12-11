@@ -724,6 +724,8 @@ class MotorService:
             "current_mA": calculation_values.get("ina219"),
             "voltage_V": calculation_values.get("voltage_V"),
             "validity_status": evaluation_validity,
+            "tau_s": feature.tau_s,
+            "baseline_tau_s": motor_config.physics["tau_s"],
         }
         motor_engine = evaluate_plan_rules(current_engine_reading, engine_history, engine_config)
         previous_engine = (engine_rows[-1].raw_value or {}).get("motor_engine", {}) if engine_rows else {}
@@ -739,7 +741,23 @@ class MotorService:
             and validity_status.get("dht22_temperature", {}).get("reason") == "OK"
             and validity_status.get("dht22_humidity", {}).get("reason") == "OK"
         )
+
+        # Evaluate protective trip early for health calculation
+        layer3_started_ns = perf_counter_ns()
+        was_latched = bool(runtime.protective_trip_latched)
+        protective_values = dict(runtime.per_sensor_last_value or {})
+        protective = evaluate_protective(
+            feature.t_motor,
+            feature.current_mA,
+            valid_count,
+            int(protective_values.get("casing_trip_count", 0)),
+            int(protective_values.get("current_trip_count", 0)),
+            motor_config,
+            latched=was_latched,
+            latched_rule=runtime.protective_trip_rule,
+        )
         protective_trip_active = bool(was_latched or protective.latched)
+
         plan_health = calculate_plan_health(motor_engine["rules"], monitoring_ok, protective_trip_active)
         plan_status, alert_needed, debounce_state = combine_status(
             motor_engine["rules"],
@@ -769,20 +787,6 @@ class MotorService:
             "run_id": payload.run_id,
             "critical_count": plan_health.get("critical_count", 0),
         })
-
-        layer3_started_ns = perf_counter_ns()
-        was_latched = bool(runtime.protective_trip_latched)
-        protective_values = dict(runtime.per_sensor_last_value or {})
-        protective = evaluate_protective(
-            feature.t_motor,
-            feature.current_mA,
-            valid_count,
-            int(protective_values.get("casing_trip_count", 0)),
-            int(protective_values.get("current_trip_count", 0)),
-            motor_config,
-            latched=was_latched,
-            latched_rule=runtime.protective_trip_rule,
-        )
         protective_values["casing_trip_count"] = protective.casing_count
         protective_values["current_trip_count"] = protective.current_count
         runtime.per_sensor_last_value = protective_values
@@ -1007,7 +1011,7 @@ class MotorService:
                 },
             )
         except Exception:
-            db.rollback()
+            # Don't rollback the reading, just log the alert failure
             logger.exception(
                 "Motor reading persisted but alert processing failed reading_id=%s",
                 reading.id,

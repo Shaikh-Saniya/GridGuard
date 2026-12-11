@@ -36,7 +36,9 @@ def test_plan_residual_and_r4_warning_at_45_over_30():
         "current_mA": 1000.0,
         "voltage_V": 230.0,
     }
-    result = evaluate_rules(reading, [])
+    config = dict(ENGINE_CONFIG)
+    config["rated_current_a"] = 2.0  # 2000 mA / 1000
+    result = evaluate_rules(reading, [], config)
     assert result["residual"] == 10.0
     assert result["rules"]["R4"]["state"] == "WARNING"
 
@@ -46,11 +48,48 @@ def test_health_uses_rounded_weighted_deductions():
     rules["R3"]["state"] = "WARNING"
     rules["R4"]["state"] = "CRITICAL"
     result = calculate_health(rules, True)
-    assert result["health"] == 74.05
-    assert result["category"] == "Good"
+    # R3 WARNING (17*0.35=5.95) + R4 CRITICAL (20*1.0=20) = 25.95 deduction
+    # But 1 Critical rule caps health at 45
+    assert result["health"] == 45.0
+    assert result["category"] == "HIGH"  # 30-60 is HIGH
+    assert result["critical_count"] == 1
 
     rules["R3"]["state"] = "CRITICAL"
-    assert calculate_health(rules, True)["health"] == 63.0
+    # 2 Critical rules (R3, R4) cap at 25
+    result2 = calculate_health(rules, True)
+    assert result2["health"] == 25.0
+    assert result2["category"] == "CRITICAL"  # 20-30 is CRITICAL
+    assert result2["critical_count"] == 2
+
+    # Test all 7 CRITICAL caps at 20 (R1 suppressed by R2, so 6 counted Criticals)
+    all_crit = {key: {"state": "CRITICAL"} for key in ("R1", "R2", "R3", "R4", "R5", "R6", "R7")}
+    result_all = calculate_health(all_crit, True)
+    assert result_all["health"] == 20.0
+    assert result_all["category"] == "CRITICAL"
+    assert result_all["critical_count"] == 6  # R1 suppressed by R2
+
+    # Test R2 suppresses R1
+    rules_r2 = {key: {"state": "NORMAL"} for key in ("R1", "R2", "R3", "R4", "R5", "R6", "R7")}
+    rules_r2["R1"]["state"] = "CRITICAL"
+    rules_r2["R2"]["state"] = "WARNING"
+    result_r2 = calculate_health(rules_r2, True)
+    # R1 CRITICAL but R2 WARNING -> R1 NOT suppressed (R2 severity < R1)
+    # 1 Critical (R1) -> cap at 45
+    assert result_r2["health"] == 45.0
+    assert result_r2["category"] == "HIGH"
+    assert result_r2["critical_count"] == 1
+    assert result_r2["deductions"]["R1"] == 5.0  # R1 not suppressed
+
+    # R1 CRITICAL + R2 CRITICAL -> R1 suppressed
+    rules_r2c = {key: {"state": "NORMAL"} for key in ("R1", "R2", "R3", "R4", "R5", "R6", "R7")}
+    rules_r2c["R1"]["state"] = "CRITICAL"
+    rules_r2c["R2"]["state"] = "CRITICAL"
+    result_r2c = calculate_health(rules_r2c, True)
+    # R1 suppressed, R2 CRITICAL counts -> 1 Critical -> cap at 45
+    assert result_r2c["health"] == 45.0
+    assert result_r2c["category"] == "HIGH"
+    assert result_r2c["critical_count"] == 1
+    assert result_r2c["deductions"]["R1"] == 0.0  # R1 suppressed
 
 
 def test_missing_rated_current_marks_r2_partial_without_penalty():
@@ -82,9 +121,9 @@ def test_trips_latch_until_below_clear_threshold():
 
 def test_status_debounce_requires_two_lower_severity_readings():
     rules = {key: {"state": "NORMAL"} for key in ("R1", "R2", "R3", "R4", "R5", "R6", "R7")}
-    status, alert, history = combine_status(rules, {"overall": False}, True, "ANOMALY", {"down_count": 0})
+    status, alert, history = combine_status(rules, {"overall": False}, True, False, "ANOMALY", {"down_count": 0})
     assert (status, alert, history["down_count"]) == ("ANOMALY", False, 1)
-    status, alert, history = combine_status(rules, {"overall": False}, True, status, history)
+    status, alert, history = combine_status(rules, {"overall": False}, True, False, status, history)
     assert (status, alert, history["down_count"]) == ("NORMAL", True, 0)
 
 

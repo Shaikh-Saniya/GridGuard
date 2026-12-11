@@ -64,12 +64,19 @@ export default function MotorDashboardPage({ onMenuClick }) {
     lastUpdatedAt,
     pendingUpdate,
     isDemo,
+    isSimulationOrReplay,
     rules: ctxRules,
     healthHistory,
     healthHistoryIsDemo,
     telemetryHistory,
     telemetryHistoryIsDemo,
     alerts,
+    monitoringFailedSensor,
+    monitoringOk,
+    criticalCount,
+    primaryReason,
+    evaluationComplete,
+    partial,
   } = useMotorContext();
   const motorEngine = reading?.motor_engine || {};
   const latestHealth = reading?.health || null;
@@ -107,6 +114,12 @@ export default function MotorDashboardPage({ onMenuClick }) {
         onMenuClick={onMenuClick}
         showSampleToggle={false}
       />
+      {isSimulationOrReplay && (
+        <div className="gg-card border-amber-500/40 bg-amber-950/20 p-3 flex items-center justify-between">
+          <p className="text-sm font-semibold text-amber-200">SIMULATION: NOT LIVE DATA — {source}</p>
+          <span className="gg-pill-outline rounded-full px-3 py-1 text-[10px] text-amber-300">Source: {source}</span>
+        </div>
+      )}
       <div className={`gg-card flex flex-wrap items-center justify-between gap-2 border-l-4 p-4 ${stale ? 'border-amber-500' : 'border-emerald-500'}`}>
         <div>
           <p className="text-sm font-semibold text-white">
@@ -136,8 +149,13 @@ export default function MotorDashboardPage({ onMenuClick }) {
             </span>
           </div>
         )}
+        {!monitoringOk && monitoringFailedSensor && (
+          <div className="gg-card border-amber-500/40 bg-amber-950/20 p-2 flex items-center gap-2">
+            <span className="text-xs text-amber-200">MONITORING: {monitoringFailedSensor} unavailable</span>
+          </div>
+        )}
         <span className="gg-pill-outline rounded-full px-3 py-1 text-[10px] text-[#B2AABD]">
-          Source: {reading?.is_demo ? 'DEMO' : 'LIVE'}
+          Source: {reading?.is_demo ? 'DEMO' : reading?.source || 'LIVE'}
         </span>
       </div>
 

@@ -22,7 +22,7 @@ ENGINE_CONFIG = {
     "ds_jump": {"abs_c": 20.0, "rate_c_per_min": 10.0, "confirm_tol_c": 2.0},
     "r3": {"warn": 2.0, "crit": 6.0},
     "r4": {"warn": 10.0, "crit": 18.0},
-    "r5": {"warn": 1.0, "crit": 0.5, "min_episode_s": 120},
+    "r5": {"warn": 1.5, "crit": 2.0, "min_episode_s": 120},
     "r6": {"low": 5.0, "high": 10.0, "dwell_s": 60, "window_min": 40, "warn": 2, "crit": 4},
     "r7": {"limit_c": 45.0, "warn": 100.0, "crit": 300.0, "window_min": 60, "min_coverage": 0.5},
     "trip": {"temp_on": 80.0, "temp_off": 70.0, "cur_on_pct": 150.0, "cur_off_pct": 120.0},
@@ -192,7 +192,7 @@ def evaluate_rules(current_reading, history, config=None):
     if not dht_valid:
         r1 = _rule("NOT_EVALUATED", "DHT22 temperature unavailable", ta)
     else:
-        state = "CRITICAL" if ta >= cfg["r4"]["crit"] or ta >= 45 else "WARNING" if ta >= cfg["r4"]["warn"] or ta >= 38 else "NORMAL"
+        state = "CRITICAL" if ta >= 45 else "WARNING" if ta >= 38 else "NORMAL"
         r1 = _rule(
             state,
             "Ambient temperature threshold" if state != "NORMAL" else "Within limits",
@@ -227,7 +227,9 @@ def evaluate_rules(current_reading, history, config=None):
     if residual is None:
         r4 = _rule("NOT_EVALUATED", "Temperature residual unavailable", residual)
     else:
-        normal_load = ina_valid and current_ma is not None and rated is not None and rated > 0 and (float(current_ma) / (float(rated) * 10)) < 1.0
+        # rated is in Amps (e.g., 2.0), current_ma is in mA (e.g., 1000)
+        # load_fraction = current_ma / (rated * 1000)
+        normal_load = ina_valid and current_ma is not None and rated is not None and rated > 0 and (float(current_ma) / (float(rated) * 1000.0)) < 1.0
         normal_ambient = dht_valid and ta is not None and float(ta) < 38
         if not normal_load or not normal_ambient:
             r4 = _rule("NORMAL", "Conditions not met for residual evaluation (load/ambient not normal)", residual)
@@ -267,13 +269,19 @@ def evaluate_rules(current_reading, history, config=None):
         elapsed = (ten_min_ago - episode_start).total_seconds() if ten_min_ago and episode_start else 0
         if is_episode and elapsed >= cfg["r5"]["min_episode_s"]:
             r5_episode = True
-            cooling_rate = -rate_l  # positive when cooling
-            state = "CRITICAL" if cooling_rate < cfg["r5"]["crit"] else "WARNING" if cooling_rate < cfg["r5"]["warn"] else "NORMAL"
-            r5 = _rule(
-                state,
-                "Cooling rate during slow-cooling episode" if state != "NORMAL" else "Cooling rate within bounds",
-                cooling_rate, cfg["r5"]["warn"] if state != "NORMAL" else None,
-            )
+            # Use tau ratio for R5 evaluation (matching motor_config.yaml thresholds)
+            tau_s = _get(current_reading, "tau_s")
+            baseline_tau_s = _get(current_reading, "baseline_tau_s")
+            if tau_s is not None and baseline_tau_s is not None and baseline_tau_s > 0:
+                tau_ratio = tau_s / baseline_tau_s
+                state = "CRITICAL" if tau_ratio >= cfg["r5"]["crit"] else "WARNING" if tau_ratio >= cfg["r5"]["warn"] else "NORMAL"
+                r5 = _rule(
+                    state,
+                    "Slow cooling detected (tau ratio)" if state != "NORMAL" else "Cooling tau within bounds",
+                    tau_ratio, cfg["r5"]["warn"] if state != "NORMAL" else None,
+                )
+            else:
+                r5 = _rule("NOT_EVALUATED", "Tau unavailable for R5 evaluation")
         else:
             r5 = _rule("NORMAL", "No active slow-cooling episode", -rate_l)
 
@@ -341,13 +349,21 @@ def calculate_health(rules, monitoring_ok, protective_trip_active=False):
             "critical_count": None,
         }
 
+    # Severity order for R2 suppresses R1 logic
+    severity_order = {"NORMAL": 0, "WARNING": 1, "CRITICAL": 2}
+
     deductions = {}
     r2_state = rules["R2"]["state"]
-    r2_active = r2_state in ("WARNING", "CRITICAL")
+    r1_state = rules["R1"]["state"]
+    # R2 suppresses R1 only when R2 severity >= R1 severity
+    r2_suppresses_r1 = (
+        r2_state in ("WARNING", "CRITICAL")
+        and severity_order.get(r2_state, 0) >= severity_order.get(r1_state, 0)
+    )
     for rule_id, item in rules.items():
         state = item["state"]
         multiplier = ENGINE_CONFIG["multipliers"].get(state, 0.0)
-        if rule_id == "R1" and (r2_active or r2_state == "NOT_EVALUATED"):
+        if rule_id == "R1" and r2_suppresses_r1:
             multiplier = 0.0
         deductions[rule_id] = round(ENGINE_CONFIG["weights"][rule_id] * multiplier, 2)
 
@@ -366,7 +382,11 @@ def calculate_health(rules, monitoring_ok, protective_trip_active=False):
     deduction_sum = round(sum(deductions.values()), 2)
     health = round(max(0.0, 100.0 - deduction_sum), 2)
 
-    critical_count = sum(1 for item in rules.values() if item["state"] == "CRITICAL")
+    # Count Critical rules, excluding suppressed R1
+    critical_count = sum(
+        1 for rule_id, item in rules.items()
+        if item["state"] == "CRITICAL" and not (rule_id == "R1" and r2_suppresses_r1)
+    )
     caps = {1: 45.0, 2: 25.0, 3: 20.0}
     if critical_count > 0:
         health = min(health, caps[min(critical_count, 3)])

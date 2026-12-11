@@ -29,7 +29,7 @@ const SENSOR_FIELDS = [
 export default function MotorHealthPage({ onMenuClick }) {
   const [source, setSource] = useState('LIVE');
   const ctx = useMotorContext();
-  const { reading: liveReading, status, lastUpdatedAt } = ctx;
+  const { reading: liveReading, status, lastUpdatedAt, isSimulationOrReplay, monitoringFailedSensor, monitoringOk } = ctx;
   const reading = liveReading;
   const motorEngine = reading?.motor_engine || {};
   const latestHealth = reading?.health || null;
@@ -90,6 +90,12 @@ export default function MotorHealthPage({ onMenuClick }) {
         onMenuClick={onMenuClick}
         showSampleToggle={false}
       />
+      {isSimulationOrReplay && (
+        <div className="gg-card border-amber-500/40 bg-amber-950/20 p-3 flex items-center justify-between">
+          <p className="text-sm font-semibold text-amber-200">SIMULATION: NOT LIVE DATA — {source}</p>
+          <span className="gg-pill-outline rounded-full px-3 py-1 text-[10px] text-amber-300">Source: {source}</span>
+        </div>
+      )}
       <div className={`gg-card flex flex-wrap items-center justify-between gap-2 border-l-4 p-4 ${stale ? 'border-amber-500' : 'border-emerald-500'}`}>
         <div>
           <p className="text-sm font-semibold text-white">{stale ? `Telemetry ${status}` : `${source} telemetry receiving`}</p>
@@ -100,7 +106,8 @@ export default function MotorHealthPage({ onMenuClick }) {
           <div className={`gg-card flex flex-wrap items-center justify-between gap-3 border-l-4 p-4 ${
             motorEngine.status === 'NORMAL' ? 'border-emerald-500' :
               motorEngine.status === 'ANOMALY' ? 'border-amber-500' :
-                motorEngine.status === 'CRITICAL' ? 'border-red-500' : 'border-slate-500'
+                motorEngine.status === 'CRITICAL' ? 'border-red-500' :
+                  motorEngine.status === 'TRIPPED' ? 'border-red-500' : 'border-slate-500'
           }`}>
             <div>
               <p className="text-sm font-semibold text-white">Motor engine status: {motorEngine.status}</p>
@@ -116,6 +123,11 @@ export default function MotorHealthPage({ onMenuClick }) {
                 Trips: temperature {motorEngine.temp_trip ? 'ON' : 'OFF'} · current {motorEngine.current_trip ? 'ON' : 'OFF'}
               </span>
             </div>
+          </div>
+        )}
+        {!monitoringOk && monitoringFailedSensor && (
+          <div className="gg-card border-amber-500/40 bg-amber-950/20 p-2 flex items-center gap-2">
+            <span className="text-xs text-amber-200">MONITORING: {monitoringFailedSensor} unavailable</span>
           </div>
         )}
         <div className="flex items-center gap-2">
@@ -182,15 +194,17 @@ export default function MotorHealthPage({ onMenuClick }) {
           <div className="mt-4 flex items-end justify-between gap-3">
             <p className="text-4xl font-semibold text-white tabular-nums">{healthScore}</p>
             <span className={`rounded-full px-3 py-1 text-[10px] ${
-              healthStatus === 'NORMAL' || healthStatus === 'Healthy' || healthStatus === 'Good'
-                ? 'gg-badge-normal'
-                : healthStatus === 'CRITICAL' || healthStatus === 'Critical' || healthStatus === 'Protective trip'
-                  ? 'gg-badge-critical'
-                  : healthStatus === 'MONITORING_UNAVAILABLE'
-                    ? 'bg-slate-500/15 text-slate-300'
-                    : healthStatus === 'ANOMALY'
-                      ? 'gg-badge-warning'
-                      : 'gg-badge-warning'
+              healthStatus === 'TRIPPED'
+                ? 'gg-badge-critical'
+                : healthStatus === 'NORMAL' || healthStatus === 'Healthy' || healthStatus === 'Good'
+                  ? 'gg-badge-normal'
+                  : healthStatus === 'CRITICAL' || healthStatus === 'Critical' || healthStatus === 'Protective trip'
+                    ? 'gg-badge-critical'
+                    : healthStatus === 'MONITORING_UNAVAILABLE'
+                      ? 'bg-slate-500/15 text-slate-300'
+                      : healthStatus === 'ANOMALY'
+                        ? 'gg-badge-warning'
+                        : 'gg-badge-warning'
             }`}>{healthStatus}</span>
           </div>
           {latestHealth?.provisional && (

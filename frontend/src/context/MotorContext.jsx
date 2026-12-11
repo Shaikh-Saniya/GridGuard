@@ -1,5 +1,5 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
-import useMotorLive from '../hooks/useMotorLiveData';
+import useMotorLive, { resetConnectionOrdering } from '../hooks/useMotorLiveData';
 import { motorApi } from '../services/motor_api';
 import { formatMotorTimestamp } from '../utils/motorTime';
 import {
@@ -15,6 +15,11 @@ export function MotorProvider({ children, motorId = 'motor-A', source = 'LIVE' }
   const [healthHistory, setHealthHistory] = useState([]);
   const [telemetryHistory, setTelemetryHistory] = useState([]);
   const [alerts, setAlerts] = useState([]);
+
+  // Reset ordering when source changes
+  useEffect(() => {
+    resetConnectionOrdering(motorId, source);
+  }, [source]);
 
   useEffect(() => {
     let active = true;
@@ -62,6 +67,14 @@ export function MotorProvider({ children, motorId = 'motor-A', source = 'LIVE' }
     ? reading.rules
     : DEMO_RULES_FALLBACK;
 
+  const isSimulationOrReplay = source !== 'LIVE';
+  const monitoringFailedSensor = reading?.monitoring_failed_sensor;
+  const monitoringOk = reading?.monitoring_ok ?? true;
+  const criticalCount = reading?.critical_count ?? 0;
+  const primaryReason = reading?.primary_reason;
+  const evaluationComplete = reading?.evaluation_complete ?? false;
+  const partial = reading?.partial ?? false;
+
   return (
     <MotorContext.Provider
       value={{
@@ -72,12 +85,19 @@ export function MotorProvider({ children, motorId = 'motor-A', source = 'LIVE' }
         lastUpdatedAt,
         pendingUpdate,
         isDemo,
+        isSimulationOrReplay,
         rules,
         healthHistory: healthHistory.length > 0 ? healthHistory : DEMO_HEALTH_TREND,
         healthHistoryIsDemo: healthHistory.length === 0,
         telemetryHistory: telemetryHistory.length > 0 ? telemetryHistory : DEMO_TELEMETRY_TREND,
         telemetryHistoryIsDemo: telemetryHistory.length === 0,
         alerts,
+        monitoringFailedSensor,
+        monitoringOk,
+        criticalCount,
+        primaryReason,
+        evaluationComplete,
+        partial,
       }}
     >
       {children}

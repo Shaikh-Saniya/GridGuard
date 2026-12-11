@@ -123,6 +123,7 @@ def _reading_to_ingest(reading: MotorReading, replay_run_id: str) -> IngestPaylo
         motor_id=reading.motor_id,
         boot_id=reading.boot_id,
         seq=reading.seq,
+        interval_s=reading.interval_s,
         t_amb=raw.get("t_amb", reading.t_amb),
         humidity=raw.get("humidity", reading.humidity),
         t_motor=raw.get("t_motor", reading.t_motor),

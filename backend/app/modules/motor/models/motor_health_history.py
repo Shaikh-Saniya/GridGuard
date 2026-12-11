@@ -33,7 +33,7 @@ class MotorHealthHistory(Base):
 
     __table_args__ = (
         CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_health_source"),
-        CheckConstraint("band IN ('Healthy','Good','Degraded','Poor','Critical')", name="ck_motor_health_band"),
-        CheckConstraint("status IN ('OK','PROVISIONAL','PROTECTIVE_TRIP')", name="ck_motor_health_status"),
+        CheckConstraint("band IN ('LOW','MEDIUM','HIGH','CRITICAL','TRIPPED','Healthy','Good','Degraded','Poor','Critical')", name="ck_motor_health_band"),
+        CheckConstraint("status IN ('OK','PROVISIONAL','PROTECTIVE_TRIP','TRIPPED')", name="ck_motor_health_status"),
         Index("ix_motor_health_motor_source_ts", "motor_id", "source", "ts"),
     )
