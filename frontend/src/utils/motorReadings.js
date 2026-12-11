@@ -40,7 +40,7 @@ export function isMotorHealthUsable(reading, status, expectedSource) {
     && score >= 0
     && score <= 100;
   if (!validScore) return false;
-  if (health?.status === 'PROTECTIVE_TRIP') return true;
+  if (health?.status === 'TRIPPED' || health?.status === 'PROTECTIVE_TRIP') return true;
   return health?.provisional !== true
     && health?.status !== 'PROVISIONAL'
     && hasCompleteMotorValidity(reading);

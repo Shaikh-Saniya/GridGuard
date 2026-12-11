@@ -45,11 +45,12 @@ export function formatMotorHealthScore(reading) {
   }
   const score = reading.health?.score;
   if (score === null || score === undefined || !Number.isFinite(Number(score))) {
-    return { text: '—, not reliable', label: 'Sensor unavailable', isDemo: false };
+    return { text: 'Not reliable', label: 'MONITORING UNAVAILABLE', isDemo: false };
   }
+  const band = reading.health?.band || reading.health?.category || 'UNKNOWN';
   return {
     text: `${Number(score).toFixed(2)} / 100`,
-    label: reading.health?.band || reading.health?.status || 'OK',
+    label: band,
     isDemo: false,
   };
 }
@@ -64,6 +65,9 @@ export function formatMotorEngineStatus(reading, connectionStatus) {
   }
   if (engineStatus === 'MONITORING_UNAVAILABLE') {
     return { text: 'MONITORING UNAVAILABLE', tone: 'gray', isDemo: false };
+  }
+  if (engineStatus === 'TRIPPED') {
+    return { text: 'TRIPPED', tone: 'red', isDemo: false };
   }
   if (engineStatus === 'CRITICAL') {
     return { text: 'CRITICAL', tone: 'red', isDemo: false };

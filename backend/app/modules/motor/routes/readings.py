@@ -92,7 +92,7 @@ def latest_reading(motor_id: str = "motor-A", source: str = "LIVE", db: Session 
         {
             "score": (engine.get("health") or {}).get("health"),
             "band": (engine.get("health") or {}).get("category"),
-            "status": "PROTECTIVE_TRIP" if trip_active else "PROVISIONAL",
+            "status": "TRIPPED" if trip_active else "PROVISIONAL",
             "provisional": True,
             "highest_active_severity": None,
             "breakdown": {},
@@ -142,12 +142,15 @@ def latest_reading(motor_id: str = "motor-A", source: str = "LIVE", db: Session 
         "age_s": age_s,
         "source": reading.source,
         "monitoring_ok": engine.get("monitoring_ok"),
+        "monitoring_failed_sensor": engine.get("monitoring_failed_sensor"),
         "partial": engine.get("partial"),
         "temp_trip": engine.get("temp_trip"),
         "current_trip": engine.get("current_trip"),
         "active_alerts": active_alerts_count,
         "trip_active": trip_active,
         "evaluation_complete": not bool(engine.get("partial")),
+        "critical_count": engine.get("critical_count", 0),
+        "primary_reason": engine.get("primary_reason"),
     }
 
 
