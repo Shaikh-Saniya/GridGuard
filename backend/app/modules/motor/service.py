@@ -737,11 +737,13 @@ class MotorService:
             and validity_status.get("dht22_temperature", {}).get("reason") == "OK"
             and validity_status.get("dht22_humidity", {}).get("reason") == "OK"
         )
-        plan_health = calculate_plan_health(motor_engine["rules"], monitoring_ok)
+        protective_trip_active = bool(was_latched or protective.latched)
+        plan_health = calculate_plan_health(motor_engine["rules"], monitoring_ok, protective_trip_active)
         plan_status, alert_needed, debounce_state = combine_status(
             motor_engine["rules"],
             {"overall": trip_overall},
             monitoring_ok,
+            protective_trip_active,
             previous_engine.get("status"),
             previous_engine.get("debounce"),
         )
@@ -763,6 +765,7 @@ class MotorService:
             "age_s": max(0.0, (datetime.utcnow() - ts).total_seconds()),
             "source": payload.source,
             "run_id": payload.run_id,
+            "critical_count": plan_health.get("critical_count", 0),
         })
 
         layer3_started_ns = perf_counter_ns()

@@ -40,33 +40,6 @@ def _finite(value):
         return False
 
 
-def validate_ds18b20(value, prev_valid_value, minutes_since_prev, last_was_gap):
-    if not _finite(value) or float(value) in (-127.0, 85.0) or not -10 <= float(value) <= 120:
-        return False, "INVALID_VALUE"
-    if prev_valid_value is None or last_was_gap or minutes_since_prev is None:
-        return True, "NEW_ANCHOR"
-    if minutes_since_prev > ENGINE_CONFIG["max_gap_factor"] * ENGINE_CONFIG["interval_default_s"] / 60:
-        return True, "NEW_ANCHOR"
-    allowed = max(
-        ENGINE_CONFIG["ds_jump"]["abs_c"],
-        ENGINE_CONFIG["ds_jump"]["rate_c_per_min"] * max(0.0, minutes_since_prev),
-    )
-    if abs(float(value) - float(prev_valid_value)) > allowed:
-        return False, "PENDING_JUMP"
-    return True, "VALID"
-
-
-def validate_dht22(temperature, humidity):
-    return (
-        _finite(temperature) and -10 <= float(temperature) <= 70
-        and _finite(humidity) and 0 <= float(humidity) <= 100
-    )
-
-
-def validate_ina219(current_ma, voltage_v, i2c_failed=False):
-    return not i2c_failed and _finite(current_ma) and _finite(voltage_v)
-
-
 def _get(item, key, default=None):
     if isinstance(item, dict):
         return item.get(key, default)
@@ -153,7 +126,7 @@ def _degree_minutes(rows, current, config):
 def _r6_cycles(rows, current, config):
     cutoff = _time(current)
     if cutoff is None:
-        return 0
+        return 0, False
     window = config["r6"]["window_min"] * 60
     points = [
         row for row in rows
@@ -161,44 +134,38 @@ def _r6_cycles(rows, current, config):
         and 0 <= (cutoff - _time(row)).total_seconds() <= window
     ] + [current]
     points.sort(key=lambda row: _time(row) or datetime.min)
+
     armed = False
     armed_since = None
     high_since = None
-    low_points = 0
-    high_points = 0
     cycles = 0
+
     for row in points:
         residual = _get(row, "engine_residual")
         ts = _time(row)
         if ts is None or not _finite(residual):
             armed_since = high_since = None
-            low_points = high_points = 0
+            armed = False
             continue
         residual = float(residual)
         if residual <= config["r6"]["low"]:
             if armed_since is None:
                 armed_since = ts
-                low_points = 1
-            else:
-                low_points += 1
-            high_since, high_points = None, 0
-            if low_points >= 2 and (ts - armed_since).total_seconds() >= config["r6"]["dwell_s"]:
-                armed = True
+            high_since = None
+            armed = True
         elif residual >= config["r6"]["high"]:
             if armed and high_since is None:
-                high_since, high_points = ts, 1
-            elif armed:
-                high_points += 1
-            armed_since, low_points = None, 0
-            if armed and high_since is not None and high_points >= 2 and (ts - high_since).total_seconds() >= config["r6"]["dwell_s"]:
+                high_since = ts
+            elif armed and high_since is not None and (ts - high_since).total_seconds() >= config["r6"]["dwell_s"]:
                 cycles += 1
                 armed = False
-                high_since, high_points = None, 0
+                armed_since = high_since = None
         else:
-            high_since, high_points = None, 0
+            high_since = None
             if not armed:
-                armed_since, low_points = None, 0
-    return cycles
+                armed_since = None
+
+    return cycles, True
 
 
 def evaluate_rules(current_reading, history, config=None):
@@ -221,41 +188,72 @@ def evaluate_rules(current_reading, history, config=None):
     rate_l, rate_l_ok = _rate(current_reading, history, 180, cfg)
     degree_minutes, coverage = _degree_minutes(history, current_reading, cfg)
 
-    r1 = _rule("NOT_EVALUATED", "DHT22 invalid", ta) if not dht_valid else _rule(
-        "CRITICAL" if ta >= 45 else "WARNING" if ta >= 38 else "NORMAL",
-        "Ambient temperature threshold" if ta >= 38 else "Within limits",
-        ta, 45 if ta >= 45 else 38 if ta >= 38 else None,
-    )
+    # R1: Ambient temperature
+    if not dht_valid:
+        r1 = _rule("NOT_EVALUATED", "DHT22 temperature unavailable", ta)
+    else:
+        state = "CRITICAL" if ta >= cfg["r4"]["crit"] or ta >= 45 else "WARNING" if ta >= cfg["r4"]["warn"] or ta >= 38 else "NORMAL"
+        r1 = _rule(
+            state,
+            "Ambient temperature threshold" if state != "NORMAL" else "Within limits",
+            ta, 45 if state == "CRITICAL" else 38 if state == "WARNING" else None,
+        )
+
+    # R2: High load + ambient
     rated = cfg.get("rated_current_a")
     if rated is None or rated <= 0 or not ina_valid or not dht_valid:
         r2 = _rule("NOT_EVALUATED", "Rated current or INA219/DHT22 unavailable")
     else:
         load_pct = float(current_ma) / (float(rated) * 10)
-        state = "CRITICAL" if load_pct >= 100 and ta >= 40 else "WARNING" if load_pct >= 80 and ta >= 35 else "NORMAL"
-        r2 = _rule(state, "Load and ambient threshold" if state != "NORMAL" else "Within limits", load_pct, 100 if state == "CRITICAL" else 80 if state == "WARNING" else None)
-    r3 = _rule("NOT_EVALUATED", "Insufficient valid rate history") if not rate_s_ok else _rule(
-        "CRITICAL" if rate_s >= cfg["r3"]["crit"] else "WARNING" if rate_s >= cfg["r3"]["warn"] else "NORMAL",
-        "Temperature rise rate" if rate_s >= cfg["r3"]["warn"] else "Within limits",
-        rate_s, cfg["r3"]["crit"] if rate_s >= cfg["r3"]["crit"] else cfg["r3"]["warn"] if rate_s >= cfg["r3"]["warn"] else None,
-    )
-    r4 = _rule("NOT_EVALUATED", "Temperature residual unavailable", residual) if residual is None else _rule(
-        "CRITICAL" if residual >= cfg["r4"]["crit"] else "WARNING" if residual >= cfg["r4"]["warn"] else "NORMAL",
-        "Excess temperature above baseline" if residual >= cfg["r4"]["warn"] else "Within limits",
-        residual, cfg["r4"]["crit"] if residual >= cfg["r4"]["crit"] else cfg["r4"]["warn"] if residual >= cfg["r4"]["warn"] else None,
-    )
+        state = "CRITICAL" if load_pct >= 1.0 and ta >= 42 else "WARNING" if load_pct >= 0.9 and ta >= 38 else "NORMAL"
+        r2 = _rule(
+            state,
+            "Load and ambient threshold" if state != "NORMAL" else "Within limits",
+            load_pct, 1.0 if state == "CRITICAL" else 0.9 if state == "WARNING" else None,
+        )
+
+    # R3: Temperature rise rate
+    if not rate_s_ok:
+        r3 = _rule("NOT_EVALUATED", "Insufficient valid rate history")
+    else:
+        state = "CRITICAL" if rate_s >= cfg["r3"]["crit"] else "WARNING" if rate_s >= cfg["r3"]["warn"] else "NORMAL"
+        r3 = _rule(
+            state,
+            "Temperature rise rate" if state != "NORMAL" else "Within limits",
+            rate_s, cfg["r3"]["crit"] if state == "CRITICAL" else cfg["r3"]["warn"] if state == "WARNING" else None,
+        )
+
+    # R4: Thermal residual (excess temperature above baseline under normal load/ambient)
+    if residual is None:
+        r4 = _rule("NOT_EVALUATED", "Temperature residual unavailable", residual)
+    else:
+        normal_load = ina_valid and current_ma is not None and rated is not None and rated > 0 and (float(current_ma) / (float(rated) * 10)) < 1.0
+        normal_ambient = dht_valid and ta is not None and float(ta) < 38
+        if not normal_load or not normal_ambient:
+            r4 = _rule("NORMAL", "Conditions not met for residual evaluation (load/ambient not normal)", residual)
+        else:
+            state = "CRITICAL" if residual >= cfg["r4"]["crit"] else "WARNING" if residual >= cfg["r4"]["warn"] else "NORMAL"
+            r4 = _rule(
+                state,
+                "Excess temperature above baseline" if state != "NORMAL" else "Within limits",
+                residual, cfg["r4"]["crit"] if state == "CRITICAL" else cfg["r4"]["warn"] if state == "WARNING" else None,
+            )
+
+    # R5: Cooling behaviour - evaluated only during cooling episode
     r5_episode = False
     if not ds_valid or not dht_valid:
         r5 = _rule("NOT_EVALUATED", "DS18B20 or DHT22 invalid")
     elif not rate_l_ok:
         r5 = _rule("NOT_EVALUATED", "Insufficient valid cooling rate history")
     else:
-        r5 = _rule("NORMAL", "No active slow-cooling episode", -rate_l)
-    if ds_valid and residual is not None and rate_l_ok:
         ten_min_ago = _time(current_reading)
-        prior = [row for row in history if _time(row) and ten_min_ago and 0 <= (ten_min_ago - _time(row)).total_seconds() <= 600 and _finite(_get(row, "t_motor"))]
-        peak = max([float(_get(row, "t_motor")) for row in prior] + [float(tm)])
+        prior = [
+            row for row in history
+            if _time(row) and ten_min_ago and 0 <= (ten_min_ago - _time(row)).total_seconds() <= 600 and _finite(_get(row, "t_motor"))
+        ]
+        peak = max([float(_get(row, "t_motor")) for row in prior] + [float(tm)]) if prior else float(tm)
         last = history[-1] if history else None
-        is_episode = float(tm) <= peak - 1 and residual >= 5 and not (
+        is_episode = float(tm) <= peak - 1 and residual is not None and residual >= 5 and not (
             last and _finite(_get(last, "t_motor")) and float(tm) - float(_get(last, "t_motor")) > 0.5
         )
         episode_points = [
@@ -268,17 +266,53 @@ def evaluate_rules(current_reading, history, config=None):
         episode_start = _time(episode_points[0]) if episode_points else _time(current_reading)
         elapsed = (ten_min_ago - episode_start).total_seconds() if ten_min_ago and episode_start else 0
         if is_episode and elapsed >= cfg["r5"]["min_episode_s"]:
-            cooling = -rate_l
             r5_episode = True
-            r5 = _rule("CRITICAL" if cooling < cfg["r5"]["crit"] else "WARNING" if cooling < cfg["r5"]["warn"] else "NORMAL", "Cooling rate during slow-cooling episode", cooling, cfg["r5"]["warn"])
+            cooling_rate = -rate_l  # positive when cooling
+            state = "CRITICAL" if cooling_rate < cfg["r5"]["crit"] else "WARNING" if cooling_rate < cfg["r5"]["warn"] else "NORMAL"
+            r5 = _rule(
+                state,
+                "Cooling rate during slow-cooling episode" if state != "NORMAL" else "Cooling rate within bounds",
+                cooling_rate, cfg["r5"]["warn"] if state != "NORMAL" else None,
+            )
+        else:
+            r5 = _rule("NORMAL", "No active slow-cooling episode", -rate_l)
+
     rules = {"R1": r1, "R2": r2, "R3": r3, "R4": r4, "R5": r5}
-    cycles = _r6_cycles(history, {**current_reading, "engine_residual": residual} if isinstance(current_reading, dict) else current_reading, cfg)
-    rules["R6"] = _rule("CRITICAL" if cycles >= cfg["r6"]["crit"] else "WARNING" if cycles >= cfg["r6"]["warn"] else "NORMAL", "Abnormal thermal cycles", cycles, cfg["r6"]["crit"] if cycles >= cfg["r6"]["crit"] else cfg["r6"]["warn"] if cycles >= cfg["r6"]["warn"] else None)
+
+    # R6: Abnormal thermal cycles
+    cycles, r6_ok = _r6_cycles(history, {**current_reading, "engine_residual": residual} if isinstance(current_reading, dict) else current_reading, cfg)
+    if not r6_ok:
+        rules["R6"] = _rule("NOT_EVALUATED", "Insufficient valid cycle history")
+    else:
+        state = "CRITICAL" if cycles >= cfg["r6"]["crit"] else "WARNING" if cycles >= cfg["r6"]["warn"] else "NORMAL"
+        rules["R6"] = _rule(
+            state,
+            "Abnormal thermal cycles detected" if state != "NORMAL" else "Abnormal cycle count within bounds",
+            float(cycles), cfg["r6"]["crit"] if state == "CRITICAL" else cfg["r6"]["warn"] if state == "WARNING" else None,
+        )
+
+    # R7: Cumulative thermal stress (degree-minutes)
     if coverage < cfg["r7"]["min_coverage"] and degree_minutes < cfg["r7"]["warn"]:
         rules["R7"] = _rule("NOT_EVALUATED", "Insufficient valid thermal coverage", degree_minutes, cfg["r7"]["warn"])
     else:
-        rules["R7"] = _rule("CRITICAL" if degree_minutes >= cfg["r7"]["crit"] else "WARNING" if degree_minutes >= cfg["r7"]["warn"] else "NORMAL", "Cumulative thermal stress", degree_minutes, cfg["r7"]["crit"] if degree_minutes >= cfg["r7"]["crit"] else cfg["r7"]["warn"] if degree_minutes >= cfg["r7"]["warn"] else None)
-    return {"rules": rules, "residual": residual, "degree_minutes": degree_minutes, "coverage": coverage, "rate_short": rate_s, "rate_short_valid": rate_s_ok, "rate_long": rate_l, "rate_long_valid": rate_l_ok, "r5_episode": r5_episode}
+        state = "CRITICAL" if degree_minutes >= cfg["r7"]["crit"] else "WARNING" if degree_minutes >= cfg["r7"]["warn"] else "NORMAL"
+        rules["R7"] = _rule(
+            state,
+            "Cumulative thermal stress detected" if state != "NORMAL" else "Degree-minutes within bounds",
+            degree_minutes, cfg["r7"]["crit"] if state == "CRITICAL" else cfg["r7"]["warn"] if state == "WARNING" else None,
+        )
+
+    return {
+        "rules": rules,
+        "residual": residual,
+        "degree_minutes": degree_minutes,
+        "coverage": coverage,
+        "rate_short": rate_s,
+        "rate_short_valid": rate_s_ok,
+        "rate_long": rate_l,
+        "rate_long_valid": rate_l_ok,
+        "r5_episode": r5_episode,
+    }
 
 
 def update_trips(prev_temp_trip, prev_current_trip, tm, current, rated):
@@ -293,8 +327,20 @@ def update_trips(prev_temp_trip, prev_current_trip, tm, current, rated):
     return temp_trip, cur_trip, temp_trip or cur_trip
 
 
-def calculate_health(rules, monitoring_ok):
-    partial = any(item["state"] == "NOT_EVALUATED" for item in rules.values()) or rules["R2"]["state"] == "NOT_EVALUATED"
+def calculate_health(rules, monitoring_ok, protective_trip_active=False):
+    partial = any(item["state"] == "NOT_EVALUATED" for item in rules.values())
+
+    if protective_trip_active:
+        return {
+            "health": 0.0,
+            "category": "TRIPPED",
+            "deduction": None,
+            "deductions": {rule_id: 0.0 for rule_id in rules.keys()},
+            "monitoring_ok": monitoring_ok,
+            "partial": True,
+            "critical_count": None,
+        }
+
     deductions = {}
     r2_state = rules["R2"]["state"]
     r2_active = r2_state in ("WARNING", "CRITICAL")
@@ -304,25 +350,66 @@ def calculate_health(rules, monitoring_ok):
         if rule_id == "R1" and (r2_active or r2_state == "NOT_EVALUATED"):
             multiplier = 0.0
         deductions[rule_id] = round(ENGINE_CONFIG["weights"][rule_id] * multiplier, 2)
+
     any_firing = any(item["state"] in ("WARNING", "CRITICAL") for item in rules.values())
     if not monitoring_ok and not any_firing:
-        return {"health": None, "category": None, "deduction": None, "deductions": deductions, "monitoring_ok": False, "partial": True}
-    deduction = round(sum(deductions.values()), 2)
-    health = round(max(0.0, min(100.0, 100.0 - deduction)), 2)
-    category = "Healthy" if health >= 85 else "Good" if health >= 70 else "Degraded" if health >= 50 else "Poor" if health >= 25 else "Critical"
-    return {"health": health, "category": category, "deduction": deduction, "deductions": deductions, "monitoring_ok": bool(monitoring_ok), "partial": partial or not monitoring_ok}
+        return {
+            "health": None,
+            "category": None,
+            "deduction": None,
+            "deductions": deductions,
+            "monitoring_ok": False,
+            "partial": True,
+            "critical_count": 0,
+        }
+
+    deduction_sum = round(sum(deductions.values()), 2)
+    health = round(max(0.0, 100.0 - deduction_sum), 2)
+
+    critical_count = sum(1 for item in rules.values() if item["state"] == "CRITICAL")
+    caps = {1: 45.0, 2: 25.0, 3: 20.0}
+    if critical_count > 0:
+        health = min(health, caps[min(critical_count, 3)])
+
+    health = round(max(20.0, health), 2)
+
+    if health >= 80:
+        category = "LOW"
+    elif health >= 60:
+        category = "MEDIUM"
+    elif health >= 30:
+        category = "HIGH"
+    elif health >= 20:
+        category = "CRITICAL"
+    else:
+        category = "TRIPPED"
+
+    return {
+        "health": health,
+        "category": category,
+        "deduction": deduction_sum,
+        "deductions": deductions,
+        "monitoring_ok": bool(monitoring_ok),
+        "partial": partial or not monitoring_ok,
+        "critical_count": critical_count,
+    }
 
 
-def combine_status(rules, trips, monitoring_ok, prev_status, prev_status_history):
-    if trips.get("overall") or any(rule["state"] == "CRITICAL" for rule in rules.values()):
+def combine_status(rules, trips, monitoring_ok, protective_trip_active=False, prev_status=None, prev_status_history=None):
+    if protective_trip_active:
+        return "TRIPPED", True, {"down_count": 0}
+
+    severity = {"NORMAL": 0, "MONITORING_UNAVAILABLE": 1, "ANOMALY": 2, "CRITICAL": 3, "TRIPPED": 4}
+    raw = "NORMAL"
+    if trips.get("overall"):
+        raw = "CRITICAL"
+    elif any(rule["state"] == "CRITICAL" for rule in rules.values()):
         raw = "CRITICAL"
     elif any(rule["state"] == "WARNING" for rule in rules.values()):
         raw = "ANOMALY"
     elif not monitoring_ok:
         raw = "MONITORING_UNAVAILABLE"
-    else:
-        raw = "NORMAL"
-    severity = {"NORMAL": 0, "MONITORING_UNAVAILABLE": 1, "ANOMALY": 2, "CRITICAL": 3}
+
     previous = prev_status or "NORMAL"
     count = int((prev_status_history or {}).get("down_count", 0))
     if severity[raw] >= severity[previous]:
