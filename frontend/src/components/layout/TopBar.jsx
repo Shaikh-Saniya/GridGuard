@@ -1,5 +1,5 @@
 import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { Bell, Menu, Square } from 'lucide-react';
 import { useActiveReplay } from '../../context/ActiveReplayContext';
 import { useSampleData } from '../../context/SampleDataContext';
@@ -14,13 +14,26 @@ export default function TopBar({
   rightContent = null,
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const { sampleMode, setSampleMode, alerts } = useSampleData();
   const replay = useActiveReplay();
   const openAlertsCount = alerts.filter((a) => !a.acknowledged).length;
+  const transformerRoutes = [
+    '/dashboard',
+    '/live-monitoring',
+    '/thermal-stress',
+    '/el-nino-monitor',
+    '/ai-anomaly-detection',
+    '/predictive-maintenance',
+    '/simulation',
+    '/alerts-reports',
+  ];
+  const showTransformerReplay = location.pathname.startsWith('/transformer')
+    || transformerRoutes.includes(location.pathname);
 
   return (
     <header className="space-y-3 mb-6">
-      {replay?.activeRunId && (
+      {showTransformerReplay && replay?.activeRunId && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-violet-400/35 bg-violet-500/15 px-4 py-2 text-xs text-violet-100">
           <span>
             Replay: <strong>{replay.activeCaseId}</strong> — {replay.currentIndex}/{replay.totalReadings}

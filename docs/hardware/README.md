@@ -39,3 +39,10 @@ The motor module uses its own ingest contract at
 `POST /api/v1/motor/ingest`. Motor sensor wiring and calibration are described
 by the ported Devices & Sensors page and the motor configuration in
 `backend/app/modules/motor/motor_config.yaml`.
+
+For ESP32 LIVE data, send the ISO-8601 UTC timestamp, `motor_id="motor-A"`,
+`source="LIVE"`, `run_id`, and the motor sensor fields defined by
+`backend/app/modules/motor/schemas/ingest.py`. The device must target the
+backend computer's LAN IPv4 address (not `localhost`). The ESP32 firmware is
+not included in this repository, so its sampling interval and configured URL
+must be verified on the device.

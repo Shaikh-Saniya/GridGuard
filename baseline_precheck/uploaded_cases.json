@@ -1,0 +1,126 @@
+{
+  "cases": [
+    {
+      "case_id": "CASE-26",
+      "title": "CASE-26 \u2014 User Uploaded Telemetry",
+      "group": "user_upload",
+      "original_filename": "case26_valid.csv",
+      "stored_filename": "CASE-26_e6804535aa_20261211T003846.csv",
+      "stored_path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\backend\\uploads\\replay_cases\\CASE-26_e6804535aa_20261211T003846.csv",
+      "uploaded_at": "2026-12-11T00:38:46.618342Z",
+      "reading_count": 96,
+      "window_steps": 96,
+      "interval_s": 900.0,
+      "first_timestamp": "2019-12-05T09:30:00",
+      "last_timestamp": "2019-12-06T09:15:00",
+      "feature_summary": {
+        "ATI": {
+          "min": 17.0,
+          "max": 37.0
+        },
+        "OTI": {
+          "min": 17.0,
+          "max": 42.0
+        },
+        "OTI_ATI_DIFF": {
+          "min": -4.0,
+          "max": 9.0
+        },
+        "CURRENT_AGG": {
+          "min": 27.8,
+          "max": 113.8333
+        },
+        "VOLTAGE_AGG": {
+          "min": 239.2667,
+          "max": 251.6
+        }
+      },
+      "checksum_sha256": "e6804535aaeecffb4f4eb187c1e7002e312d550b75eee9ede55500623d8591f4",
+      "validation_status": "VALID",
+      "replay_status": "COMPLETED",
+      "source_type": "USER_UPLOAD"
+    },
+    {
+      "case_id": "CASE-27",
+      "case_number": 27,
+      "title": "CASE-27 \u2014 User Uploaded Telemetry",
+      "group": "user_upload",
+      "original_filename": "case_upload_csv3.csv",
+      "stored_filename": "CASE-27_c1958bcab9_20261211T012409613105.csv",
+      "stored_path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\backend\\uploads\\replay_cases\\CASE-27_c1958bcab9_20261211T012409613105.csv",
+      "uploaded_at": "2026-12-11T01:24:09.613105Z",
+      "reading_count": 96,
+      "window_steps": 96,
+      "interval_s": 900.0,
+      "first_timestamp": "2019-12-07T09:30:00",
+      "last_timestamp": "2019-12-08T09:15:00",
+      "feature_summary": {
+        "ATI": {
+          "min": 19.0,
+          "max": 37.0
+        },
+        "OTI": {
+          "min": 19.0,
+          "max": 37.0
+        },
+        "OTI_ATI_DIFF": {
+          "min": -5.0,
+          "max": 6.0
+        },
+        "CURRENT_AGG": {
+          "min": 27.2,
+          "max": 114.1667
+        },
+        "VOLTAGE_AGG": {
+          "min": 239.2333,
+          "max": 254.0667
+        }
+      },
+      "checksum_sha256": "c1958bcab96ffa2ee4cdd31f48843397667e619eadc0c52519a1b4e1c9252c93",
+      "validation_status": "VALID",
+      "replay_status": "COMPLETED",
+      "source_type": "USER_UPLOAD"
+    },
+    {
+      "case_id": "CASE-28",
+      "case_number": 28,
+      "title": "CASE-28 \u2014 User Uploaded Telemetry",
+      "group": "user_upload",
+      "original_filename": "case_upload_csv2.csv",
+      "stored_filename": "CASE-28_43473f7460_20261211T012644891474.csv",
+      "stored_path": "C:\\Grid-Guard-Ai-main (1)\\Grid-Guard-Ai-main\\backend\\uploads\\replay_cases\\CASE-28_43473f7460_20261211T012644891474.csv",
+      "uploaded_at": "2026-12-11T01:26:44.909514Z",
+      "reading_count": 96,
+      "window_steps": 96,
+      "interval_s": 900.0,
+      "first_timestamp": "2019-12-06T18:00:00",
+      "last_timestamp": "2019-12-07T17:45:00",
+      "feature_summary": {
+        "ATI": {
+          "min": 17.0,
+          "max": 37.0
+        },
+        "OTI": {
+          "min": 17.0,
+          "max": 37.0
+        },
+        "OTI_ATI_DIFF": {
+          "min": -5.0,
+          "max": 6.0
+        },
+        "CURRENT_AGG": {
+          "min": 28.3667,
+          "max": 111.7
+        },
+        "VOLTAGE_AGG": {
+          "min": 239.2333,
+          "max": 254.4
+        }
+      },
+      "checksum_sha256": "43473f7460398fd2461e014ab027a4e8fbff487c00d8f5754543a65542f4fecb",
+      "validation_status": "VALID",
+      "replay_status": "COMPLETED",
+      "source_type": "USER_UPLOAD"
+    }
+  ]
+}

@@ -10,12 +10,14 @@ import {
 } from 'recharts';
 import { Radio, Zap } from 'lucide-react';
 import TopBar from '../components/layout/TopBar';
+import TransformerAnomalyFrame from '../components/TransformerAnomalyFrame';
+
 import Transformer3DView from '../components/visualization/Transformer3DView';
 import Motor3DView from '../components/visualization/Motor3DView';
 import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
-import { motorApi } from '../services/motor_api';
+import useMotorLive from '../hooks/useMotorLiveData';
 
 export default function LiveMonitoring({ onMenuClick }) {
   const {
@@ -27,6 +29,11 @@ export default function LiveMonitoring({ onMenuClick }) {
     simulateTelemetryTick,
   } = useSampleData();
   const replay = useActiveReplay();
+  const { reading: motorLiveReading } = useMotorLive(
+    'motor-A',
+    'LIVE',
+    !sampleMode && selectedAsset.type === 'Motor',
+  );
 
   const [viewMode, setViewMode] = useState('single'); // 'single' | 'dual'
   const [appendedPoints, setAppendedPoints] = useState({});
@@ -110,44 +117,38 @@ export default function LiveMonitoring({ onMenuClick }) {
       return undefined;
     }
     let active = true;
+    if (selectedAsset.type !== 'Transformer') {
+      const r = motorLiveReading;
+      setLiveReadings(r ? {
+        temperature: r.t_motor,
+        vibration: r.vibration_count,
+        load_current: r.current_mA != null ? Number((r.current_mA / 1000).toFixed(2)) : null,
+        voltage: r.voltage_V,
+        humidity: r.humidity,
+        ambient_temperature: r.t_amb,
+        thermal_stress_index: r.motor_engine?.health?.health != null
+          ? Number((1 - r.motor_engine.health.health / 100).toFixed(2))
+          : null,
+      } : null);
+      setLiveHistory(r ? [{
+        timestamp: r.timestamp,
+        temperature: r.t_motor,
+        vibration: r.vibration_count,
+        ambient_temperature: r.t_amb,
+      }] : []);
+      setLiveError('');
+      return () => { active = false; };
+    }
     const load = async () => {
       try {
-        if (selectedAsset.type === 'Transformer') {
-          const [summary, history] = await Promise.all([
-            api.getDashboardSummary(selectedAssetId),
-            api.getTelemetryHistory(selectedAssetId, '24h'),
-          ]);
-          if (!active) return;
-          setLiveReadings(summary);
-          setLiveHistory(Array.isArray(history) ? history : []);
-          setLiveError('');
-        } else {
-          const [latestMotor, healthMotor] = await Promise.all([
-            motorApi.getLatest('motor-A', 'LIVE'),
-            motorApi.getHealth('motor-A', 'LIVE').catch(() => null),
-          ]);
-          if (!active) return;
-          const r = latestMotor?.reading;
-          setLiveReadings(
-            r
-              ? {
-                  temperature: r.t_motor,
-                  vibration: r.vibration_count,
-                  load_current: r.current_mA != null ? Number((r.current_mA / 1000).toFixed(2)) : null,
-                  voltage: r.voltage_V,
-                  humidity: r.humidity,
-                  ambient_temperature: r.t_amb,
-                  thermal_stress_index: healthMotor?.latest?.score != null ? Number((1 - healthMotor.latest.score / 100).toFixed(2)) : null,
-                }
-              : null
-          );
-          setLiveHistory(
-            r
-              ? [{ timestamp: r.ts, temperature: r.t_motor, vibration: r.vibration_count, ambient_temperature: r.t_amb }]
-              : []
-          );
-          setLiveError('');
-        }
+        const [summary, history] = await Promise.all([
+          api.getDashboardSummary(selectedAssetId),
+          api.getTelemetryHistory(selectedAssetId, '24h'),
+        ]);
+        if (!active) return;
+        setLiveReadings(summary);
+        setLiveHistory(Array.isArray(history) ? history : []);
+        setLiveError('');
       } catch (err) {
         if (!active) return;
         setLiveReadings(null);
@@ -161,7 +162,7 @@ export default function LiveMonitoring({ onMenuClick }) {
       active = false;
       window.clearInterval(timer);
     };
-  }, [replay?.activeRunId, replay?.derived, sampleMode, selectedAssetId, selectedAsset.type]);
+  }, [replay?.activeRunId, replay?.derived, sampleMode, selectedAssetId, selectedAsset.type, motorLiveReading]);
 
   const activeLive = sampleMode ? null : liveReadings;
   const activeTemp = sampleMode ? selectedAsset.temperature : activeLive?.temperature ?? null;
@@ -192,6 +193,7 @@ export default function LiveMonitoring({ onMenuClick }) {
   };
 
   return (
+    <TransformerAnomalyFrame>
     <div className="space-y-5">
       <TopBar
         titleWhite="Live"
@@ -439,5 +441,6 @@ export default function LiveMonitoring({ onMenuClick }) {
         </div>
       </div>
     </div>
+    </TransformerAnomalyFrame>
   );
 }

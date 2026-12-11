@@ -7,7 +7,7 @@ from datetime import datetime, timezone
 import time
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -102,6 +102,38 @@ def list_replay_cases():
             status_code=503,
             detail={"code": exc.code, "message": str(exc)},
         ) from exc
+
+
+@router.post("/cases/upload")
+async def upload_replay_case_csv(file: UploadFile = File(...)):
+    """Validate a 96-reading telemetry CSV and register it as CASE-26.
+
+    The original CASE-01..CASE-25 inventory is never modified. An invalid CSV
+    is rejected with fielded errors and never registered.
+    """
+    from app.modules.replay.uploads import UploadValidationError, register_upload
+
+    raw = await file.read()
+    if len(raw) > 2 * 1024 * 1024:
+        raise HTTPException(
+            status_code=413,
+            detail={"code": "upload_too_large", "message": "CSV exceeds the 2 MB limit for a 96-reading dataset", "errors": []},
+        )
+    try:
+        content = raw.decode("utf-8-sig")
+    except UnicodeDecodeError:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "upload_invalid_encoding", "message": "File must be UTF-8 encoded CSV", "errors": []},
+        ) from None
+    try:
+        entry = register_upload(file.filename or "upload.csv", content)
+    except UploadValidationError as exc:
+        raise HTTPException(
+            status_code=422,
+            detail={"code": "upload_validation_failed", "message": "CSV validation failed", "errors": exc.errors},
+        ) from exc
+    return {"registered": True, "case": {k: v for k, v in entry.items() if k != "stored_path"}}
 
 
 @router.get("/active")
@@ -340,6 +372,10 @@ def set_replay_speed(run_id: str, req: ReplaySpeedRequest, db: Session = Depends
 def get_replay_status(run_id: str, db: Session = Depends(get_db)):
     run = _get_run_or_404(db, run_id)
     _mark_worker_lost_if_needed(db, run)
+    if run.case_id.startswith("CASE-"):
+        from app.modules.replay.uploads import mark_replay_status
+
+        mark_replay_status(run.case_id, run.status)
     return {
         "run_id": run.run_id,
         "case_id": run.case_id,

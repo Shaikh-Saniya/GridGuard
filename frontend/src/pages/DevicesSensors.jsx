@@ -4,6 +4,7 @@ import { Check } from 'lucide-react';
 import TopBar from '../components/layout/TopBar';
 import { useSampleData } from '../context/SampleDataContext';
 import { motorApi } from '../services/motor_api';
+import useMotorLive from '../hooks/useMotorLiveData';
 
 export default function DevicesSensors({ onMenuClick }) {
   const navigate = useNavigate();
@@ -17,37 +18,52 @@ export default function DevicesSensors({ onMenuClick }) {
 
   const [recalMsg, setRecalMsg] = useState('');
   const [liveMotor, setLiveMotor] = useState(null);
+  const { reading: liveReading, status: liveStatus } = useMotorLive('motor-A', 'LIVE', !sampleMode);
 
   const motorAsset = assets.find((a) => a.type === 'Motor') || assets[0];
 
   useEffect(() => {
     if (sampleMode) return;
     let active = true;
-    Promise.all([
-      motorApi.getLatest('motor-A', 'LIVE').catch(() => null),
-      motorApi.getDataQuality('motor-A', 'LIVE').catch(() => null),
-    ]).then(([latest, dq]) => {
-      if (active && (latest || dq)) setLiveMotor({ latest, dq });
+    motorApi.getDataQuality('motor-A', 'LIVE').then((dq) => {
+      if (active) setLiveMotor({ dq });
+    }).catch((error) => {
+      console.error('Could not load motor data quality', error);
     });
     return () => { active = false; };
   }, [sampleMode]);
 
-  const reading = sampleMode ? null : liveMotor?.latest?.reading;
+  const reading = sampleMode ? null : liveReading;
   const dq = sampleMode ? null : liveMotor?.dq;
-  const isNodeOnline = sampleMode ? esp32Node.online : Boolean(reading);
-  const nodeLabel = sampleMode ? esp32Node.id : (reading?.device_id || 'motor-A');
+  const isNodeOnline = sampleMode ? esp32Node.online : liveStatus === 'live';
+  const nodeLabel = sampleMode ? esp32Node.id : (reading?.motor_id || 'motor-A');
   const lastReadingText = sampleMode
     ? `${esp32Node.lastReadingSec} s ago`
-    : reading?.ts
-      ? new Date(reading.ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
+    : reading?.timestamp
+      ? new Date(reading.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' })
       : 'No data';
-  const motorTemp = sampleMode ? (motorAsset.temperature ?? 34.9) : (reading?.t_motor ?? '--');
-  const ambientTemp = sampleMode ? (motorAsset.ambientTemp ?? 28.3) : (reading?.t_amb ?? '--');
-  const humidity = sampleMode ? (motorAsset.humidity ?? 61) : (reading?.humidity ?? '--');
-  const voltage = sampleMode ? (motorAsset.voltage ?? 12.05) : (reading?.voltage_V ?? '--');
+  const liveSensorValue = (field) => (
+    reading && reading.display_values?.[field] !== 'DEMO'
+      ? reading[field] ?? '--'
+      : '--'
+  );
+  const sensorStatus = (sensor) => {
+    const result = reading?.validity?.[sensor];
+    if (!result) return reading ? 'Unavailable' : 'No data';
+    const checks = result.channels ? Object.values(result.channels) : [result];
+    return checks.every((check) => check?.ok) ? 'OK' : (result.reason || 'Invalid');
+  };
+  const motorTemp = sampleMode ? (motorAsset.temperature ?? 34.9) : liveSensorValue('t_motor');
+  const ambientTemp = sampleMode ? (motorAsset.ambientTemp ?? 28.3) : liveSensorValue('t_amb');
+  const humidity = sampleMode ? (motorAsset.humidity ?? 61) : liveSensorValue('humidity');
+  const voltage = sampleMode ? (motorAsset.voltage ?? 12.05) : liveSensorValue('voltage_V');
   const current = sampleMode
     ? (motorAsset.current ?? 0.21)
-    : (reading?.current_mA != null ? Number((reading.current_mA / 1000).toFixed(2)) : '--');
+    : (reading?.display_values?.current_mA !== 'DEMO' && reading?.current_mA != null
+      ? Number((reading.current_mA / 1000).toFixed(2))
+      : '--');
+  const vibrationCount = sampleMode ? 1 : liveSensorValue('vibration_count');
+  const power = sampleMode ? (motorAsset.power ?? 2.53) : liveSensorValue('power_W_derived');
 
   const handleRecalibrate = () => {
     recalibrateEsp32();
@@ -61,32 +77,36 @@ export default function DevicesSensors({ onMenuClick }) {
       pin: 'D18',
       measures: 'Motor body temperature',
       lastValue: `${motorTemp} °C`,
-      lastSeen: `${esp32Node.lastReadingSec} s`,
-      status: 'OK',
+      lastSeen: sampleMode ? `${esp32Node.lastReadingSec} s` : lastReadingText,
+      status: sampleMode ? 'OK' : sensorStatus('ds18b20'),
     },
     {
       name: 'DHT22',
       pin: 'D4',
       measures: 'Ambient, humidity',
       lastValue: `${ambientTemp} °C · ${humidity} %`,
-      lastSeen: `${esp32Node.lastReadingSec} s`,
-      status: 'OK',
+      lastSeen: sampleMode ? `${esp32Node.lastReadingSec} s` : lastReadingText,
+      status: sampleMode
+        ? 'OK'
+        : ['dht22_temperature', 'dht22_humidity'].every((sensor) => sensorStatus(sensor) === 'OK')
+          ? 'OK'
+          : 'Invalid',
     },
     {
       name: 'INA219',
       pin: 'D21, D22',
       measures: 'Voltage, current, power',
-      lastValue: `${voltage} V · ${current} A`,
-      lastSeen: `${esp32Node.lastReadingSec} s`,
-      status: 'OK',
+      lastValue: `${voltage} V · ${current} A · ${power} W`,
+      lastSeen: sampleMode ? `${esp32Node.lastReadingSec} s` : lastReadingText,
+      status: sampleMode ? 'OK' : sensorStatus('ina219'),
     },
     {
       name: 'SW-420',
       pin: 'D27',
       measures: 'Vibration events',
-      lastValue: '1 per 5 s',
-      lastSeen: `${esp32Node.lastReadingSec} s`,
-      status: 'OK',
+      lastValue: `${vibrationCount} count`,
+      lastSeen: sampleMode ? `${esp32Node.lastReadingSec} s` : lastReadingText,
+      status: sampleMode ? 'OK' : sensorStatus('sw420'),
     },
   ];
 

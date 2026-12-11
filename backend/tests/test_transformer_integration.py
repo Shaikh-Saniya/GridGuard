@@ -402,11 +402,14 @@ def test_replay_api_lifecycle_and_409_conflict():
     cases_resp = client.get("/api/v1/replay/cases")
     assert cases_resp.status_code == 200
     cases = cases_resp.json()["cases"]
-    assert len(cases) == 25
-    assert all(case["replayable"] for case in cases)
+    # 25 configured cases are always present; user uploads (CASE-26 onward)
+    # are appended for every CSV registered via /replay/cases/upload.
+    configured = [case for case in cases if case.get("group") != "user_upload"]
+    assert len(configured) == 25
+    assert all(case["replayable"] for case in configured)
     assert all(case["execution_category"] == "sensor_replay" for case in cases)
     assert next(case for case in cases if case["case_id"] == "CASE-01")["source_readings"] == 413
-    for case in cases:
+    for case in configured:
         case_id = case["case_id"]
         source = resolve_case_source(case_id)
         readings = load_case_rows(source)

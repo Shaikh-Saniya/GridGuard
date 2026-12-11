@@ -12,7 +12,8 @@ import {
   Line,
 } from 'recharts';
 import TopBar from '../components/layout/TopBar';
-import { useActiveReplay } from '../context/ActiveReplayContext';
+import TransformerAnomalyFrame from '../components/TransformerAnomalyFrame';
+
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
 
@@ -37,7 +38,6 @@ const SAMPLE_ONI_TREND = [
 
 export default function ThermalStress({ onMenuClick }) {
   const { sampleMode, assets, selectedAsset, selectedAssetId, setSelectedAssetId } = useSampleData();
-  const replay = useActiveReplay();
   const [liveThermal, setLiveThermal] = useState(null);
   const [liveOni, setLiveOni] = useState(null);
   const [liveError, setLiveError] = useState('');
@@ -47,15 +47,15 @@ export default function ThermalStress({ onMenuClick }) {
       setLiveError('');
       return;
     }
-    if (replay?.activeRunId && selectedAsset.type === 'Transformer') {
-      setLiveError('');
-      return undefined;
-    }
     if (selectedAsset.type !== 'Transformer') {
       setLiveThermal(null);
       setLiveError('Thermal stress backend endpoint only evaluates Transformer assets.');
       return;
     }
+    // Always fetch from the backend: during an active (or last completed)
+    // transformer replay the same endpoint returns the backend-computed
+    // replay-snapshot trend, so the graph never duplicates the formula
+    // client-side and never labels replay values as live.
     let active = true;
     const load = () => {
       api.getThermalStress(selectedAssetId, '7 Days')
@@ -81,27 +81,9 @@ export default function ThermalStress({ onMenuClick }) {
       active = false;
       window.clearInterval(timer);
     };
-  }, [replay?.activeRunId, sampleMode, selectedAsset.type, selectedAssetId]);
+  }, [sampleMode, selectedAsset.type, selectedAssetId]);
 
-  const replayThermal = !sampleMode && replay?.activeRunId && replay?.derived && selectedAsset.type === 'Transformer'
-    ? {
-        stress_index: replay.derived.thermalStressIndex,
-        summary: {
-          ambient_temperature: replay.derived.ati,
-          transformer_temperature: replay.derived.oti,
-        },
-        trend: replay.derived.validPoints.slice(-48).map((pt) => ({
-          date_label: new Date(pt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          stress_index: pt.thermalStressIndex,
-        })),
-        temperature_trend: replay.derived.validPoints.slice(-48).map((pt) => ({
-          date_label: new Date(pt.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          ambient_temperature: pt.ati,
-          transformer_temperature: pt.oti,
-        })),
-      }
-    : null;
-  const activeThermal = sampleMode ? null : (replayThermal || liveThermal);
+  const activeThermal = sampleMode ? null : liveThermal;
   const activeOni = sampleMode ? null : liveOni;
   const stressIndex = sampleMode
     ? (selectedAsset.thermalStressIndex ?? 0.78)
@@ -121,9 +103,21 @@ export default function ThermalStress({ onMenuClick }) {
       )
     : (activeThermal?.trend?.length
         ? activeThermal.trend
-            .filter((p) => p.stress_index != null)
-            .map((p) => ({ label: p.date_label, stress: Number(p.stress_index) }))
+            // Backend already returns chronological per-reading points computed
+            // with the authoritative formula; dedupe timestamps and keep nulls
+            // out so no misleading lines are drawn across missing values.
+            .filter((p, idx, all) => p.stress_index != null && (idx === 0 || all[idx - 1].timestamp !== p.timestamp))
+            .map((p) => ({
+              label: p.date_label,
+              stress: Number(p.stress_index),
+              timestamp: p.timestamp,
+            }))
         : (stressIndex != null ? [{ label: 'Current', stress: stressIndex }] : []));
+  const thermalDataSource = sampleMode
+    ? 'DEMO'
+    : activeThermal?.source === 'REPLAY'
+      ? `REPLAY · ${activeThermal.case_id || 'replay run'}`
+      : 'LIVE';
 
   const oniSeries = sampleMode
     ? SAMPLE_ONI_TREND
@@ -143,6 +137,7 @@ export default function ThermalStress({ onMenuClick }) {
   const stressPct = stressIndex == null ? 0 : Math.min(100, Math.max(0, Math.round(stressIndex * 100)));
 
   return (
+    <TransformerAnomalyFrame>
     <div className="space-y-5">
       <TopBar
         titleWhite="Thermal &"
@@ -266,9 +261,22 @@ export default function ThermalStress({ onMenuClick }) {
       {/* Charts Row */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
         <div className="gg-card p-5">
-          <h3 className="text-[14px] font-medium text-[#E9E4F0] mb-4">
-            Thermal stress index trend
-          </h3>
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+            <h3 className="text-[14px] font-medium text-[#E9E4F0]">
+              Thermal stress index trend
+            </h3>
+            <span
+              className={`rounded-full px-2.5 py-0.5 text-[10px] font-medium ${
+                thermalDataSource.startsWith('REPLAY')
+                  ? 'border border-violet-400/30 bg-violet-500/10 text-violet-200'
+                  : thermalDataSource === 'LIVE'
+                    ? 'gg-badge-normal'
+                    : 'gg-badge-warning'
+              }`}
+            >
+              {thermalDataSource}
+            </span>
+          </div>
           <div className="h-56 w-full">
             {trendSeries.length ? (
             <ResponsiveContainer width="100%" height="100%">
@@ -292,7 +300,7 @@ export default function ThermalStress({ onMenuClick }) {
                   }}
                 />
                 <ReferenceLine y={0.67} stroke="#E5808A" strokeDasharray="4 4" />
-                <Area type="monotone" dataKey="stress" stroke="#E5808A" strokeWidth={2} fill="url(#stressArea)" />
+                <Area type="monotone" dataKey="stress" stroke="#E5808A" strokeWidth={2} fill="url(#stressArea)" connectNulls={false} />
               </AreaChart>
             </ResponsiveContainer>
             ) : (
@@ -337,5 +345,6 @@ export default function ThermalStress({ onMenuClick }) {
         </div>
       </div>
     </div>
+    </TransformerAnomalyFrame>
   );
 }

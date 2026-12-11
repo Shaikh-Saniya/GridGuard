@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AlertTriangle, BrainCircuit, Radio } from 'lucide-react';
 import TopBar from '../components/layout/TopBar';
+import TransformerAnomalyFrame from '../components/TransformerAnomalyFrame';
+
 import Layer2HistoryChart from '../components/Layer2HistoryChart';
 import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useSampleData } from '../context/SampleDataContext';
@@ -95,6 +97,7 @@ export default function AIAnomalyDetection({ onMenuClick }) {
     : (model?.runtime_status || (loading ? 'CHECKING' : 'UNAVAILABLE'));
 
   return (
+    <TransformerAnomalyFrame>
     <div className="space-y-5">
       <TopBar
         titleWhite="AI Anomaly"
@@ -298,5 +301,6 @@ export default function AIAnomalyDetection({ onMenuClick }) {
         </>
       )}
     </div>
+    </TransformerAnomalyFrame>
   );
 }

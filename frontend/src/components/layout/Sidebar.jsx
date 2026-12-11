@@ -66,8 +66,8 @@ export default function Sidebar({ isOpen, onClose }) {
   return (
     <aside
       className={`
-        fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-white/[0.08]
-        bg-[#0b0810] transition-transform duration-300 md:translate-x-0
+        fixed inset-y-0 left-0 z-40 flex w-60 flex-col border-r border-white/[0.06]
+        bg-[#040306] transition-transform duration-300 md:translate-x-0
         ${isMotor ? 'sidebar-motor' : 'sidebar-transformer'}
         ${isOpen ? 'translate-x-0' : '-translate-x-full'}
       `}

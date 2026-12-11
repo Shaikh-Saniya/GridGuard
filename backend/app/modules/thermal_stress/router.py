@@ -58,6 +58,7 @@ def get_thermal_stress_analysis(
             ]
             return {
                 "transformer_id": tx.transformer_code,
+                "source": "REPLAY",
                 "case_id": snap["case_id"],
                 "run_id": snap["run_id"],
                 "thermal_stress_level": snap["thermal_stress_level"],
@@ -126,6 +127,9 @@ def get_thermal_stress_analysis(
 
     return {
         "transformer_id": tx.transformer_code,
+        "source": "LIVE",
+        "case_id": None,
+        "run_id": None,
         "thermal_stress_level": stress_level,
         "stress_index": stress_index,
         "summary": {

@@ -16,6 +16,7 @@ from app.modules.motor.routes.scenario import router as scenario_router
 from app.modules.motor.routes.simulation import router as simulation_router
 from app.modules.motor.routes.state import router as state_router
 from app.modules.motor.routes.overview import router as overview_router
+from app.modules.motor.routes.simulate import router as simulate_router
 
 motor_router = APIRouter()
 motor_router.include_router(config_router)
@@ -33,4 +34,5 @@ motor_router.include_router(dq_router)
 motor_router.include_router(dev_token_router)
 motor_router.include_router(simulation_router)
 motor_router.include_router(overview_router)
+motor_router.include_router(simulate_router)
 motor_router.include_router(devices_router)

@@ -11,6 +11,7 @@ from sqlalchemy import (
     Index,
     Integer,
     String,
+    UniqueConstraint,
 )
 
 from app.database.base import Base
@@ -23,6 +24,9 @@ class MotorReading(Base):
     motor_id = Column(String, nullable=False)
     run_id = Column(String, nullable=False)
     source = Column(String, nullable=False)
+    boot_id = Column(String, nullable=True)
+    seq = Column(Integer, nullable=True)
+    interval_s = Column(Float, nullable=True)
     ts = Column(DateTime, nullable=False, default=datetime.utcnow)
     t_amb = Column(Float, nullable=True)
     humidity = Column(Float, nullable=True)
@@ -45,4 +49,5 @@ class MotorReading(Base):
         CheckConstraint("source IN ('LIVE','DUMMY','RECORDED','REPLAY','SIMULATION')", name="ck_motor_reading_source"),
         Index("ix_motor_readings_motor_source_ts", "motor_id", "source", "ts"),
         Index("ix_motor_readings_run_ts", "run_id", "ts"),
+        UniqueConstraint("boot_id", "seq", name="uq_motor_readings_boot_seq"),
     )

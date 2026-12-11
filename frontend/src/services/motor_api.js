@@ -28,8 +28,12 @@ export const motorApi = {
     motorFetch(`/motor/health?motor_id=${encodeURIComponent(motorId)}&source=${encodeURIComponent(source)}`),
   getDataQuality: (motorId = 'motor-A', source = 'LIVE') =>
     motorFetch(`/motor/dq?motor_id=${encodeURIComponent(motorId)}&source=${encodeURIComponent(source)}`),
-  getLatest: (motorId = 'motor-A', source = 'LIVE') =>
-    motorFetch(`/motor/readings/latest?motor_id=${encodeURIComponent(motorId)}&source=${encodeURIComponent(source)}`),
+  getLatest: async (motorId = 'motor-A', source = 'LIVE') => {
+    const response = await motorFetch(`/motor/readings/latest?motor_id=${encodeURIComponent(motorId)}&source=${encodeURIComponent(source)}`);
+    return { ...response, http_received_at: performance.now() };
+  },
+  getReadings: (motorId = 'motor-A', source = 'LIVE', limit = 100) =>
+    motorFetch(`/motor/readings?motor_id=${encodeURIComponent(motorId)}&source=${encodeURIComponent(source)}&limit=${limit}`),
   getRules: (motorId = 'motor-A', source = 'LIVE') =>
     motorFetch(`/motor/rules/status?motor_id=${encodeURIComponent(motorId)}&source=${encodeURIComponent(source)}`),
   getState: (motorId = 'motor-A', source = 'LIVE') =>
@@ -77,6 +81,8 @@ export const motorApi = {
     motorFetch(`/motor/replay/reset?motor_id=${encodeURIComponent(motorId)}`, { method: 'POST' }),
   getReplayStatus: (motorId = null) =>
     motorFetch(`/motor/replay/status${motorId ? `?motor_id=${encodeURIComponent(motorId)}` : ''}`),
+  getLiveStatus: (motorId = 'motor-A') =>
+    motorFetch(`/motor/live/status?motor_id=${encodeURIComponent(motorId)}`),
   resetProtection: (motorId = 'motor-A', source = 'LIVE') =>
     motorFetch(`/motor/state/reset?motor_id=${encodeURIComponent(motorId)}&source=${encodeURIComponent(source)}`, { method: 'POST' }),
 };

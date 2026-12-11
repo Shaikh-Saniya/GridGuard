@@ -19,53 +19,58 @@ def calculate_health(rule_results: list[dict], cfg, protective_trip: bool = Fals
             "provisional": False,
             "highest_active_severity": "Critical",
             "breakdown": {},
+            "total_deduction": 100.0,
         }
 
     weights = cfg.health["weights"]
     factors = cfg.health["severity_factors"]
-    levels = {item["rule_id"]: item.get("level") for item in rule_results}
-    if len(rule_results) == 7 and all(levels.get(f"R{i}") == "Critical" for i in range(1, 8)):
-        return {
-            "score": 0.0,
-            "band": "Critical",
-            "status": "OK",
-            "provisional": False,
-            "highest_active_severity": "Critical",
-            "breakdown": {f"R{i}": {"weight": weights[f"R{i}"], "level": "Critical", "deduction": weights[f"R{i}"]} for i in range(1, 8)},
-        }
-    effective_r1_weight = 0.0
-    if levels.get("R2") not in ("Warning", "Critical"):
-        effective_r1_weight = weights["R1"]
+    rule_names = {
+        "R1": "Ambient temperature",
+        "R2": "High load + ambient temperature",
+        "R3": "Temperature rise rate",
+        "R4": "Excess thermal residual",
+        "R5": "Slow cooling",
+        "R6": "Abnormal thermal cycles",
+        "R7": "Cumulative thermal stress",
+    }
 
     breakdown = {}
+    total_deduction = 0.0
     score = 100.0
     for item in rule_results:
         rule_id = item["rule_id"]
         level = item.get("level")
-        weight = effective_r1_weight if rule_id == "R1" else weights[rule_id]
-        deduction = weight * factors.get(level or "Normal", 0.0)
+        weight = weights[rule_id]
+        severity = level if level in ("Normal", "Warning", "Critical") else "Normal"
+        multiplier = factors.get(severity, 0.0)
+        deduction = round(weight * multiplier, 2)
+        total_deduction += deduction
         breakdown[rule_id] = {
+            "rule_id": rule_id,
+            "rule_name": rule_names.get(rule_id),
             "weight": weight,
             "level": level,
+            "severity": level,
+            "severity_multiplier": multiplier,
             "deduction": deduction,
         }
         score -= deduction
-    score = max(0.0, min(100.0, score))
 
+    score = round(max(0.0, min(100.0, score)), 2)
+    total_deduction = round(total_deduction, 2)
     has_unavailable = any(item.get("status") in ("SKIPPED", "UNAVAILABLE") for item in rule_results)
     highest = None
-    for level in ("Critical", "Warning", "Normal"):
-        if any(item.get("level") == level for item in rule_results):
-            highest = level if level != "Normal" else "Normal"
-            if level == "Normal":
-                highest = None
+    for severity in ("Critical", "Warning", "Normal"):
+        if any(item.get("level") == severity for item in rule_results):
+            highest = None if severity == "Normal" else severity
             break
 
     return {
-        "score": round(score, 2),
+        "score": score,
         "band": health_band(score),
         "status": "PROVISIONAL" if has_unavailable else "OK",
         "provisional": has_unavailable,
         "highest_active_severity": highest,
         "breakdown": breakdown,
+        "total_deduction": total_deduction,
     }

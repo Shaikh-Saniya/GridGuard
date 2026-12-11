@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import threading
 import time
+from datetime import datetime
 from typing import Any
 from uuid import uuid4
 
@@ -9,7 +10,7 @@ from sqlalchemy.orm import Session
 
 from app.database.session import SessionLocal
 from app.modules.motor.baseline import baseline_store
-from app.modules.motor.config import motor_config
+from app.modules.motor.config import LIVE_FRESH_WINDOW_S, REPLAYABLE_SOURCES, motor_config
 from app.modules.motor.models.motor_reading import MotorReading
 from app.modules.motor.models.motor_rule_event import MotorRuleEvent
 from app.modules.motor.models.motor_run import MotorRun
@@ -21,6 +22,71 @@ from app.modules.motor.ws import schedule_broadcast
 
 ACTIVE_REPLAYS: dict[str, dict[str, Any]] = {}
 _replay_lock = threading.Lock()
+
+LIVE_PRIORITY_MESSAGE = (
+    "Motor replay is suspended because live ESP32 sensor readings are currently "
+    "active. Live monitoring has priority."
+)
+
+
+def is_live_motor_active(db: Session, motor_id: str) -> dict[str, Any]:
+    """True while fresh LIVE ESP32 readings are arriving for this motor.
+
+    Freshness rule: a LIVE reading newer than ``LIVE_FRESH_WINDOW_S`` (45 s;
+    3x the observed 15 s ESP32 cadence) means live sensors are actively
+    sending. Determined from persisted MotorReading rows only - never from a
+    frontend flag or WebSocket state.
+    """
+    latest = (
+        db.query(MotorReading)
+        .filter(MotorReading.motor_id == motor_id, MotorReading.source == "LIVE")
+        .order_by(MotorReading.ts.desc())
+        .first()
+    )
+    if latest is None or latest.ts is None:
+        return {"live_active": False, "last_live_ts": None, "freshness_s": None, "window_s": LIVE_FRESH_WINDOW_S}
+    age_s = (datetime.utcnow() - latest.ts).total_seconds()
+    return {
+        "live_active": age_s <= LIVE_FRESH_WINDOW_S,
+        "last_live_ts": latest.ts.isoformat(),
+        "freshness_s": round(max(0.0, age_s), 1),
+        "window_s": LIVE_FRESH_WINDOW_S,
+    }
+
+
+def reconcile_orphaned_replays(db: Session, motor_id: str) -> int:
+    """Mark RUNNING replay runs with no live in-process worker as SUSPENDED.
+
+    Motor replay workers are daemon threads of this process; if the process
+    restarts, their MotorRun rows would stay RUNNING forever. Any RUNNING
+    replay not present in this process's ACTIVE_REPLAYS is definitively
+    orphaned and is recorded as SUSPENDED with the reason preserved.
+    """
+    with _replay_lock:
+        active_ids = set(ACTIVE_REPLAYS.keys())
+    orphans = (
+        db.query(MotorRun)
+        .filter(
+            MotorRun.motor_id == motor_id,
+            MotorRun.source == "REPLAY",
+            MotorRun.status == "RUNNING",
+        )
+        .all()
+    )
+    updated = 0
+    for run in orphans:
+        if run.run_id in active_ids:
+            continue
+        run.status = "SUSPENDED"
+        run.ended_at = run.ended_at or datetime.utcnow()
+        run.runtime_state_snapshot = {
+            **(run.runtime_state_snapshot or {}),
+            "suspension_reason": "Replay worker is no longer available (backend restarted or worker lost).",
+        }
+        updated += 1
+    if updated:
+        db.commit()
+    return updated
 
 
 def create_replay_run_id() -> str:
@@ -55,7 +121,8 @@ def _reading_to_ingest(reading: MotorReading, replay_run_id: str) -> IngestPaylo
         run_id=replay_run_id,
         source="REPLAY",
         motor_id=reading.motor_id,
-        device_id=reading.device_id,
+        boot_id=reading.boot_id,
+        seq=reading.seq,
         t_amb=raw.get("t_amb", reading.t_amb),
         humidity=raw.get("humidity", reading.humidity),
         t_motor=raw.get("t_motor", reading.t_motor),
@@ -68,6 +135,8 @@ def _reading_to_ingest(reading: MotorReading, replay_run_id: str) -> IngestPaylo
         sensor_ok=reading.sensor_ok,
         reason_code=reading.reason_code or "OK",
         label=reading.label,
+        sensor_status=raw.get("sensor_status") or {},
+        acquisition_timing_ms=raw.get("acquisition_timing_ms") or {},
     )
 
 
@@ -143,7 +212,7 @@ def start_motor_replay(
             db.query(MotorReading)
             .filter(
                 MotorReading.run_id == run_id,
-                MotorReading.source.in_(("DUMMY", "RECORDED", "SIMULATION", "LIVE")),
+                MotorReading.source.in_(REPLAYABLE_SOURCES),
             )
             .order_by(MotorReading.ts.asc())
             .all()
@@ -153,6 +222,42 @@ def start_motor_replay(
 
         motor_id = original.motor_id
         orig_source = original.source
+
+        if orig_source == "REPLAY":
+            raise ValueError("Cannot replay a replay run; pick a LIVE, DUMMY, RECORDED, or SIMULATION run.")
+        if original.status == "RUNNING" and orig_source in ("SIMULATION", "DUMMY", "RECORDED"):
+            from app.modules.motor.simulation import ACTIVE_SIMULATION_RUNS
+
+            still_recording = any(
+                active.get("motor_id") == motor_id
+                for active in ACTIVE_SIMULATION_RUNS.values()
+            )
+            if still_recording:
+                raise ValueError(
+                    "Source run is still recording; stop the simulation/scenario first or wait for it to complete "
+                    "so the replay covers the whole run instead of a truncated snapshot."
+                )
+            # Orphaned source run: its worker thread is gone (backend restart).
+            # Mark it honestly as SUSPENDED (not COMPLETED) and allow replaying
+            # the readings that were recorded before the interruption.
+            original.status = "SUSPENDED"
+            original.ended_at = original.ended_at or datetime.utcnow()
+            original.runtime_state_snapshot = {
+                **(original.runtime_state_snapshot or {}),
+                "suspension_reason": (
+                    "Source simulation/recording worker is no longer available; "
+                    "run was interrupted and only the recorded portion exists."
+                ),
+            }
+            db.commit()
+
+        # Live ESP32 data has priority (requirement: suspend replay during live
+        # sensor operation). Enforced at the backend execution boundary.
+        live_state = is_live_motor_active(db, motor_id)
+        if live_state["live_active"]:
+            raise ValueError(LIVE_PRIORITY_MESSAGE)
+
+        reconcile_orphaned_replays(db, motor_id)
         replay_run_id = create_replay_run_id()
 
         with _replay_lock:
@@ -247,6 +352,41 @@ def start_motor_replay(
                         if not paused:
                             break
                         time.sleep(0.1)
+
+                    # Live sensors took priority mid-replay: suspend cleanly,
+                    # keep the completed portion, and never write further
+                    # replay readings into the runtime.
+                    if is_live_motor_active(worker_db, motor_id)["live_active"]:
+                        with _replay_lock:
+                            item = ACTIVE_REPLAYS.get(replay_run_id)
+                            if item is not None:
+                                item["running"] = False
+                                item["status"] = "suspended"
+                                item["suspension_reason"] = LIVE_PRIORITY_MESSAGE
+                        rep_row = (
+                            worker_db.query(MotorRun)
+                            .filter(MotorRun.run_id == replay_run_id)
+                            .first()
+                        )
+                        if rep_row is not None:
+                            rep_row.status = "SUSPENDED"
+                            rep_row.ended_at = datetime.utcnow()
+                            rep_row.runtime_state_snapshot = {
+                                **(rep_row.runtime_state_snapshot or {}),
+                                "suspension_reason": LIVE_PRIORITY_MESSAGE,
+                            }
+                            worker_db.commit()
+                        schedule_broadcast(
+                            f"motor:{motor_id}:source:REPLAY",
+                            {
+                                "type": "motor_replay_suspended",
+                                "replay_run_id": replay_run_id,
+                                "reason": LIVE_PRIORITY_MESSAGE,
+                                "processed": idx,
+                                "total": total_readings,
+                            },
+                        )
+                        return
 
                     if prev_ts is not None:
                         dt_s = max(0.05, min(5.0, (row.ts - prev_ts).total_seconds()))

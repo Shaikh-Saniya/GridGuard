@@ -2,6 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { Activity, AlertTriangle, Clock3, Gauge, Thermometer, Zap } from 'lucide-react';
 import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import TopBar from '../components/layout/TopBar';
+import TransformerAnomalyFrame from '../components/TransformerAnomalyFrame';
+
 import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useTransformer } from '../context/TransformerContext';
 import { api } from '../services/api';
@@ -166,6 +168,7 @@ export default function Dashboard({ onMenuClick }) {
       }));
 
   return (
+    <TransformerAnomalyFrame>
     <div className="space-y-6">
       <TopBar
         titleWhite="Transformer"
@@ -357,5 +360,6 @@ export default function Dashboard({ onMenuClick }) {
         </>
       )}
     </div>
+    </TransformerAnomalyFrame>
   );
 }

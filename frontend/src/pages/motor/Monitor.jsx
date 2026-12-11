@@ -1,8 +1,16 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import Header from '../../components/layout/Header';
 import Motor3DView from '../../components/visualization/Motor3DView';
 import { motorApi } from '../../services/motor_api';
-import { MotorWebSocket } from '../../services/motor_ws';
+import useMotorLive from '../../hooks/useMotorLiveData';
+import { formatMotorTimestamp } from '../../utils/motorTime';
+import {
+  formatMotorNumber,
+  getMotorAnomalyStatus,
+  getMotorSensorDisplay,
+  hasCompleteMotorValidity,
+  isMotorHealthUsable,
+} from '../../utils/motorReadings';
 
 const sourceStyles = {
   LIVE: 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300',
@@ -13,66 +21,40 @@ const sourceStyles = {
 };
 
 const ruleNames = ['R1', 'R2', 'R3', 'R4', 'R5', 'R6', 'R7'];
+const EMPTY_RULES = [];
 
 export default function MotorMonitor({ onMenuClick }) {
   const [source, setSource] = useState('LIVE');
   const [motorId] = useState('motor-A');
-  const [latest, setLatest] = useState(null);
-  const [health, setHealth] = useState(null);
-  const [dq, setDq] = useState(null);
-  const [rules, setRules] = useState([]);
-  const [state, setState] = useState(null);
-  const [runs, setRuns] = useState([]);
-  const [alerts, setAlerts] = useState([]);
   const [scenario, setScenario] = useState('NORMAL');
   const [activeRunId, setActiveRunId] = useState(null);
   const [speed, setSpeed] = useState(1);
   const [error, setError] = useState(null);
-
-  const refresh = async () => {
-    try {
-      const [latestData, healthData, dqData, rulesData, stateData, runsData, alertsData] = await Promise.all([
-        motorApi.getLatest(motorId, source),
-        motorApi.getHealth(motorId, source),
-        motorApi.getDataQuality(motorId, source),
-        motorApi.getRules(motorId, source),
-        motorApi.getState(motorId, source),
-        motorApi.getRuns(motorId, source),
-        motorApi.getAlerts(motorId, source),
-      ]);
-      setLatest(latestData);
-      setHealth(healthData.latest);
-      setDq(dqData);
-      setRules(Array.isArray(rulesData) ? rulesData : []);
-      setState(stateData);
-      setRuns(Array.isArray(runsData) ? runsData : []);
-      setAlerts(Array.isArray(alertsData) ? alertsData : []);
-      setError(null);
-    } catch (err) {
-      setError(err.message);
-    }
-  };
-
-  useEffect(() => {
-    refresh();
-    const ws = new MotorWebSocket(motorId, source, (payload) => {
-      setSource(payload.source || source);
-      if (payload.reading_id) {
-        refresh();
-      }
-    });
-    ws.connect();
-    const polling = setInterval(refresh, 3000);
-    return () => {
-      ws.disconnect();
-      clearInterval(polling);
-    };
-  }, [motorId, source]);
-
-  const reading = latest?.reading;
-  const feature = latest?.feature;
-  const motorState = state?.runtime?.motor_state ?? 'UNKNOWN';
-  const highestSeverity = health?.highest_active_severity ?? (health ? 'Normal' : 'Unavailable');
+  const { reading: liveReading, status, lastUpdatedAt, pendingUpdate } = useMotorLive(motorId, source);
+  const reading = liveReading;
+  const health = reading?.health;
+  const dq = reading?.data_quality;
+  const rules = status === 'live' && Array.isArray(reading?.rules) ? reading.rules : EMPTY_RULES;
+  const protectiveTrip = reading?.protective_trip;
+  const features = reading?.features;
+  const lastReceived = reading?.timestamp || null;
+  const stale = status !== 'live';
+  const healthUsable = isMotorHealthUsable(reading, status, source);
+  const healthScore = healthUsable
+    ? formatMotorNumber(health.score)
+    : stale && reading ? 'STALE' : 'UNAVAILABLE';
+  const motorState = stale ? 'UNAVAILABLE' : reading?.state ?? 'UNKNOWN';
+  const highestSeverity = stale || health?.status === 'PROVISIONAL'
+    ? 'Unavailable'
+    : health?.highest_active_severity || (health?.status === 'OK' ? 'None reported' : 'Unavailable');
+  const anomalyStatus = getMotorAnomalyStatus(reading, rules);
+  const healthSummary = stale
+    ? 'STALE / UNAVAILABLE'
+    : !health
+      ? 'UNAVAILABLE'
+      : health.provisional || health.status === 'PROVISIONAL' || !hasCompleteMotorValidity(reading)
+        ? 'PROVISIONAL · INCOMPLETE INPUTS'
+        : health.band || health.status || 'Unavailable';
 
   const ruleMap = useMemo(() => {
     const map = {};
@@ -109,24 +91,14 @@ export default function MotorMonitor({ onMenuClick }) {
     }
   };
 
-  const replayRun = async (runId) => {
-    try {
-      const replay = await motorApi.replayRun(runId, speed);
-      setActiveRunId(replay.replay_run_id);
-      setSource('REPLAY');
-      setError(null);
-    } catch (err) {
-      setError(err.message || 'Could not replay motor run');
-    }
-  };
-
   return (
     <div className="space-y-6">
       <div className={`sticky top-0 z-20 border rounded-lg px-4 py-2 text-sm font-bold ${sourceStyles[source]}`}>
         <div className="flex items-center justify-between">
-          <span>{source}</span>
+          <span>{reading?.is_demo ? 'DEMO VALUES · waiting for first reading' : pendingUpdate ? `${source} · UPDATE PENDING` : `${source} · ${stale ? (reading ? 'STALE' : 'UNAVAILABLE') : 'RECEIVING'}`}</span>
           {source === 'DUMMY' && <span className="text-[11px]">Hardware not connected</span>}
-          {source === 'LIVE' && <span className="text-[11px]">LIVE sensor stream</span>}
+          <span className="text-[11px]">Latest record: {formatMotorTimestamp(lastReceived)}</span>
+          <span className="text-[11px]">Last successful update: {formatMotorTimestamp(lastUpdatedAt)}</span>
         </div>
       </div>
 
@@ -136,15 +108,17 @@ export default function MotorMonitor({ onMenuClick }) {
         <div className="gridguard-card p-4 border-l-4 border-red-500 text-red-300">{error}</div>
       )}
 
-      {!reading?.t_motor && (
+      {(stale || reading?.is_demo) && (
         <div className="gridguard-card p-3 text-sm text-amber-200">
-          Telemetry unavailable; the Motor digital twin is shown without live sensor values.
+          {reading?.is_demo
+            ? 'Numeric demo values are placeholders until the first backend reading arrives.'
+            : `Telemetry is ${status}; previous numerical readings remain displayed.`}
         </div>
       )}
       <Motor3DView
         assetId={motorId}
         temperature={reading?.t_motor ?? null}
-        vibration={reading?.vibration_count ?? null}
+        vibration={features?.vibration_rate_per_min ?? null}
         current={reading?.current_mA == null ? null : reading.current_mA / 1000}
         voltage={reading?.voltage_V ?? null}
         humidity={reading?.humidity ?? null}
@@ -159,15 +133,19 @@ export default function MotorMonitor({ onMenuClick }) {
         </div>
         <div className="gridguard-card p-4">
           <p className="text-xs text-slate-400">Health score</p>
-          <p className="mt-2 text-3xl font-black text-white">{health?.score ?? '--'}</p>
-          <p className="text-xs text-slate-300">{health?.band || 'Unavailable'}</p>
+          <p className="mt-2 text-3xl font-black text-white">{healthScore}</p>
+          <p className="text-xs text-slate-300">{healthUsable ? health?.band || health?.status || 'Unavailable' : healthSummary}</p>
           {health?.provisional && <p className="text-xs text-amber-400 mt-1">PROVISIONAL</p>}
         </div>
         <div className="gridguard-card p-4">
           <p className="text-xs text-slate-400">Data Quality</p>
-          <p className="mt-2 text-3xl font-black text-white">{dq?.score ?? '--'}</p>
+          <p className="mt-2 text-3xl font-black text-white">          {dq?.score ?? '--'}</p>
           <p className="text-xs text-slate-300">
-            {dq ? `${dq.valid_sensors ?? 0}/${dq.total_sensors ?? 5}` : '--/--'} valid sensors
+            {dq ? `${dq.valid_sensors ?? '--'}/${dq.total_sensors ?? '--'}` : '--/--'} valid sensors
+          </p>
+          <p className="mt-1 text-xs text-slate-400">
+            Accepted: {reading?.accepted == null ? 'Unavailable' : String(reading.accepted)}
+            {' · '}Alarm: {reading?.alarm == null ? 'Unavailable' : String(reading.alarm)}
           </p>
         </div>
         <div className="gridguard-card p-4">
@@ -178,9 +156,25 @@ export default function MotorMonitor({ onMenuClick }) {
         </div>
       </section>
 
-      {state?.runtime?.protective_trip_latched && (
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div className="gridguard-card p-4">
+          <p className="text-xs text-slate-400">Backend anomaly status</p>
+          <p className={`mt-2 text-xl font-bold ${anomalyStatus === 'Detected' ? 'text-red-400' : anomalyStatus === 'None reported' ? 'text-emerald-400' : 'text-slate-400'}`}>{anomalyStatus}</p>
+          <p className="mt-1 text-xs text-slate-400">
+            {rules.filter((rule) => rule.status === 'TRIGGERED').map((rule) => rule.rule_id).join(', ')
+              || (rules.length ? 'No triggered rules reported' : 'No current backend result')}
+          </p>
+        </div>
+        <div className="gridguard-card p-4">
+          <p className="text-xs text-slate-400">Risk</p>
+          <p className="mt-2 text-xl font-bold text-slate-300">Unavailable</p>
+          <p className="mt-1 text-xs text-slate-400">No Motor risk value is exposed by the backend.</p>
+        </div>
+      </section>
+
+      {protectiveTrip?.latched && (
         <div className="gridguard-card p-4 border-l-4 border-red-500 flex items-center justify-between">
-          <strong className="text-red-400">PROTECTIVE TRIP</strong>
+          <strong className="text-red-400">PROTECTIVE TRIP · {protectiveTrip.rule || protectiveTrip.reason}</strong>
           <button onClick={() => motorApi.resetProtection(motorId, source)} className="px-3 py-2 rounded-lg bg-red-500/20 text-red-300 text-xs">
             Reset
           </button>
@@ -188,23 +182,55 @@ export default function MotorMonitor({ onMenuClick }) {
       )}
 
       <section className="gridguard-card p-5">
-        <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider mb-4">Live values</h3>
+        <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+          <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider">Latest persisted values · {stale ? 'STALE' : source}</h3>
+          <span className="text-xs text-slate-400">Reading timestamp: {formatMotorTimestamp(reading?.timestamp)}</span>
+        </div>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
           {[
-            ['Ambient', reading?.t_amb, '°C'],
-            ['Humidity', reading?.humidity, '%RH'],
-            ['Motor temperature', reading?.t_motor, '°C'],
-            ['Current', reading?.current_mA, 'mA'],
-            ['Voltage', reading?.voltage_V, 'V'],
-            ['Power', reading?.power_W, 'W'],
-            ['Delta temperature', feature?.delta_t, '°C'],
-            ['Abnormal cycles', feature?.cycle_count_abnormal, ''],
+            { label: 'Ambient', field: 't_amb', validity: 'dht22_temperature', raw: 't_amb', unit: '°C' },
+            { label: 'Humidity', field: 'humidity', validity: 'dht22_humidity', raw: 'humidity', unit: '%RH' },
+            { label: 'Motor temperature', field: 't_motor', validity: 'ds18b20', raw: 't_motor', unit: '°C' },
+            { label: 'Current', field: 'current_mA', validity: 'ina219', channel: 'current_mA', raw: 'current_mA', unit: 'mA' },
+            { label: 'Voltage', field: 'voltage_V', validity: 'ina219', channel: 'voltage_V', raw: 'voltage_V', unit: 'V' },
+            { label: 'Power', field: 'power_W_derived', validity: 'ina219', raw: 'power_W', unit: 'W' },
+            { label: 'Vibration count', field: 'vibration_count', validity: 'sw420', raw: 'vibration_count', unit: 'count', decimals: 0 },
+          ].map((field) => {
+            const result = getMotorSensorDisplay(reading, field);
+            return (
+              <div key={field.field} className="p-3 rounded-lg bg-slate-950 border border-slate-800">
+                <p className="text-[11px] text-slate-400">{field.label}</p>
+                <p className="mt-1 text-lg font-bold text-white">{result.value}</p>
+                <p className="mt-1 text-[10px] text-slate-400">{result.status}</p>
+              </div>
+            );
+          })}
+          {[
+            ['Delta temperature', features?.delta_t, '°C'],
+            ['Abnormal cycles', features?.cycle_count_abnormal, ''],
           ].map(([label, value, unit]) => (
             <div key={label} className="p-3 rounded-lg bg-slate-950 border border-slate-800">
               <p className="text-[11px] text-slate-400">{label}</p>
-              <p className="mt-1 text-lg font-bold text-white">{value == null ? '--' : `${value} ${unit}`}</p>
+              <p className="mt-1 text-lg font-bold text-white">{value == null ? 'Unavailable' : `${value} ${unit}`}</p>
             </div>
           ))}
+        </div>
+      </section>
+
+      <section className="gridguard-card p-5">
+        <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider">Sensor validity</h3>
+        <div className="mt-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {Object.entries(reading?.validity || {}).map(([sensor, result]) => (
+            <div key={sensor} className="rounded-lg border border-slate-800 p-3">
+              <p className="text-xs font-semibold text-white">{sensor}</p>
+              <p className={`mt-1 text-xs ${result.ok ? 'text-emerald-300' : 'text-amber-300'}`}>
+                {result.ok ? 'Valid' : 'Invalid'} · {result.reason}
+              </p>
+            </div>
+          ))}
+          {(!reading || Object.keys(reading.validity || {}).length === 0) && (
+            <p className="text-xs text-slate-500">No validity fields in the current reading.</p>
+          )}
         </div>
       </section>
 
@@ -213,7 +239,7 @@ export default function MotorMonitor({ onMenuClick }) {
           Complete backend telemetry and feature values
         </summary>
         <pre className="mt-4 max-h-[28rem] overflow-auto rounded-lg border border-violet-400/15 bg-black/50 p-4 text-xs leading-relaxed text-violet-100">
-          {JSON.stringify({ reading, feature }, null, 2)}
+          {JSON.stringify(reading, null, 2)}
         </pre>
       </details>
 
@@ -236,6 +262,11 @@ export default function MotorMonitor({ onMenuClick }) {
               </div>
               <p className="mt-2 text-sm text-slate-300">{rule?.level || '—'}</p>
               <p className="mt-2 text-xs text-slate-400">{rule?.reason || 'No evaluation available'}</p>
+              {reading?.health?.breakdown?.[ruleId] && (
+                <p className="mt-2 text-xs text-slate-300">
+                  Weight {reading.health.breakdown[ruleId].weight} · multiplier {Number(reading.health.breakdown[ruleId].severity_multiplier ?? 0).toFixed(2)} · deduction {Number(reading.health.breakdown[ruleId].deduction ?? 0).toFixed(2)}
+                </p>
+              )}
             </article>
           );
         })}
@@ -266,25 +297,13 @@ export default function MotorMonitor({ onMenuClick }) {
         <div className="gridguard-card p-5">
           <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider">Runs</h3>
           <div className="mt-3 space-y-2">
-            {runs.slice(0, 20).map((run) => (
-              <div key={run.run_id} className="flex items-center justify-between rounded-lg border border-slate-800 p-3">
-                <span className="text-xs text-slate-300">{run.run_id}</span>
-                <button onClick={() => replayRun(run.run_id)} className="text-xs text-purple-300">Replay</button>
-              </div>
-            ))}
-            {runs.length === 0 && <p className="text-xs text-slate-500">No motor runs yet.</p>}
+            <p className="text-xs text-slate-500">Run history is not included in the live reading.</p>
           </div>
         </div>
         <div className="gridguard-card p-5">
           <h3 className="text-sm font-bold text-slate-300 uppercase tracking-wider">Alerts</h3>
           <div className="mt-3 space-y-2">
-            {alerts.slice(0, 20).map((alert) => (
-              <div key={alert.id} className="rounded-lg border border-slate-800 p-3">
-                <p className="text-xs font-bold text-slate-200">{alert.severity} — {alert.reason_code}</p>
-                <p className="text-[11px] text-slate-400">{alert.status} · hits {alert.hit_count}</p>
-              </div>
-            ))}
-            {alerts.length === 0 && <p className="text-xs text-slate-500">No motor alerts.</p>}
+            <p className="text-xs text-slate-500">Alert history is not included in the live reading.</p>
           </div>
         </div>
       </section>

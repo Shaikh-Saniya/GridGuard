@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Calendar, Check, X } from 'lucide-react';
 import TopBar from '../components/layout/TopBar';
+import TransformerAnomalyFrame from '../components/TransformerAnomalyFrame';
+
 import { useActiveReplay } from '../context/ActiveReplayContext';
 import { useSampleData } from '../context/SampleDataContext';
 import { api } from '../services/api';
@@ -143,6 +145,7 @@ export default function PredictiveMaintenance({ onMenuClick }) {
   };
 
   return (
+    <TransformerAnomalyFrame>
     <div className="space-y-5">
       <TopBar
         titleWhite="Predictive"
@@ -452,5 +455,6 @@ export default function PredictiveMaintenance({ onMenuClick }) {
         </div>
       )}
     </div>
+    </TransformerAnomalyFrame>
   );
 }

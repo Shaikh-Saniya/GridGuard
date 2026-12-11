@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from collections import defaultdict
 
 from fastapi import APIRouter, WebSocket, WebSocketDisconnect
@@ -8,6 +9,7 @@ router = APIRouter(tags=["Motor"])
 motor_connections = defaultdict(list)
 motor_state_connections = defaultdict(list)
 _main_loop: asyncio.AbstractEventLoop | None = None
+logger = logging.getLogger(__name__)
 
 
 def set_main_loop(loop: asyncio.AbstractEventLoop) -> None:
@@ -21,12 +23,14 @@ async def motor_websocket(websocket: WebSocket, motor_id: str, source: str = "LI
     await websocket.accept()
     channel = f"motor:{motor_id}:source:{source}"
     motor_connections[channel].append(websocket)
+    logger.info("Motor WebSocket connected motor_id=%s source=%s", motor_id, source)
     try:
         while True:
             await websocket.receive_text()
     except WebSocketDisconnect:
         if websocket in motor_connections[channel]:
             motor_connections[channel].remove(websocket)
+        logger.info("Motor WebSocket disconnected motor_id=%s source=%s", motor_id, source)
 
 
 @router.websocket("/ws/motor/{motor_id}/state")
@@ -43,13 +47,17 @@ async def motor_state_websocket(websocket: WebSocket, motor_id: str):
             motor_state_connections[channel].remove(websocket)
 
 
-async def broadcast_motor(channel: str, payload: dict):
+async def broadcast_motor(channel: str, payload: dict) -> int:
+    delivered = 0
     for connection in list(motor_connections.get(channel, [])):
         try:
             await connection.send_json(payload)
-        except Exception:
+            delivered += 1
+        except (WebSocketDisconnect, RuntimeError, OSError) as error:
+            logger.warning("Motor WebSocket delivery failed channel=%s: %s", channel, error)
             if connection in motor_connections[channel]:
                 motor_connections[channel].remove(connection)
+    return delivered
 
 
 async def broadcast_motor_state(motor_id: str, payload: dict):

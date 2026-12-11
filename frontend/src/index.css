@@ -5,7 +5,7 @@
     --gg-bg: #0b090d;
     --gg-frame: #211a23;
     --gg-frame-secondary: #302632;
-    --gg-sidebar: #0c0a0d;
+    --gg-sidebar: #050407;
     --gg-surface: #100d11;
     --gg-surface-elevated: #171218;
     --gg-surface-subtle: #1d171e;
@@ -122,6 +122,14 @@
 .sidebar-motor {
   border-right-color: var(--gg-border);
   background: linear-gradient(180deg, #100d11 0%, #0b090d 100%);
+}
+
+/* Deep-black side navigation (Feature D). Scoped to the sidebar only; page
+   cards, Motor themes, and content surfaces keep their existing colors. */
+.sidebar-transformer,
+.sidebar-motor {
+  background: linear-gradient(180deg, #060508 0%, #020203 100%) !important;
+  border-right-color: rgba(255, 255, 255, 0.06);
 }
 
 .theme-motor .gg-nav-active {
@@ -316,7 +324,30 @@ body {
 }
 
 .app-shell .sidebar-motor {
-  background: linear-gradient(180deg, #100d11 0%, #09080b 100%);
+  background: linear-gradient(180deg, #060508 0%, #020203 100%);
+}
+
+/* Transformer-only red anomaly treatment (Feature E). These classes are
+   applied exclusively by TransformerAnomalyFrame on Transformer pages; Motor
+   pages never mount the frame, so the Motor theme is unaffected. */
+.anomaly-frame-critical {
+  border-radius: 16px;
+  border: 1px solid rgba(229, 72, 77, 0.55);
+  box-shadow: 0 0 0 1px rgba(229, 72, 77, 0.18), 0 0 34px rgba(229, 72, 77, 0.16);
+  padding: 12px;
+  background: rgba(70, 8, 14, 0.22);
+}
+
+.anomaly-frame-anomaly {
+  border-radius: 16px;
+  border: 1px solid rgba(229, 128, 138, 0.38);
+  box-shadow: 0 0 0 1px rgba(229, 128, 138, 0.12), 0 0 22px rgba(229, 128, 138, 0.1);
+  padding: 12px;
+  background: rgba(70, 8, 14, 0.12);
+}
+
+.anomaly-frame-body > .anomaly-banner {
+  margin-bottom: 12px;
 }
 
 .app-shell > main {

@@ -27,4 +27,31 @@ def health_history(
         .all()
     )
     history.reverse()
-    return {"latest": latest, "history": history}
+    def serialize(item):
+        if item is None:
+            return None
+        breakdown = item.breakdown_json or {}
+        total_deduction = round(
+            sum(float(result.get("deduction") or 0.0) for result in breakdown.values()),
+            2,
+        )
+        return {
+            "id": item.id,
+            "motor_id": item.motor_id,
+            "source": item.source,
+            "ts": item.ts,
+            "score": item.score,
+            "band": item.band,
+            "status": item.status,
+            "provisional": item.provisional,
+            "highest_active_severity": item.highest_active_severity,
+            "breakdown_json": breakdown,
+            "total_deduction": total_deduction,
+            "created_at": item.created_at,
+            "updated_at": item.updated_at,
+        }
+
+    return {
+        "latest": serialize(latest),
+        "history": [serialize(item) for item in history],
+    }

@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 from app.database.dependencies import get_db
 from app.modules.motor.replay import (
     get_replay_statuses,
+    is_live_motor_active,
     pause_motor_replay,
     reset_motor_replay,
     resume_motor_replay,
@@ -88,3 +89,19 @@ def reset_replay(motor_id: str = "motor-A"):
 @router.get("/replay/status")
 def replay_status(motor_id: str | None = None):
     return {"replays": get_replay_statuses(motor_id=motor_id)}
+
+
+@router.get("/live/status")
+def live_sensor_status(motor_id: str = "motor-A"):
+    """Authoritative live-ESP32 activity, used to gate Motor replay."""
+    return {"motor_id": motor_id, **is_live_motor_active_by_id(motor_id)}
+
+
+def is_live_motor_active_by_id(motor_id: str):
+    from app.database.session import SessionLocal
+
+    db = SessionLocal()
+    try:
+        return is_live_motor_active(db, motor_id)
+    finally:
+        db.close()

@@ -1,5 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import TopBar from '../components/layout/TopBar';
+import TransformerAnomalyFrame from '../components/TransformerAnomalyFrame';
+
 import { useActiveReplay } from '../context/ActiveReplayContext';
 import { api } from '../services/api';
 
@@ -51,6 +53,7 @@ export default function TransformerDemo({ onMenuClick }) {
   const displayedCases = cases;
 
   return (
+    <TransformerAnomalyFrame>
     <div className="space-y-5">
       <TopBar
         titleWhite="Three-Layer"
@@ -147,5 +150,6 @@ export default function TransformerDemo({ onMenuClick }) {
         </section>
       )}
     </div>
+    </TransformerAnomalyFrame>
   );
 }

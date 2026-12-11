@@ -58,6 +58,29 @@ export const api = {
 
   // Transformer replay
   getReplayCases: () => fetchJson('/replay/cases'),
+  uploadReplayCsv: async (file) => {
+    const token = localStorage.getItem('gridguard_token');
+    const response = await fetch(`${API_BASE_URL}/replay/cases/upload`, {
+      method: 'POST',
+      headers: token ? { Authorization: `Bearer ${token}` } : undefined,
+      body: (() => {
+        const form = new FormData();
+        form.append('file', file);
+        return form;
+      })(),
+    });
+    const body = await response.json().catch(() => ({}));
+    if (!response.ok) {
+      const detail = body.detail || {};
+      const errors = Array.isArray(detail.errors) ? detail.errors : [];
+      throw new Error(
+        errors.length
+          ? `${detail.message || 'Upload rejected'}: ${errors.slice(0, 4).join(' | ')}${errors.length > 4 ? ` (+${errors.length - 4} more)` : ''}`
+          : detail.message || detail || `CSV upload failed (${response.status})`,
+      );
+    }
+    return body;
+  },
   getActiveReplay: (deviceId = 'T1') =>
     fetchJson(`/replay/active?device_id=${encodeURIComponent(deviceId)}`),
   startReplay: (payload) => fetchJson('/replay/start', { method: 'POST', body: JSON.stringify(payload) }),

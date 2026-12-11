@@ -27,10 +27,20 @@ def test_health_acceptance_values():
         assert health["band"] == expected_band
 
 
-def test_r2_suppresses_r1_health_penalty():
+def test_r1_warning_is_deducted_independently_of_r2():
     cfg = load_motor_config()
-    health = calculate_health(rules_for({"R1": "Critical", "R2": "Critical"}), cfg)
-    assert health["score"] == 82.0
+    health = calculate_health(rules_for({"R1": "Warning", "R2": "Critical"}), cfg)
+    assert health["score"] == 80.25
+    assert health["breakdown"]["R1"]["deduction"] == 1.75
+    assert health["breakdown"]["R2"]["deduction"] == 18.0
+    assert health["total_deduction"] == 19.75
+
+
+def test_multiple_anomaly_example():
+    cfg = load_motor_config()
+    health = calculate_health(rules_for({"R1": "Warning", "R2": "Critical", "R3": "Warning"}), cfg)
+    assert health["score"] == 74.3
+    assert health["band"] == "Good"
 
 
 def test_unavailable_is_provisional_without_health_penalty():

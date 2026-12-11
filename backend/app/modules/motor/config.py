@@ -4,6 +4,20 @@ from typing import Any
 
 import yaml
 
+INTERVAL_DEMO_S = 15
+INTERVAL_PROD_S = 120
+INTERVAL_DEFAULT_S = 120
+POLL_INTERVAL_MS = 8000
+STALE_FACTOR = 1.5
+STALE_MIN_EXTRA_S = 10
+INTERVAL_MIN_S = 5
+INTERVAL_MAX_S = 3600
+# Live ESP32 cadence observed in production is 15 s per reading. A replay is
+# only allowed to run when no LIVE reading has arrived for this many seconds
+# (3x the observed cadence: tolerates two missed frames plus latency).
+LIVE_FRESH_WINDOW_S = 45.0
+REPLAYABLE_SOURCES = ("LIVE", "DUMMY", "RECORDED", "SIMULATION")
+
 
 @dataclass(frozen=True)
 class MotorConfig:
@@ -32,6 +46,16 @@ class MotorConfig:
             "protective": self.protective,
             "alerting": self.alerting,
             "dummy_feed": self.dummy_feed,
+            "timing": {
+                "INTERVAL_DEMO_S": INTERVAL_DEMO_S,
+                "INTERVAL_PROD_S": INTERVAL_PROD_S,
+                "INTERVAL_DEFAULT_S": INTERVAL_DEFAULT_S,
+                "POLL_INTERVAL_MS": POLL_INTERVAL_MS,
+                "STALE_FACTOR": STALE_FACTOR,
+                "STALE_MIN_EXTRA_S": STALE_MIN_EXTRA_S,
+                "INTERVAL_MIN_S": INTERVAL_MIN_S,
+                "INTERVAL_MAX_S": INTERVAL_MAX_S,
+            },
         }
 
 

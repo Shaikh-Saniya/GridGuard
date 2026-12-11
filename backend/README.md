@@ -13,12 +13,16 @@ pip install -r requirements-dev.txt
 
 alembic upgrade head
 python -m scripts.seed        # optional demo data
-uvicorn app.main:app --reload --port 8000
+uvicorn app.main:app --host 0.0.0.0 --reload --port 8000
 ```
 
 - API: `http://localhost:8000`
 - Swagger: `http://localhost:8000/docs`
 - Health: `http://localhost:8000/health`
+
+For an ESP32 on the same LAN, configure its API base URL with this computer's
+LAN IPv4 address, not `localhost`; motor readings must POST to
+`/api/v1/motor/ingest` with `motor_id="motor-A"` and `source="LIVE"`.
 
 Full instructions: [`../docs/development/local-setup.md`](../docs/development/local-setup.md).
 

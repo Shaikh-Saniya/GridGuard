@@ -30,9 +30,40 @@ export default function ReplayControlPanel({ onReplayChange }) {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState(false);
+  const [uploadFile, setUploadFile] = useState(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadResult, setUploadResult] = useState(null);
+  const [uploadError, setUploadError] = useState('');
   const pollingRef = useRef(false);
 
   const selectedCase = cases.find((item) => item.case_id === caseId);
+
+  const reloadCases = useCallback(async (selectCaseId = null) => {
+    const inventory = await api.getReplayCases();
+    const loadedCases = inventory.cases || [];
+    setCases(loadedCases);
+    setSpeeds(inventory.speed_options?.length ? inventory.speed_options : SPEED_FALLBACK);
+    if (selectCaseId && loadedCases.some((item) => item.case_id === selectCaseId)) {
+      setCaseId(selectCaseId);
+    }
+    return loadedCases;
+  }, []);
+
+  const handleUpload = useCallback(async () => {
+    if (!uploadFile || uploading) return;
+    setUploading(true);
+    setUploadError('');
+    setUploadResult(null);
+    try {
+      const result = await api.uploadReplayCsv(uploadFile);
+      setUploadResult(result.case);
+      await reloadCases(result.case?.case_id);
+    } catch (err) {
+      setUploadError(err.message || 'CSV upload failed.');
+    } finally {
+      setUploading(false);
+    }
+  }, [uploadFile, uploading, reloadCases]);
 
   const refreshRun = useCallback(async (id, afterSeq = 0) => {
     const [status, eventPage] = await Promise.all([
@@ -311,6 +342,7 @@ export default function ReplayControlPanel({ onReplayChange }) {
             {cases.map((item) => (
               <option key={item.case_id} value={item.case_id} disabled={!item.replayable}>
                 {item.case_id} · {item.replayable ? `${item.source_readings} readings` : 'source unavailable'}
+                {item.source_type === 'USER_UPLOAD' && item.original_filename ? ` · ${item.original_filename}` : ''}
               </option>
             ))}
           </select>
@@ -367,6 +399,114 @@ export default function ReplayControlPanel({ onReplayChange }) {
       {!loading && cases.length === 0 && (
         <p className="mt-3 text-xs text-slate-400">No replay cases were returned by the backend.</p>
       )}
+
+      {/* CSV telemetry upload → validated and registered as CASE-26 */}
+      <details className="mt-4 rounded-xl border border-slate-800 bg-slate-950/60 p-4" open={!!uploadResult || !!uploadError}>
+        <summary className="cursor-pointer text-sm font-semibold text-white">
+          Upload 96-reading telemetry CSV
+          <span className="ml-2 rounded-full border border-violet-400/30 px-2 py-0.5 text-[10px] font-normal text-violet-200">registers CASE-26</span>
+        </summary>
+        <p className="mt-2 text-xs text-slate-400">
+          Required columns: DeviceTimeStamp, ATI, OTI, OTI_ATI_DIFF, CURRENT_AGG, VOLTAGE_AGG.
+          Exactly 96 rows (one full 96-step window), chronological ISO timestamps, uniform sampling interval.
+          The dataset is validated by the backend and replayed through the unchanged Layer 1 → frozen Layer 2 → Layer 3 pipeline.
+        </p>
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <input
+            type="file"
+            accept=".csv,text/csv"
+            onChange={(event) => {
+              setUploadFile(event.target.files?.[0] || null);
+              setUploadResult(null);
+              setUploadError('');
+            }}
+            disabled={uploading}
+            className="block w-full max-w-sm rounded-lg border border-slate-700 bg-slate-950 px-3 py-2 text-sm text-slate-300 file:mr-3 file:rounded-md file:border-0 file:bg-violet-600 file:px-3 file:py-1.5 file:text-white"
+          />
+          <button
+            type="button"
+            onClick={handleUpload}
+            disabled={!uploadFile || uploading}
+            className="rounded-lg bg-violet-600 px-3 py-2 text-sm font-semibold text-white disabled:opacity-40"
+          >
+            {uploading ? 'Validating…' : 'Upload & validate'}
+          </button>
+          {uploadFile && <span className="text-xs text-slate-400">{uploadFile.name}</span>}
+        </div>
+        {uploadError && (
+          <div role="alert" className="mt-3 rounded-lg border border-red-500/40 bg-red-950/30 p-3 text-xs text-red-200">
+            {uploadError}
+          </div>
+        )}
+        {uploadResult && (
+          <div className="mt-3 space-y-2 rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3 text-xs text-slate-300">
+            <p className="font-semibold text-emerald-300">
+              {uploadResult.case_id} registered — {uploadResult.reading_count} valid readings, {uploadResult.window_steps}-step window
+            </p>
+            <p>
+              File: {uploadResult.original_filename} · Interval: {uploadResult.interval_s ?? 'n/a'} s ·
+              Window: {uploadResult.first_timestamp} → {uploadResult.last_timestamp}
+            </p>
+            <p className="break-all text-slate-400">Checksum: {uploadResult.checksum_sha256}</p>
+            <div className="overflow-x-auto">
+              <table className="mt-1 text-[11px] text-slate-300">
+                <thead>
+                  <tr className="text-slate-500">
+                    <th className="pr-3 text-left">Feature</th>
+                    <th className="pr-3 text-right">Min</th>
+                    <th className="text-right">Max</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {Object.entries(uploadResult.feature_summary || {}).map(([name, range]) => (
+                    <tr key={name}>
+                      <td className="pr-3">{name}</td>
+                      <td className="pr-3 text-right tabular-nums">{range.min ?? '—'}</td>
+                      <td className="text-right tabular-nums">{range.max ?? '—'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <p className="text-slate-400">
+              {uploadResult.case_id} is now selectable above. Replays of this dataset run through the existing pipeline and their results are kept per run.
+            </p>
+          </div>
+        )}
+        {(() => {
+          const uploadedCases = cases.filter((item) => item.source_type === 'USER_UPLOAD');
+          if (!uploadedCases.length) return null;
+          return (
+            <div className="mt-3 rounded-lg border border-violet-400/25 bg-violet-950/20 p-3">
+              <p className="text-xs font-semibold text-violet-200">
+                Registered uploads ({uploadedCases.length}) — permanently kept, individually replayable
+              </p>
+              <table className="mt-2 w-full text-[11px] text-slate-300">
+                <thead>
+                  <tr className="text-slate-500">
+                    <th className="pr-3 text-left">Case</th>
+                    <th className="pr-3 text-left">Filename</th>
+                    <th className="pr-3 text-right">Readings</th>
+                    <th className="pr-3 text-left">Validation</th>
+                    <th className="text-left">Last replay</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {uploadedCases.map((item) => (
+                    <tr key={item.case_id}>
+                      <td className="pr-3 font-semibold text-white">{item.case_id}</td>
+                      <td className="pr-3 truncate max-w-[180px]" title={item.original_filename}>{item.original_filename}</td>
+                      <td className="pr-3 text-right tabular-nums">{item.source_readings ?? item.reading_count ?? '—'}</td>
+                      <td className="pr-3 text-emerald-300">{item.validation_status || 'VALID'}</td>
+                      <td className="text-slate-400">{item.replay_status || 'NOT_RUN'}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          );
+        })()}
+      </details>
 
       {run && (
         <div className="mt-4">

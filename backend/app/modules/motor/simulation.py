@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from app.database.session import SessionLocal
 from app.modules.motor.baseline import baseline_store
 from app.modules.motor.config import motor_config
+from app.modules.motor.models.motor_run import MotorRun
 from app.modules.motor.models.motor_runtime_state import MotorRuntimeState
 from app.modules.motor.schemas.ingest import IngestPayload
 from app.modules.motor.service import MotorService
@@ -210,6 +211,17 @@ def run_scenario(scenario: str, motor_id: str = "motor-A", duration_s: float = 1
                 ),
             )
             time.sleep(max(0.02, 1.0 / feed.speed_multiplier))
+        # Finalize the run row so replays can detect a completed source
+        # instead of a still-recording (previously stuck-RUNNING) run.
+        final_db: Session = SessionLocal()
+        try:
+            run_row = final_db.query(MotorRun).filter(MotorRun.run_id == sim_run_id).first()
+            if run_row is not None and run_row.status == "RUNNING":
+                run_row.status = "COMPLETED"
+                run_row.ended_at = datetime.utcnow()
+                final_db.commit()
+        finally:
+            final_db.close()
         with _simulation_lock:
             ACTIVE_SIMULATION_RUNS.pop(sim_run_id, None)
 

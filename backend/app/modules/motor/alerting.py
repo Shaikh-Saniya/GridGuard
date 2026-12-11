@@ -17,11 +17,20 @@ def qualifying_trigger(previous_level: str | None, new_level: str) -> bool:
     return previous_level not in ("Warning", "Critical")
 
 
-def process_rule_alerts(db: Session, motor_id: str, run_id: str, source: str, rule_results: list, evidence: dict):
+def process_rule_alerts(
+    db: Session,
+    motor_id: str,
+    run_id: str,
+    source: str,
+    rule_results: list,
+    evidence: dict,
+    timestamp: datetime | None = None,
+):
     if source == "DUMMY" and os.getenv("MOTOR_ALERTS_ON_DUMMY", "0") == "0":
         return
 
-    now = datetime.utcnow()
+    now = timestamp or datetime.utcnow()
+    triggered = set()
     for rule in rule_results:
         level = getattr(rule, "level", None)
         if level not in ("Warning", "Critical"):
@@ -29,6 +38,7 @@ def process_rule_alerts(db: Session, motor_id: str, run_id: str, source: str, ru
         alert_kind = "RULE_CRITICAL" if level == "Critical" else "RULE_WARNING"
         reason_code = getattr(rule, "reason_code", "THRESHOLD")
         rule_id = getattr(rule, "rule_id", None)
+        triggered.add((alert_kind, rule_id, reason_code))
         active = (
             db.query(MotorAlert)
             .filter(
@@ -71,4 +81,22 @@ def process_rule_alerts(db: Session, motor_id: str, run_id: str, source: str, ru
             run_id=run_id,
             evidence={**evidence, "rule_id": rule_id, "level": level},
         ))
+
+    active_alerts = (
+        db.query(MotorAlert)
+        .filter(
+            MotorAlert.motor_id == motor_id,
+            MotorAlert.source == source,
+            MotorAlert.alert_kind.in_(("RULE_WARNING", "RULE_CRITICAL")),
+            MotorAlert.status == "ACTIVE",
+        )
+        .all()
+    )
+    for alert in active_alerts:
+        key = (alert.alert_kind, alert.rule_id, alert.reason_code)
+        if key in triggered:
+            continue
+        alert.status = "CLEARED"
+        alert.cleared_ts = now
+        alert.auto_cleared = True
     db.commit()
